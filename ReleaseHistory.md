@@ -1,4 +1,7 @@
 ## [5.0] 2026-11-28
+build 2
+* 🐛 [fix(beancave)] : BeanCave on its own reaches the community library again, instead of reading it as offline while TilauScope reached it
+* 🐛 [fix(beancave)] : in BeanCave › Storage, the storage-room humidity and temperature show within a second or two of opening the tab, instead of "Waiting for the sensor…" for up to 30 s while ⚙ configure already showed the values received
 build 1
 * ⚡ [feat(artisan)] : built on Artisan 5.0 (changes up to 26 November 2026): a dashboard view beside the graph (Shift-Space or Esc switches between them), refreshed toolbar icons and dialog buttons, RoastPATH .rpath and Aillio CSV import, SR900 support, more reliable Acaia scale reconnection, and updated Santoker, Dutch Master and Sivetz machine setups
 ## [4.4] 2026-11-14

@@ -162,6 +162,7 @@ def load_thresholds() -> StorageThresholds:
 _HISTORY_KINDS: tuple[str, ...] = ("aw", "moisture")
 #: Below this many points a kind has no line to draw.
 _HISTORY_MIN_POINTS = 2
+_FIRST_READ_TRIES = 5   # one per second after the tab opens, until the sensor's first value
 #: How each kind's scale is written.
 _HISTORY_FORMAT: dict[str, str] = {"aw": "{0:.2f}", "moisture": "{0:.1f} %"}
 
@@ -244,10 +245,10 @@ class _MeasureChart(QWidget):
 class StorageTab(QWidget):
     """The Stockage tab body. Owns nothing but reads host.green_beans live."""
 
-    def __init__(self, host: "BeancaveDlg") -> None:
+    def __init__(self, host: BeancaveDlg) -> None:
         super().__init__()
         self.host = host
-        self._rows: list["GreenBean"] = []          # bean per visible table row
+        self._rows: list[GreenBean] = []          # bean per visible table row
         self._orphans: list[tuple[object, list[str]]] = []   # out-of-stock beans still holding labels
         self._selected_uuid: str = ""
         self._history_kind: str = _HISTORY_KINDS[0]
@@ -255,7 +256,7 @@ class StorageTab(QWidget):
         self._ambient_temp: float | None = None
         # Dedicated MQTT connection for the storage sensor, used when no roast is
         # running (the shared roast client only lives during monitoring).
-        self._mqtt: "TilauscopeMQTTClient | None" = None
+        self._mqtt: TilauscopeMQTTClient | None = None
         self._sub_client: object | None = None      # client we last subscribed on
         self._subscribed: set[str] = set()
         self._build_ui()
@@ -264,6 +265,7 @@ class StorageTab(QWidget):
         self._timer = QTimer(self)
         self._timer.setInterval(30_000)
         self._timer.timeout.connect(self._refresh_ambient_only)
+        self._first_reads_left = 0
 
     # -- lifecycle ----------------------------------------------------------- #
 
@@ -271,6 +273,22 @@ class StorageTab(QWidget):
         """Called when this tab becomes current."""
         self.refresh()
         self._timer.start()
+        self._first_reads_left = _FIRST_READ_TRIES
+        self._read_until_first_value()
+
+    def _read_until_first_value(self) -> None:
+        """A topic just subscribed: the broker's retained message lands a moment later.
+        Read again each second until it does, rather than wait for the 30 s refresh."""
+        if self._ambient_rh is not None or self._first_reads_left <= 0 or not self._timer.isActive():
+            return
+        self._first_reads_left -= 1
+        QTimer.singleShot(1000, self._after_first_wait)
+
+    def _after_first_wait(self) -> None:
+        if not self._timer.isActive():   # the tab was left meanwhile
+            return
+        self._refresh_ambient_only()
+        self._read_until_first_value()
 
     def on_hidden(self) -> None:
         self._timer.stop()
@@ -730,7 +748,7 @@ class StorageTab(QWidget):
             # Never let the Stockage tab raise into the BeanCave dialog.
             pass
 
-    def _in_stock_beans(self) -> list["GreenBean"]:
+    def _in_stock_beans(self) -> list[GreenBean]:
         beans = list(getattr(self.host, "green_beans", []) or [])
         thr = load_thresholds()
         stock = [b for b in beans if getattr(b, "weight_left", 0.0) > 0.0]
@@ -804,7 +822,7 @@ class StorageTab(QWidget):
             it.setToolTip(tooltip)
         self.table.setItem(r, c, it)
 
-    def _selected_bean(self) -> "GreenBean | None":
+    def _selected_bean(self) -> GreenBean | None:
         rows = self.table.selectionModel().selectedRows() if self.table.selectionModel() else []
         if not rows:
             return None
@@ -871,7 +889,7 @@ class StorageTab(QWidget):
         self.f_verdict.setText(self._verdict_html(a))
         self._render_history(b, thr)
 
-    def _render_history(self, bean: "GreenBean", thr: StorageThresholds) -> None:
+    def _render_history(self, bean: GreenBean, thr: StorageThresholds) -> None:
         """The kind in view stays from one coffee to the next while it has a line to draw."""
         drawable = [kind for kind in _HISTORY_KINDS
                     if len(bean_measures.series(bean, kind)) >= _HISTORY_MIN_POINTS]
@@ -977,7 +995,7 @@ class StorageTab(QWidget):
 
     # ── sack labels: assign / release / reclaim (design v4 §9) ──
 
-    def _all_beans(self) -> list["GreenBean"]:
+    def _all_beans(self) -> list[GreenBean]:
         """The FULL catalogue — never the table's list, which filters on stock."""
         return list(getattr(self.host, "green_beans", []) or [])
 
@@ -988,7 +1006,7 @@ class StorageTab(QWidget):
             _logd.exception("StorageTab: saving green beans failed")
             return False
 
-    def _render_sacks(self, bean: "GreenBean | None") -> None:
+    def _render_sacks(self, bean: GreenBean | None) -> None:
         """Fill the slot-A block, hiding it entirely when it serves no purpose."""
         if bean is None:
             self.f_sacks_box.setVisible(False)
@@ -1088,7 +1106,7 @@ class StorageMqttConfigDialog(QDialog):
     A live 'Tester' preview shows the raw payload so the right field is obvious.
     """
 
-    def __init__(self, tab: "StorageTab") -> None:
+    def __init__(self, tab: StorageTab) -> None:
         super().__init__(tab)
         # frameless translucent window: ground=False, else the grounded base
         # paints the rectangle opaque and squares off the rounded card.

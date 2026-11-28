@@ -10,6 +10,9 @@ if getattr(sys, 'frozen', False):
         sys.stdout = io.StringIO()
     if sys.stderr is None:
         sys.stderr = io.StringIO()
+    # The bundled OpenSSL finds no certificate authorities of its own: give it certifi's.
+    from tilauscope.frozen_certificates import use_bundled_certificates
+    use_bundled_certificates()
 
 os.environ['OMP_NUM_THREADS'] = '1'
 
