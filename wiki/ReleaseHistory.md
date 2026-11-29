@@ -1,4 +1,8 @@
 ## [5.0] 2026-11-28
+build 3
+* 🐛 [fix(windows)] : TilauScope 5.0 starts on Windows again and shows its own roast curve, instead of stopping at launch with "list index out of range" in dashboard.py
+* 🐛 [fix(beancave)] : on the roast card (Roasts › Export › Roast card, and shared from the Android prototype and the iPad app), the rate of rise scale on the right fits the curve from the turning point (0–28 °C/min for a peak near 16), instead of stretching to 72 from the rate read at CHARGE and flattening the curve at the bottom
+* ⚡ [feat(android)] : on the Android prototype and the iPad app, BeanCave › Storage lists the coffees in stock, the one to look after first at the top, with each one's water activity, how it is kept (touching the chosen one again clears it), where its moisture is heading and its history over time; the storage room's humidity comes from a sensor of Settings › Network chosen from the Room pill, between roasts, once the tablet is set up, and + there returns to Storage
 build 2
 * 🐛 [fix(beancave)] : BeanCave on its own reaches the community library again, instead of reading it as offline while TilauScope reached it
 * 🐛 [fix(beancave)] : in BeanCave › Storage, the storage-room humidity and temperature show within a second or two of opening the tab, instead of "Waiting for the sensor…" for up to 30 s while ⚙ configure already showed the values received

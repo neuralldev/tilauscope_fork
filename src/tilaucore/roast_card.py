@@ -211,7 +211,8 @@ def scales(profile: dict, marks: dict[str, int], ror: Sequence[float | None]) ->
     top = max(temps) if temps else 100
     step = 20 if top - low <= 180 else 40
     high = math.ceil((top + 0.2 * (top - low)) / step) * step
-    rvalues = [r for r in ror[marks['charge']:marks['drop'] + 1] if r is not None]
+    # From the turning point, as the curve is drawn: before it the rate still spans preheat and charge.
+    rvalues = [r for r in ror[rise_start(profile, marks):marks['drop'] + 1] if r is not None]
     rstep = 4 if not rvalues or max(rvalues) <= 20 else 8
     rhigh = max(2 * rstep, math.ceil(max(rvalues, default=0) * 1.6 / rstep) * rstep)
     return Scales(low, high, step, rhigh, rstep)

@@ -1,4 +1,4 @@
-; BeanCave alone, beside the operator's own Artisan (wiki/BeanCave-Standalone-Spec.md, lot 4).
+﻿; BeanCave alone, beside the operator's own Artisan (wiki/BeanCave-Standalone-Spec.md, lot 4).
 ; Packs dist\BeanCave (setup-beancave-win.spec). No file associations: .alog files stay Artisan's.
 ;   makensis /DPRODUCT_VERSION=4.3 /DPRODUCT_BUILD=47 setup-beancave.nsi
 

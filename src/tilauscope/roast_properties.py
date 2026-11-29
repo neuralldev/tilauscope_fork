@@ -18,6 +18,7 @@
 GreenBean) and RoastResultDialog (shown after a roast to record weight/colour/notes)."""
 
 from __future__ import annotations
+import html
 import json
 import logging
 import re
@@ -4758,7 +4759,9 @@ class _ColorFloatWindow(QDialog):
         if saved:
             sample = (QApplication.translate("tilauscope_common", "Whole bean") if self._basis == 'whole'
                       else QApplication.translate("Label", "Ground"))
-            self._saved_lbl.setText(f"✓  {sample}  {self._saved:.1f}")
+            # value and sample on two lines: on one line they overflow next to "Measure again"
+            self._saved_lbl.setText(f"✓&nbsp;&nbsp;{self._saved:.1f}<br>"
+                                    f"<span style='font-size:11px; font-weight:normal;'>{html.escape(sample)}</span>")
         self._cancel_btn.setEnabled(n > 0)
         self._save_btn.setEnabled(n > 0 and self._basis is not None)
         if self._basis is None:

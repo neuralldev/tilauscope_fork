@@ -211,6 +211,47 @@
 .lb-verdict{font-size:15px}.lb-verdict.not{color:var(--muted)}
 .lb-more{flex:none;padding:12px 14px;text-align:center;font-size:13px;color:var(--muted)}
 .nm .gl{margin-left:auto}
+/* Storage tab (storage.js) */
+#storeview{flex:1;min-height:0;display:flex;gap:16px;padding:0 16px 16px}
+.st-room{height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.st-room b{font-size:15px;font-weight:700;color:var(--sub)}.st-room.set{background:var(--surface);border-color:var(--overlay)}.st-room.set svg{color:var(--blue)}.st-room.set b{color:var(--text)}
+.st-room .zcue{margin-left:0}
+.st-list{width:330px;flex:none;display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0}
+.st-detail{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.st-title{display:flex;align-items:baseline;gap:12px;padding:2px 2px 0}.st-title span{font-size:22px;font-weight:700}.st-title small{font-size:14px;color:var(--sub)}
+.st-cols{flex:1;min-height:0;display:flex;gap:10px}.st-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.st-awz{gap:12px;text-align:left}.st-awz.risk{border-color:rgba(243,139,168,.55)}
+.st-measure{margin-left:auto;display:inline-flex;align-items:center;gap:6px;letter-spacing:0;font-size:13px;color:var(--sub)}
+.st-aw{display:flex;align-items:baseline;gap:14px}.st-aw b{font-size:52px;line-height:1;font-weight:700;font-family:ui-monospace,monospace}
+.st-word{font-size:20px;font-weight:700}.st-date{margin-left:auto;font-size:13px;color:var(--sub)}
+.st-gauge{position:relative}.st-gauge.off{opacity:.35}
+.st-bar{display:flex;height:12px;border-radius:6px;overflow:hidden}.st-bar i{opacity:.55}
+.st-mark{position:absolute;top:-3px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--text);box-shadow:0 0 0 2px var(--surface)}
+.st-scale{display:flex;font-size:12px;color:var(--sub);margin-top:-4px}
+.st-do{font-size:16px;line-height:1.4}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px}
+.st-chip{height:44px;padding:0 14px;border-radius:22px;font-size:14px;font-weight:600;border:1px solid var(--line);display:inline-flex;align-items:center;gap:7px}
+.st-chip.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}.st-chip:disabled{opacity:.55}.st-chip.on:disabled{opacity:1}
+.st-trend{display:flex;align-items:center;gap:14px}
+.st-ti{width:52px;height:52px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--overlay)}
+.st-tt{display:flex;flex-direction:column;gap:4px;min-width:0}.st-tt b{font-size:18px;font-weight:700}.st-tt span{font-size:14px;color:var(--sub);line-height:1.4}
+.st-hist{flex:1;min-height:250px}
+.st-seg{margin-left:auto;display:flex;background:var(--overlay);border-radius:10px;padding:3px;gap:3px;letter-spacing:0}
+.st-seg button{height:34px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--sub)}.st-seg button.on{background:var(--blue);color:var(--bg)}.st-seg button:disabled{color:var(--muted);opacity:.55}
+.st-chart{position:relative;flex:1;min-height:120px}.st-chart svg{position:absolute;inset:0;width:100%;height:100%}
+.st-dot{position:absolute;width:9px;height:9px;margin:-6.5px 0 0 -6.5px;border-radius:50%;border:2.5px solid var(--blue);background:var(--bg)}
+.st-ticks{position:relative;height:38px;flex:none}
+.st-tick{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+.st-tick.l{transform:none;align-items:flex-start}.st-tick.r{transform:translateX(-100%);align-items:flex-end}
+.st-tick b{font-size:14px;font-weight:600;font-family:ui-monospace,monospace}.st-tick small{font-size:12px;color:var(--sub)}
+.st-empty .st-big{width:88px;height:88px;border-radius:26px;background:rgba(137,180,250,.12);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.tsheet.st-rs{width:560px}.st-rh{display:flex;align-items:center}.st-rh .gl{margin-left:auto;color:var(--blue);background:rgba(137,180,250,.12)}
+.st-sensor{min-height:58px;width:100%;border-radius:14px;padding:0 16px;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--overlay);flex:none}
+.st-sensor.on{border:2px solid var(--blue);background:rgba(137,180,250,.10);padding:0 15px}
+.st-radio{width:22px;height:22px;border-radius:11px;flex:none;border:2px solid var(--muted)}
+.st-sensor.on .st-radio{border-color:var(--blue);background:radial-gradient(circle,var(--blue) 0 5px,transparent 6px)}
+.st-sn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.st-sn b{font-size:16px;font-weight:600}.st-sn small{font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-sensor>b{font-size:16px;font-weight:700}
 </style>
 </head>
 <body>
@@ -224,13 +265,15 @@
 <script src="roast-card.js"></script>
 <script src="roasts.js"></script>
 <script src="library.js"></script>
+<script src="storage.js"></script>
 <script src="energy-sheet.js"></script>
 <div id="app">
  <header>
   <button id="back"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Roast</button>
   <span class="brand">BeanCave</span>
-  <span class="tabs" id="tabs"><button data-t="coffees" class="on">Coffees</button><button data-t="roasts">Roasts</button><button data-t="library">Library</button></span>
+  <span class="tabs" id="tabs"><button data-t="coffees" class="on">Coffees</button><button data-t="roasts">Roasts</button><button data-t="library">Library</button><button data-t="storage">Storage</button></span>
   <span style="flex:1"></span>
+  <button class="st-room hidden" id="st-room" aria-label="Storage room sensor"></button>
   <span class="gl on" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 512 512"><g transform="rotate(-28 256 256)"><path fill="currentColor" d="M 256,51 C 338.8,51 406,142.8 406,256 C 406,369.2 338.8,461 256,461 C 173.2,461 106,369.2 106,256 C 106,142.8 173.2,51 256,51 Z"/></g></svg></span>
   <button class="gl" id="gear" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00-1.2-2.9H3a2 2 0 110-4h.1a1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 002.9-1.2V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 001.2 2.9H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" fill="none" stroke="#A6ADC8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </header>
@@ -252,6 +295,7 @@
    <div class="lb-side" id="lb-side"></div>
   </div>
  </div>
+ <div id="storeview" class="hidden"></div>
  <div id="roastsview" class="hidden">
   <div class="rl"><div class="rbar" id="rfilter"></div><input id="rsearch" type="search" placeholder="Search a coffee, a title…" autocomplete="off">
    <div id="rsorts"></div><div id="rlist"></div></div>
@@ -291,6 +335,7 @@ window.onSnapshot = function (method, d) {
   if (method === "edit_roast") { if (d && d.reply) { RoastsTab.roast(d.reply); send("get_roasts"); } else toast("This roast could not be changed"); return; }
   if (method === "save_tasting") { if (d && d.reply) { RoastsTab.roast(d.reply); send("get_roasts"); } else toast("The tasting could not be saved"); return; }
   if (method === "library_page" || method === "library_get" || method === "library_card" || method === "library_publish" || method === "library_send" || method === "library_withdraw") { LibraryTab.reply(method, d && d.reply); return; }
+  if (method === "get_storage" || method === "get_storage_room" || method === "save_storage") { StorageTab.reply(method, d && d.reply); return; }
   if (method === "library_publish_check") { LibraryTab.publishSheet(d && d.reply); return; }
   if (method === "coffee_preview") { LibraryTab.sheet(d && d.reply); return; }
   if (method === "coffee_theirs") { LibraryTab.theirsArrived(d && d.reply); if (cave && $("theirs")) render(); return; }
@@ -307,7 +352,7 @@ window.onSnapshot = function (method, d) {
     toast("Coffee imported: " + name);
     return;
   }
-  if (method === "get_setup") { if (d && d.reply) { CaveEdit.setDevices(d.reply.config.devices); LibraryTab.setColours(d.reply.catalogue.colours); RoastsTab.setPrinter(d.reply.config.devices.printer); RoastsTab.setDevices(d.reply.config.devices); } return; }
+  if (method === "get_setup") { if (d && d.reply) { CaveEdit.setDevices(d.reply.config.devices); LibraryTab.setColours(d.reply.catalogue.colours); RoastsTab.setPrinter(d.reply.config.devices.printer); RoastsTab.setDevices(d.reply.config.devices); StorageTab.setBroker(d.reply.simulation ? null : d.reply.config.mqtt); } return; }
   if (method === "roast_label") { RoastsTab.label(d && d.reply); return; }
   if (method === "roast_card") { RoastsTab.card(d && d.reply); return; }
   // The roast screen opens on the replay; refused while a roast is on screen
@@ -321,6 +366,7 @@ window.onSnapshot = function (method, d) {
   if (method === "save_coffee") {
     CaveEdit.saved(d && d.reply);
     if (!d || !d.reply) return;
+    StorageTab.refresh(); // a water activity measured from the Storage tab
     cave = d.reply; CaveEdit.setCave(cave); selected = cave.saved;
     var mine = cave.coffees.filter(function (c) { return c.uuid === selected; })[0];
     if (mine && !inStock(mine)) filter = "all";
@@ -343,7 +389,7 @@ window.onSnapshot = function (method, d) {
     return;
   }
   if (!d) return;
-  if (!asked) { asked = true; send("get_coffees"); send("get_setup"); if (location.hash === "#coffee") coffeeStaged(); }
+  if (!asked) { asked = true; send("get_coffees"); send("get_setup"); if (location.hash === "#coffee") coffeeStaged(); if (location.hash === "#storage") showTab("storage"); }
   if (recording !== (d.state === "recording")) { recording = d.state === "recording"; if (cave) render(); }
 };
 
@@ -444,8 +490,10 @@ function showTab(t, coffee) {
   document.querySelector(".cave").classList.toggle("hidden", t !== "coffees");
   $("roastsview").classList.toggle("hidden", t !== "roasts");
   $("libview").classList.toggle("hidden", t !== "library");
+  $("storeview").classList.toggle("hidden", t !== "storage");
   if (t === "roasts") RoastsTab.show(coffee); else RoastsTab.hide();
   if (t === "library") LibraryTab.show();
+  if (t === "storage") StorageTab.show(); else StorageTab.hide();
 }
 
 // The desktop's Roast memory zone: the last real roast of the coffee, and All N roasts →
@@ -487,6 +535,10 @@ RoastsTab.init(function (uuid, onlyAsk) { // open a coffee from a roast; onlyAsk
   selected = uuid; filter = "all"; showTab("coffees"); render();
 });
 LibraryTab.init();
+StorageTab.init(function (uuid) { // the water activity: the record's editor, with the AquaGauge
+  var c = cave && cave.coffees.filter(function (x) { return x.uuid === uuid; })[0];
+  if (c) CaveEdit.open("characteristics", c);
+}, function () { showTab("coffees"); CaveEdit.open("all", null); });
 // A coffee file the app staged (opened from another app, or downloaded) shows on its preview sheet.
 window.coffeeStaged = function () { send("coffee_opened"); };
 $("add").onclick = function () { CaveEdit.open("all", null); };

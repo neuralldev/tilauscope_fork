@@ -13,6 +13,7 @@ The cave moves as one set with the files that depend on it (tastings, brews),
 from the desktop's BeanCave folder and back: never one without the others.
 """
 
+from datetime import date
 import json
 import os
 from pathlib import Path
@@ -20,12 +21,13 @@ import tempfile
 import time
 import uuid
 
-from tilaucore import bean_edit, tasting_log
+from tilaucore import bean_edit, bean_measures, tasting_log
 from tilaucore.data_files import BEANCAVE_LISTS_JSON
 
 from tilaucore.bean_qualifiers import SCREEN_SIZE_OPTIONS, SCREEN_SIZE_RANGES, family_pace, physical_qualifier
 from tilaucore.bean_text import beans_text, roast_title
 from tilaucore.beans import BeanCaveContainer, BrewLog, GreenBean, TastingLog, from_dict, from_json, to_json
+from tilaucore.storage_advisor import CONDITIONING_OPEN, CONDITIONING_SEALED
 
 FILE = "beancave.json"
 NOTE = "beancave.note.json"
@@ -192,7 +194,7 @@ class Cave:
             if bean is None or zone == "all":
                 raise ValueError("No such coffee in the BeanCave")
             bean_edit.apply(bean, zone, values, countries)
-        self._write(FILE, to_json(container))
+        self._save(container)
         return bean.uuid
 
     def add_bean(self, bean: GreenBean) -> bool:
@@ -203,7 +205,7 @@ class Cave:
         if any(b.uuid.lower() == bean.uuid.lower() for b in container.green_beans):
             return False
         container.green_beans.append(bean)
-        self._write(FILE, to_json(container))
+        self._save(container)
         return True
 
     def brews(self, bean_uuid: str) -> list:
@@ -228,7 +230,7 @@ class Cave:
         if bean is None:
             raise ValueError("No such coffee in the BeanCave")
         bean.weight_left = max(0.0, float(bean.weight_left or 0.0) - grams)
-        self._write(FILE, to_json(container))
+        self._save(container)
         return bean.weight_left
 
     def set_reference(self, bean_uuid: str, roast_uuid: str, on: bool) -> bool:
@@ -241,8 +243,27 @@ class Cave:
         if target == current or (not on and current != roast_uuid):
             return False
         bean.reference_roast_uuid = target
-        self._write(FILE, to_json(container))
+        self._save(container)
         return True
+
+    def set_conditioning(self, bean_uuid: str, conditioning: str) -> None:
+        """How a coffee is kept, one of the desktop's keys ("" for not set): BeanCave › Storage only."""
+        if conditioning not in ("", *CONDITIONING_SEALED, *CONDITIONING_OPEN):
+            raise ValueError("Unknown conditioning")
+        container = from_dict(BeanCaveContainer, json.loads(self.path.read_text(encoding="utf-8").lstrip("\ufeff")))
+        bean = next((b for b in container.green_beans if b.uuid and b.uuid == bean_uuid), None)
+        if bean is None:
+            raise ValueError("No such coffee in the BeanCave")
+        bean.conditioning = conditioning
+        self._save(container)
+
+    def _save(self, container: BeanCaveContainer) -> None:
+        """Every change of a coffee ends here, as the desktop's save_green_beans: a water activity or a
+        moisture that moved leaves today's dated value in its history (bean_measures)."""
+        today = date.today().isoformat()
+        for bean in container.green_beans:
+            bean_measures.sync(bean, today)
+        self._write(FILE, to_json(container))
 
     def _write(self, name: str, text: str) -> None:
         self._write_all({name: text})

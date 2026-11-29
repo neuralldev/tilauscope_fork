@@ -29146,7 +29146,7 @@ Moderne : une pré-infusion courte fixe (2-3 s de bloom, 7-8 s de trempage) puis
         <location filename="../tilauscope/roast_properties.py" line="494" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="129" />
         <source>tap to use</source>
-        <translation>toucher pour peser</translation>
+        <translation>toucher pour utiliser</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_sack_wizard.py" line="609" />

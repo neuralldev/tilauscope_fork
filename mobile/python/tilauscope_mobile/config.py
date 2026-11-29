@@ -39,7 +39,8 @@ def default() -> dict:
             "dry_end_detection": False, # by hand: Dry end found from the bean probe
             "crack_detection": False, # TilauAmbient calibrates, then counts the cracks, every roast (decision 11)
             "det_curve": False, # the ET's RoR on the curve and beside the ET (Tilau, 2026-11-22)
-            "mqtt": None} # the broker and its sensors (MQTT-SPEC), None for none
+            "mqtt": None, # the broker and its sensors (MQTT-SPEC), None for none
+            "storage_sensor": None} # the humidity sensor of the storage room, {topic, field} (CAVE-SPEC §9), None for none
 
 
 def _link(value) -> dict:
@@ -111,7 +112,18 @@ def validate(data: dict) -> dict:
     clean["crack_detection"] = bool(data.get("crack_detection", False))
     clean["det_curve"] = bool(data.get("det_curve", False))
     clean["mqtt"] = None if data.get("mqtt") is None else mqtt.validate(data["mqtt"])
+    clean["storage_sensor"] = _storage_sensor(data.get("storage_sensor"))
     return clean
+
+
+def _storage_sensor(value) -> dict | None:
+    """The storage room's sensor, named as an MQTT sensor is read: its topic and its field."""
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        raise ValueError("The storage room's sensor is a topic and a field")
+    return {"topic": mqtt._text(value.get("topic"), "the storage room's topic"),
+            "field": mqtt._text(value.get("field"), "the storage room's field", 64, required=False)}
 
 
 def levers(config: dict) -> dict:

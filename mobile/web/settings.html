@@ -178,10 +178,10 @@ input.field:focus{border-color:var(--blue)}
 var cave = null; // what the tablet holds (get_cave)
 var alarms = null; // the alarm lists on the tablet and the active one (get_alarms)
 var roastCount = null; // {tablet, computer}: the roasts it holds (get_roasts)
-// Opened from the BeanCave screen (#cave): its tab first, and back there.
-var fromCave = location.hash === "#cave", home = fromCave ? "beancave.html" : "roast.html";
+// Opened from the BeanCave screen (#cave, or #network from its Storage tab): that tab first, and back there.
+var fromCave = location.hash === "#cave" || location.hash === "#network", home = location.hash === "#network" ? "beancave.html#storage" : fromCave ? "beancave.html" : "roast.html";
 var aboutOpen = false; // Settings › General › About TilauScope (about.js)
-var setup = null, draft = null, tab = fromCave ? "cave" : "controls", heard = [], scanState = "", asked = false, leaving = false, checking = false;
+var setup = null, draft = null, tab = location.hash === "#network" ? "network" : fromCave ? "cave" : "controls", heard = [], scanState = "", asked = false, leaving = false, checking = false;
 var LEVER_WHERE = { burner: "Always on screen", air: "Always on screen", drum: "Opened on demand", extractor: "Opened on demand" };
 
 function dirty() { return JSON.stringify(draft) !== JSON.stringify(setup.config); }
@@ -196,7 +196,9 @@ window.onSnapshot = function (method, d) {
   }
   if (!asked) { asked = true; send("get_setup"); if (tab === "cave") { send("get_cave"); send("get_roasts"); } }
   if (method === "get_setup" && d.reply) {
+    var first = !setup;
     setup = d.reply; draft = JSON.parse(JSON.stringify(setup.config)); splashDone(); render();
+    if (first && tab === "network") brokerConnect(); // opened on it (#network): as when its tab is touched
   } else if (method === "save_setup" && d.reply) {
     go(leaving || home);
   } else if ((method === "get_cave" || method === "cave_import" || method === "cave_start_empty") && d.reply) {

@@ -33,7 +33,7 @@ from tilaucore.stock_from_roasts import recount_roasts
 from tilaucore.roast_colour import AGTRON_SCALES
 from tilaucore.roast_label import label_data, lines_30mm
 
-from . import alog, catalogue, coffee_share, config as configuration, cracks, machine, mqtt
+from . import alog, catalogue, coffee_share, config as configuration, cracks, machine, mqtt, storage
 from .automation import AutoMarks
 from .follow import LEVER_OF, FollowedRoast, live as follow_live
 from .alarms import (ANCHOR_WORDS, ARTISAN_ACTIONS, Act, AlarmLists, TabletAlarms, from_unit, in_unit, rows_in_unit,
@@ -537,7 +537,7 @@ class Demo:
         return json.dumps({"mqtt": self.config["mqtt"]})
 
     def get_cave(self) -> str:
-        return json.dumps(self.cave.state())
+        return json.dumps(self.cave.state() if self.cave else {"present": False})
 
     @staticmethod
     def cave_preview(folder: str, source: str) -> str:
@@ -576,6 +576,37 @@ class Demo:
                            "lists": lists(), "limits": NUMBERS, "required": REQUIRED_TO_CREATE,
                            "zones": ZONES, "blank": {key: getattr(GreenBean(), key) for zone in ZONES.values() for key in zone},
                            "wheel": FLAVOR_WHEEL_DATA})
+
+    def get_storage(self) -> str:
+        """BeanCave › Storage (CAVE-SPEC §9): the coffees in stock, the riskiest first, and the storage room."""
+        config = self.config or configuration.default()
+        room = storage.room(config, self._mqtt_raw)
+        if self.cave is None:
+            return json.dumps({"present": False, "editable": False, "room": room, "coffees": []})
+        records = [meta for _, meta in self.roasts.records()] if self.roasts else []
+        return json.dumps({"present": self.cave.path.exists(), "editable": config["cave_owner"] == "tablet",
+                           "room": room, "coffees": storage.coffees(self.cave.beans(), records, room["rh"])})
+
+    def get_storage_room(self) -> str:
+        """The storage room alone, polled while the Storage tab is open: its humidity is all that moves."""
+        return json.dumps({"room": storage.room(self.config or configuration.default(), self._mqtt_raw)})
+
+    def save_storage(self, data: str) -> str:
+        """The storage room's sensor ({sensor: {topic, field} or None}), or how a coffee is kept
+        ({uuid, conditioning}; this tablet keeping the coffees only)."""
+        request = json.loads(data)
+        config = self.config or configuration.default()
+        if "sensor" in request:
+            if self.session.state == "recording":
+                raise ValueError("Settings change only between roasts")
+            if not self.config_path or self.config is None:
+                raise ValueError("No configuration file")
+            self.config = configuration.save(self.config_path, {**self.config, "storage_sensor": request["sensor"]})
+        else:
+            if config["cave_owner"] != "tablet":
+                raise ValueError("A computer keeps these coffees")
+            self.cave.set_conditioning(request["uuid"], request["conditioning"])
+        return self.get_storage()
 
     def get_roasts(self) -> str:
         """Every roast the tablet holds, its own and the computer's, for the Roasts tab."""
