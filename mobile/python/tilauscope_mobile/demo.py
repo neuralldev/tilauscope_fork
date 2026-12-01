@@ -582,10 +582,11 @@ class Demo:
         config = self.config or configuration.default()
         room = storage.room(config, self._mqtt_raw)
         if self.cave is None:
-            return json.dumps({"present": False, "editable": False, "room": room, "coffees": []})
+            return json.dumps({"present": False, "editable": False, "room": room, "zones": storage.zones(), "coffees": []})
         records = [meta for _, meta in self.roasts.records()] if self.roasts else []
         return json.dumps({"present": self.cave.path.exists(), "editable": config["cave_owner"] == "tablet",
-                           "room": room, "coffees": storage.coffees(self.cave.beans(), records, room["rh"])})
+                           "room": room, "zones": storage.zones(),
+                           "coffees": storage.coffees(self.cave.beans(), records, room["rh"])})
 
     def get_storage_room(self) -> str:
         """The storage room alone, polled while the Storage tab is open: its humidity is all that moves."""

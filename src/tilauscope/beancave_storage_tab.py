@@ -31,7 +31,7 @@ from PyQt6.QtCore import QPointF, QRectF, Qt, QTimer, QSettings
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame, QPushButton,
     QTableWidget, QTableWidgetItem, QAbstractItemView, QHeaderView,
-    QComboBox, QSplitter, QSizePolicy, QDialog, QLineEdit, QGridLayout,
+    QComboBox, QSplitter, QSizePolicy, QDialog, QLineEdit, QGridLayout, QScrollArea,
 )
 from PyQt6.QtGui import QColor, QBrush, QPainter, QPen
 from PyQt6.QtWidgets import QApplication
@@ -88,7 +88,7 @@ _ZONE_RANK: dict[AwZone, int] = {
 def zone_label(zone: AwZone) -> str:
     return {
         AwZone.OPTIMAL: QApplication.translate("tilauscope_common", "Optimal"),
-        AwZone.WATCH: QApplication.translate("tilauscope_storage", "To watch"),
+        AwZone.WATCH: QApplication.translate("tilauscope_storage", "Ages fast"),
         AwZone.TOO_DRY: QApplication.translate("tilauscope_storage", "Too dry"),
         AwZone.MOLD_RISK: QApplication.translate("tilauscope_storage", "Mould risk"),
         AwZone.UNKNOWN: QApplication.translate("tilauscope_common", "aw not measured"),
@@ -397,7 +397,15 @@ class StorageTab(QWidget):
         # split: table | fiche
         split = QSplitter(Qt.Orientation.Horizontal)
         split.addWidget(self._build_table())
-        split.addWidget(self._build_fiche())
+        # The advice grows with what applies to the coffee: past the window's height the panel
+        # scrolls rather than cut the last lines off.
+        fiche_scroll = QScrollArea()
+        fiche_scroll.setWidgetResizable(True)
+        fiche_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        fiche_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        fiche_scroll.setStyleSheet("QScrollArea { background: transparent; }")
+        fiche_scroll.setWidget(self._build_fiche())
+        split.addWidget(fiche_scroll)
         split.setStretchFactor(0, 3)
         split.setStretchFactor(1, 2)
         split.setSizes([620, 400])
@@ -588,11 +596,14 @@ class StorageTab(QWidget):
         return self.fiche
 
     def _build_legend(self) -> QWidget:
+        # The bounds the beans are classified on, overrides included: never a fixed copy of them.
+        t = load_thresholds()
+        dry, warn, risk = (f"{v:.2f}" for v in (t.dry, t.warn, t.risk))
         w = QLabel(
-            f"<span style='color:{Z_TOO_DRY}'>■</span> {QApplication.translate("tilauscope_storage", '&lt; 0.45 · too dry')}"
-            f"&nbsp;&nbsp;<span style='color:{Z_OPTIMAL}'>■</span> {QApplication.translate("tilauscope_storage", '0.45–0.60 · optimal')}"
-            f"&nbsp;&nbsp;<span style='color:{Z_WATCH}'>■</span> {QApplication.translate("tilauscope_storage", '0.60–0.65 · to watch')}"
-            f"&nbsp;&nbsp;<span style='color:{Z_RISK}'>■</span> {QApplication.translate("tilauscope_storage", '&gt; 0.65 · mould risk')}"
+            f"<span style='color:{Z_TOO_DRY}'>■</span> {QApplication.translate("tilauscope_storage", '&lt; {0} · too dry').format(dry)}"
+            f"&nbsp;&nbsp;<span style='color:{Z_OPTIMAL}'>■</span> {QApplication.translate("tilauscope_storage", '{0}–{1} · optimal').format(dry, warn)}"
+            f"&nbsp;&nbsp;<span style='color:{Z_WATCH}'>■</span> {QApplication.translate("tilauscope_storage", '{0}–{1} · ages fast').format(warn, risk)}"
+            f"&nbsp;&nbsp;<span style='color:{Z_RISK}'>■</span> {QApplication.translate("tilauscope_storage", '&gt; {0} · mould risk').format(risk)}"
         )
         w.setProperty('variant', 'caption')
         return w
@@ -733,9 +744,15 @@ class StorageTab(QWidget):
             return
         parts = [f"{self._ambient_rh:.0f} % RH"]
         if self._ambient_temp is not None:
-            parts.append(f"{self._ambient_temp:.0f} °C")
+            unit = self._unit()
+            parts.append(f"{SA.shown_whole_degree(self._ambient_temp, unit)} °{unit}")
         self.banner_value.setText("  ·  ".join(parts))
         self.banner_source.setText(QApplication.translate("tilauscope_storage", "storage sensor · MQTT"))
+
+    def _unit(self) -> str:
+        """The operator's temperature unit, "C" or "F"."""
+        unit = getattr(getattr(getattr(self.host, "aw", None), "qmc", None), "mode", "C")
+        return "F" if unit == "F" else "C"
 
     def refresh(self) -> None:
         try:
@@ -916,6 +933,36 @@ class StorageTab(QWidget):
             lines.append(QApplication.translate("tilauscope_storage", "Measure aw with the AquaGauge to assess conservation."))
             return "<br>".join(lines)
 
+        # What to do comes first; the room, the trend and the bag explain it.
+        if a.zone is AwZone.MOLD_RISK:
+            lines.append(
+                QApplication.translate("tilauscope_storage", "⚠ <b>Mould risk</b>: roast it first, or move it into a sealed bag "
+                   "in a room below 60 % RH.")
+            )
+        elif a.zone is AwZone.WATCH:
+            lines.append(
+                QApplication.translate("tilauscope_storage", "<b>Ages fast</b>: woody, papery notes are likely within a few months. "
+                   "Roast it soon and keep it sealed and cool.")
+            )
+        elif a.zone is AwZone.TOO_DRY:
+            lines.append(QApplication.translate("tilauscope_storage", "Very dry: it can taste flat. Roast it soon and keep it sealed "
+                                                "so it dries no further."))
+        else:
+            # "Nothing to do" only when no line below asks for something
+            cloth = (a.conditioning or "").strip().lower() == "toile"
+            if SA.is_warm_room(self._ambient_temp, self._unit()) or cloth or a.trend is MoistureTrend.GAINING:
+                lines.append(QApplication.translate("tilauscope_storage", "Water activity is in range."))
+            else:
+                lines.append(QApplication.translate("tilauscope_storage", "Well kept. Nothing to do."))
+
+        unit = self._unit()
+        if self._ambient_temp is not None and SA.is_warm_room(self._ambient_temp, unit):
+            lines.append(
+                QApplication.translate("tilauscope_storage", "🌡 Room at {0}: warmth ages green coffee, even in a sealed bag. "
+                   "Below {1} it keeps longer.").format(f"{SA.shown_whole_degree(self._ambient_temp, unit)} °{unit}",
+                                                         f"{SA.warm_room_limit(unit)} °{unit}")
+            )
+
         if a.trend is MoistureTrend.SEALED:
             lines.append(QApplication.translate("tilauscope_storage", "🔒 Sealed conditioning: negligible exchange, aw is protected."))
         elif a.trend is MoistureTrend.GAINING:
@@ -937,15 +984,11 @@ class StorageTab(QWidget):
                 f"{QApplication.translate("tilauscope_storage", 'Target equilibrium moisture')}: ~{a.equilibrium_moisture:.1f} %"
             )
 
-        if a.zone is AwZone.MOLD_RISK:
+        if (a.conditioning or "").strip().lower() == "toile":
             lines.append(
-                QApplication.translate("tilauscope_storage", "⚠ <b>Mould zone</b>: recondition or roast in priority; "
-                   "aim for storage &lt; 60 % RH.")
+                QApplication.translate("tilauscope_storage", "Cloth bag: the coffee follows the room. Beyond two months, a sealed bag "
+                   "(vacuum, GrainPro, jar) keeps it better. A desiccant sachet only helps inside a sealed bag.")
             )
-        elif a.zone is AwZone.WATCH:
-            lines.append(QApplication.translate("tilauscope_storage", "To watch: keep the ambient below 65 % RH."))
-        elif a.zone is AwZone.TOO_DRY:
-            lines.append(QApplication.translate("tilauscope_storage", "Dry bean: more fragile aromatics, faster staling."))
 
         return "<br>".join(lines)
 

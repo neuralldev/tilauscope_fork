@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated": "2026-11-29T16:30:00Z",
+  "generated": "2026-12-01T15:18:54Z",
   "app_version": "5.0",
-  "source_revision": "105703207",
-  "string_count": 3638,
+  "source_revision": "7b92b3c7e",
+  "string_count": 3669,
   "sections": [
     {
       "context": "tilauscope_common",
@@ -174,352 +174,352 @@
       "name": "Arabic",
       "native": "العربية",
       "rtl": true,
-      "total": 3638,
-      "done": 9,
-      "draft": 100,
-      "empty": 3529,
-      "bytes": 1921213
+      "total": 3669,
+      "done": 8,
+      "draft": 101,
+      "empty": 3560,
+      "bytes": 1946304
     },
     {
       "code": "bg",
       "name": "Bulgarian",
       "native": "Български",
       "rtl": false,
-      "total": 3638,
+      "total": 3669,
       "done": 0,
       "draft": 0,
-      "empty": 3638,
-      "bytes": 1743573
+      "empty": 3669,
+      "bytes": 1766111
     },
     {
       "code": "zh_CN",
       "name": "Chinese (Simplified)",
       "native": "简体中文",
       "rtl": false,
-      "total": 3638,
-      "done": 3500,
-      "draft": 137,
+      "total": 3669,
+      "done": 3487,
+      "draft": 181,
       "empty": 1,
-      "bytes": 1985457
+      "bytes": 1984989
     },
     {
       "code": "zh_TW",
       "name": "Chinese (Traditional)",
       "native": "繁體中文",
       "rtl": false,
-      "total": 3638,
-      "done": 3500,
-      "draft": 137,
+      "total": 3669,
+      "done": 3487,
+      "draft": 181,
       "empty": 1,
-      "bytes": 1983532
+      "bytes": 1983101
     },
     {
       "code": "cs",
       "name": "Czech",
       "native": "Čeština",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 93,
-      "empty": 3536,
-      "bytes": 1866370
+      "total": 3669,
+      "done": 8,
+      "draft": 94,
+      "empty": 3567,
+      "bytes": 1891948
     },
     {
       "code": "da",
       "name": "Danish",
       "native": "Dansk",
       "rtl": false,
-      "total": 3638,
-      "done": 6,
-      "draft": 95,
-      "empty": 3537,
-      "bytes": 1855538
+      "total": 3669,
+      "done": 5,
+      "draft": 96,
+      "empty": 3568,
+      "bytes": 1881223
     },
     {
       "code": "nl",
       "name": "Dutch",
       "native": "Nederlands",
       "rtl": false,
-      "total": 3638,
-      "done": 5,
-      "draft": 93,
-      "empty": 3540,
-      "bytes": 1870030
+      "total": 3669,
+      "done": 4,
+      "draft": 94,
+      "empty": 3571,
+      "bytes": 1896415
     },
     {
       "code": "fi",
       "name": "Finnish",
       "native": "Suomi",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 100,
-      "empty": 3529,
-      "bytes": 1862368
+      "total": 3669,
+      "done": 8,
+      "draft": 101,
+      "empty": 3560,
+      "bytes": 1886687
     },
     {
       "code": "fr",
       "name": "French",
       "native": "Français",
       "rtl": false,
-      "total": 3638,
-      "done": 904,
-      "draft": 2734,
+      "total": 3669,
+      "done": 903,
+      "draft": 2766,
       "empty": 0,
-      "bytes": 2070698
+      "bytes": 2247015
     },
     {
       "code": "de",
       "name": "German",
       "native": "Deutsch",
       "rtl": false,
-      "total": 3638,
-      "done": 3502,
-      "draft": 135,
+      "total": 3669,
+      "done": 3488,
+      "draft": 180,
       "empty": 1,
-      "bytes": 2049191
+      "bytes": 2047677
     },
     {
       "code": "el",
       "name": "Greek",
       "native": "Ελληνικά",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 102,
-      "empty": 3527,
-      "bytes": 1969247
+      "total": 3669,
+      "done": 8,
+      "draft": 103,
+      "empty": 3558,
+      "bytes": 1993437
     },
     {
       "code": "he",
       "name": "Hebrew",
       "native": "עברית",
       "rtl": true,
-      "total": 3638,
-      "done": 9,
-      "draft": 102,
-      "empty": 3527,
-      "bytes": 1904559
+      "total": 3669,
+      "done": 8,
+      "draft": 103,
+      "empty": 3558,
+      "bytes": 1929355
     },
     {
       "code": "hu",
       "name": "Hungarian",
       "native": "Magyar",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 100,
-      "empty": 3529,
-      "bytes": 1880518
+      "total": 3669,
+      "done": 8,
+      "draft": 101,
+      "empty": 3560,
+      "bytes": 1904852
     },
     {
       "code": "id",
       "name": "Indonesian",
       "native": "Bahasa Indonesia",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 100,
-      "empty": 3529,
-      "bytes": 1865245
+      "total": 3669,
+      "done": 8,
+      "draft": 101,
+      "empty": 3560,
+      "bytes": 1889471
     },
     {
       "code": "it",
       "name": "Italian",
       "native": "Italiano",
       "rtl": false,
-      "total": 3638,
-      "done": 3500,
-      "draft": 137,
+      "total": 3669,
+      "done": 3487,
+      "draft": 181,
       "empty": 1,
-      "bytes": 2049194
+      "bytes": 2047616
     },
     {
       "code": "ja",
       "name": "Japanese",
       "native": "日本語",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 102,
-      "empty": 3527,
-      "bytes": 1895227
+      "total": 3669,
+      "done": 8,
+      "draft": 103,
+      "empty": 3558,
+      "bytes": 1920239
     },
     {
       "code": "ko",
       "name": "Korean",
       "native": "한국어",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 105,
-      "empty": 3524,
-      "bytes": 1885027
+      "total": 3669,
+      "done": 8,
+      "draft": 106,
+      "empty": 3555,
+      "bytes": 1909894
     },
     {
       "code": "lv",
       "name": "Latvian",
       "native": "Latviešu",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 97,
-      "empty": 3532,
-      "bytes": 1872217
+      "total": 3669,
+      "done": 8,
+      "draft": 98,
+      "empty": 3563,
+      "bytes": 1897361
     },
     {
       "code": "no",
       "name": "Norwegian",
       "native": "Norsk",
       "rtl": false,
-      "total": 3638,
-      "done": 6,
-      "draft": 96,
-      "empty": 3536,
-      "bytes": 1862187
+      "total": 3669,
+      "done": 5,
+      "draft": 97,
+      "empty": 3567,
+      "bytes": 1888841
     },
     {
       "code": "fa",
       "name": "Persian",
       "native": "فارسی",
       "rtl": true,
-      "total": 3638,
-      "done": 9,
-      "draft": 103,
-      "empty": 3526,
-      "bytes": 1933109
+      "total": 3669,
+      "done": 8,
+      "draft": 104,
+      "empty": 3557,
+      "bytes": 1957981
     },
     {
       "code": "pl",
       "name": "Polish",
       "native": "Polski",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 99,
-      "empty": 3530,
-      "bytes": 1862949
+      "total": 3669,
+      "done": 8,
+      "draft": 100,
+      "empty": 3561,
+      "bytes": 1887301
     },
     {
       "code": "pt",
       "name": "Portuguese",
       "native": "Português",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 99,
-      "empty": 3530,
-      "bytes": 1879828
+      "total": 3669,
+      "done": 8,
+      "draft": 100,
+      "empty": 3561,
+      "bytes": 1904153
     },
     {
       "code": "pt_BR",
       "name": "Portuguese (Brazil)",
       "native": "Português (Brasil)",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 101,
-      "empty": 3528,
-      "bytes": 1866952
+      "total": 3669,
+      "done": 8,
+      "draft": 102,
+      "empty": 3559,
+      "bytes": 1891573
     },
     {
       "code": "ru",
       "name": "Russian",
       "native": "Русский",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 103,
-      "empty": 3526,
-      "bytes": 1978226
+      "total": 3669,
+      "done": 8,
+      "draft": 104,
+      "empty": 3557,
+      "bytes": 2002443
     },
     {
       "code": "gd",
       "name": "Scottish Gaelic",
       "native": "Gàidhlig",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 100,
-      "empty": 3529,
-      "bytes": 1881177
+      "total": 3669,
+      "done": 8,
+      "draft": 101,
+      "empty": 3560,
+      "bytes": 1906118
     },
     {
       "code": "sk",
       "name": "Slovak",
       "native": "Slovenčina",
       "rtl": false,
-      "total": 3638,
-      "done": 8,
-      "draft": 97,
-      "empty": 3533,
-      "bytes": 1867823
+      "total": 3669,
+      "done": 7,
+      "draft": 98,
+      "empty": 3564,
+      "bytes": 1893251
     },
     {
       "code": "es",
       "name": "Spanish",
       "native": "Español",
       "rtl": false,
-      "total": 3638,
-      "done": 3502,
-      "draft": 135,
+      "total": 3669,
+      "done": 3489,
+      "draft": 179,
       "empty": 1,
-      "bytes": 2044918
+      "bytes": 2043458
     },
     {
       "code": "sv",
       "name": "Swedish",
       "native": "Svenska",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 94,
-      "empty": 3535,
-      "bytes": 1859375
+      "total": 3669,
+      "done": 8,
+      "draft": 95,
+      "empty": 3566,
+      "bytes": 1885265
     },
     {
       "code": "th",
       "name": "Thai",
       "native": "ไทย",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 104,
-      "empty": 3525,
-      "bytes": 2022477
+      "total": 3669,
+      "done": 8,
+      "draft": 105,
+      "empty": 3556,
+      "bytes": 2046732
     },
     {
       "code": "tr",
       "name": "Turkish",
       "native": "Türkçe",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 102,
-      "empty": 3527,
-      "bytes": 1866207
+      "total": 3669,
+      "done": 8,
+      "draft": 103,
+      "empty": 3558,
+      "bytes": 1890866
     },
     {
       "code": "uk",
       "name": "Ukrainian",
       "native": "Українська",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 103,
-      "empty": 3526,
-      "bytes": 1954629
+      "total": 3669,
+      "done": 8,
+      "draft": 104,
+      "empty": 3557,
+      "bytes": 1979288
     },
     {
       "code": "vi",
       "name": "Vietnamese",
       "native": "Tiếng Việt",
       "rtl": false,
-      "total": 3638,
-      "done": 9,
-      "draft": 100,
-      "empty": 3529,
-      "bytes": 1881745
+      "total": 3669,
+      "done": 8,
+      "draft": 101,
+      "empty": 3560,
+      "bytes": 1906056
     }
   ]
 }

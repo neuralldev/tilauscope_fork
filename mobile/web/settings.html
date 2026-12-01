@@ -152,6 +152,7 @@ input.field:focus{border-color:var(--blue)}
 <script src="check.js"></script>
 <script src="extractor-check.js"></script>
 <script src="water-check.js"></script>
+<script src="moisture-check.js"></script>
 <script src="label.js"></script>
 <script src="printer-check.js"></script>
 <script src="alarm-editor.js"></script>
@@ -362,6 +363,7 @@ function renderDevices() {
     html += '<div class="row"><span class="k"><b>' + esc(cat.devices[key].label) + '</b><small>' + status + '</small></span><span style="flex:1"></span>' +
       (kept && key === "extractor" ? '<button class="btn primary" id="xtest"' + (heardNow("device", kept.address) ? "" : " disabled") + '>Test</button>' : "") +
       (kept && key === "water" ? '<button class="btn primary" id="wtest"' + (heardNow("device", kept.address) ? "" : " disabled") + '>Test</button>' : "") +
+      (kept && key === "moisture" ? '<button class="btn primary" id="mtest"' + (heardNow("device", kept.address) ? "" : " disabled") + '>Test</button>' : "") +
       (kept && key === "printer" ? '<button class="btn primary" id="ptest"' + (heardNow("device", kept.address) ? "" : " disabled") + '>Test</button>' : "") +
       (kept ? '<button class="btn" data-forget="' + key + '">Forget</button>' : "") +
       (f || kept ? '<button class="switch' + (on ? " on" : "") + '" role="switch" aria-checked="' + !!on + '" aria-label="Use ' + esc(cat.devices[key].label) + '" data-k="' + key +
@@ -372,6 +374,7 @@ function renderDevices() {
   if ($("test")) $("test").onclick = function () { startCheck(Check, draft.roaster.address); };
   if ($("xtest")) $("xtest").onclick = function () { startCheck(ExtractorCheck, draft.devices.extractor); };
   if ($("wtest")) $("wtest").onclick = function () { startCheck(WaterCheck, draft.devices.water); };
+  if ($("mtest")) $("mtest").onclick = function () { startCheck(MoistureCheck, draft.devices.moisture); };
   if ($("ptest")) $("ptest").onclick = function () { startCheck(PrinterCheck, draft.devices.printer); };
   if ($("forget")) $("forget").onclick = function () { draft.roaster = null; render(); };
   $("main").querySelectorAll(".pick").forEach(function (b) { b.onclick = function () { draft.roaster = { name: b.dataset.n, address: b.dataset.a }; render(); }; });

@@ -86,6 +86,7 @@
    <div class="card"><div class="eb">BEFORE THE ROAST</div>
     <div class="f"><label>Density</label><input class="in short" id="density" inputmode="decimal" placeholder="—"><span class="u">g/l</span><button class="mini" id="measure">⚖ Measure</button></div>
     <div id="denscard" class="hidden"></div>
+    <div id="mmcard" class="hidden"></div>
     <div class="f"><label>Moisture</label><input class="in short" id="moisture" inputmode="decimal" placeholder="—"><span class="u">%</span><span class="sb" id="moisturenote"></span></div>
     <div class="f"><label>Bean temperature</label><input class="in short" id="greens_temp" inputmode="decimal" placeholder="—"><span class="u deg">°C</span></div>
     <div class="f"><label>Roast title</label><input class="in wide" id="rtitle"></div>
@@ -98,7 +99,7 @@
 <script>
 "use strict";
 // The desktop's Roast Setup for the chosen coffee: what goes into the roast file and the stock.
-var cave = null, coffee = null, snap = null, devices = {}, sc = null, asked = false, decrease = true, volume = 100, measuring = false;
+var cave = null, coffee = null, snap = null, devices = {}, sc = null, asked = false, decrease = true, volume = 100, measuring = false, meter = null, mmWoke = false, mmReleased = false; // meter: the moisture & density meter's last state
 
 function toast(text) { var t = $("toast"); t.textContent = text; t.style.display = "block"; setTimeout(function () { t.style.display = "none"; }, 3500); }
 function kgs(g) { return g >= 1000 ? (g / 1000).toFixed(1) + " kg" : Math.round(Math.max(0, g)) + " g"; }
@@ -127,6 +128,13 @@ window.onSnapshot = function (method, d) {
     var p = d.reply.config.devices.ambient;
     if (p && p.enabled) send("ambient_connect", p.address);
     devices.probe = p && p.enabled ? p : null;
+    // a moisture & density meter takes the place of the scale's density measurement
+    var mm = d.reply.config.devices.moisture;
+    devices.moisture = mm && mm.enabled ? mm : null;
+    $("measure").textContent = devices.moisture ? "🌾 Measure" : "⚖ Measure";
+    // Measure tapped before the configuration was known: switch to the right card now
+    if (measuring && devices.moisture) wakeMeter();
+    showMeasureCard();
     if (cave) render();
     return;
   }
@@ -142,6 +150,7 @@ window.onSnapshot = function (method, d) {
   if (cave) renderBar();
 };
 window.onScale = function (d) { sc = d; if (cave) renderDevices(); };
+window.onMoisture = function (d) { meter = d; if (d && d.state !== "connected") mmReleased = false; if (cave) renderDevices(); };
 window.onAmbient = function (d) { room = d; if (cave) renderLeft(); };
 var room = null;
 
@@ -292,7 +301,16 @@ function renderDevices() {
   DeviceCards.scale($("scale"), sc, { configured: !!devices.scale, use: "Use as green weight",
     missing: "No scale in Settings › Devices. Type the weight, or pair the scale there.", typing: "You can type the weight meanwhile." },
     function (grams) { $("green").value = grams; $("green").classList.add("got"); renderStock(); });
-  if (measuring) DeviceCards.density($("denscard"), sc, !!devices.scale, volume, function (v) { volume = v; renderDevices(); },
+  if (measuring && devices.moisture) DeviceCards.moisture($("mmcard"), meter, function (v) {
+    function put(id, d) { return function (x) { $(id).value = x.toFixed(d); $(id).classList.add("got"); $(id).classList.remove("bad"); }; }
+    DeviceCards.applyReading([
+      { label: "Density", unit: "g/l", digits: 0, bounds: cave.limits.density, current: num("density"), value: v.density, write: put("density", 0) },
+      { label: "Moisture", unit: "%", digits: 1, bounds: cave.limits.last_humidity, current: num("moisture"), value: v.moisture, write: put("moisture", 1) },
+      { label: "Bean temperature", unit: deg(), digits: 1, bounds: null, current: num("greens_temp"),
+        value: v.temp_c != null ? shownT(v.temp_c) : null, write: put("greens_temp", 1) }
+    ], toast, render);
+  });
+  if (measuring && DeviceCards.scaleDensity(devices)) DeviceCards.density($("denscard"), sc, !!devices.scale, volume, function (v) { volume = v; renderDevices(); },
     function (v) { $("density").value = v; $("density").classList.add("got"); });
 }
 
@@ -334,7 +352,25 @@ $("green").oninput = function () {
 };
 document.querySelectorAll("#tabs button").forEach(function (b) { b.onclick = function () { showTab(b.dataset.t); }; });
 $("moisture").oninput = function () { render(); };
-$("measure").onclick = function () { measuring = !measuring; $("denscard").classList.toggle("hidden", !measuring); renderDevices(); };
+// Released when Measure is switched off, if this page is the one that woke the meter. Until the
+// meter reports the release (mmReleased), the "connected" it still shows is stale: the page woke it.
+function wakeMeter() {
+  mmWoke = mmReleased || !meter || meter.state !== "connected";
+  send("moisture_connect", devices.moisture.address);
+}
+function showMeasureCard() {
+  $("mmcard").classList.toggle("hidden", !(measuring && devices.moisture));
+  $("denscard").classList.toggle("hidden", !(measuring && DeviceCards.scaleDensity(devices)));
+}
+$("measure").onclick = function () {
+  measuring = !measuring;
+  if (devices.moisture) {
+    if (measuring) wakeMeter();
+    else if (mmWoke) { mmWoke = false; mmReleased = true; send("moisture_disconnect"); }
+  }
+  showMeasureCard();
+  renderDevices();
+};
 $("ready").onclick = ready;
 document.querySelectorAll("#phon button").forEach(function (b) { b.onclick = function () { preheat.on = b.dataset.on === "1"; renderPreheat(); }; });
 document.querySelectorAll("#phinput button").forEach(function (b) { b.onclick = function () { preheat.input = b.dataset.in; renderPreheat(); }; });

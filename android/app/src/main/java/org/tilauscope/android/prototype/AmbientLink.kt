@@ -56,6 +56,7 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
     private var writing: Int? = null // the command in flight
     private var counting = false // start delivered, stop not yet: the count is read, across a dropped link too
     private var countAsked = false // the count is read next, after the environment
+    private var failed = false // one-shot: a command could not go out, published once
     private var cracks: Int? = null
     private var cracksAt = 0L
     private var address: String? = null
@@ -142,12 +143,13 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
             handler.post {
                 if (g !== gatt) return@post
                 busy = false
-                when (writing) {
+                val written = writing
+                when (written) {
                     START -> if (status == BluetoothGatt.GATT_SUCCESS) counting = true
                     STOP -> counting = false // asked to stop: reading on would read nothing new
                 }
                 writing = null
-                writeNext()
+                if (status != BluetoothGatt.GATT_SUCCESS) commandFailed(written) else writeNext()
             }
         }
     }
@@ -166,9 +168,23 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
 
     /** Any thread. One of the crack counter's commands (the desktop's codes), written when the link is free. */
     fun command(code: Int): Boolean = handler.post {
-        if (state != "connected" || audio == null) return@post
+        if (state != "connected" || audio == null) { // gone meanwhile, or a probe without the crack counter's channel
+            commandFailed(code)
+            return@post
+        }
         commands.addLast(code)
         writeNext()
+    }
+
+    /** A command that could not go out: the rest is dropped and the session told once, which cancels the
+     *  roast's crack counting (Tilau, 2026-11-21: never replayed). */
+    private fun commandFailed(code: Int?) {
+        AppLog.w("TilauScopeAmbient", "Crack counter command $code not written ($state), counting cancelled")
+        commands.clear()
+        writing = null
+        counting = false // cancelled: a reconnection must not read the count of a roast no longer counted
+        failed = true
+        publish()
     }
 
     /** The audio frame, as the desktop builds it: 0x5555 | command int16 | checksum | 0xAAAA. */
@@ -190,6 +206,7 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
             @Suppress("DEPRECATION")
             g.writeCharacteristic(c)
         }
+        if (!busy) commandFailed(code) // refused by the stack: not retried
     }
 
     fun disconnect(): Boolean = handler.post {
@@ -332,7 +349,9 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
             .put("cracks", cracks ?: JSONObject.NULL)
             .put("door", doorFrame ?: JSONObject.NULL)
             .put("door_seq", doorSeq)
-            .put("door_age_ms", if (doorFrame != null) SystemClock.elapsedRealtime() - doorAt else 0L))
+            .put("door_age_ms", if (doorFrame != null) SystemClock.elapsedRealtime() - doorAt else 0L)
+            .put("command_failed", failed))
+        failed = false
     }
 
     private companion object {

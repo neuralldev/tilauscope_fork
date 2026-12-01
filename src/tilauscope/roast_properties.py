@@ -39,6 +39,9 @@ from tilauscope.alogmanager import AlogIndex
 from tilauscope.roasters import RoasterManager, canonical_roaster_name
 from tilauscope.probe_visibility import et_available_for, et_available_in_profile
 from tilauscope.sack_manager import prompt_release_if_emptied
+from tilauscope import moisturemeters
+from tilauscope.moisturemeters import MoistureReading
+from tilauscope.moisture_window import MoistureFloatWindow, Target, apply_reading, form_bounds
 from PyQt6.QtCore    import Qt, QPropertyAnimation, pyqtSlot, QTimer, QSettings, QSize
 from PyQt6.QtCore import QThread, QObject, pyqtSignal
 from PyQt6.QtWidgets import (
@@ -2177,7 +2180,8 @@ class _RoastInsightsPanel(QWidget):
                                        "Could not generate the roast plan:<br><b>{0}</b>").format(exc),
                 QMessageBox.Icon.Warning, rich=True)
             return
-        helpers = [w for w in (getattr(owner, "_scale_window", None), getattr(owner, "_ambient_window", None),
+        helpers = [w for w in (getattr(owner, "_scale_window", None), getattr(owner, "_moisture_window", None),
+                               getattr(owner, "_ambient_window", None),
                                getattr(owner, "_weather_window", None)) if w is not None]
         open_in_os_viewer(path, owner, helpers=helpers)
 
@@ -2262,6 +2266,13 @@ class RoastSetupDialog(QDialog):
         # path to decide whether the scale connection must be dropped.
         self.scale1_was_connected: bool = False
         self._connect_scale()
+
+        # moisture & density meter — its card floats under the scale's when one is configured
+        self._moisture_window: MoistureFloatWindow | None = None
+        if moisturemeters.is_configured():
+            self._moisture_window = MoistureFloatWindow(self, self._temp_unit())
+            self._moisture_window.values_picked.connect(self.receive_moisture_reading)
+            self._moisture_window.start()
 
         # get roaster name if defined
         self._roaster =  self._aw.tilau_roaster
@@ -2375,13 +2386,17 @@ class RoastSetupDialog(QDialog):
             # which needs the very same link to weigh the roasted batch.
 
     def _show_scale_window(self) -> None:
-        """Float the scale card, then the room card below it, right of the sheet."""
+        """Float the scale card, the moisture card, then the room card below, right of the sheet."""
         geo = self.geometry()
         x, y = geo.right() + 12, geo.top() + 40
         if self._scale_window is not None:
             self._scale_window.move(x, y)
             self._scale_window.show()
             y = self._scale_window.geometry().bottom() + 8
+        if self._moisture_window is not None:
+            self._moisture_window.move(x, y)
+            self._moisture_window.show()
+            y = self._moisture_window.geometry().bottom() + 8
         room = self._room_window()
         if room is not None:
             room.move(x, y)
@@ -2443,6 +2458,31 @@ class RoastSetupDialog(QDialog):
             )
             if reply == QMessageBox.StandardButton.Ok:
                 self._set_confirmed_weight(f"{weight:.0f}", "scale")
+
+    @pyqtSlot(object)
+    def receive_moisture_reading(self, reading: MoistureReading) -> None:
+        """Called when the user taps the floating moisture card: density, moisture, bean temperature."""
+        def _current(edit: QLineEdit) -> float:
+            try:
+                return float(edit.text().replace(',', '.'))
+            except ValueError:
+                return 0.0
+
+        temp = reading.temperature_c
+        if temp is not None and self._temp_unit() == 'F':
+            temp = fromCtoFstrict(temp)
+        apply_reading(self, [
+            (Target(QApplication.translate("tilauscope_common", "Density:").rstrip(':'), _current(self._density_edit),
+                    lambda v: self._density_edit.setText(f"{v:.0f}"), form_bounds('density'), 0, "g/l"),
+             reading.density_gl),
+            (Target(QApplication.translate("Label", "Moisture"), _current(self._moisture_edit),
+                    lambda v: self._moisture_edit.setText(f"{v:.1f}"), form_bounds('last_humidity'), 1, "%"),
+             reading.moisture_pct),
+            (Target(QApplication.translate("tilauscope_roast_setup", "Bean temp (°{0})").format(self._temp_unit()),
+                    _current(self._bean_temp_edit), lambda v: self._bean_temp_edit.setText(f"{v:.1f}"),
+                    None, 1, f"°{self._temp_unit()}"),
+             temp),
+        ])
 
     def _set_confirmed_weight(self, text: str, source: str) -> None:
         self._weight_confirmed = True
@@ -3791,6 +3831,10 @@ class RoastSetupDialog(QDialog):
                 self._scale_window.move(helper_x, helper_y)
                 helper_y = self._scale_window.y() + self._scale_window.height() + 8
 
+            if self._moisture_window and self._moisture_window.isVisible():
+                self._moisture_window.move(helper_x, helper_y)
+                helper_y = self._moisture_window.y() + self._moisture_window.height() + 8
+
             room = self._room_window()
             if room is not None and room.isVisible():
                 room.move(helper_x, helper_y)
@@ -4166,6 +4210,9 @@ class RoastSetupDialog(QDialog):
         if self._scale_window is not None:
             self._scale_window.close()
             self._scale_window = None
+        if self._moisture_window is not None:
+            self._moisture_window.close()   # releases the meter
+            self._moisture_window = None
         if self._ambient_window is not None:
             self._ambient_window.close()
             self._ambient_window = None

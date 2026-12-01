@@ -35,17 +35,21 @@ def is_sealed(conditioning: str) -> bool:
 
 class AwZone(Enum):
     UNKNOWN = "unknown"      # aw not measured (<= 0)
-    TOO_DRY = "too_dry"      # aw < dry    → aromatics loss, faster staling
+    TOO_DRY = "too_dry"      # aw < dry    → lipid oxidation rises again, flat cup
     OPTIMAL = "optimal"      # dry <= aw < warn
-    WATCH = "watch"          # warn <= aw < risk
-    MOLD_RISK = "mold_risk"  # aw >= risk  → mould / degradation
+    WATCH = "watch"          # warn <= aw < risk → ages fast (woody, papery notes)
+    MOLD_RISK = "mold_risk"  # aw >= risk  → mould
 
 
+# Defaults from the research summarised in .claude/skills/torrefacteur/references/
+# conservation.md: above 0.61 the lipid-oxidation notes (wood, cardboard, paper)
+# become far more frequent and cups lose more points (Fretheim, Cafe Imports 2019,
+# ~3,900 coffees); mould only rises sharply from 0.70.
 @dataclass(frozen=True)
 class StorageThresholds:
     dry: float = 0.45   # below → too dry
-    warn: float = 0.60  # above → watch
-    risk: float = 0.65  # above → mould risk
+    warn: float = 0.61  # above → ages fast
+    risk: float = 0.70  # above → mould risk
 
 
 DEFAULT_THRESHOLDS = StorageThresholds()
@@ -62,6 +66,29 @@ def classify_aw(aw: float, thresholds: StorageThresholds = DEFAULT_THRESHOLDS) -
     if aw < thresholds.risk:
         return AwZone.WATCH
     return AwZone.MOLD_RISK
+
+
+# Above this room temperature green coffee ages faster, sealed or not: 20 °C stood
+# clearly behind 10 °C and −10 °C over 12 months (Błaszkiewicz et al. 2023).
+WARM_ROOM_C = 20.0
+
+
+def shown_whole_degree(c: float, unit: str = "C") -> int:
+    """The whole degree a screen shows for `c` °C in `unit` ("C" or "F")."""
+    return round(c * 9.0 / 5.0 + 32.0) if unit == "F" else round(c)
+
+
+def warm_room_limit(unit: str = "C") -> int:
+    """WARM_ROOM_C as the screens show it: 20 °C, 68 °F."""
+    return shown_whole_degree(WARM_ROOM_C, unit)
+
+
+def is_warm_room(room_c: float | None, unit: str = "C") -> bool:
+    """True when the storage room is warm enough to age green coffee faster.
+
+    Judged on the whole degree the screens show, in their unit, so 20.3 °C (shown
+    "20 °C") is not called warm next to advice to stay below 20 °C."""
+    return room_c is not None and shown_whole_degree(room_c, unit) > warm_room_limit(unit)
 
 
 # --------------------------------------------------------------------------- #
@@ -240,8 +267,15 @@ def _selfcheck() -> None:
     assert classify_aw(0.0, t) is AwZone.UNKNOWN
     assert classify_aw(0.42, t) is AwZone.TOO_DRY
     assert classify_aw(0.55, t) is AwZone.OPTIMAL
+    assert classify_aw(0.60, t) is AwZone.OPTIMAL
     assert classify_aw(0.63, t) is AwZone.WATCH
-    assert classify_aw(0.67, t) is AwZone.MOLD_RISK
+    assert classify_aw(0.67, t) is AwZone.WATCH
+    assert classify_aw(0.70, t) is AwZone.MOLD_RISK
+
+    assert not is_warm_room(None)
+    assert not is_warm_room(20.0)
+    assert not is_warm_room(20.3)
+    assert is_warm_room(20.6)
 
     assert compute_trend(0.55, None, "vacuum") is MoistureTrend.SEALED
     assert compute_trend(0.55, 62.0, "grainpro") is MoistureTrend.SEALED
@@ -265,11 +299,11 @@ def _selfcheck() -> None:
 
     assert extract_value({"temperature": 24}, "temperature") == 24.0
 
-    a = assess(0.66, 75.0, "toile", t)  # already at risk AND a humid room drives it higher
+    a = assess(0.71, 76.0, "toile", t)  # already at risk AND a humid room drives it higher
     assert a.zone is AwZone.MOLD_RISK and a.trend is MoistureTrend.GAINING
     assert a.equilibrium_moisture is not None
     # A bean drier than the room dries down even if its own aw is high
-    assert assess(0.67, 62.0, "toile", t).trend is MoistureTrend.DRYING
+    assert assess(0.72, 62.0, "toile", t).trend is MoistureTrend.DRYING
 
     print("storage_advisor self-check: OK")
 

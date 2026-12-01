@@ -55,6 +55,10 @@ from PyQt6.QtWidgets import (
 )
 
 from tilauscope.sack_manager import SackLabelsDialog, SackPool, prompt_release_if_emptied
+from tilauscope import moisturemeters
+from tilauscope.moisturemeters import MoistureReading
+from tilauscope.moisture_window import MoistureFloatWindow, Target, apply_reading, form_bounds
+from tilauscope.widgets.dialogs import annex_pos
 from tilauscope.tilauscope_types import (THEME, GreenBean, format_money, price_per_kg_spin, no_enter_default,
                                          show_styled_message, select_listed_or_other)
 from tilauscope.bean_qualifiers import screen_size_options
@@ -230,6 +234,7 @@ class NewSackWizard(QDialog):
         # locked source record: set only by the "New crop" shortcut
         self._source_bean: GreenBean | None = source_bean
         self._aw_win: QDialog | None = None
+        self._moisture_win: MoistureFloatWindow | None = None
         # ⚖ Acaia capture — _ScaleFloatWindow reads `_aw` (tare) and calls
         # `receive_scale_weight` on its parent dialog.
         self._aw = getattr(host, 'aw', None)
@@ -1169,7 +1174,18 @@ class NewSackWizard(QDialog):
         f.addRow(QApplication.translate("tilauscope_common", "Process:"), self.process_combo)
         f.addRow(QApplication.translate("tilauscope_common", "Species:"), self.species_combo)
         f.addRow(QApplication.translate("tilauscope_common", "Varieties:"), self.varieties_combo)
-        f.addRow(QApplication.translate("tilauscope_common", "Density:"), self.density_spin)
+        if moisturemeters.is_configured():
+            # the meter fills density and humidity; without one the fields are typed
+            measure_btn = self._ghost_btn("🌾 " + QApplication.translate("tilauscope_common", "Measure"))
+            measure_btn.setToolTip(QApplication.translate(
+                "tilauscope_common", "Measure moisture and density with the meter."))
+            measure_btn.clicked.connect(self._show_moisture_window)
+            dr = QHBoxLayout()
+            dr.addWidget(self.density_spin, 1)
+            dr.addWidget(measure_btn)
+            f.addRow(QApplication.translate("tilauscope_common", "Density:"), dr)
+        else:
+            f.addRow(QApplication.translate("tilauscope_common", "Density:"), self.density_spin)
         f.addRow(QApplication.translate("tilauscope_common", "Humidity:"), self.humidity_spin)
         f.addRow(QApplication.translate("tilauscope_common", "Water activity:"), self.wa_spin)
         zl.addLayout(f)
@@ -1490,6 +1506,10 @@ class NewSackWizard(QDialog):
             self._show_aw_window()
         else:
             self._hide_aw_window()
+        # 🌾 the meter's card is opened by Measure, on the Characteristics page only; leaving
+        # the page releases the meter, so another screen can connect to it
+        if page_idx != self._PAGE_FACTS:
+            self._teardown_moisture()
 
     def showEvent(self, event) -> None:  # noqa: N802
         super().showEvent(event)
@@ -1499,21 +1519,6 @@ class NewSackWizard(QDialog):
         self._place_annex_windows(self.stack.currentIndex(), force=True)
 
     # ── Annex float windows (⚖ scale, 💧 probe) ──────────────────────────────
-    def _annex_pos(self, win: QDialog, offset_y: int) -> tuple[int, int]:
-        """Right edge of the wizard, flipped left and clamped to stay on screen."""
-        geo = self.geometry()
-        w = max(win.width(), win.sizeHint().width())
-        h = max(win.height(), win.sizeHint().height())
-        x, y = geo.right() + 12, geo.top() + offset_y
-        scr = self.screen()
-        if scr is not None:
-            avail = scr.availableGeometry()
-            if x + w > avail.right():
-                x = geo.left() - w - 12
-            x = max(avail.left(), min(x, avail.right() - w))
-            y = max(avail.top(), min(y, avail.bottom() - h))
-        return x, y
-
     # ── Acaia scale capture (same float window as ROAST SETUP) ───────────────
     def _show_scale_window(self) -> None:
         try:
@@ -1533,7 +1538,7 @@ class NewSackWizard(QDialog):
                     last = sm.get_scale1_last_weight()
                     if last is not None:
                         self._scale_window.update_weight(last)
-            self._scale_window.move(*self._annex_pos(self._scale_window, 60))
+            self._scale_window.move(*annex_pos(self, self._scale_window, 60))
             self._scale_window.show()
             self._scale_window.raise_()
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
@@ -1592,7 +1597,7 @@ class NewSackWizard(QDialog):
                     if not getattr(dev, 'is_connected', False):
                         self._aw_win.set_status(QApplication.translate("tilauscope_common", "probe not connected…"))
             # below the ⚖ scale window, which sits at the top of the same edge
-            self._aw_win.move(*self._annex_pos(self._aw_win, 220))
+            self._aw_win.move(*annex_pos(self, self._aw_win, 220))
             self._aw_win.show()
             self._aw_win.raise_()
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
@@ -1617,9 +1622,37 @@ class NewSackWizard(QDialog):
         self._aw_win.close()
         self._aw_win = None
 
+    # ── 🌾 moisture & density meter (Characteristics page) ───────────────────
+    def _show_moisture_window(self) -> None:
+        try:
+            if self._moisture_win is None:
+                unit = getattr(getattr(self._aw, 'qmc', None), 'mode', 'C')
+                self._moisture_win = MoistureFloatWindow(self, unit)
+                self._moisture_win.values_picked.connect(self._receive_moisture)
+                self._moisture_win.start()
+            self._moisture_win.move(*annex_pos(self, self._moisture_win, 40))
+            self._moisture_win.show()
+            self._moisture_win.raise_()
+        except Exception:  # noqa: BLE001  pylint: disable=broad-except
+            _logd.exception('wizard moisture window unavailable')
+
+    def _receive_moisture(self, reading: MoistureReading) -> None:
+        apply_reading(self, [
+            (Target(QApplication.translate("tilauscope_common", "Density:").rstrip(':'), self.density_spin.value(),
+                    self.density_spin.setValue, form_bounds('density'), 0, "g/l"), reading.density_gl),
+            (Target(QApplication.translate("tilauscope_common", "Humidity:").rstrip(':'), self.humidity_spin.value(),
+                    self.humidity_spin.setValue, form_bounds('last_humidity'), 1, "%"), reading.moisture_pct),
+        ])
+
+    def _teardown_moisture(self) -> None:
+        if self._moisture_win is not None:
+            self._moisture_win.close()   # releases the meter
+            self._moisture_win = None
+
     def done(self, result: int) -> None:  # noqa: N802
         self._teardown_scale()
         self._teardown_aw()
+        self._teardown_moisture()
         self._teardown_ai()
         super().done(result)
 

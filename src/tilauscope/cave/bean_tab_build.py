@@ -145,7 +145,7 @@ class BeanTabBuildMixin:
         # makes an operator type 52 and hit the 1.0 ceiling with no explanation.
         self.water_activity_input.setSuffix(" aw")
         self.water_activity_input.setMinimumHeight(30)
-        self.water_activity_input.setToolTip(QApplication.translate("tilauscope_beancave","Water activity of green beans, a ratio from 0 to 1 (not a percentage). Specialty green is typically 0.45-0.60."))
+        self.water_activity_input.setToolTip(QApplication.translate("tilauscope_beancave","Water activity of green beans, a ratio from 0 to 1 (not a percentage). Specialty green is typically 0.45-0.61."))
 
         # Plain-language reading appended to the unit, e.g. "790 g/l (dense)".
         # Base suffix and style are kept so the qualifier can be rebuilt on

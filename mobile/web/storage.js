@@ -9,13 +9,16 @@ var StorageTab = (function () {
   var data = null, selected = null, kind = "aw", shown = false, timer = null, broker = null, roomOpen = false;
   var openCoffee = null, newCoffee = null; // the BeanCave page's: the record's editor, a new coffee
   var REFRESH_MS = 10000; // the room's humidity arrives by MQTT whenever its sensor publishes
-  var ZONE = { mold_risk: ["Mould risk", "var(--red)"], watch: ["To watch", "var(--yellow)"], too_dry: ["Too dry", "var(--peach)"],
+  var ZONE = { mold_risk: ["Mould risk", "var(--red)"], watch: ["Ages fast", "var(--yellow)"], too_dry: ["Too dry", "var(--peach)"],
     optimal: ["Optimal", "var(--green)"], unknown: ["Not measured", "var(--sub)"] };
-  var ACTION = { mold_risk: "Roast it first, or move it below 60 % humidity.", watch: "Keep the room below 65 % humidity and measure it again soon.",
-    too_dry: "Dry beans go stale faster: roast it soon.", optimal: "Well kept. Nothing to do." };
+  // The desktop's advice (beancave_storage_tab._verdict_html), told shorter
+  var ACTION = { mold_risk: "Roast it first, or move it into a sealed bag in a room below 60 % humidity.",
+    watch: "Woody, papery notes are likely within a few months. Roast it soon and keep it sealed and cool.",
+    too_dry: "It can taste flat. Roast it soon and keep it sealed so it dries no further.", optimal: "Well kept. Nothing to do." };
   // The desktop's conditionings, in its words (beancave_storage_tab.conditioning_label); sealed ones hold their aw
   var KEPT = [["vacuum", "Vacuum-sealed"], ["grainpro", "GrainPro (valve)"], ["ecotact", "Ecotact bag"], ["bocal", "Sealed jar"], ["toile", "Open cloth bag"]];
-  var GAUGE = { lo: 0.30, hi: 0.75, bands: [[0.45, "var(--peach)"], [0.60, "var(--green)"], [0.65, "var(--yellow)"], [0.75, "var(--red)"]] };
+  var GAUGE = { lo: 0.30, hi: 0.75 }; // the zones' bounds come with the coffees (storage.zones): never a copy of them here
+  function bands() { var z = data.zones; return [[z.dry, "var(--peach)"], [z.warn, "var(--green)"], [z.risk, "var(--yellow)"], [GAUGE.hi, "var(--red)"]]; }
   var ICON = {
     drop: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.4 6 10.6A6 6 0 0 1 6 13.6C6 10.4 8.5 7.2 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     probe: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9.5V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -51,10 +54,11 @@ var StorageTab = (function () {
 
   function gauge(c) {
     var span = GAUGE.hi - GAUGE.lo, from = GAUGE.lo;
-    var bands = GAUGE.bands.map(function (b) { var w = (b[0] - from) / span * 100; from = b[0]; return '<i style="width:' + w.toFixed(1) + "%;background:" + b[1] + '"></i>'; }).join("");
+    var bar = bands().map(function (b) { var w = (b[0] - from) / span * 100; from = b[0]; return '<i style="width:' + w.toFixed(1) + "%;background:" + b[1] + '"></i>'; }).join("");
     var mark = c.aw == null ? "" : '<span class="st-mark" style="left:' + (Math.max(0, Math.min(1, (c.aw - GAUGE.lo) / span)) * 100).toFixed(1) + '%"></span>';
-    var scale = [[0.45, "Too dry"], [0.60, "0.45 · Optimal"], [0.65, "0.60"], [0.75, "0.65 · Mould"]], at = GAUGE.lo;
-    return '<div class="st-gauge' + (c.aw == null ? " off" : "") + '"><div class="st-bar">' + bands + "</div>" + mark + "</div>" +
+    var z = data.zones, f2 = function (v) { return v.toFixed(2); };
+    var scale = [[z.dry, "Too dry"], [z.warn, f2(z.dry) + " · Optimal"], [z.risk, f2(z.warn)], [GAUGE.hi, f2(z.risk) + " · Mould"]], at = GAUGE.lo;
+    return '<div class="st-gauge' + (c.aw == null ? " off" : "") + '"><div class="st-bar">' + bar + "</div>" + mark + "</div>" +
       '<div class="st-scale num">' + scale.map(function (s) { var w = (s[0] - at) / span * 100; at = s[0]; return '<span style="width:' + w.toFixed(1) + '%">' + s[1] + "</span>"; }).join("") + "</div>";
   }
 
@@ -67,10 +71,10 @@ var StorageTab = (function () {
     var when = pts.map(function (p) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p[0]); return new Date(+m[1], +m[2] - 1, +m[3]).getTime(); });
     var vals = pts.map(function (p) { return p[1]; });
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-    if (aw) { lo = Math.min(lo - 0.02, 0.43); hi = Math.max(hi + 0.02, 0.67); } else { lo -= 0.5; hi += 0.5; }
+    if (aw) { lo = Math.min(lo - 0.02, data.zones.dry - 0.02); hi = Math.max(hi + 0.02, data.zones.risk + 0.02); } else { lo -= 0.5; hi += 0.5; }
     var t0 = when[0], t1 = when[when.length - 1] > t0 ? when[when.length - 1] : t0 + 1;
     var X = function (i) { return 2 + (when[i] - t0) / (t1 - t0) * 96; }, Y = function (v) { return 6 + (1 - (v - lo) / (hi - lo)) * 88; };
-    var lines = aw ? [[0.45, "var(--peach)"], [0.60, "var(--yellow)"], [0.65, "var(--red)"]].map(function (l) {
+    var lines = aw ? [[data.zones.dry, "var(--peach)"], [data.zones.warn, "var(--yellow)"], [data.zones.risk, "var(--red)"]].map(function (l) { // the gauge's bounds
       return '<line x1="0" x2="100" y1="' + Y(l[0]).toFixed(1) + '" y2="' + Y(l[0]).toFixed(1) + '" stroke="' + l[1] + '" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" opacity=".7"/>';
     }).join("") : "";
     var line = '<polyline points="' + pts.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ") +
@@ -94,7 +98,7 @@ var StorageTab = (function () {
     if (!r) return;
     b.classList.remove("hidden");
     b.classList.toggle("set", !!r.name);
-    var value = !r.name ? "Not set" : r.rh == null ? "…" : Math.round(r.rh) + " %" + (r.c != null ? " · " + shownT(r.c).toFixed(0) + " " + deg() : "");
+    var value = !r.name ? "Not set" : r.rh == null ? "…" : Math.round(r.rh) + " %" + (r.whole != null ? " · " + r.whole + " " + deg() : "");
     b.innerHTML = ICON.drop + "<span>Room</span><b class=\"num\">" + esc(value) + "</b><span class=\"zcue\">›</span>";
   }
 
@@ -117,11 +121,16 @@ var StorageTab = (function () {
         '<span class="n"><b>' + esc(x.name) + "</b><small>" + esc(stock(x.stock_g) + " · " + keptWord(x.conditioning)) + "</small></span>" +
         '<span class="s num">' + awText(x.aw) + '<small style="color:' + zx[1] + '">' + zx[0] + "</small></span></button>";
     }).join("");
-    var action = c.zone === "unknown" ? (data.editable ? "Tap to measure it with the AquaGauge, or type it." : "Not measured yet.") : ACTION[c.zone];
+    var asks = data.room.warm || c.conditioning === "toile" || c.trend === "gaining"; // a line below asks for something
+    var action = c.zone === "unknown" ? (data.editable ? "Tap to measure it with the AquaGauge, or type it." : "Not measured yet.")
+      : c.zone === "optimal" && asks ? "Water activity is in range." : ACTION[c.zone];
     var awZone = '<div class="zone st-awz' + (c.zone === "mold_risk" ? " risk" : "") + '"' + (data.editable ? ' id="st-aw" role="button"' : "") + ">" +
       '<div class="zh">WATER ACTIVITY' + (data.editable ? '<span class="st-measure">' + ICON.probe + "Measure</span>" : "") + "</div>" +
       '<div class="st-aw"><b class="num">' + awText(c.aw) + '</b><span class="st-word" style="color:' + z[1] + '">' + z[0] + "</span>" +
-      (c.aw_date ? '<span class="st-date">measured ' + day(c.aw_date) + "</span>" : "") + "</div>" + gauge(c) + '<div class="st-do">' + action + "</div></div>";
+      (c.aw_date ? '<span class="st-date">measured ' + day(c.aw_date) + "</span>" : "") + "</div>" + gauge(c) + '<div class="st-do">' + action + "</div>" +
+      (c.zone !== "unknown" && data.room.warm ? '<div class="st-do st-more">The room is warm (' + data.room.whole + " " + deg() + "): below " + data.room.limit + " " + deg() + " the coffee keeps longer, sealed or not.</div>" : "") +
+      (c.zone !== "unknown" && c.conditioning === "toile" ? '<div class="st-do st-more">A cloth bag follows the room: beyond two months, a sealed bag keeps it better. A desiccant only helps inside a sealed bag.</div>' : "") +
+      "</div>";
     var kept = '<div class="zone"><div class="zh">KEPT IN</div><div class="st-chips">' + KEPT.map(function (k) {
       var sealed = k[0] !== "toile";
       return '<button class="st-chip' + (c.conditioning === k[0] ? " on" : "") + '" data-c="' + k[0] + '"' + (data.editable ? "" : " disabled") + ">" + (sealed ? ICON.small_lock : "") + k[1] + "</button>";

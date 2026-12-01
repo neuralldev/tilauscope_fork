@@ -117,7 +117,7 @@ var WaterCheck = (function () {
   return {
     open: function (container, device) {
       var t = setup.catalogue.aw_zones;
-      ZONES = [[0, "Too dry", "--yellow"], [t.dry, "Optimal", "--green"], [t.warn, "To watch", "--peach"], [t.risk, "Mould risk", "--red"]];
+      ZONES = [[0, "Too dry", "--yellow"], [t.dry, "Optimal", "--green"], [t.warn, "Ages fast", "--peach"], [t.risk, "Mould risk", "--red"]];
       box = container; address = device.address; name = device.name || "the meter"; connect(); },
     close: function () { clearInterval(timer); if (box) send("water_disconnect"); box = null; }
   };

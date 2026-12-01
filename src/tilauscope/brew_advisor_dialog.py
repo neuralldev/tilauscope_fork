@@ -171,8 +171,8 @@ def _note_text(code: NoteCode, params: dict) -> str:
         NoteCode.REST_OPTIMAL: QApplication.translate("tilauscope_brew", "Optimal rest ({d}d): stable degassing window."),
         NoteCode.REST_NEARPEAK: QApplication.translate("tilauscope_brew", "Rested ({d}d): nearing peak, slightly finer is fine."),
         NoteCode.REST_STALE: QApplication.translate("tilauscope_brew", "Stale ({d}d): oxidative staling is largely irreversible — flavors will read flat/papery whatever the brew."),
-        NoteCode.MOISTURE_AW_DRY: QApplication.translate("tilauscope_brew", "Green aw {aw}: below your storage window — dried-out beans lose aromatics, expect a flatter cup."),
-        NoteCode.MOISTURE_AW_WATCH: QApplication.translate("tilauscope_brew", "Green aw {aw}: in your storage watch zone — faster staling, brew within the optimal rest."),
+        NoteCode.MOISTURE_AW_DRY: QApplication.translate("tilauscope_brew", "Green aw {aw}: too dry — it can taste flat."),
+        NoteCode.MOISTURE_AW_WATCH: QApplication.translate("tilauscope_brew", "Green aw {aw}: ages fast — woody, papery notes are likely; brew within the optimal rest."),
         NoteCode.MOISTURE_AW_RISK: QApplication.translate("tilauscope_brew", "Green aw {aw}: above your storage risk threshold — check the bean in the Storage tab before brewing."),
         NoteCode.MOISTURE_GREEN_HIGH: QApplication.translate("tilauscope_brew", "Green moisture {m}% (high): extraction may run slow."),
         NoteCode.SPREAD_HIGH: QApplication.translate("tilauscope_brew", "High spread: shell over-developed vs core. Lower temp, gentler, longer brew."),
@@ -248,8 +248,8 @@ def _diagnosis_text(code: DiagnosisCode) -> tuple[str, str]:
         DiagnosisCode.UNDER_ON_TIME: (
             QApplication.translate("tilauscope_brew", "Under-extracted — but on time"),
             QApplication.translate("tilauscope_brew",
-                "The grind is about right, so push extraction another way: hotter water, "
-                "or more agitation during the brew.")),
+                "The grind is about right, so push extraction another way: a longer shot "
+                "for espresso; hotter water or more agitation for filter.")),
         DiagnosisCode.OVER_SLOW: (
             QApplication.translate("tilauscope_brew", "Over-extracted — it ran slow"),
             QApplication.translate("tilauscope_brew",
@@ -277,11 +277,11 @@ def _diagnosis_text(code: DiagnosisCode) -> tuple[str, str]:
                 "instead of extracting it evenly. Grinding finer would make this worse. "
                 "Fix the distribution: WDT, level the bed, gentler first pour.")),
         DiagnosisCode.CHANNELING_FINES: (
-            QApplication.translate("tilauscope_brew", "Channelling — fast AND bitter"),
+            QApplication.translate("tilauscope_brew", "Channelling — fast AND bitter or drying"),
             QApplication.translate("tilauscope_brew",
-                "Fast but bitter means part of the bed over-extracted while the rest was "
-                "bypassed — usually fines migrating. Improve distribution before touching "
-                "the grind size.")),
+                "Fast but bitter or drying means part of the bed over-extracted while the rest was "
+                "bypassed — usually a channel through the bed (in filter, fines migrating "
+                "to the paper). Improve distribution before touching the grind size.")),
         DiagnosisCode.UNEVEN: (
             QApplication.translate("tilauscope_brew", "Uneven extraction"),
             QApplication.translate("tilauscope_brew",
@@ -297,6 +297,12 @@ def _diagnosis_text(code: DiagnosisCode) -> tuple[str, str]:
             QApplication.translate("tilauscope_brew", "Thin body"),
             QApplication.translate("tilauscope_brew",
                 "Body is the ratio's job, not the grind's. Use less water for the same dose.")),
+        DiagnosisCode.TEA_LIKE: (
+            QApplication.translate("tilauscope_brew", "Thin and dry — tea-like"),
+            QApplication.translate("tilauscope_brew",
+                "Weak yet bitter or drying means plenty was extracted but the cup is too "
+                "dilute. A coarser grind would thin it further. Use less water for the same "
+                "dose and keep the grind.")),
         DiagnosisCode.STALE: (
             QApplication.translate("tilauscope_brew", "The bean is past its window"),
             QApplication.translate("tilauscope_brew",

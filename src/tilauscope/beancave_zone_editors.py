@@ -51,6 +51,10 @@ from tilaucore.tasting_log import INTENTION_WORDS
 from tilauscope.bean_qualifiers import screen_size_options
 from tilauscope.header_icons import SVG_PROG_AI
 from tilauscope.sack_manager import prompt_release_if_emptied  # sack reclaim (§9.3)
+from tilauscope import moisturemeters
+from tilauscope.moisturemeters import MoistureReading
+from tilauscope.moisture_window import MoistureFloatWindow, Target, apply_reading, form_bounds
+from tilauscope.widgets.dialogs import annex_pos
 from tilauscope.widgets.controls import SegmentedControl
 
 _logd = logging.getLogger('tilau')
@@ -157,6 +161,7 @@ class ZoneEditorDialog(QDialog):
         self._density_win: QDialog | None = None
         self._density_was_connected = False
         self._aw_win: _AwFloatWindow | None = None
+        self._moisture_win: MoistureFloatWindow | None = None
 
         self.setWindowTitle(QApplication.translate("Menu", "Edit"))
         self.setMinimumWidth(720 if zone == 'all' else 560)
@@ -439,10 +444,17 @@ class ZoneEditorDialog(QDialog):
         if self._zone == 'characteristics':
             # scale-piloted density measurement only in the targeted editor —
             # in the expert Add form the scale already serves the stock field
-            measure_btn = QPushButton("⚖ " + QApplication.translate("tilauscope_beancave", "Measure"))
+            # a configured moisture meter takes the place of the scale measurement
+            if moisturemeters.is_configured():
+                measure_btn = QPushButton("🌾 " + QApplication.translate("tilauscope_common", "Measure"))
+                measure_btn.setToolTip(QApplication.translate(
+                    "tilauscope_common", "Measure moisture and density with the meter."))
+                measure_btn.clicked.connect(self._open_moisture_window)
+            else:
+                measure_btn = QPushButton("⚖ " + QApplication.translate("tilauscope_common", "Measure"))
+                measure_btn.setToolTip(QApplication.translate("tilauscope_beancave", "Measure density with the connected scale (fixed-volume container)."))
+                measure_btn.clicked.connect(lambda: self._open_density_window())  # noqa: PLW0108 -- clicked(bool) must not become offset_y
             measure_btn.setStyleSheet(self._btn_style(THEME['ACCENT'], THEME['BORDER']))
-            measure_btn.setToolTip(QApplication.translate("tilauscope_beancave", "Measure density with the connected scale (fixed-volume container)."))
-            measure_btn.clicked.connect(self._open_density_window)
             dr = QHBoxLayout()
             dr.addWidget(self.density_spin, 1)
             dr.addWidget(measure_btn)
@@ -701,8 +713,7 @@ class ZoneEditorDialog(QDialog):
                     last = sm.get_scale1_last_weight()
                     if last is not None:
                         self._scale_window.update_weight(last)
-            geo = self.geometry()
-            self._scale_window.move(geo.right() + 12, geo.top() + 40)
+            self._scale_window.move(*annex_pos(self, self._scale_window, 40))
             self._scale_window.show()
             self._scale_window.raise_()
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
@@ -766,10 +777,8 @@ class ZoneEditorDialog(QDialog):
                     # live connection state while the editor is open
                     dev.connected_signal.connect(self._on_aw_probe_connected)
                     dev.disconnected_signal.connect(self._on_aw_probe_disconnected)
-            geo = self.geometry()
             # in the expert Add form the ⚖ scale window already sits at the top
-            self._aw_win.move(geo.right() + 12,
-                              geo.top() + (170 if self._zone == 'all' else 40))
+            self._aw_win.move(*annex_pos(self, self._aw_win, 170 if self._zone == 'all' else 40))
             self._aw_win.show()
             self._aw_win.raise_()
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
@@ -806,7 +815,7 @@ class ZoneEditorDialog(QDialog):
         self._aw_win = None
 
     # ── ⚖ scale-piloted density window (characteristics only) ───────────────
-    def _open_density_window(self) -> None:
+    def _open_density_window(self, offset_y: int = 180) -> None:
         try:
             sm = getattr(self._aw, 'scale_manager', None)
             if sm is None or not sm.is_scale1_configured():
@@ -829,8 +838,7 @@ class ZoneEditorDialog(QDialog):
                     last = sm.get_scale1_last_weight()
                     if last is not None:
                         self._density_win.update_weight(last)
-            geo = self.geometry()
-            self._density_win.move(geo.right() + 12, geo.top() + 180)
+            self._density_win.move(*annex_pos(self, self._density_win, offset_y))
             self._density_win.show()
             self._density_win.raise_()
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
@@ -861,9 +869,42 @@ class ZoneEditorDialog(QDialog):
         self._density_win.close()
         self._density_win = None
 
+    # ── 🌾 moisture & density meter window (characteristics only) ────────────
+    def _open_moisture_window(self) -> None:
+        try:
+            if self._moisture_win is None:
+                unit = getattr(getattr(self._aw, 'qmc', None), 'mode', 'C')
+                self._moisture_win = MoistureFloatWindow(self, unit)
+                self._moisture_win.values_picked.connect(self._receive_moisture)
+                self._moisture_win.start()
+            # where the scale's density window sits, under the 💧 aw window
+            self._moisture_win.move(*annex_pos(self, self._moisture_win, 180))
+            self._moisture_win.show()
+            self._moisture_win.raise_()
+            # a meter that cannot decode its result yet leaves the scale's density offered, below it
+            sm = getattr(self._aw, 'scale_manager', None)
+            if not moisturemeters.configured_meter_reads() and sm is not None and sm.is_scale1_configured():
+                self._open_density_window(180 + self._moisture_win.height() + 8)
+        except Exception:  # noqa: BLE001  pylint: disable=broad-except
+            _logd.exception("moisture window unavailable")
+
+    def _receive_moisture(self, reading: MoistureReading) -> None:
+        apply_reading(self, [
+            (Target(QApplication.translate("tilauscope_common", "Density:").rstrip(':'), self.density_spin.value(),
+                    self.density_spin.setValue, form_bounds('density'), 0, "g/l"), reading.density_gl),
+            (Target(QApplication.translate("tilauscope_common", "Humidity:").rstrip(':'), self.humidity_spin.value(),
+                    self.humidity_spin.setValue, form_bounds('last_humidity'), 1, "%"), reading.moisture_pct),
+        ])
+
+    def _teardown_moisture(self) -> None:
+        if self._moisture_win is not None:
+            self._moisture_win.close()   # releases the meter
+            self._moisture_win = None
+
     def done(self, result: int) -> None:  # noqa: N802
         self._teardown_scale()
         self._teardown_density()
+        self._teardown_moisture()
         self._teardown_aw()
         self._teardown_ai()
         super().done(result)

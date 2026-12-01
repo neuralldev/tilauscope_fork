@@ -137,9 +137,12 @@ means for storage is in [Sacks, stock and conservation](sacks-and-storage.md).
 words, right after the value: *790 g/l (dense)*, *12.4 % (moist)*, *0.54 (typical)*. It appears
 both in the *Characteristics* zone of the record and in the fields you edit. The comment turns
 amber when the value sits outside the usual range, and red when a water activity is high enough
-to be a storage risk. The bands are the same ones the roast plan and the coach's advice use, so a
-value never reads *normal* in one place and is flagged in the other. An unmeasured value says
-nothing.
+to be a storage risk. Humidity uses the roast plan's own bands: amber below 9.5 % (*dry — old
+crop*) and above 11.5 % (*moist*). Water activity reads *bound water* below 0.50; above that, it
+follows the zones of [BeanCave › Storage](sacks-and-storage.md), so the record and the Storage tab
+agree on the same coffee: amber from 0.61 (*free water*), where *Ages fast* begins, and red from
+0.70 (*free water — storage risk*), where mould risk begins. The brew advisor names the same
+zones. An unmeasured value says nothing.
 
 **Flavour notes** are entered on the flavour wheel rather than typed as free text, which keeps the
 vocabulary consistent from one coffee to the next.

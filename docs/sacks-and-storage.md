@@ -167,19 +167,41 @@ Each row shows stock remaining, attached sacks, current
 [water activity](glossary.md#aw--water-activity), [conditioning](glossary.md#conditioning),
 and a moisture trend indicator. Stock reads in kilograms, or in grams once only a residue is
 left, so a coffee holding a few grams is never shown as empty. A coffee leaves the list only
-when its stock reaches 0 g. Coffees are ordered by risk: mould risk first, then watch,
+when its stock reaches 0 g. Coffees are ordered by risk: mould risk first, then ages fast,
 then too dry, then optimal, then unknown.
+
+The Android and iPad apps have the same Storage tab, with the same zones and the same advice.
 
 ### Water activity zones
 
-Water activity is read against four bands:
+Water activity is read against four bands, set from published green-coffee storage studies:
 
 | Band | Range | Meaning |
 |---|---|---|
-| **Too dry** | below 0.45 | More fragile aromatics, faster staling. |
-| **Optimal** | 0.45 – 0.60 | Normal safe keeping range. |
-| **Watch** | 0.60 – 0.65 | Worth checking again soon. |
-| **Mould risk** | 0.65 and above | Recondition or roast as a priority; aim to bring storage humidity below 60% RH. |
+| **Too dry** | below 0.45 | The coffee can taste flat; roast it soon and keep it sealed so it dries no further. |
+| **Optimal** | 0.45 – 0.61 | The range in which specialty green coffee keeps best. |
+| **Ages fast** | 0.61 – 0.70 | Woody, papery, cardboard notes become much more frequent within a few months; roast it soon and keep it sealed and cool. |
+| **Mould risk** | 0.70 and above | Roast it first, or move it into a sealed bag in a room below 60 % RH. |
+
+The legend under the list states the bands in use. A single reading says where a coffee stands
+on the day it was taken; a drift over several readings says more about how it is keeping —
+see [History of the measures](#history-of-the-measures).
+
+### What the panel advises
+
+The panel of the selected coffee opens with what to do, then gives the reasons below it:
+
+- **The zone's advice** comes first. A coffee in the optimal band with nothing else to report
+  reads *Well kept. Nothing to do.*; when a line below asks for something, it reads *Water
+  activity is in range.* instead.
+- **A warm room** is named when the storage room is above 20 °C (68 °F), judged on the whole
+  degree shown: warmth ages green coffee faster, even in a sealed bag, and no bag makes up for
+  it. This line needs the storage-room temperature (see
+  [Storage-room humidity](#storage-room-humidity)).
+- **The moisture trend** follows (see below).
+- **An open cloth bag** gets one more line once the water activity is measured: past about two
+  months, a sealed bag (vacuum, valve bag, jar) keeps the coffee better, and a desiccant sachet
+  only helps inside a sealed bag — in a cloth bag it is saturated within days.
 
 ### Conditioning and moisture trend
 
@@ -203,8 +225,14 @@ calibrated reading of the bean itself.
 field included. With an AquaGauge probe paired, a floating reading window appears alongside
 it — click the live value to drop it straight into the field.
 
-![the Storage tab bean listr](assets/sacks-and-storage-3.6.png)
+<!-- CAPTURE 3.6 [scene:cave_storage] — BeanCave › Storage with a coffee in the ages fast band selected, kept in an
+open cloth bag, storage room above 20 °C: the panel opens with the ages fast advice, then the
+warm-room line, the trend and the cloth-bag line; the legend reads 0.45 / 0.61 / 0.70. -->
+
+![the Storage tab bean list](assets/sacks-and-storage-3.6.png)
+
 ![ the AquaGauge floating reading ](assets/sacks-and-storage-3.7.png)
+
 ![ the density and aquagauge floating reading ](assets/sacks-and-storage-3.8.png)
 
 ### History of the measures

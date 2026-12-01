@@ -1,4 +1,27 @@
 ## [5.0] 2026-11-28
+build 4
+* ⚡ [feat(storage)] : BeanCave › Storage gives advice drawn from green-coffee storage research, on the desktop, the Android prototype and the iPad app: water activity zones are now too dry below 0.45, optimal to 0.61, "ages fast" (woody, papery notes within a few months) to 0.70, and mould risk above, the advice opens with what to do, a storage room above 20 °C is named as ageing the coffee even in a sealed bag, and a cloth bag gets the sealed-bag and desiccant advice; the roast planning timeline marks with ❄ the day to freeze what will not be drunk, and its card says so from a week before the window closes (translated into French, German, Spanish, Italian and Chinese)
+* 🐛 [fix(brew)] : in Dial-in, a thin cup that is also bitter or drying is read as "tea-like" and corrected with less water for the same dose instead of a coarser grind that thinned it further, and a sour espresso that ran on time is corrected with a longer shot instead of hotter water
+* 🐛 [fix(brew)] : a thin, drying brew that ran fast is read as channelling, with nothing to change, instead of getting a coarser grind and a cooler brew that would run faster still
+* 🐛 [fix(beancave)] : in °F, BeanCave › Storage on the desktop names a warm room in °F ("below 68 °F"), the room strip included
+* 🐛 [fix(beancave)] : the sack wizard releases the moisture & density meter when its Characteristics page is left, so another screen can connect to it
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, a coffee kept in a cloth bag typed with a capital or a space ("Toile ") gets the cloth-bag advice, as on the desktop
+* 🐛 [fix(brew)] : a thin, bitter espresso that ran fast is read as channelling again, with no ratio change, instead of as a weak, over-extracted cup whose ratio is shortened
+* 🐛 [fix(beancave)] : with a moisture & density meter that cannot read a result yet, Measure also opens the scale's density card below the meter's, on the desktop, the Android prototype and the iPad app
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, BeanCave › Storage in °F names a warm room in °F ("below 68 °F") with the same whole degree as the room pill, a room shown at 20 °C is no longer called warm, and the cloth-bag advice waits for a measured water activity
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, a crack-counter command the probe refuses cancels the roast's counting, so a reconnection no longer reads a count that is no longer kept
+* 🐛 [fix(beancave)] : a coffee's water activity turns amber from 0.61 on its record, where BeanCave › Storage starts "Ages fast", instead of from 0.60, and the brew advisor names the same zones (too dry, ages fast)
+* 🐛 [fix(beancave)] : the moisture & density meter card shows the meter as connected when it connects at once, instead of staying on "Turn on the meter" until a reading arrives
+* 🐛 [fix(beancave)] : in a coffee's editor, the scale, water activity, density and moisture meter cards open on screen, beside the editor on the left when it sits against the right edge
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, Roast Setup releases the moisture & density meter even after Measure is switched off and on quickly, and Measure tapped before the settings are loaded opens the meter's card instead of the scale's
+* 🐛 [fix(ipad)] : on the iPad app, letting go of the roaster or the AirWave while iPadOS has not yet said Bluetooth is on cancels the connection, instead of connecting later on its own and starting the roaster's air and drum
+* 🐛 [fix(ipad)] : on the iPad app, a full storage no longer closes the app when it writes its log, during a roast too
+* 🐛 [fix(ipad)] : on the iPad app, the roaster or the AirWave refused Bluetooth by iPadOS shows "denied" instead of "failed", and the late notice of a connection just let go no longer cuts the one that replaced it
+* 🐛 [fix(ipad)] : on the iPad app, the roaster is read once a second after back-to-back roasts instead of twice, and the list of devices found keeps coming while the page scrolls
+* 🐛 [fix(ipad)] : on the iPad app, a screen iPadOS makes again takes over the roast and the devices already running instead of starting a second session on the same roast, and an app whose Python could not start no longer freezes
+* 🐛 [fix(ipad)] : on the iPad app, the roast card is prepared without freezing the screen and says it could not be shared when another sheet is already open, and a coffee sent twice to the computer no longer deletes the first file the other app may still read
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, disconnecting while the tablet switches to another roaster or extractor cancels the switch, instead of connecting the new one anyway and starting the roaster's air and drum
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, a crack counter step that cannot reach TilauAmbient (link lost, probe without the counter, write refused) cancels the counting of the roast, instead of leaving it silently stopped
 build 3
 * 🐛 [fix(windows)] : TilauScope 5.0 starts on Windows again and shows its own roast curve, instead of stopping at launch with "list index out of range" in dashboard.py
 * 🐛 [fix(beancave)] : on the roast card (Roasts › Export › Roast card, and shared from the Android prototype and the iPad app), the rate of rise scale on the right fits the curve from the turning point (0–28 °C/min for a peak near 16), instead of stretching to 72 from the rate read at CHARGE and flattening the curve at the bottom

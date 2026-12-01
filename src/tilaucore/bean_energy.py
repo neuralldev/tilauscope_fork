@@ -126,6 +126,8 @@ HUMIDITY_PTS_PER_PCT: float = 2.0
 # payée au séchage. Eau liée (aw basse) : continue de sortir pendant le Maillard,
 # où elle reste un puits de chaleur et retarde l'auto-entretien.
 AW_BOUND_BELOW: float = 0.50
+# Borne physique du modèle d'énergie, distincte À DESSEIN du seuil de stockage
+# (storage_advisor warn = 0.61) que suivent l'onglet Storage et la fiche grain.
 AW_FREE_ABOVE: float = 0.60
 AW_BOUND_LEVEL: float = +2.0
 AW_BOUND_RELEASE: float = +0.05

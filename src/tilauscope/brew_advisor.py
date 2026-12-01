@@ -515,16 +515,17 @@ class TasteCode(Enum):
 
 class DiagnosisCode(Enum):
     UNDER_FAST = "under_fast"          # sour + fast  → grind finer
-    UNDER_ON_TIME = "under_on_time"    # sour at time → hotter / more agitation
+    UNDER_ON_TIME = "under_on_time"    # sour at time → longer shot / hotter, more agitation
     UNDER_NO_TIME = "under_no_time"    # sour, timing unknown → primary lever
     OVER_SLOW = "over_slow"            # bitter + slow → grind coarser
     OVER_ON_TIME = "over_on_time"      # bitter at time → coarser
     OVER_NO_TIME = "over_no_time"      # bitter, timing unknown → primary lever
     CHANNELING = "channeling"          # sour + slow  → technique, NOT grind
-    CHANNELING_FINES = "chan_fines"    # bitter + fast → technique / fines
+    CHANNELING_FINES = "chan_fines"    # bitter or drying + fast → technique / fines
     UNEVEN = "uneven"                  # sour AND bitter → uneven extraction
     ASTRINGENT = "astringent"          # harsh → over-extracted / too hot
     WEAK_BODY = "weak_body"            # thin → tighten the ratio
+    TEA_LIKE = "tea_like"              # thin + bitter/harsh → tighten the ratio, not the grind
     STALE = "stale"                    # the bean explains it; do not chase it
     BALANCED = "balanced"              # lock it in
     NO_SIGNAL = "no_signal"            # nothing actionable reported
@@ -609,6 +610,16 @@ def diagnose(tastes: set[TasteCode], planned_time_s: int, measured_time_s: int,
     fast = used_time and ratio < _TIME_FAST
     slow = used_time and ratio > _TIME_SLOW
 
+    # Thin AND bitter/drying sits in the "tea-like" corner of the UC Davis chart
+    # (low TDS, high EY): over-extracted but weak. Coarsening would lower the
+    # strength further; less water for the same dose moves the cup back.
+    # A FAST brew is not that corner: the water found a channel and
+    # over-extracted locally — the uneven-extraction branches below handle it,
+    # and no ratio change repairs a channel.
+    if thin and (bitter or harsh) and not sour and not fast:
+        return BrewDiagnosis(DiagnosisCode.TEA_LIKE,
+                             BrewCorrection(ratio_delta=-ratio_step(current_ratio)), True, used_time)
+
     if sour:
         if not used_time:
             # No measurement: "not fast and not slow" is absence of data, not
@@ -624,6 +635,11 @@ def diagnose(tastes: set[TasteCode], planned_time_s: int, measured_time_s: int,
             return BrewDiagnosis(DiagnosisCode.UNDER_FAST,
                                  BrewCorrection(grind_mult=1.0 - _GRIND_STEP), True, True)
         # On time but sour: grind is roughly right, push extraction another way.
+        # In espresso the beverage mass drawn outweighs temperature, so the shot
+        # runs longer; in filter, heat is how a dense light bean reaches its EY.
+        if family == BrewFamily.PRESSURE:
+            return BrewDiagnosis(DiagnosisCode.UNDER_ON_TIME,
+                                 BrewCorrection(ratio_delta=+ratio_step(current_ratio)), True, used_time)
         return BrewDiagnosis(DiagnosisCode.UNDER_ON_TIME,
                              BrewCorrection(temp_delta=+1.0), True, used_time)
     if bitter:
@@ -631,11 +647,15 @@ def diagnose(tastes: set[TasteCode], planned_time_s: int, measured_time_s: int,
             return BrewDiagnosis(DiagnosisCode.OVER_NO_TIME,
                                  BrewCorrection(grind_mult=1.0 + _GRIND_STEP), True, False)
         if fast:
-            # Fast AND bitter: fines/channelling over-extracting locally.
+            # Fast AND bitter: a channel over-extracting locally (in filter, also fines migrating).
             return BrewDiagnosis(DiagnosisCode.CHANNELING_FINES, none_, False, True)
         return BrewDiagnosis(DiagnosisCode.OVER_SLOW if slow else DiagnosisCode.OVER_ON_TIME,
                              BrewCorrection(grind_mult=1.0 + _GRIND_STEP), True, used_time)
     if harsh:
+        if fast:
+            # Fast AND drying: the same local over-extraction through a channel; coarser and
+            # cooler would only make the next brew run faster still.
+            return BrewDiagnosis(DiagnosisCode.CHANNELING_FINES, none_, False, True)
         return BrewDiagnosis(DiagnosisCode.ASTRINGENT,
                              BrewCorrection(grind_mult=1.0 + _GRIND_STEP, temp_delta=-1.0),
                              True, used_time)

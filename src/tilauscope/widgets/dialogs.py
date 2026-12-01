@@ -28,6 +28,22 @@ from tilauscope.theme_qss import base_qss
 from tilauscope.tilauscope_types import _IS_MACOS, THEME
 
 
+def annex_pos(owner: QWidget, win: QWidget, offset_y: int) -> tuple[int, int]:
+    """Where a float window sits beside `owner`: its right edge, flipped left and clamped to stay on screen."""
+    geo = owner.geometry()
+    w = max(win.width(), win.sizeHint().width())
+    h = max(win.height(), win.sizeHint().height())
+    x, y = geo.right() + 12, geo.top() + offset_y
+    scr = owner.screen()
+    if scr is not None:
+        avail = scr.availableGeometry()
+        if x + w > avail.right():
+            x = geo.left() - w - 12
+        x = max(avail.left(), min(x, avail.right() - w))
+        y = max(avail.top(), min(y, avail.bottom() - h))
+    return x, y
+
+
 class PlaybackWarningDlg(QDialog):
     """
     Boîte de dialogue de sécurité pour TilauScope.

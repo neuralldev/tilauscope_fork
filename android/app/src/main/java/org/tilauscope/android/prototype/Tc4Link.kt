@@ -212,7 +212,8 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
             this.roast = false
             handler.removeCallbacksAndMessages(RECONNECT)
             close("idle")
-            handler.postDelayed({ connect(address, roast, endScript) }, CLOSE_WAIT_MS + RETRY_MS)
+            // Under the reconnection's token: a disconnect meanwhile cancels it.
+            handler.postAtTime({ connect(address, roast, endScript) }, RECONNECT, SystemClock.uptimeMillis() + CLOSE_WAIT_MS + RETRY_MS)
             return@post
         }
         this.address = address

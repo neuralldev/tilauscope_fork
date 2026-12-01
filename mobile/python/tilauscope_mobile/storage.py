@@ -22,6 +22,12 @@ RANK = {SA.AwZone.MOLD_RISK: 0, SA.AwZone.WATCH: 1, SA.AwZone.TOO_DRY: 2, SA.AwZ
 HISTORY_MIN_POINTS = 2 # a line needs two dates, as on the desktop
 
 
+def zones() -> dict:
+    """The aw bounds the coffees are classified on, for the page to draw its gauge and history lines with."""
+    t = SA.DEFAULT_THRESHOLDS
+    return {"dry": t.dry, "warn": t.warn, "risk": t.risk}
+
+
 def room(config: dict, heard: dict) -> dict:
     """The storage room: the humidity sensor picked ({topic, field} in the configuration), its last
     value whatever its age (a room changes slowly; the desktop keeps the last message too), the
@@ -37,8 +43,12 @@ def room(config: dict, heard: dict) -> dict:
     picked = next((s for s in humidity if chosen and (s["topic"], s["field"]) == (chosen["topic"], chosen["field"])), None)
     rh = value(picked) if picked else None
     temperature = next((s for s in sensors if picked and s["feeds"] == "room_c" and s["topic"] == picked["topic"]), None)
-    return {"name": picked["name"] if picked else None, "rh": rh,
-            "c": value(temperature) if temperature else None,
+    c = value(temperature) if temperature else None
+    unit = config.get("unit", "C")
+    return {"name": picked["name"] if picked else None, "rh": rh, "c": c,
+            "warm": SA.is_warm_room(c, unit), # warmth ages green coffee, sealed or not: the desktop's rule
+            # the whole degree the rule judges and its limit, in the unit shown: the page prints these, never its own rounding
+            "whole": SA.shown_whole_degree(c, unit) if c is not None else None, "limit": SA.warm_room_limit(unit),
             "emc": SA.estimate_emc(rh / 100.0) if rh is not None else None,
             "sensors": [{"name": s["name"], "topic": s["topic"], "field": s["field"], "rh": value(s), "on": s is picked}
                         for s in humidity]}
@@ -59,7 +69,7 @@ def coffees(beans: list, records: list, room_rh: float | None) -> list[dict]:
         rows.append({
             "uuid": bean.uuid, "name": bean.name, "country": bean.country, "process": bean.process,
             "stock_g": bean.weight_left, "aw": aw, "zone": SA.classify_aw(bean.water_activity).value,
-            "conditioning": bean.conditioning or "", "sealed": SA.is_sealed(bean.conditioning),
+            "conditioning": (bean.conditioning or "").strip().lower(), "sealed": SA.is_sealed(bean.conditioning),
             "trend": SA.compute_trend(bean.water_activity, room_rh, bean.conditioning).value,
             "aw_date": last_aw[0] if aw is not None and last_aw and last_aw[1] == aw else None,
             "history": {kind: points for kind, points in history.items() if len(points) >= HISTORY_MIN_POINTS},

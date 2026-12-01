@@ -29,6 +29,14 @@ window*, or *past its window, drink soon* — along with the coffee's own detail
 colour and is linked to its coffee. A roast missing either says so instead of offering to
 brew it.
 
+These windows assume an opened bag kept at room temperature, as the line under the legend
+says. Frozen coffee, and a valve bag that has never been opened, age far more slowly. So each
+bar carries a **❄** at the end of its window: the day by which to freeze, in sealed portions,
+whatever will not be drunk in time. From a week before that day the roast's card says so —
+*Won't finish it in N days? Freeze it now in sealed portions* — and keeps saying it once the
+window is past, until the coffee is clearly stale; after that, the card only suggests freezing
+earlier next time.
+
 Clicking the roast's **name** at the top of that card does something else: it closes the
 calendar, opens that roast in the main window, and selects it in the Roasts tab — a direct
 way to go and look at how a coffee was roasted while judging when to brew it.
@@ -38,14 +46,15 @@ way to go and look at how a coffee was roasted while judging when to brew it.
     do with how the roast itself was paced. See [After the roast](after-the-roast.md) for
     that.
 
-<!-- CAPTURE 11.1 — the rest calendar with the ⚙ Espresso target selected, several roasts
-at different stages: the legend must state the shifted days, and roasts whose windows do not
-overlap must share a line. -->
+<!-- CAPTURE 11.1 [scene:brew_planning] — the rest calendar with the ⚙ Espresso target selected, several roasts
+at different stages: the legend must state the shifted days and the ❄ freeze mark, the line
+under the legend must be visible, and each bar must carry its ❄. -->
 
 ![The rest calendar with the ⚙ Espresso target selected, several roasts at different stages: the legend must state the shifted days, and roasts whose windows do not overlap must share a line.](assets/brew-11.1.png)
 
-<!-- CAPTURE 11.2 — the same calendar with a roast's card open, showing its window and the
-☕ Brew this coffee button; the card's window and the legend must agree. -->
+<!-- CAPTURE 11.2 [scene:brew_planning_card] — the same calendar with the card open on a roast in the last week of its
+window, showing its window, the ❄ freeze advice and the ☕ Brew this coffee button; the card's
+window and the legend must agree. -->
 
 ![The same calendar with a roast's card open, showing its window and the ☕ Brew this coffee button.](assets/brew-11.2.png)
 
@@ -119,12 +128,19 @@ balanced. TilauScope reads what actually happened against what was planned — b
 ratio, whether the coffee is at the right point in its rest — and proposes a bounded
 correction, one reasonable grind step at a time.
 
-It distinguishes a genuine under- or over-extraction from a **channeling** problem — bitter
-with a fast time, or sour with a slow one, both point at uneven water flow through the bed
+It distinguishes a genuine under- or over-extraction from a **channeling** problem — bitter or
+drying with a fast time, or sour with a slow one, both point at uneven water flow through the bed
 rather than grind size, and TilauScope says so rather than proposing a grind change that
 would not fix it. Sour and bitter together, at the same time, likewise points at distribution
 rather than grind. A coffee still resting is flagged plainly, since a young coffee can taste
 off for reasons no adjustment will fix.
+
+Thin together with bitter or harsh is read as **tea-like**: plenty was extracted, but the cup
+is too dilute. A coarser grind would make it thinner still, so the correction keeps the grind
+and uses less water for the same dose. An espresso that ran fast is the exception — thin and
+bitter there is a channeling problem, and it is reported as one. A sour espresso that ran on
+time is corrected with a longer shot rather than hotter water, because how much is drawn into
+the cup moves extraction far more than temperature does.
 
 The verdict comes in a card: what went wrong, why, then **NEXT BREW** — the setting that changes,
 the current value struck through and the new one in large, *Grind 667 → 707 µm ▲ coarser* — and

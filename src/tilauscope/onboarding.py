@@ -936,6 +936,13 @@ class OnboardingWizard(QDialog):
             page.layout().addWidget(row)
         # the colour meter row has no prefix: it is matched through the colormeters registry
         self._color_status: QLabel = status  # type: ignore[possibly-undefined]
+        # the moisture meter row neither: matched through the moisturemeters registry, and
+        # its configuration lives in TilauScope's settings (see _refresh_detection)
+        row, self._moisture_status = self._device_row(
+            "🌾", QApplication.translate("tilauscope_onboarding", "Moisture & density meter"),
+            QApplication.translate("tilauscope_onboarding", "humidity · density · bean temperature"),
+            action=False)
+        page.layout().addWidget(row)
 
         # ── other known Artisan BLE devices (identification only) ──────────
         # Live-only: whatever advertises nearby and matches an Artisan signature
@@ -1319,6 +1326,9 @@ class OnboardingWizard(QDialog):
                     continue
             if found:
                 self._mark_detected(status)
+        from tilauscope import moisturemeters
+        if moisturemeters.is_configured():
+            self._mark_detected(self._moisture_status)
 
     # ── live scan detection (first-run path) ──────────────────────────────
     def _hook_scanner(self) -> None:
@@ -1351,7 +1361,7 @@ class OnboardingWizard(QDialog):
             roaster_prefixes = tuple(s.ble_prefix for s in self._setups if s.ble_prefix)
             own_prefixes = tuple(p.casefold() for *_, p in self._periph if p) + tuple(
                 p.casefold() for p in roaster_prefixes)
-            from tilauscope import colormeters
+            from tilauscope import colormeters, moisturemeters
             for bd, ad in devices:
                 name = getattr(bd, "name", None)
                 # 1. our own peripherals → flip their dedicated row to "detected"
@@ -1360,6 +1370,11 @@ class OnboardingWizard(QDialog):
                         name or getattr(ad, "local_name", None),
                         getattr(ad, "service_uuids", None)) is not None:
                     self._mark_detected(self._color_status)
+                    matched_own = True
+                if moisturemeters.model_for_advertisement(
+                        name or getattr(ad, "local_name", None),
+                        getattr(ad, "service_uuids", None)) is not None:
+                    self._mark_detected(self._moisture_status)
                     matched_own = True
                 if name:
                     for prefix in roaster_prefixes:

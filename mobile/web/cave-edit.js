@@ -5,7 +5,8 @@
 // The desktop's zone editors for touch: the same zones, fields, closed lists and
 // required fields (the rules come from tilaucore through get_coffees). A field a
 // Bluetooth device fills shows that device beside it, as on the desktop: the scale
-// for the stock and the density, the AquaGauge for water activity.
+// for the stock and the density (or the moisture & density meter when one is set up),
+// the AquaGauge for water activity.
 "use strict";
 var CaveEdit = (function () {
   var TITLES = { essentials: "Essentials", provenance: "Provenance", characteristics: "Characteristics", sensory: "Sensory & notes", all: "New coffee" };
@@ -14,7 +15,7 @@ var CaveEdit = (function () {
     category: "Category", process: "Process", species: "Species", varieties: "Varieties", density: "Density", last_humidity: "Humidity",
     water_activity: "Water activity", screen_size: "Screen size", sca: "SCA score", flavour_notes: "Flavour notes", tips: "Roasting tips / memo" };
   var UNITS = { weight_left: "g", altitude: "m", bean1_ratio: "%", bean2_ratio: "%", bean3_ratio: "%", density: "g/l", last_humidity: "%" };
-  var cave = null, ed = null, devices = {}, sc = null, wt = null, trace = [], measuredAt = null, onSaved = null;
+  var cave = null, ed = null, devices = {}, sc = null, wt = null, mt = null, trace = [], measuredAt = null, onSaved = null;
 
   // ---------- values ----------
   function lists() { return cave.lists; }
@@ -93,12 +94,12 @@ var CaveEdit = (function () {
       }
       add(row("N", "category", pickInput("category"))); add(row("N", "process", pickInput("process")));
       add(row("N", "species", pickInput("species"))); add(row("N", "varieties", pickInput("varieties")));
-      add(row("N", "density", numInput("density") + '<button class="ce-mini" id="ce-measure">⚖ Measure</button>'));
+      add(row("N", "density", numInput("density") + '<button class="ce-mini" id="ce-measure">' + (devices.moisture ? "🌾" : "⚖") + " Measure</button>"));
       add(row("N", "last_humidity", numInput("last_humidity")));
       add(row("N", "water_activity", numInput("water_activity")));
       add(row("N", "screen_size", pickInput("screen_size")));
       // From the section's top: started at its own field, a measuring card ran past the bottom of the screen.
-      cards.push([top, ed.density ? ["density", "aw"] : ["aw"]]);
+      cards.push([top, (ed.density ? (devices.moisture ? ["moisture"] : []).concat(DeviceCards.scaleDensity(devices) ? ["density"] : []) : []).concat(["aw"])]);
     }
     if (has("sca")) {
       section("Sensory & notes");
@@ -124,7 +125,7 @@ var CaveEdit = (function () {
     });
     $("ce-form").querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { pick(b.dataset.p); }; });
     $("ce-form").querySelectorAll("[data-b]").forEach(function (b) { b.onclick = function () { ed.v.is_blend = b.dataset.b === "1"; render(); }; });
-    var m = $("ce-measure"); if (m) m.onclick = function () { ed.density = !ed.density; if (ed.density) wakeScale(); render(); };
+    var m = $("ce-measure"); if (m) m.onclick = function () { ed.density = !ed.density; if (ed.density) { if (devices.moisture) wakeMoisture(); if (DeviceCards.scaleDensity(devices)) wakeScale(); } render(); };
     var w = $("ce-wheel"); if (w) w.onclick = function () {
       FlavourDial.open(cave.wheel, ed.v.flavour_notes, ed.v.name || "", function (text) { ed.v.flavour_notes = text; ed.got.flavour_notes = true; render(); });
     };
@@ -169,7 +170,14 @@ var CaveEdit = (function () {
   var card = DeviceCards.card, dot = DeviceCards.dot;
   function scaleReady() { return DeviceCards.ready(sc); }
   function renderDevices() {
-    var s = $("ce-dev-scale"), d = $("ce-dev-density"), a = $("ce-dev-aw");
+    var s = $("ce-dev-scale"), d = $("ce-dev-density"), a = $("ce-dev-aw"), mm = $("ce-dev-moisture");
+    if (mm) DeviceCards.moisture(mm, mt, function (v) {
+      function put(key) { return function (x) { ed.v[key] = x; ed.got[key] = true; ed.bad[key] = false; }; }
+      DeviceCards.applyReading([
+        { label: "Density", unit: "g/l", digits: 0, bounds: cave.limits.density, current: ed.v.density, value: v.density, write: put("density") },
+        { label: "Humidity", unit: "%", digits: 1, bounds: cave.limits.last_humidity, current: ed.v.last_humidity, value: v.moisture, write: put("last_humidity") }
+      ], toast, render);
+    });
     if (s) DeviceCards.scale(s, sc, { configured: !!devices.scale, use: "Use as stock", hint: "Weigh the whole stock, bag removed or tared.",
       missing: "No scale in Settings › Devices. Type the stock, or pair the scale there.", typing: "You can type the stock meanwhile." },
       function (g) { take("weight_left", g); });
@@ -196,6 +204,7 @@ var CaveEdit = (function () {
   function take(key, value) { ed.v[key] = value; ed.got[key] = true; ed.bad[key] = false; render(); }
 
   window.onScale = function (d) { sc = d; if (ed) renderDevices(); };
+  window.onMoisture = function (d) { mt = d; if (ed) renderDevices(); };
   window.onWater = function (d) {
     if (d.measuring && !(wt && wt.measuring)) { trace = []; measuredAt = Date.now(); }
     if (d.measuring && d.aw > 0 && (!wt || d.reading_id !== wt.reading_id)) trace.push(d.aw);
@@ -213,6 +222,11 @@ var CaveEdit = (function () {
     }
     ed.timer = setInterval(function () { if (wt && wt.measuring) renderDevices(); }, 1000);
   }
+  function wakeMoisture() { // Measure, when a moisture & density meter is set up
+    if (ed.connected.indexOf("moisture") >= 0) return;
+    if (!mt || mt.state !== "connected") ed.connected.push("moisture");
+    send("moisture_connect", devices.moisture.address);
+  }
   function wakeScale() { // the stock field, or Measure for the density
     if (!devices.scale || ed.connected.indexOf("scale") >= 0) return;
     if (!scaleReady()) ed.connected.push("scale");
@@ -223,6 +237,7 @@ var CaveEdit = (function () {
     // as the desktop: a device the editor woke up is let go again
     if (ed.connected.indexOf("scale") >= 0) send("scale_disconnect");
     if (ed.connected.indexOf("water") >= 0) send("water_disconnect");
+    if (ed.connected.indexOf("moisture") >= 0) send("moisture_disconnect");
     $("ce").remove(); ed = null;
   }
   function save() {
@@ -242,7 +257,10 @@ var CaveEdit = (function () {
 
   return {
     setCave: function (c) { cave = c; },
-    setDevices: function (d) { devices = { scale: d.scale && d.scale.enabled ? d.scale : null, water: d.water && d.water.enabled ? d.water : null }; },
+    setDevices: function (d) {
+      devices = { scale: d.scale && d.scale.enabled ? d.scale : null, water: d.water && d.water.enabled ? d.water : null,
+        moisture: d.moisture && d.moisture.enabled ? d.moisture : null };
+    },
     open: function (zone, coffee) {
       var values = coffee ? coffee.edit : JSON.parse(JSON.stringify(cave.blank));
       if (!coffee) values.crop = new Date().getFullYear(); // as the desktop proposes for a new bean

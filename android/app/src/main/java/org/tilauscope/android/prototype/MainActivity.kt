@@ -67,6 +67,7 @@ class MainActivity : Activity() {
                 it.scaleListener = ::deliverScale
                 it.colourListener = ::deliverColour
                 it.waterListener = ::deliverWater
+                it.moistureListener = ::deliverMoisture
                 it.printerListener = ::deliverPrinter
                 // Back from Android's settings with Bluetooth allowed: the page connects again.
                 if (connectRefused && (Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
@@ -158,6 +159,7 @@ class MainActivity : Activity() {
                     session?.disconnectScale()
                     session?.disconnectColour()
                     session?.disconnectWater()
+                    session?.disconnectMoisture()
                     session?.disconnectPrinter()
                 }
 
@@ -302,6 +304,7 @@ class MainActivity : Activity() {
         session?.scaleListener = null
         session?.colourListener = null
         session?.waterListener = null
+        session?.moistureListener = null
         session?.printerListener = null
         unbindService(connection)
         session = null
@@ -421,6 +424,8 @@ class MainActivity : Activity() {
             "colour_disconnect" -> service.disconnectColour()
             "water_connect" -> withConnect { service.connectWater(argument) }
             "water_disconnect" -> service.disconnectWater()
+            "moisture_connect" -> withConnect { service.connectMoisture(argument) }
+            "moisture_disconnect" -> service.disconnectMoisture()
             "printer_connect" -> withConnect { service.connectPrinter(argument) }
             "printer_disconnect" -> service.disconnectPrinter()
             "printer_print" -> runCatching { Base64.decode(argument, Base64.DEFAULT) }.getOrNull()?.let { service.printLabel(it) }
@@ -512,6 +517,10 @@ class MainActivity : Activity() {
 
     private fun deliverWater(state: JSONObject) {
         if (pageLoaded) web.evaluateJavascript("window.onWater && onWater($state)", null)
+    }
+
+    private fun deliverMoisture(state: JSONObject) {
+        if (pageLoaded) web.evaluateJavascript("window.onMoisture && onMoisture($state)", null)
     }
 
     private fun deliverColour(state: JSONObject) {
@@ -694,6 +703,10 @@ class MainActivity : Activity() {
         if (method == "cave_import" && result != null) { pickedCave = null; File(cacheDir, "cave-import").deleteRecursively() }
         if (method == "import_roasts") { stagedImport = null; File(cacheDir, "roast-import").deleteRecursively() }
         if ((method == "stop" || method == "exit_simulation") && result != null) session?.release()
+        // A refused START (no plan ready, no roast to follow) leaves the foreground it entered; a second
+        // touch refused because the roast already records keeps it. `recording` is the last state the
+        // session gave: it stays true through a lost link (interrupted), when `running` is false.
+        if (method == "start" && result == null && !recording && session?.running == false) session?.release()
         if (method == "export_alog") result?.optString("reply")?.takeIf { it.isNotEmpty() }?.let(::share)
         if (method == "alarm_list_file") result?.optString("reply")?.takeIf { it.isNotEmpty() }?.let { path ->
             val file = File(path)

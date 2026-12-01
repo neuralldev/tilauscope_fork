@@ -337,7 +337,13 @@ class TilauscopeConfigDlg(QDialog):
         self._scale_logged: set[str] = set()   # addresses already logged (detection diagnostics)
         self._seen_color_models: dict[str, str] = {}   # BLE address -> colour meter model key
         self._color_logged: set[str] = set()   # addresses already logged (detection diagnostics)
-        self._scanner = None            # scanner we are currently listening to
+        self._seen_moisture_models: dict[str, str] = {}   # BLE address -> moisture meter model key
+        self._moisture_logged: set[str] = set()   # addresses already logged (detection diagnostics)
+        # The moisture meter is kept in TilauScope's settings, not on aw: the sensor
+        # row reads its assignment from aw, so the stored address is mirrored there.
+        from tilauscope import moisturemeters
+        aw.tilauMoistureMeterAddress = moisturemeters.configured_address()  # type: ignore[attr-defined]
+        self._scanner = None           # scanner we are currently listening to
         self._own_scanner = None        # private scanner (only when no BeanCave shell)
         self._scanner_hooked = False
         self._bt_available = False      # cached at hook time (bluetooth_enabled)
@@ -951,6 +957,32 @@ class TilauscopeConfigDlg(QDialog):
         c1g.addWidget(self.lebrewRoastSeeC1ComboBox, 0, 1)
         c1g.addWidget(c1_cell, 0, 2)
         layout.addWidget(c1_group)
+
+        # ── Green beans — moisture & density meter, any registered brand ───
+        layout.addWidget(_section_label(
+            QApplication.translate("tilauscope_devices", "Green beans")
+        ))
+        # a group box title reads "&" as a shortcut marker: doubled to show it
+        mm_group = QGroupBox(QApplication.translate(
+            "tilauscope_devices", "Moisture & density  (Bluetooth)").replace("&", "&&"))
+        mm_group.setContentsMargins(12, 18, 12, 12)
+        mmg = QGridLayout(mm_group)
+        mmg.setVerticalSpacing(10)
+        mmg.setHorizontalSpacing(10)
+
+        self.moistureMeterComboBox = QComboBox()
+        self.moistureMeterComboBox.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        mm_cell = self._sensor_cell(
+            QApplication.translate("tilauscope_devices", "Moisture & density"),
+            self._prefixes["moisture"], self.moistureMeterComboBox,
+            "tilauMoistureMeterAddress", "tilauMoistureMeterDeviceslist",
+        )
+        self._moisture_group = self._sensor_groups[-1]
+
+        mmg.addWidget(_field_label(QApplication.translate("tilauscope_devices", "Device:")), 0, 0)
+        mmg.addWidget(self.moistureMeterComboBox, 0, 1)
+        mmg.addWidget(mm_cell, 0, 2)
+        layout.addWidget(mm_group)
 
         # ── Water — AquaGauge ─────────────────────────────────────────────
         layout.addWidget(_section_label(
@@ -1611,6 +1643,7 @@ class TilauscopeConfigDlg(QDialog):
             "skywalker": "TD5325A",
             "c1":        "RoastSee C1",
             "aquagauge": "RoastSee AquaGauge",
+            "moisture":  ("CoffMeter M1",),
             "niimbot":   "B21",
             "scale":     ("ACAIAS-P", "ACAIA", "LUNAR-", "PROCHBT", "PEARLS", "PEARL-",
                           "CINCO", "PYXIS", "UMBRA", "COSMO-10", "COSMO-100"),
@@ -1638,6 +1671,11 @@ class TilauscopeConfigDlg(QDialog):
         try:
             from tilauscope import colormeters
             prefixes["c1"] = colormeters.all_prefixes()
+        except Exception:  # pylint: disable=broad-except
+            pass
+        try:
+            from tilauscope import moisturemeters
+            prefixes["moisture"] = moisturemeters.all_prefixes()
         except Exception:  # pylint: disable=broad-except
             pass
         try:
@@ -1864,7 +1902,7 @@ class TilauscopeConfigDlg(QDialog):
         by BLE name prefix and update each combo + status pill live."""
         try:
             from tilauscope.scales import model_for_advertisement, match_rule, is_scale_candidate
-            from tilauscope import colormeters
+            from tilauscope import colormeters, moisturemeters
             for g in self._sensor_groups:
                 for bd, _ad in devices:
                     name = getattr(bd, "name", None)
@@ -1905,6 +1943,26 @@ class TilauscopeConfigDlg(QDialog):
                               and addr not in self._color_logged):
                             self._color_logged.add(addr)
                             _logd.debug("[colormeters] unrecognised candidate name=%s address=%s services=%s",
+                                        name, addr, uuids)
+                        continue
+                    if g is self._moisture_group:
+                        name = name or getattr(_ad, "local_name", None)
+                        uuids = getattr(_ad, "service_uuids", None)
+                        mmodel = moisturemeters.model_for_advertisement(name, uuids)
+                        if addr and mmodel is not None:
+                            g.seen.add(addr)
+                            self._seen_names[addr] = name or ""
+                            self._seen_moisture_models[addr] = mmodel.key
+                            self._add_detected(g, addr)
+                            if addr not in self._moisture_logged:
+                                self._moisture_logged.add(addr)
+                                _logd.debug("[%s] detected name=%s address=%s services=%s rule=%s",
+                                            mmodel.key, name, addr, uuids,
+                                            moisturemeters.match_rule(mmodel, name))
+                        elif (addr and moisturemeters.is_moisture_meter_candidate(name)
+                              and addr not in self._moisture_logged):
+                            self._moisture_logged.add(addr)
+                            _logd.debug("[moisturemeters] unrecognised candidate name=%s address=%s services=%s",
                                         name, addr, uuids)
                         continue
                     if name and addr and g.prefix and name.startswith(g.prefix):
@@ -2979,6 +3037,24 @@ class TilauscopeConfigDlg(QDialog):
                             or _bid != self._org["bleRoastSeeDeviceName"]):
                         colormeters.store_model_key(_color_key)
                         _log.info("colormeters: colour meter set to %s address=%s", _color_key, _bid)
+
+        # ── Sensors — moisture & density meter (TilauScope settings, not aw) ──
+        from tilauscope import moisturemeters
+        _mm_txt = self.moistureMeterComboBox.currentText()
+        if _mm_txt == _no_dev:
+            if moisturemeters.configured_address() is not None:
+                moisturemeters.store(None, None)
+                _log.info("moisturemeters: moisture meter forgotten")
+        else:
+            _bid = _combo_ble_id(_mm_txt)
+            if _bid is not None:
+                # not seen this session: the stored model stands
+                _mm_key = self._seen_moisture_models.get(_bid) or moisturemeters.configured_model_key()
+                if _mm_key is not None and (_mm_key, _bid) != (moisturemeters.configured_model_key(),
+                                                               moisturemeters.configured_address()):
+                    moisturemeters.store(_mm_key, _bid)
+                    _log.info("moisturemeters: moisture meter set to %s address=%s", _mm_key, _bid)
+        aw.tilauMoistureMeterAddress = moisturemeters.configured_address()  # type: ignore[attr-defined]
 
         # ── Sensors — AquaGauge ───────────────────────────────────────────
         _ag_txt = self.lebrewRoastSeeAGComboBox.currentText()

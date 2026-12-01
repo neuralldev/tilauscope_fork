@@ -109,12 +109,17 @@ header{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 
 .ce-dot{width:8px;height:8px;border-radius:4px}
 .ce-read{font-family:ui-monospace,monospace;font-size:40px;font-weight:600;color:var(--accent);line-height:1.1}.ce-read small{font-size:18px;color:var(--muted)}.ce-read.dim{color:var(--muted)}
 .ce-use{height:52px;border-radius:14px;background:var(--accent);color:var(--bg);font-size:16px;font-weight:700}.ce-use:disabled{background:var(--overlay);color:var(--muted)}
+.ce-mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ce-mm b{display:block;font-family:ui-monospace,monospace;font-size:28px;font-weight:600;color:var(--accent);line-height:1.1}.ce-mm b.dim{color:var(--muted)}.ce-mm small{font-size:12px;color:var(--sub)}
 .ce-hint{font-size:13px;color:var(--sub);line-height:1.45}
 .ce-vols{display:flex;gap:6px}.ce-vols button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);font-size:13px;color:var(--sub)}.ce-vols button.on{border:2px solid var(--accent);color:var(--text);font-weight:600}
 .ce-row{display:flex;align-items:center;gap:10px}.ce-tare{margin-left:auto;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--sub)}
 /* The energy sheet (energy-sheet.js) */
 .escrim{position:fixed;inset:0;z-index:35;background:rgba(17,17,27,.78);display:none;align-items:center;justify-content:center}
 .ecard{background:var(--bg);border:1px solid var(--line);border-radius:20px;box-sizing:border-box}
+.rr-scrim{position:fixed;inset:0;z-index:40;background:rgba(17,17,27,.62);display:flex;align-items:center;justify-content:center}
+.rr-card{width:420px;max-width:calc(100% - 32px);padding:22px 24px;display:flex;flex-direction:column;gap:10px}.rr-card>b{font-size:18px}.rr-card p{margin:0;font-size:15px;color:var(--sub)}
+.rr-a{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}.rr-a button{height:46px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:700}
+.rr-no{border:1px solid var(--line);color:var(--text)}.rr-go{background:var(--accent);color:var(--bg)}
 #energycard{width:880px;display:flex;flex-direction:column;gap:16px;padding:22px 26px}
 .etile{background:var(--surface);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
 .etile .k{font-size:13px;color:var(--sub)}.etile .v{font-size:22px;font-weight:600}.etile .d{font-size:13px;color:var(--muted)}

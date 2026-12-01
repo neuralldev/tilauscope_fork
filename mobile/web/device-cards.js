@@ -8,6 +8,9 @@
 "use strict";
 var DeviceCards = (function () {
   var VOLUMES = [50, 100, 200, 250, 500];
+  // The moisture & density meter's link decodes no result yet (MoistureLink): until it does, Measure keeps
+  // the scale's density beside the meter. true once the result frame is decoded.
+  var MOISTURE_READS = false;
   function card(cls, eyebrow, status, body) {
     return '<div class="ce-dev' + (cls ? " " + cls : "") + '"><div class="ce-eb">' + eyebrow + (status ? '<span class="st">' + status + "</span>" : "") + "</div>" + body + "</div>";
   }
@@ -38,6 +41,60 @@ var DeviceCards = (function () {
       el.querySelectorAll("[data-vol]").forEach(function (b) { b.onclick = function () { onVolume(+b.dataset.vol); }; });
       var t = el.querySelector(".ce-tare"); if (t) t.onclick = function () { send("scale_tare"); };
       var u = el.querySelector(".ce-use"); if (u && dens) u.onclick = function () { onUse(dens); };
+    },
+    // The moisture & density meter's last reading (onMoisture's state). The measurement starts on the meter;
+    // onUse({moisture, density, temp_c}) hands the values over. temp_c stays °C: each page converts what it shows.
+    // Measure shows the scale's density card: no meter, or a meter that cannot read yet and a scale to do it.
+    scaleDensity: function (devices) { return !devices.moisture || (!MOISTURE_READS && !!devices.scale); },
+    moisture: function (el, m, onUse) {
+      if (heldWhilePressed(el, function () { DeviceCards.moisture(el, m, onUse); })) return;
+      var up = !!m && m.state === "connected";
+      var has = !!m && m.reading_id > 0 && (m.moisture != null || m.density != null || m.temp_c != null);
+      var status = up ? dot("var(--green)") + (has ? "Result" : "connected")
+        : m && (m.state === "lost" || m.state === "bluetooth_off") ? dot("var(--yellow)") + "Meter disconnected"
+        : dot("var(--muted)") + "Connecting…";
+      function cell(v, digits, unit) {
+        return "<div><b" + (has && up ? "" : ' class="dim"') + ">" + (has && v != null ? Number(v).toFixed(digits) : "––") + "</b><small>" + unit + "</small></div>";
+      }
+      var body = '<div class="ce-mm num">' + cell(has ? m.moisture : null, 1, "% moisture") + cell(has ? m.density : null, 0, "g/l") +
+        cell(has && m.temp_c != null ? shownT(m.temp_c) : null, 1, deg() + " bean") + "</div>";
+      body += has ? '<button class="ce-use">Use these values</button>'
+        : '<div class="ce-hint">' + (up ? "Fill the cup and press the button on the meter." : "Switch the meter on. You can type the values meanwhile.") + "</div>";
+      el.innerHTML = card("", "MOISTURE &amp; DENSITY", status, body);
+      var u = el.querySelector(".ce-use");
+      if (u) u.onclick = function () { onUse({ moisture: m.moisture, density: m.density, temp_c: m.temp_c }); };
+    },
+    // A meter reading into the page's fields, by the desktop's rule (moisture_window.apply_reading): a value outside
+    // its field's bounds is not written, and said so; fields already holding another value are replaced only after
+    // one confirmation for all of them, and nothing is written when it is refused.
+    // fields: [{label, unit, digits, bounds: [lo, hi] | null, current, value, write(v)}]; say(text) tells the refusals.
+    applyReading: function (fields, say, done) {
+      var usable = [], refused = [];
+      fields.forEach(function (f) {
+        if (f.value == null) return;
+        var v = Number(Number(f.value).toFixed(f.digits));
+        if (f.bounds && (v < f.bounds[0] || v > f.bounds[1])) {
+          refused.push(f.label + " " + v.toFixed(f.digits) + " " + f.unit + " (" + f.bounds[0] + "–" + f.bounds[1] + " " + f.unit + ")");
+          return;
+        }
+        usable.push([f, v]);
+      });
+      if (refused.length) say("Not used, outside the field's range: " + refused.join(", "));
+      function write() { usable.forEach(function (u) { u[0].write(u[1]); }); if (done) done(); }
+      var changed = usable.filter(function (u) {
+        var c = Number(u[0].current);
+        return c && Number(c.toFixed(u[0].digits)) !== u[1];
+      });
+      if (!changed.length) { write(); return; }
+      var el = document.createElement("div");
+      el.className = "rr-scrim";
+      el.innerHTML = '<div class="ecard rr-card"><b>Replace values?</b>' + changed.map(function (u) {
+        return "<p>" + u[0].label + " <b>" + Number(u[0].current).toFixed(u[0].digits) + "</b> → <b>" + u[1].toFixed(u[0].digits) + "</b> " + u[0].unit + "</p>";
+      }).join("") + '<div class="rr-a"><button class="rr-no">Cancel</button><button class="rr-go">Replace</button></div></div>';
+      el.onclick = function (e) { if (e.target === el) el.remove(); }; // touching outside keeps the typed values
+      el.querySelector(".rr-no").onclick = function () { el.remove(); };
+      el.querySelector(".rr-go").onclick = function () { el.remove(); write(); };
+      document.body.appendChild(el);
     }
   };
 })();

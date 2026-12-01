@@ -178,7 +178,9 @@ class AirWaveLink(private val context: Context, private val onState: (JSONObject
                 return@post
             }
             close("idle")
-            handler.postDelayed({ connect(address, keep) }, CLOSE_WAIT_MS + RETRY_MS)
+            // Under the reconnection's token: a disconnect meanwhile cancels it.
+            handler.removeCallbacksAndMessages(RECONNECT)
+            handler.postAtTime({ connect(address, keep) }, RECONNECT, SystemClock.uptimeMillis() + CLOSE_WAIT_MS + RETRY_MS)
             return@post
         }
         this.address = address

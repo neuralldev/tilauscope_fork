@@ -56,6 +56,8 @@ DEVICES = {
     "colour": {"label": "Colour meter", "prefixes": ["RoastSee C1"],
                "uuids": ["000000e0-0000-1000-8000-00805f9b34fb"]},
     "water": {"label": "Water activity meter", "prefixes": ["RoastSee AquaGauge"], "uuids": []},
+    # DiFluid CoffMeter M1: named as in DiFluid's app; its service is not published (moisturemeters, desktop)
+    "moisture": {"label": "Moisture & density meter", "prefixes": ["CoffMeter M1"], "uuids": []},
     "printer": {"label": "Label printer", "prefixes": ["B21"], "uuids": []},
 }
 

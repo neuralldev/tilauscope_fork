@@ -62,6 +62,9 @@ class SessionService : Service() {
     /** Main thread only. Each value (or loss) of the water activity meter. */
     var waterListener: ((JSONObject) -> Unit)? = null
 
+    /** Main thread only. Each reading (or loss) of the moisture & density meter. */
+    var moistureListener: ((JSONObject) -> Unit)? = null
+
     /** Main thread only. Each change of the label printer. */
     var printerListener: ((JSONObject) -> Unit)? = null
 
@@ -89,6 +92,7 @@ class SessionService : Service() {
     private var scaleBrand: ScaleKind? = null // the protocol of [scale]
     private var colour: ColourLink? = null // main thread only
     private var water: AquaGaugeLink? = null // main thread only
+    private var moisture: MoistureLink? = null // main thread only
     private var printer: PrinterLink? = null // main thread only
     private var mqtt: MqttLink? = null // main thread only
     private val awake by lazy { // worker, and onDestroy
@@ -309,6 +313,15 @@ class SessionService : Service() {
         water?.disconnect()
     }
 
+    fun connectMoisture(address: String) {
+        val current = moisture ?: MoistureLink(this) { state -> AppLog.state("Moisture meter", state.optString("state")); main.post { moistureListener?.invoke(state) } }.also { moisture = it }
+        current.connect(address)
+    }
+
+    fun disconnectMoisture() {
+        moisture?.disconnect()
+    }
+
     fun connectPrinter(address: String) {
         val current = printer ?: PrinterLink(this) { state -> AppLog.state("Printer", state.optString("state")); main.post { printerListener?.invoke(state) } }.also { printer = it }
         current.connect(address)
@@ -333,7 +346,7 @@ class SessionService : Service() {
         // Any trouble of the probe cancels the crack counting of the roast in progress (Tilau, 2026-11-21):
         // nothing it sent can be trusted to have calibrated, and nothing is replayed.
         val up = state.optString("state") == "connected"
-        if (ambientUp && !up) execute("ambient_lost")
+        if ((ambientUp && !up) || state.optBoolean("command_failed")) execute("ambient_lost")
         ambientUp = up
         if (AMBIENT_KEYS.none { state.isNull(it) }) {
             execute("ambient_reading", JSONObject().apply { AMBIENT_KEYS.forEach { put(it, state.get(it)) } }.toString())
@@ -448,6 +461,7 @@ class SessionService : Service() {
         scale?.release()
         colour?.release()
         water?.release()
+        moisture?.release()
         printer?.release()
         mqtt?.disconnect()
         worker.shutdown() // finish an in-flight atomic save or journal write

@@ -64,6 +64,38 @@ def _window_geom(agtron: float, family=None) -> tuple[int, int, int, int, str]:
     return w.ready_day, w.peak_day, w.peak_end_day, w.tail_end_day, degassing_band(agtron).key
 
 
+# Freezing advice. The windows hold for an opened bag at room temperature; frozen
+# coffee ages far more slowly (SCA Freshness Handbook, Penn State 2019), so the
+# moment to freeze what will not be drunk is before the window closes.
+FREEZE_HINT_DAYS: Final[int] = 7   # the hint opens this many days before the window ends
+
+
+def _freeze_hint(today_off: int, peak_end: int, tail_end: int) -> str:
+    """The freezing advice for a roast *today_off* days old, or "" when none applies."""
+    if today_off > tail_end:
+        return QApplication.translate(
+            "tilauscope_roast_review",
+            "Flat from here. Next time, freeze what you can't drink within the window.")
+    if today_off > peak_end:   # past the ❄ mark: no later date to offer, freeze what is left
+        return QApplication.translate(
+            "tilauscope_roast_review",
+            "❄ Freeze what's left now, in sealed portions.")
+    days_left = peak_end - today_off
+    if days_left == 0:
+        return QApplication.translate(
+            "tilauscope_roast_review",
+            "❄ Won't finish it today? Freeze it now in sealed portions.")
+    if days_left == 1:
+        return QApplication.translate(
+            "tilauscope_roast_review",
+            "❄ Won't finish it by tomorrow? Freeze it now in sealed portions.")
+    if 0 < days_left <= FREEZE_HINT_DAYS:
+        return QApplication.translate(
+            "tilauscope_roast_review",
+            "❄ Won't finish it in {0} days? Freeze it now in sealed portions.").format(days_left)
+    return ""
+
+
 # A .alog keeps its scalars at the head and its series at the tail, so the few
 # fields the planning needs sit near the top — but a long field ahead of them (an
 # over-escaped bean sheet) pushes them down. Read a generous window and widen to
@@ -410,6 +442,11 @@ class _TooltipWidget(QFrame):
         self._status_layout.addWidget(self._status_lbl)
         self._status_layout.addStretch()
         self._body_layout.addWidget(status_row)
+        self._hint_lbl = self._lbl("", self._C_TEXT, 11)
+        self._hint_lbl.setWordWrap(True)
+        self._hint_lbl.setVisible(False)
+        self._body_layout.addSpacing(3)
+        self._body_layout.addWidget(self._hint_lbl)
 
         # ── divider + meta ────────────────────────────────────────────────────
         self._div_meta   = self._divider()
@@ -477,8 +514,6 @@ class _TooltipWidget(QFrame):
 
     def populate(self, data: dict, accent_color: str) -> None:
         """Fill all fields from a rect data dict."""
-        from datetime import date as _date
-
         # Header
         self._header.setStyleSheet(f"""
             QFrame {{
@@ -501,7 +536,7 @@ class _TooltipWidget(QFrame):
 
         # Status — 4 states, from the shared rest window carried in the rect data.
         ws, wp, we, wt = data["win_s"], data["win_peak"], data["win_e"], data["tail_end"]
-        today_off = (_date.today() - data["date"]).days
+        today_off = (date.today() - data["date"]).days   # the module's date, as the bars read it
         if today_off < ws:
             txt, col = QApplication.translate(
                 "tilauscope_roast_review", "Not ready yet"), self._C_NOT_YET
@@ -518,6 +553,9 @@ class _TooltipWidget(QFrame):
                 "tilauscope_roast_review", "Past window"), self._C_PAST
         self._dot.setStyleSheet(f"border-radius:3px; background:{col}; border:none;")
         self._status_lbl.setText(txt)
+        hint = _freeze_hint(today_off, we, wt) if today_off >= ws else ""
+        self._hint_lbl.setText(hint)
+        self._hint_lbl.setVisible(bool(hint))
         self._status_lbl.setStyleSheet(
             f"color:{col}; font-size:11px; font-weight:500;"
             "background:transparent; border:none; padding:0;"
@@ -890,9 +928,28 @@ class RoastReadyDialog(QDialog):
             f"color:{THEME['SUBTEXT']}; font-size:11px;"
             " border:none; background:transparent;"
         )
+        lbl_freeze = QLabel(
+            QApplication.translate("tilauscope_roast_review", "❄ Freeze by this day")
+        )
+        lbl_freeze.setStyleSheet(
+            f"color:{THEME['SUBTEXT']}; font-size:11px;"
+            " border:none; background:transparent;"
+        )
+        leg_layout.addWidget(lbl_freeze)
+        leg_layout.addSpacing(12)
         leg_layout.addWidget(swatch_today)
         leg_layout.addWidget(lbl_today)
         content.addWidget(legend_frame)
+        caveat = QLabel(QApplication.translate(
+            "tilauscope_roast_review",
+            "Windows assume an opened bag at room temperature. "
+            "Frozen coffee and unopened valve bags age far more slowly."))
+        caveat.setWordWrap(True)
+        caveat.setStyleSheet(
+            f"color:{THEME['SUBTEXT']}; font-size:11px;"
+            " border:none; background:transparent;"
+        )
+        content.addWidget(caveat)
 
         # ── graphics scene + view ─────────────────────────────────────────────
         self._scene = QGraphicsScene()
@@ -1061,6 +1118,17 @@ class RoastReadyDialog(QDialog):
             peak_line.setZValue(6)
             peak_line.setOpacity(op)
 
+            # freeze-by marker at the end of the window
+            snow = QGraphicsTextItem("❄")
+            snow.setDefaultTextColor(QColor("white"))
+            snow.setFont(QFont(snow.font().family(), 11))
+            sb = snow.boundingRect()
+            snow.setPos(tail_x - sb.width() / 2, bar_y + (BAR_H - sb.height()) / 2)
+            snow.setZValue(7)
+            snow.setOpacity(op)
+            snow.setData(0, data)   # hovering the mark shows the roast's card, like the bar
+            self._scene.addItem(snow)
+
             # roast day marker (thin dotted tick)
             tick_x = day_offset * DAY_W
             tick = self._scene.addLine(tick_x, bar_y, tick_x, bar_y + BAR_H,
@@ -1124,7 +1192,8 @@ class RoastReadyDialog(QDialog):
 
                 self._view.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
 
-                if isinstance(item, QGraphicsRectItem):
+                # A bar, or the ❄ mark sitting on it: both carry the roast's data.
+                if isinstance(item, (QGraphicsRectItem, QGraphicsTextItem)) and isinstance(item.data(0), dict):
                     data = item.data(0)
                     if isinstance(data, dict) and self._tooltip_proxy is not None:
                         self._tooltip_hide_timer.stop()

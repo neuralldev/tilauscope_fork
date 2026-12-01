@@ -16,7 +16,7 @@ each level its theme colour, the tablet shows them as they are.
 
 from __future__ import annotations
 
-from tilaucore.bean_energy import AW_BOUND_BELOW, AW_FREE_ABOVE, HUMIDITY_HIGH_PCT, HUMIDITY_LOW_PCT, match_variety_family
+from tilaucore.bean_energy import AW_BOUND_BELOW, HUMIDITY_HIGH_PCT, HUMIDITY_LOW_PCT, match_variety_family
 from tilaucore.storage_advisor import DEFAULT_THRESHOLDS
 
 DENSITY_LIGHT_BELOW: float = 650.0
@@ -52,11 +52,13 @@ def physical_qualifier(kind: str, value: float) -> tuple[tuple[str, str] | None,
             return QT_TRANSLATE_NOOP("tilauscope_beancave", "moist"), WARNING
         return QT_TRANSLATE_NOOP("tilauscope_common", "normal"), None
     if kind == 'aw':
+        # the plan's bound-water threshold (0.50), not Storage's "too dry" (0.45): intended
         if value < AW_BOUND_BELOW:
             return QT_TRANSLATE_NOOP("tilauscope_beancave", "bound water"), WARNING
         if value >= DEFAULT_THRESHOLDS.risk:
             return QT_TRANSLATE_NOOP("tilauscope_beancave", "free water — storage risk"), CRITICAL
-        if value > AW_FREE_ABOVE:
+        # the Storage tab's "Ages fast" bound, so both screens agree on the same bean
+        if value >= DEFAULT_THRESHOLDS.warn:
             return QT_TRANSLATE_NOOP("tilauscope_beancave", "free water"), WARNING
         return QT_TRANSLATE_NOOP("tilauscope_beancave", "typical"), None
     return None, None
