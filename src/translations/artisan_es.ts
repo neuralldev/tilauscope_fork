@@ -208,6 +208,53 @@
 </context><context>
     <name>Button</name>
     <message>
+        <location filename="../tilauscope/window/build.py" line="1069" />
+        <location filename="../tilauscope/config_controls_tab.py" line="234" />
+        <location filename="../tilauscope/roast_plan_model.py" line="780" />
+        <location filename="../tilauscope/roast_properties.py" line="1995" />
+        <location filename="../artisanlib/main.py" line="3138" />
+        <location filename="../tilaucore/roast_plan.py" line="4997" />
+        <source>CHARGE</source>
+        <translation>CARGAR</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="1070" />
+        <location filename="../tilauscope/config_controls_tab.py" line="235" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1611" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1392" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1113" />
+        <location filename="../tilauscope/roast_plan_model.py" line="780" />
+        <location filename="../tilauscope/roast_plan_model.py" line="653" />
+        <location filename="../tilauscope/roast_properties.py" line="1997" />
+        <location filename="../tilaucore/roast_plan.py" line="4999" />
+        <source>DRY END</source>
+        <translation type="unfinished">FIN SECADO</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="1071" />
+        <location filename="../tilauscope/config_controls_tab.py" line="236" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1612" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1392" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1248" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1114" />
+        <location filename="../tilauscope/roast_plan_model.py" line="780" />
+        <location filename="../tilauscope/roast_plan_model.py" line="654" />
+        <location filename="../tilauscope/roast_properties.py" line="1999" />
+        <location filename="../tilaucore/roast_plan.py" line="5000" />
+        <source>FC START</source>
+        <translation type="unfinished">INICIO FC</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="1075" />
+        <location filename="../tilauscope/config_controls_tab.py" line="240" />
+        <location filename="../tilauscope/roast_plan_model.py" line="780" />
+        <location filename="../tilauscope/roast_properties.py" line="2001" />
+        <location filename="../artisanlib/main.py" line="3160" />
+        <location filename="../tilaucore/roast_plan.py" line="5002" />
+        <source>DROP</source>
+        <translation>DESCARGAR</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/colors.py" line="594" />
         <location filename="../artisanlib/designer.py" line="297" />
         <location filename="../artisanlib/phases.py" line="138" />
@@ -588,7 +635,7 @@
         <location filename="../tilauscope/cave/widgets.py" line="967" />
         <location filename="../tilauscope/cave/tasting_dialog.py" line="238" />
         <location filename="../tilauscope/cave/ambient.py" line="167" />
-        <location filename="../tilauscope/cave/viewer.py" line="1787" />
+        <location filename="../tilauscope/cave/viewer.py" line="1790" />
         <location filename="../tilauscope/backup_dialog.py" line="372" />
         <location filename="../tilauscope/backup_dialog.py" line="82" />
         <location filename="../tilauscope/moisture_window.py" line="242" />
@@ -697,7 +744,7 @@
     <message>
         <location filename="../plus/blend.py" line="147" />
         <location filename="../tilauscope/graph/milestone_edit.py" line="466" />
-        <location filename="../tilauscope/cave/viewer.py" line="1984" />
+        <location filename="../tilauscope/cave/viewer.py" line="1987" />
         <location filename="../tilauscope/custom_buttons.py" line="407" />
         <location filename="../artisanlib/transposer.py" line="147" />
         <location filename="../artisanlib/designer.py" line="289" />
@@ -994,16 +1041,6 @@ Extra Device</source>
         <translation>CONTROL</translation>
     </message>
     <message>
-        <location filename="../tilaucore/roast_plan.py" line="4997" />
-        <location filename="../tilauscope/window/build.py" line="1069" />
-        <location filename="../tilauscope/config_controls_tab.py" line="234" />
-        <location filename="../tilauscope/roast_plan_model.py" line="780" />
-        <location filename="../tilauscope/roast_properties.py" line="1995" />
-        <location filename="../artisanlib/main.py" line="3138" />
-        <source>CHARGE</source>
-        <translation>CARGAR</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/main.py" line="3143" />
         <source>FC
 START</source>
@@ -1030,16 +1067,6 @@ SC</translation>
 END</source>
         <translation>FIN
 SC</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5002" />
-        <location filename="../tilauscope/window/build.py" line="1075" />
-        <location filename="../tilauscope/config_controls_tab.py" line="240" />
-        <location filename="../tilauscope/roast_plan_model.py" line="780" />
-        <location filename="../tilauscope/roast_properties.py" line="2001" />
-        <location filename="../artisanlib/main.py" line="3160" />
-        <source>DROP</source>
-        <translation>DESCARGAR</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="3165" />
@@ -1316,33 +1343,6 @@ END</source>
         <location filename="../tilauscope/pairing_dialog.py" line="336" />
         <source>Rename</source>
         <translation type="unfinished">Renombrar</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4999" />
-        <location filename="../tilauscope/window/build.py" line="1070" />
-        <location filename="../tilauscope/config_controls_tab.py" line="235" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1611" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1392" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1113" />
-        <location filename="../tilauscope/roast_plan_model.py" line="780" />
-        <location filename="../tilauscope/roast_plan_model.py" line="653" />
-        <location filename="../tilauscope/roast_properties.py" line="1997" />
-        <source>DRY END</source>
-        <translation type="unfinished">FIN SECADO</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5000" />
-        <location filename="../tilauscope/window/build.py" line="1071" />
-        <location filename="../tilauscope/config_controls_tab.py" line="236" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1612" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1392" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1248" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1114" />
-        <location filename="../tilauscope/roast_plan_model.py" line="780" />
-        <location filename="../tilauscope/roast_plan_model.py" line="654" />
-        <location filename="../tilauscope/roast_properties.py" line="1999" />
-        <source>FC START</source>
-        <translation type="unfinished">INICIO FC</translation>
     </message>
     <message>
         <location filename="../tilauscope/window/build.py" line="566" />
@@ -4918,13 +4918,13 @@ END</source>
         <location filename="../tilauscope/cave/bean_tab.py" line="675" />
         <location filename="../tilauscope/cave/bean_tab.py" line="570" />
         <location filename="../tilauscope/cave/lifecycle.py" line="1694" />
-        <location filename="../tilauscope/cave/viewer.py" line="2473" />
-        <location filename="../tilauscope/cave/viewer.py" line="2460" />
-        <location filename="../tilauscope/cave/viewer.py" line="2408" />
-        <location filename="../tilauscope/cave/viewer.py" line="2317" />
-        <location filename="../tilauscope/cave/viewer.py" line="823" />
-        <location filename="../tilauscope/cave/viewer.py" line="804" />
-        <location filename="../tilauscope/cave/viewer.py" line="771" />
+        <location filename="../tilauscope/cave/viewer.py" line="2476" />
+        <location filename="../tilauscope/cave/viewer.py" line="2463" />
+        <location filename="../tilauscope/cave/viewer.py" line="2411" />
+        <location filename="../tilauscope/cave/viewer.py" line="2320" />
+        <location filename="../tilauscope/cave/viewer.py" line="826" />
+        <location filename="../tilauscope/cave/viewer.py" line="807" />
+        <location filename="../tilauscope/cave/viewer.py" line="774" />
         <location filename="../tilauscope/cave/viewer.py" line="739" />
         <location filename="../tilauscope/alog_repair.py" line="1305" />
         <location filename="../tilauscope/roast_properties.py" line="2178" />
@@ -6710,6 +6710,59 @@ END</source>
 </context><context>
     <name>HelpDlg</name>
     <message>
+        <location filename="../help/symbolic_help.py" line="48" />
+        <location filename="../help/symbolic_help.py" line="47" />
+        <location filename="../help/symbolic_help.py" line="46" />
+        <location filename="../help/symbolic_help.py" line="45" />
+        <location filename="../help/symbolic_help.py" line="33" />
+        <location filename="../help/symbolic_help.py" line="32" />
+        <location filename="../help/symbolic_help.py" line="31" />
+        <location filename="../help/symbolic_help.py" line="30" />
+        <location filename="../help/symbolic_help.py" line="29" />
+        <location filename="../help/symbolic_help.py" line="28" />
+        <location filename="../help/symbolic_help.py" line="27" />
+        <location filename="../help/symbolic_help.py" line="26" />
+        <location filename="../help/symbolic_help.py" line="25" />
+        <location filename="../help/symbolic_help.py" line="24" />
+        <location filename="../help/symbolic_help.py" line="23" />
+        <location filename="../help/symbolic_help.py" line="22" />
+        <location filename="../help/symbolic_help.py" line="21" />
+        <location filename="../help/symbolic_help.py" line="19" />
+        <location filename="../help/symbolic_help.py" line="18" />
+        <location filename="../tilaucore/tasting_log.py" line="111" />
+        <location filename="../tilaucore/tasting_log.py" line="93" />
+        <source>Yes</source>
+        <translation>Sí</translation>
+    </message>
+    <message>
+        <location filename="../help/alarms_help.py" line="70" />
+        <location filename="../tilauscope/roast_review_panel.py" line="344" />
+        <source>DRY</source>
+        <translation>SECO</translation>
+    </message>
+    <message>
+        <location filename="../help/keyboardshortcuts_help.py" line="108" />
+        <location filename="../tilauscope/cave/printing.py" line="512" />
+        <location filename="../tilauscope/cave/printing.py" line="480" />
+        <location filename="../tilauscope/cave/widgets.py" line="528" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2364" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2327" />
+        <source>Print</source>
+        <translation>Impresión</translation>
+    </message>
+    <message>
+        <location filename="../help/alarms_help.py" line="76" />
+        <location filename="../tilauscope/graph/curve.py" line="381" />
+        <source>COOL END</source>
+        <translation>FIN ENFRIADO</translation>
+    </message>
+    <message>
+        <location filename="../help/symbolic_help.py" line="122" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="209" />
+        <source>AMBIENT</source>
+        <translation>AMBIENTE</translation>
+    </message>
+    <message>
         <location filename="../help/alarms_help.py" line="14" />
         <source>ALARMS</source>
         <translation>ALARMAS</translation>
@@ -7155,12 +7208,6 @@ Las alarmas se escanean en orden desde la parte superior de la tabla hasta la pa
         <translation>Activar INICIO</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_review_panel.py" line="344" />
-        <location filename="../help/alarms_help.py" line="70" />
-        <source>DRY</source>
-        <translation>SECO</translation>
-    </message>
-    <message>
         <location filename="../help/alarms_help.py" line="70" />
         <source>trigger the DRY event</source>
         <translation>activar el evento DRY</translation>
@@ -7214,12 +7261,6 @@ Las alarmas se escanean en orden desde la parte superior de la tabla hasta la pa
         <location filename="../help/alarms_help.py" line="75" />
         <source>trigger the DROP event</source>
         <translation>activar el evento DROP</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/graph/curve.py" line="381" />
-        <location filename="../help/alarms_help.py" line="76" />
-        <source>COOL END</source>
-        <translation>FIN ENFRIADO</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="76" />
@@ -8259,16 +8300,6 @@ Mantenga presionada la tecla Mayús+Alt [Ganar]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="106" />
         <source>Open</source>
         <translation>Abrir</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="512" />
-        <location filename="../tilauscope/cave/printing.py" line="480" />
-        <location filename="../tilauscope/cave/widgets.py" line="528" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2364" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2327" />
-        <location filename="../help/keyboardshortcuts_help.py" line="108" />
-        <source>Print</source>
-        <translation>Impresión</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="111" />
@@ -11383,31 +11414,6 @@ Desde Tueste&gt;Propiedades&gt;Notas de Cata</translation>
         <translation>Tiempo absoluto (segundos) desde el comienzo de la grabación (¡no solo el tiempo después de CARGAR!)</translation>
     </message>
     <message>
-        <location filename="../tilaucore/tasting_log.py" line="111" />
-        <location filename="../tilaucore/tasting_log.py" line="93" />
-        <location filename="../help/symbolic_help.py" line="48" />
-        <location filename="../help/symbolic_help.py" line="47" />
-        <location filename="../help/symbolic_help.py" line="46" />
-        <location filename="../help/symbolic_help.py" line="45" />
-        <location filename="../help/symbolic_help.py" line="33" />
-        <location filename="../help/symbolic_help.py" line="32" />
-        <location filename="../help/symbolic_help.py" line="31" />
-        <location filename="../help/symbolic_help.py" line="30" />
-        <location filename="../help/symbolic_help.py" line="29" />
-        <location filename="../help/symbolic_help.py" line="28" />
-        <location filename="../help/symbolic_help.py" line="27" />
-        <location filename="../help/symbolic_help.py" line="26" />
-        <location filename="../help/symbolic_help.py" line="25" />
-        <location filename="../help/symbolic_help.py" line="24" />
-        <location filename="../help/symbolic_help.py" line="23" />
-        <location filename="../help/symbolic_help.py" line="22" />
-        <location filename="../help/symbolic_help.py" line="21" />
-        <location filename="../help/symbolic_help.py" line="19" />
-        <location filename="../help/symbolic_help.py" line="18" />
-        <source>Yes</source>
-        <translation>Sí</translation>
-    </message>
-    <message>
         <location filename="../help/symbolic_help.py" line="19" />
         <source>Absolute time (seconds) from begin of recording of the background profile</source>
         <translation>Tiempo absoluto (segundos) desde el inicio de la grabación del perfil de fondo</translation>
@@ -11715,12 +11721,6 @@ The prediction value is the calculated time in seconds to reach the DRY or FCs t
 El valor de predicción es el tiempo calculado en segundos para alcanzar la temperatura DRY o FCs.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/device_setup/dialog.py" line="209" />
-        <location filename="../help/symbolic_help.py" line="122" />
-        <source>AMBIENT</source>
-        <translation>AMBIENTE</translation>
-    </message>
-    <message>
         <location filename="../help/symbolic_help.py" line="126" />
         <source>ambient temperature (default 0)</source>
         <translation>temperatura ambiente (predeterminado 0)</translation>
@@ -11899,6 +11899,109 @@ El uso de fórmulas matemáticas en el trazador también permite utilizar las va
     </message>
 </context><context>
     <name>Label</name>
+    <message>
+        <location filename="../plus/schedule.py" line="2142" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1508" />
+        <location filename="../tilauscope/beancave_social_card.py" line="81" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="618" />
+        <location filename="../tilauscope/roast_insights.py" line="115" />
+        <location filename="../artisanlib/canvas.py" line="11690" />
+        <location filename="../artisanlib/roast_properties.py" line="1012" />
+        <location filename="../tilaucore/roast_label.py" line="130" />
+        <source>Density</source>
+        <translation>Densidad</translation>
+    </message>
+    <message>
+        <location filename="../plus/blend.py" line="401" />
+        <location filename="../artisanlib/statistics.py" line="210" />
+        <location filename="../artisanlib/dashboard.py" line="322" />
+        <location filename="../artisanlib/roast_properties.py" line="1133" />
+        <location filename="../artisanlib/roast_properties.py" line="887" />
+        <location filename="../tilaucore/roast_label.py" line="135" />
+        <source>Beans</source>
+        <translation>Granos</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_properties.py" line="5738" />
+        <location filename="../tilauscope/roast_properties.py" line="4808" />
+        <location filename="../tilauscope/roast_properties.py" line="4559" />
+        <location filename="../artisanlib/roast_properties.py" line="1115" />
+        <location filename="../tilaucore/roast_summary.py" line="112" />
+        <source>Ground</source>
+        <translation>Molido</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_plan_model.py" line="1250" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1049" />
+        <location filename="../tilaucore/roast_plan.py" line="1453" />
+        <source>Dry</source>
+        <translation>Secado</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/curve.py" line="2649" />
+        <location filename="../tilauscope/cave/viewer_multi.py" line="410" />
+        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3522" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3437" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3370" />
+        <location filename="../tilauscope/alarms.py" line="135" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1251" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1050" />
+        <location filename="../tilauscope/roast_plan_model.py" line="948" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="273" />
+        <location filename="../tilauscope/webclient.py" line="992" />
+        <location filename="../tilauscope/roast_insights.py" line="288" />
+        <location filename="../tilauscope/energy_panel.py" line="488" />
+        <location filename="../artisanlib/transposer.py" line="1073" />
+        <location filename="../artisanlib/statistics.py" line="233" />
+        <location filename="../artisanlib/phases.py" line="60" />
+        <location filename="../tilaucore/roast_plan.py" line="1454" />
+        <source>Maillard</source>
+        <translation>Maillard</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/curve.py" line="2651" />
+        <location filename="../tilauscope/cave/viewer_multi.py" line="411" />
+        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3523" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3439" />
+        <location filename="../tilauscope/alarms.py" line="136" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1252" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1051" />
+        <location filename="../tilauscope/roast_plan_model.py" line="953" />
+        <location filename="../tilauscope/roast_plan_model.py" line="416" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="274" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="151" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="169" />
+        <location filename="../tilauscope/webclient.py" line="993" />
+        <location filename="../tilauscope/energy_panel.py" line="489" />
+        <location filename="../tilaucore/roast_plan.py" line="1455" />
+        <source>Development</source>
+        <translation>Desarrollo</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="80" />
+        <location filename="../tilauscope/roast_plan_model.py" line="780" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="354" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="216" />
+        <location filename="../artisanlib/main.py" line="8453" />
+        <location filename="../artisanlib/main.py" line="8447" />
+        <location filename="../artisanlib/main.py" line="8280" />
+        <location filename="../artisanlib/main.py" line="8248" />
+        <location filename="../artisanlib/main.py" line="3682" />
+        <location filename="../artisanlib/statistics.py" line="104" />
+        <location filename="../artisanlib/events.py" line="655" />
+        <location filename="../artisanlib/events.py" line="646" />
+        <location filename="../artisanlib/comparator.py" line="1038" />
+        <location filename="../tilaucore/roast_plan.py" line="4998" />
+        <source>TP</source>
+        <translation>TP</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5001" />
+        <source>Pre-Drop</source>
+        <translation>Pre-Descargar</translation>
+    </message>
     <message>
         <location filename="../artisanlib/events.py" line="4097" />
         <location filename="../artisanlib/events.py" line="1156" />
@@ -12112,24 +12215,6 @@ El uso de fórmulas matemáticas en el trazador también permite utilizar las va
         <location filename="../artisanlib/comparator.py" line="1037" />
         <source>CHARGE</source>
         <translation>CARGA</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4998" />
-        <location filename="../tilauscope/alarms.py" line="80" />
-        <location filename="../tilauscope/roast_plan_model.py" line="780" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="354" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="216" />
-        <location filename="../artisanlib/main.py" line="8453" />
-        <location filename="../artisanlib/main.py" line="8447" />
-        <location filename="../artisanlib/main.py" line="8280" />
-        <location filename="../artisanlib/main.py" line="8248" />
-        <location filename="../artisanlib/main.py" line="3682" />
-        <location filename="../artisanlib/statistics.py" line="104" />
-        <location filename="../artisanlib/events.py" line="655" />
-        <location filename="../artisanlib/events.py" line="646" />
-        <location filename="../artisanlib/comparator.py" line="1038" />
-        <source>TP</source>
-        <translation>TP</translation>
     </message>
     <message>
         <location filename="../tilauscope/graph/annotation_text.py" line="99" />
@@ -13369,28 +13454,6 @@ El uso de fórmulas matemáticas en el trazador también permite utilizar las va
         <translation>Batch</translation>
     </message>
     <message>
-        <location filename="../plus/blend.py" line="401" />
-        <location filename="../tilaucore/roast_label.py" line="135" />
-        <location filename="../artisanlib/statistics.py" line="210" />
-        <location filename="../artisanlib/dashboard.py" line="322" />
-        <location filename="../artisanlib/roast_properties.py" line="1133" />
-        <location filename="../artisanlib/roast_properties.py" line="887" />
-        <source>Beans</source>
-        <translation>Granos</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2142" />
-        <location filename="../tilaucore/roast_label.py" line="130" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1508" />
-        <location filename="../tilauscope/beancave_social_card.py" line="81" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="618" />
-        <location filename="../tilauscope/roast_insights.py" line="115" />
-        <location filename="../artisanlib/canvas.py" line="11690" />
-        <location filename="../artisanlib/roast_properties.py" line="1012" />
-        <source>Density</source>
-        <translation>Densidad</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/roast_properties.py" line="1086" />
         <source>Screen</source>
         <translation>Pantalla</translation>
@@ -13399,15 +13462,6 @@ El uso de fórmulas matemáticas en el trazador también permite utilizar las va
         <location filename="../artisanlib/roast_properties.py" line="1107" />
         <source>Whole</source>
         <translation>Entero</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="112" />
-        <location filename="../tilauscope/roast_properties.py" line="5738" />
-        <location filename="../tilauscope/roast_properties.py" line="4808" />
-        <location filename="../tilauscope/roast_properties.py" line="4559" />
-        <location filename="../artisanlib/roast_properties.py" line="1115" />
-        <source>Ground</source>
-        <translation>Molido</translation>
     </message>
     <message>
         <location filename="../plus/schedule.py" line="2164" />
@@ -13683,28 +13737,6 @@ El uso de fórmulas matemáticas en el trazador también permite utilizar las va
         <location filename="../artisanlib/phases.py" line="59" />
         <source>Drying</source>
         <translation>Secando</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1454" />
-        <location filename="../tilauscope/graph/curve.py" line="2649" />
-        <location filename="../tilauscope/cave/viewer_multi.py" line="410" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3522" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3437" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3370" />
-        <location filename="../tilauscope/alarms.py" line="135" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1251" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1050" />
-        <location filename="../tilauscope/roast_plan_model.py" line="948" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="273" />
-        <location filename="../tilauscope/webclient.py" line="992" />
-        <location filename="../tilauscope/roast_insights.py" line="288" />
-        <location filename="../tilauscope/energy_panel.py" line="488" />
-        <location filename="../artisanlib/transposer.py" line="1073" />
-        <location filename="../artisanlib/statistics.py" line="233" />
-        <location filename="../artisanlib/phases.py" line="60" />
-        <source>Maillard</source>
-        <translation>Maillard</translation>
     </message>
     <message>
         <location filename="../artisanlib/transposer.py" line="1074" />
@@ -14059,7 +14091,7 @@ LCDs Todos</translation>
         <translation>EVENTO</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1980" />
+        <location filename="../tilauscope/cave/viewer.py" line="1983" />
         <location filename="../artisanlib/statistics.py" line="101" />
         <source>From</source>
         <translation>De</translation>
@@ -14071,7 +14103,6 @@ LCDs Todos</translation>
     </message>
     <message>
         <location filename="../tilauscope/graph/annotation_text.py" line="94" />
-        <location filename="../tilauscope/roast_timeline.py" line="855" />
         <location filename="../tilauscope/brew_advisor_dialog.py" line="3670" />
         <location filename="../artisanlib/statistics.py" line="132" />
         <source>Target</source>
@@ -15185,36 +15216,9 @@ Menos nodos: curva más simple, pero puede perder detalle.</translation>
         <translation>Relación de Aspecto</translation>
     </message>
     <message>
-        <location filename="../tilaucore/roast_plan.py" line="1455" />
-        <location filename="../tilauscope/graph/curve.py" line="2651" />
-        <location filename="../tilauscope/cave/viewer_multi.py" line="411" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3523" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3439" />
-        <location filename="../tilauscope/alarms.py" line="136" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1252" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1051" />
-        <location filename="../tilauscope/roast_plan_model.py" line="953" />
-        <location filename="../tilauscope/roast_plan_model.py" line="416" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="274" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="151" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="169" />
-        <location filename="../tilauscope/webclient.py" line="993" />
-        <location filename="../tilauscope/energy_panel.py" line="489" />
-        <source>Development</source>
-        <translation>Desarrollo</translation>
-    </message>
-    <message>
         <location filename="../tilauscope/visualalarm.py" line="104" />
         <source>Visual Alarm Timeline</source>
         <translation>Línea temporal visual de alarmas</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1453" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1250" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1049" />
-        <source>Dry</source>
-        <translation>Secado</translation>
     </message>
     <message>
         <location filename="../tilauscope/graph/annotation_text.py" line="105" />
@@ -15264,11 +15268,6 @@ Menos nodos: curva más simple, pero puede perder detalle.</translation>
         <location filename="../tilauscope/window/sidebar.py" line="153" />
         <source>Alarm</source>
         <translation>Alarma</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5001" />
-        <source>Pre-Drop</source>
-        <translation>Pre-Descargar</translation>
     </message>
     <message>
         <location filename="../plus/schedule.py" line="2180" />
@@ -15938,7 +15937,7 @@ Menos nodos: curva más simple, pero puede perder detalle.</translation>
         <translation type="unfinished">Archivo</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1724" />
+        <location filename="../tilauscope/cave/viewer.py" line="1727" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1292" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="166" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="75" />
@@ -20603,7 +20602,7 @@ Para mantenerlo gratuito y actualizado, apóyanos con tu donación y suscríbete
         <translation>Aroma Húmedo</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1739" />
+        <location filename="../tilauscope/cave/viewer.py" line="1742" />
         <location filename="../artisanlib/canvas.py" line="549" />
         <source>Taste</source>
         <translation>Gusto</translation>
@@ -23466,6 +23465,299 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
 </context><context>
     <name>tilauscope_beancave</name>
     <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="44" />
+        <source>light</source>
+        <translation>ligero</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="50" />
+        <source>dry — old crop</source>
+        <translation>seco — cosecha antigua</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="52" />
+        <source>moist</source>
+        <translation>húmedo</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="57" />
+        <source>bound water</source>
+        <translation>agua ligada</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="59" />
+        <source>free water — storage risk</source>
+        <translation>agua libre — riesgo de almacenamiento</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="62" />
+        <source>free water</source>
+        <translation>agua libre</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="63" />
+        <source>typical</source>
+        <translation>típico</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="78" />
+        <source>Unknown</source>
+        <translation>Desconocido</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="79" />
+        <source>Large — AA, Supremo, 17/18+</source>
+        <translation>Grande — AA, Supremo, 17/18+</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="80" />
+        <source>Medium — AB, Excelso, 15/16</source>
+        <translation>Mediano — AB, Excelso, 15/16</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="81" />
+        <source>Small — 14/15 and below</source>
+        <translation>Pequeño — 14/15 y menores</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="82" />
+        <source>Peaberry — PB</source>
+        <translation>Peaberry — PB</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="90" />
+        <source>not known — standard pace</source>
+        <translation>desconocido — ritmo estándar</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/viewer_detail.py" line="110" />
+        <location filename="../tilaucore/roast_summary.py" line="104" />
+        <source>Roast time</source>
+        <translation>Tiempo de tueste</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/viewer_detail.py" line="111" />
+        <location filename="../tilaucore/roast_summary.py" line="105" />
+        <source>Drop temperature</source>
+        <translation>Temperatura de descarga</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/viewer_detail.py" line="53" />
+        <location filename="../tilaucore/roast_summary.py" line="107" />
+        <source>Not recorded</source>
+        <translation>No grabado</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_summary.py" line="108" />
+        <source>−{0} % from {1} g</source>
+        <translation>−{0} % de {1} g</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_summary.py" line="109" />
+        <source>Development {0}</source>
+        <translation>Desarrollo {0}</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_summary.py" line="110" />
+        <source>First crack at {0}</source>
+        <translation>Primer craqueo a {0}</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/viewer_detail.py" line="138" />
+        <location filename="../tilaucore/roast_summary.py" line="111" />
+        <source>Ground · {0}</source>
+        <translation>Molido · {0}</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_summary.py" line="113" />
+        <source>Ground (est.) · {0}</source>
+        <translation>Molido (est.) · {0}</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_summary.py" line="114" />
+        <source>Ground (est.)</source>
+        <translation>Molido (est.)</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/viewer_detail.py" line="141" />
+        <location filename="../tilaucore/roast_summary.py" line="115" />
+        <source>Whole bean · {0}</source>
+        <translation>Grano entero · {0}</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="49" />
+        <source>Burnt</source>
+        <translation>Quemado</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="50" />
+        <source>Bitter, smoky</source>
+        <translation>Amargo, ahumado</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="51" />
+        <source>Flat, papery</source>
+        <translation>Plano, papeloso</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="52" />
+        <source>Bready, dull</source>
+        <translation>Panoso, apagado</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="53" />
+        <source>Grassy, raw</source>
+        <translation>Herbáceo, crudo</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="54" />
+        <source>Sour, thin</source>
+        <translation>Ácido, fino</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="58" />
+        <source>Charge {0} cooler</source>
+        <translation>CARGAR {0} más frío</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="59" />
+        <source>Burnt usually means the beans met too much heat at the start.</source>
+        <translation>Quemado generalmente significa que los granos recibieron demasiado calor al principio.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="60" />
+        <source>Burner one notch lower before first crack</source>
+        <translation>Quemador una posición más baja antes del first crack</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="61" />
+        <source>Bitter, smoky usually means too much heat at the end.</source>
+        <translation>Amargo, ahumado generalmente significa demasiado calor al final.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="62" />
+        <source>Burner one notch higher before first crack</source>
+        <translation type="unfinished">Quemador una posición más alta antes del first crack</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="63" />
+        <source>Flat, papery usually means too little heat reaching first crack.</source>
+        <translation type="unfinished">Plano, papeloso generalmente significa muy poco calor hasta el first crack.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="64" />
+        <source>Start with the burner one notch higher</source>
+        <translation>Comienza con el quemador una posición más alta</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="65" />
+        <source>Bready, dull usually means the roast dragged for lack of heat.</source>
+        <translation>Panoso, apagado generalmente significa que el tueste se arrastró por falta de calor.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="66" />
+        <source>Let it develop 20 s longer after first crack</source>
+        <translation>Déjalo desarrollarse 20 s más después del first crack</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="67" />
+        <source>Grassy, raw usually means the roast ended too soon after first crack.</source>
+        <translation>Herbáceo, crudo generalmente significa que el tueste terminó demasiado pronto después del first crack.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="68" />
+        <source>Drop {0} later</source>
+        <translation>DESCARGAR {0} más tarde</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="69" />
+        <source>Sour, thin usually means the beans needed a little more development.</source>
+        <translation>Ácido, fino generalmente significa que los granos necesitaban un poco más de desarrollo.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="75" />
+        <source>Nothing to change</source>
+        <translation>Nada que cambiar</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="76" />
+        <source>Roast it the same way next time.</source>
+        <translation>Tóstalo de la misma manera la próxima vez.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="78" />
+        <source>Tick what was off</source>
+        <translation>Marca qué estuvo mal</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="79" />
+        <source>It tells the next roast what to change.</source>
+        <translation>Le dice al próximo tueste qué cambiar.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="566" />
+        <location filename="../tilaucore/tasting_log.py" line="94" />
+        <source>Almost</source>
+        <translation>Casi</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="567" />
+        <location filename="../tilaucore/tasting_log.py" line="113" />
+        <location filename="../tilaucore/tasting_log.py" line="95" />
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="101" />
+        <source>Acidity &amp; florals</source>
+        <translation>Acidez y florales</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="102" />
+        <source>Sweetness</source>
+        <translation type="unfinished">Dulzura</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="103" />
+        <source>Body</source>
+        <translation type="unfinished">Cuerpo</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="106" />
+        <source>Did it bring out its acidity and florals?</source>
+        <translation>¿Resaltó su acidez y sus notas florales?</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="107" />
+        <source>Did it bring out its sweetness?</source>
+        <translation>¿Resaltó su dulzura?</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="108" />
+        <source>Did it bring out its body?</source>
+        <translation>¿Resaltó su cuerpo?</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="112" />
+        <source>Partly</source>
+        <translation>En parte</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="117" />
+        <source>brought out</source>
+        <translation>resaltado</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="118" />
+        <source>partly</source>
+        <translation>en parte</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/tasting_log.py" line="119" />
+        <source>missed</source>
+        <translation>fallado</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roast_coach.py" line="315" />
         <source>(natural/honey)</source>
         <translation>(natural/miel)</translation>
@@ -24135,8 +24427,8 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
         <location filename="../tilauscope/cave/bean_tab.py" line="363" />
         <location filename="../tilauscope/cave/analysis_view.py" line="613" />
         <location filename="../tilauscope/cave/analysis_view.py" line="433" />
-        <location filename="../tilauscope/cave/viewer.py" line="1797" />
-        <location filename="../tilauscope/cave/viewer.py" line="1782" />
+        <location filename="../tilauscope/cave/viewer.py" line="1800" />
+        <location filename="../tilauscope/cave/viewer.py" line="1785" />
         <location filename="../tilauscope/coffee_share_dialog.py" line="129" />
         <source>Reference roast</source>
         <translation>Tueste de referencia</translation>
@@ -24467,19 +24759,6 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
         <location filename="../tilauscope/beancave_bean_sheet.py" line="562" />
         <source>{0} crop</source>
         <translation>cosecha {0}</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="94" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="566" />
-        <source>Almost</source>
-        <translation>Casi</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="113" />
-        <location filename="../tilaucore/tasting_log.py" line="95" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="567" />
-        <source>No</source>
-        <translation>No</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_bean_sheet.py" line="574" />
@@ -24815,12 +25094,6 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
         <translation>No se pudo detectar la ubicación.</translation>
     </message>
     <message>
-        <location filename="../tilaucore/roast_summary.py" line="107" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="53" />
-        <source>Not recorded</source>
-        <translation>No grabado</translation>
-    </message>
-    <message>
         <location filename="../tilauscope/cave/viewer_detail.py" line="61" />
         <source>Spread {0}</source>
         <translation>Dispersión {0}</translation>
@@ -24839,30 +25112,6 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
         <location filename="../tilauscope/cave/viewer_detail.py" line="104" />
         <source>rebuilt</source>
         <translation>reconstruido</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="104" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="110" />
-        <source>Roast time</source>
-        <translation>Tiempo de tueste</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="105" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="111" />
-        <source>Drop temperature</source>
-        <translation>Temperatura de descarga</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="111" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="138" />
-        <source>Ground · {0}</source>
-        <translation>Molido · {0}</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="115" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="141" />
-        <source>Whole bean · {0}</source>
-        <translation>Grano entero · {0}</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/viewer_detail.py" line="161" />
@@ -24908,7 +25157,7 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
     </message>
     <message>
         <location filename="../tilauscope/cave/roast_list.py" line="178" />
-        <location filename="../tilauscope/cave/viewer.py" line="1409" />
+        <location filename="../tilauscope/cave/viewer.py" line="1412" />
         <location filename="../tilauscope/cave/first_run.py" line="127" />
         <source>{0} roasts</source>
         <translation>{0} tuestes</translation>
@@ -25009,7 +25258,7 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
         <translation>Etiqueta (PDF)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1903" />
+        <location filename="../tilauscope/cave/viewer.py" line="1906" />
         <location filename="../tilauscope/cave/viewer.py" line="180" />
         <source>Print label</source>
         <translation>Imprimir etiqueta</translation>
@@ -25151,7 +25400,7 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
         <translation>Buscar café, proceso, lote #</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1318" />
+        <location filename="../tilauscope/cave/viewer.py" line="1321" />
         <location filename="../tilauscope/cave/viewer.py" line="596" />
         <source>All coffees</source>
         <translation>Todos los cafés</translation>
@@ -25172,7 +25421,7 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
         <translation>Café A–Z</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1477" />
+        <location filename="../tilauscope/cave/viewer.py" line="1480" />
         <location filename="../tilauscope/cave/viewer.py" line="666" />
         <source>Clear filters</source>
         <translation>Borrar filtros</translation>
@@ -25188,289 +25437,289 @@ Como el control remoto está habilitado, puede abrir el cliente de control en su
         <translation>No se encontró archivo.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="824" />
-        <location filename="../tilauscope/cave/viewer.py" line="805" />
-        <location filename="../tilauscope/cave/viewer.py" line="772" />
+        <location filename="../tilauscope/cave/viewer.py" line="827" />
+        <location filename="../tilauscope/cave/viewer.py" line="808" />
+        <location filename="../tilauscope/cave/viewer.py" line="775" />
         <source>Could not open this roast file.</source>
         <translation>No se pudo abrir este archivo de tostado.</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/printing.py" line="158" />
         <location filename="../tilauscope/cave/printing.py" line="145" />
-        <location filename="../tilauscope/cave/viewer.py" line="783" />
+        <location filename="../tilauscope/cave/viewer.py" line="786" />
         <source>Loading error</source>
         <translation>Error de carga</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/printing.py" line="159" />
         <location filename="../tilauscope/cave/printing.py" line="146" />
-        <location filename="../tilauscope/cave/viewer.py" line="784" />
+        <location filename="../tilauscope/cave/viewer.py" line="787" />
         <source>An error occurred while loading file</source>
         <translation>Ocurrió un error al cargar el archivo</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="997" />
+        <location filename="../tilauscope/cave/viewer.py" line="1000" />
         <source>The specified ALog directory does not exist or is not a directory.</source>
         <translation>El directorio ALog especificado no existe o no es un directorio.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2037" />
-        <location filename="../tilauscope/cave/viewer.py" line="1126" />
+        <location filename="../tilauscope/cave/viewer.py" line="2040" />
+        <location filename="../tilauscope/cave/viewer.py" line="1129" />
         <source>Select one roast to analyze; its readings will load first.</source>
         <translation>Selecciona una tueste para analizar; sus lecturas se cargarán primero.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1479" />
-        <location filename="../tilauscope/cave/viewer.py" line="1356" />
+        <location filename="../tilauscope/cave/viewer.py" line="1482" />
+        <location filename="../tilauscope/cave/viewer.py" line="1359" />
         <source>Show all coffees</source>
         <translation>Mostrar todos los cafés</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1407" />
+        <location filename="../tilauscope/cave/viewer.py" line="1410" />
         <source>no roast</source>
         <translation>sin tueste</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/roast_list.py" line="177" />
-        <location filename="../tilauscope/cave/viewer.py" line="1408" />
+        <location filename="../tilauscope/cave/viewer.py" line="1411" />
         <source>1 roast</source>
         <translation>1 tueste</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1436" />
+        <location filename="../tilauscope/cave/viewer.py" line="1439" />
         <source>{0} of {1} roasts</source>
         <translation>{0} de {1} tuestes</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1446" />
+        <location filename="../tilauscope/cave/viewer.py" line="1449" />
         <source>Roast folder not found</source>
         <translation>Carpeta de tueste no encontrada</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1449" />
+        <location filename="../tilauscope/cave/viewer.py" line="1452" />
         <source>No roasts yet</source>
         <translation>Sin tuestes aún</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1450" />
+        <location filename="../tilauscope/cave/viewer.py" line="1453" />
         <source>Your roasts appear here once the first one is saved.</source>
         <translation>Los tuestes aparecen aquí una vez que se guarda el primero.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1453" />
+        <location filename="../tilauscope/cave/viewer.py" line="1456" />
         <source>{0} has no roast yet</source>
         <translation>{0} aún no tiene tueste</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1455" />
+        <location filename="../tilauscope/cave/viewer.py" line="1458" />
         <source>Its first roast will appear here. The plan starts from its characteristics.</source>
         <translation>Su primer tueste aparecerá aquí. El plan comienza a partir de sus características.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1459" />
+        <location filename="../tilauscope/cave/viewer.py" line="1462" />
         <source>No roast matches “{0}”</source>
         <translation>Ningún tueste coincide con «{0}»</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1463" />
+        <location filename="../tilauscope/cave/viewer.py" line="1466" />
         <source>No roast matches the filters</source>
         <translation>Ningún tueste coincide con los filtros</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1473" />
+        <location filename="../tilauscope/cave/viewer.py" line="1476" />
         <source>Choose folder</source>
         <translation>Elegir carpeta</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1475" />
+        <location filename="../tilauscope/cave/viewer.py" line="1478" />
         <source>Clear search</source>
         <translation>Borrar búsqueda</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1561" />
+        <location filename="../tilauscope/cave/viewer.py" line="1564" />
         <source>Crop {0}</source>
         <translation>Recortar {0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1563" />
+        <location filename="../tilauscope/cave/viewer.py" line="1566" />
         <source>Batch {0}</source>
         <translation>Lote {0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1606" />
+        <location filename="../tilauscope/cave/viewer.py" line="1609" />
         <source>Select one roast to read its coffee's journal.</source>
         <translation>Seleccione un tueste para leer el diario de su café.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1609" />
+        <location filename="../tilauscope/cave/viewer.py" line="1612" />
         <source>This roast is not linked to a coffee.</source>
         <translation>Este tueste no está vinculado a ningún café.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1682" />
+        <location filename="../tilauscope/cave/viewer.py" line="1685" />
         <source>Opens the energy details of this roast</source>
         <translation>Abre los detalles de energía de este lote</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1721" />
+        <location filename="../tilauscope/cave/viewer.py" line="1724" />
         <source>Their tasting: {0}</source>
         <translation>Su cata: {0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1723" />
+        <location filename="../tilauscope/cave/viewer.py" line="1726" />
         <source>Tasted: {0}</source>
         <translation>Degustado: {0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1728" />
+        <location filename="../tilauscope/cave/viewer.py" line="1731" />
         <source>No tasting came with this roast.</source>
         <translation>Este tueste no venía con ninguna cata.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1738" />
+        <location filename="../tilauscope/cave/viewer.py" line="1741" />
         <source>Rested and ready — how did it taste?</source>
         <translation>Reposado y listo — ¿qué tal sabía?</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1754" />
+        <location filename="../tilauscope/cave/viewer.py" line="1757" />
         <source>Roasted on a {0}. Replay it on your roaster: the roast you make will teach your plan.</source>
         <translation>Tostado en un {0}. Repítelo en tu tostador: el tueste que hagas enseñará a tu plan.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1758" />
+        <location filename="../tilauscope/cave/viewer.py" line="1761" />
         <source>Your plan does not learn from a shared roast until you choose to. Once it does, the roast can take the ★ and guide your next roasts of this coffee.</source>
         <translation>Tu plan no aprende de un tueste compartido hasta que lo decidas. Una vez lo haga, el tueste puede tomar la ★ y guiar tus próximos tuestes de este café.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1761" />
+        <location filename="../tilauscope/cave/viewer.py" line="1764" />
         <source>Learn from this roast</source>
         <translation>Aprender de este tueste</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1763" />
+        <location filename="../tilauscope/cave/viewer.py" line="1766" />
         <source>Your plan learns from this roast. It can take the ★ and guide your next roasts of this coffee.</source>
         <translation>Tu plan aprende de este tueste. Puede tomar la ★ y guiar tus próximos tuestes de este café.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1766" />
+        <location filename="../tilauscope/cave/viewer.py" line="1769" />
         <source>Stop learning from this roast</source>
         <translation>Dejar de aprender de este tueste</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1783" />
+        <location filename="../tilauscope/cave/viewer.py" line="1786" />
         <source>This roast is the reference of this coffee. Stop learning from it and remove its ★?</source>
         <translation>Este tueste es la referencia de este café. ¿Dejar de aprender de él y quitar su ★?</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1786" />
+        <location filename="../tilauscope/cave/viewer.py" line="1789" />
         <source>Stop learning</source>
         <translation>Dejar de aprender</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/tasting_dialog.py" line="92" />
-        <location filename="../tilauscope/cave/viewer.py" line="1808" />
+        <location filename="../tilauscope/cave/viewer.py" line="1811" />
         <source>Tasting</source>
         <translation>Degustación</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/analysis.py" line="152" />
-        <location filename="../tilauscope/cave/viewer.py" line="1809" />
+        <location filename="../tilauscope/cave/viewer.py" line="1812" />
         <source>Please select a roast file first.</source>
         <translation>Por favor, seleccione un archivo de tostado primero.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1886" />
-        <location filename="../tilauscope/cave/viewer.py" line="1869" />
+        <location filename="../tilauscope/cave/viewer.py" line="1889" />
+        <location filename="../tilauscope/cave/viewer.py" line="1872" />
         <source>{0} roasts compared</source>
         <translation>{0} tuestes comparados</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1873" />
+        <location filename="../tilauscope/cave/viewer.py" line="1876" />
         <source>Only the first five selected roasts are drawn.</source>
         <translation>Solo se dibujan los primeros cinco tuestes seleccionados.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1905" />
+        <location filename="../tilauscope/cave/viewer.py" line="1908" />
         <source>Print label — printer not connected</source>
         <translation>Imprimir etiqueta — impresora no conectada</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="1982" />
+        <location filename="../tilauscope/cave/viewer.py" line="1985" />
         <source>To</source>
         <translation>A</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2030" />
+        <location filename="../tilauscope/cave/viewer.py" line="2033" />
         <source>Burner &amp; air</source>
         <translation>Quemador y aire</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/printing.py" line="501" />
-        <location filename="../tilauscope/cave/viewer.py" line="2040" />
+        <location filename="../tilauscope/cave/viewer.py" line="2043" />
         <source>Select a roast file to see the curve preview.</source>
         <translation>Seleccione un archivo de tostado para ver la vista previa de la curva.</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/printing.py" line="505" />
-        <location filename="../tilauscope/cave/viewer.py" line="2041" />
+        <location filename="../tilauscope/cave/viewer.py" line="2044" />
         <source>Roast Information will appear here.</source>
         <translation>La información de tostado aparecerá aquí.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2211" />
+        <location filename="../tilauscope/cave/viewer.py" line="2214" />
         <source>Loading was interrupted — select the roast again to see its curve.</source>
         <translation>La carga fue interrumpida — seleccione el roast de nuevo para ver su curva.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2474" />
-        <location filename="../tilauscope/cave/viewer.py" line="2409" />
-        <location filename="../tilauscope/cave/viewer.py" line="2318" />
+        <location filename="../tilauscope/cave/viewer.py" line="2477" />
+        <location filename="../tilauscope/cave/viewer.py" line="2412" />
+        <location filename="../tilauscope/cave/viewer.py" line="2321" />
         <source>Please, select a roast session first.</source>
         <translation>Por favor, seleccione una sesión de tostado primero.</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/printing.py" line="920" />
-        <location filename="../tilauscope/cave/viewer.py" line="2363" />
+        <location filename="../tilauscope/cave/viewer.py" line="2366" />
         <source>Missing Bean</source>
         <translation>Grano faltante</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2364" />
+        <location filename="../tilauscope/cave/viewer.py" line="2367" />
         <source>This roast is not linked to any bean in your cave. Please select the bean in the 'Green Beans' tab first.</source>
         <translation>Este tostado no está vinculado a ningún grano en su cueva. Por favor, seleccione el grano en la pestaña 'Granos verdes' primero.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2434" />
+        <location filename="../tilauscope/cave/viewer.py" line="2437" />
         <source>Save Roast Card</source>
         <translation>Guardar tarjeta de tostado</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2436" />
+        <location filename="../tilauscope/cave/viewer.py" line="2439" />
         <source>PNG Images (*.png)</source>
         <translation>Imágenes PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2455" />
+        <location filename="../tilauscope/cave/viewer.py" line="2458" />
         <source>Roast card saved to</source>
         <translation>Tarjeta de tostado guardada en</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2461" />
+        <location filename="../tilauscope/cave/viewer.py" line="2464" />
         <source>The roast card could not be generated.</source>
         <translation>La tarjeta de tostado no se pudo generar.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2511" />
+        <location filename="../tilauscope/cave/viewer.py" line="2514" />
         <source>Error reading/parsing file</source>
         <translation>Error al leer/analizar archivo</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2512" />
+        <location filename="../tilauscope/cave/viewer.py" line="2515" />
         <source>Error reading/parsing file.</source>
         <translation>Error al leer/analizar archivo.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/viewer.py" line="2513" />
+        <location filename="../tilauscope/cave/viewer.py" line="2516" />
         <source>The roast could not be read. Select it again to retry.</source>
         <translation>No se pudo leer la tueste. Selecciona de nuevo para reintentar.</translation>
     </message>
@@ -27618,256 +27867,6 @@ Si la aplicación acaba de iniciarse, la indexación puede estar en marcha — i
         <source>The bean card could not be generated.</source>
         <translation>No se pudo generar la tarjeta de grano.</translation>
     </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="44" />
-        <source>light</source>
-        <translation>ligero</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="50" />
-        <source>dry — old crop</source>
-        <translation>seco — cosecha antigua</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="52" />
-        <source>moist</source>
-        <translation>húmedo</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="57" />
-        <source>bound water</source>
-        <translation>agua ligada</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="59" />
-        <source>free water — storage risk</source>
-        <translation>agua libre — riesgo de almacenamiento</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="62" />
-        <source>free water</source>
-        <translation>agua libre</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="63" />
-        <source>typical</source>
-        <translation>típico</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="78" />
-        <source>Unknown</source>
-        <translation>Desconocido</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="79" />
-        <source>Large — AA, Supremo, 17/18+</source>
-        <translation>Grande — AA, Supremo, 17/18+</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="80" />
-        <source>Medium — AB, Excelso, 15/16</source>
-        <translation>Mediano — AB, Excelso, 15/16</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="81" />
-        <source>Small — 14/15 and below</source>
-        <translation>Pequeño — 14/15 y menores</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="82" />
-        <source>Peaberry — PB</source>
-        <translation>Peaberry — PB</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="90" />
-        <source>not known — standard pace</source>
-        <translation>desconocido — ritmo estándar</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="108" />
-        <source>−{0} % from {1} g</source>
-        <translation>−{0} % de {1} g</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="109" />
-        <source>Development {0}</source>
-        <translation>Desarrollo {0}</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="110" />
-        <source>First crack at {0}</source>
-        <translation>Primer craqueo a {0}</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="113" />
-        <source>Ground (est.) · {0}</source>
-        <translation>Molido (est.) · {0}</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="114" />
-        <source>Ground (est.)</source>
-        <translation>Molido (est.)</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="49" />
-        <source>Burnt</source>
-        <translation>Quemado</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="50" />
-        <source>Bitter, smoky</source>
-        <translation>Amargo, ahumado</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="51" />
-        <source>Flat, papery</source>
-        <translation>Plano, papeloso</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="52" />
-        <source>Bready, dull</source>
-        <translation>Panoso, apagado</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="53" />
-        <source>Grassy, raw</source>
-        <translation>Herbáceo, crudo</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="54" />
-        <source>Sour, thin</source>
-        <translation>Ácido, fino</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="58" />
-        <source>Charge {0} cooler</source>
-        <translation>CARGAR {0} más frío</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="59" />
-        <source>Burnt usually means the beans met too much heat at the start.</source>
-        <translation>Quemado generalmente significa que los granos recibieron demasiado calor al principio.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="60" />
-        <source>Burner one notch lower before first crack</source>
-        <translation>Quemador una posición más baja antes del first crack</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="61" />
-        <source>Bitter, smoky usually means too much heat at the end.</source>
-        <translation>Amargo, ahumado generalmente significa demasiado calor al final.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="62" />
-        <source>Burner one notch higher before first crack</source>
-        <translation type="unfinished">Quemador una posición más alta antes del first crack</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="63" />
-        <source>Flat, papery usually means too little heat reaching first crack.</source>
-        <translation type="unfinished">Plano, papeloso generalmente significa muy poco calor hasta el first crack.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="64" />
-        <source>Start with the burner one notch higher</source>
-        <translation>Comienza con el quemador una posición más alta</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="65" />
-        <source>Bready, dull usually means the roast dragged for lack of heat.</source>
-        <translation>Panoso, apagado generalmente significa que el tueste se arrastró por falta de calor.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="66" />
-        <source>Let it develop 20 s longer after first crack</source>
-        <translation>Déjalo desarrollarse 20 s más después del first crack</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="67" />
-        <source>Grassy, raw usually means the roast ended too soon after first crack.</source>
-        <translation>Herbáceo, crudo generalmente significa que el tueste terminó demasiado pronto después del first crack.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="68" />
-        <source>Drop {0} later</source>
-        <translation>DESCARGAR {0} más tarde</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="69" />
-        <source>Sour, thin usually means the beans needed a little more development.</source>
-        <translation>Ácido, fino generalmente significa que los granos necesitaban un poco más de desarrollo.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="75" />
-        <source>Nothing to change</source>
-        <translation>Nada que cambiar</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="76" />
-        <source>Roast it the same way next time.</source>
-        <translation>Tóstalo de la misma manera la próxima vez.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="78" />
-        <source>Tick what was off</source>
-        <translation>Marca qué estuvo mal</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="79" />
-        <source>It tells the next roast what to change.</source>
-        <translation>Le dice al próximo tueste qué cambiar.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="101" />
-        <source>Acidity &amp; florals</source>
-        <translation>Acidez y florales</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="102" />
-        <source>Sweetness</source>
-        <translation type="unfinished">Dulzura</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="103" />
-        <source>Body</source>
-        <translation type="unfinished">Cuerpo</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="106" />
-        <source>Did it bring out its acidity and florals?</source>
-        <translation>¿Resaltó su acidez y sus notas florales?</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="107" />
-        <source>Did it bring out its sweetness?</source>
-        <translation>¿Resaltó su dulzura?</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="108" />
-        <source>Did it bring out its body?</source>
-        <translation>¿Resaltó su cuerpo?</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="112" />
-        <source>Partly</source>
-        <translation>En parte</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="117" />
-        <source>brought out</source>
-        <translation>resaltado</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="118" />
-        <source>partly</source>
-        <translation>en parte</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/tasting_log.py" line="119" />
-        <source>missed</source>
-        <translation>fallado</translation>
-    </message>
 </context><context>
     <name>tilauscope_brew</name>
     <message>
@@ -29655,6 +29654,129 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
 </context><context>
     <name>tilauscope_common</name>
     <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1067" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="348" />
+        <location filename="../tilaucore/bean_text.py" line="20" />
+        <source>Farm:</source>
+        <translation>Granja:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_insights.py" line="209" />
+        <location filename="../tilauscope/label_printer.py" line="916" />
+        <location filename="../tilauscope/label_printer.py" line="677" />
+        <location filename="../tilaucore/roast_label.py" line="128" />
+        <location filename="../tilaucore/bean_text.py" line="21" />
+        <source>Process</source>
+        <translation>Proceso</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="525" />
+        <location filename="../tilauscope/label_printer.py" line="917" />
+        <location filename="../tilauscope/label_printer.py" line="678" />
+        <location filename="../tilaucore/bean_text.py" line="22" />
+        <source>Variety</source>
+        <translation>Variedad</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1069" />
+        <location filename="../tilauscope/roast_properties.py" line="2825" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="356" />
+        <location filename="../tilaucore/bean_text.py" line="23" />
+        <source>Altitude:</source>
+        <translation>Altitud:</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_text.py" line="24" />
+        <source>SCA: {0}</source>
+        <translation>SCA: {0}</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_insights.py" line="307" />
+        <location filename="../tilauscope/roast_insights.py" line="130" />
+        <location filename="../tilaucore/bean_qualifiers.py" line="46" />
+        <source>dense</source>
+        <translation>denso</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_insights.py" line="331" />
+        <location filename="../tilauscope/roast_insights.py" line="135" />
+        <location filename="../tilaucore/bean_qualifiers.py" line="47" />
+        <source>standard</source>
+        <translation>estándar</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_insights.py" line="158" />
+        <location filename="../tilaucore/bean_qualifiers.py" line="53" />
+        <source>normal</source>
+        <translation>normal</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_properties.py" line="3083" />
+        <location filename="../tilaucore/bean_qualifiers.py" line="93" />
+        <source>wants a faster roast</source>
+        <translation>quiere un tostado más rápido</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_properties.py" line="3085" />
+        <location filename="../tilaucore/bean_qualifiers.py" line="95" />
+        <source>takes a slower roast</source>
+        <translation>toma un tostado más lento</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_properties.py" line="3087" />
+        <location filename="../tilaucore/bean_qualifiers.py" line="96" />
+        <source>keeps the standard pace</source>
+        <translation>mantiene el ritmo estándar</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_social_card.py" line="78" />
+        <location filename="../tilauscope/roast_properties.py" line="1197" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="700" />
+        <location filename="../tilauscope/label_printer.py" line="918" />
+        <location filename="../tilauscope/label_printer.py" line="679" />
+        <location filename="../tilaucore/roast_label.py" line="129" />
+        <source>Altitude</source>
+        <translation>Altitud</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1436" />
+        <location filename="../tilauscope/beancave_social_card.py" line="75" />
+        <location filename="../tilaucore/roast_label.py" line="131" />
+        <source>SCA score</source>
+        <translation>Puntuación SCA</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_card.py" line="223" />
+        <location filename="../tilaucore/roast_label.py" line="138" />
+        <source>Tasting notes</source>
+        <translation>Notas de degustación</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/analysis.py" line="522" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="154" />
+        <location filename="../tilauscope/roast_properties.py" line="5608" />
+        <location filename="../tilaucore/roast_summary.py" line="103" />
+        <source>Roasted weight</source>
+        <translation>Peso del tostado</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/viewer_detail.py" line="112" />
+        <location filename="../tilauscope/devices.py" line="950" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="143" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="173" />
+        <location filename="../tilaucore/roast_summary.py" line="106" />
+        <source>Colour</source>
+        <translation>Color</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_properties.py" line="5709" />
+        <location filename="../tilauscope/roast_properties.py" line="4807" />
+        <location filename="../tilauscope/roast_properties.py" line="4558" />
+        <location filename="../tilaucore/roast_summary.py" line="116" />
+        <source>Whole bean</source>
+        <translation>Grano entero</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/cave/analysis.py" line="672" />
         <location filename="../tilauscope/roast_debrief.py" line="305" />
         <location filename="../tilauscope/roast_coach.py" line="500" />
@@ -29694,33 +29816,6 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
         <location filename="../tilauscope/label_printer.py" line="600" />
         <source>Blend</source>
         <translation type="unfinished">Mezcla</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_label.py" line="128" />
-        <location filename="../tilaucore/bean_text.py" line="21" />
-        <location filename="../tilauscope/roast_insights.py" line="209" />
-        <location filename="../tilauscope/label_printer.py" line="916" />
-        <location filename="../tilauscope/label_printer.py" line="677" />
-        <source>Process</source>
-        <translation>Proceso</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_text.py" line="22" />
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="525" />
-        <location filename="../tilauscope/label_printer.py" line="917" />
-        <location filename="../tilauscope/label_printer.py" line="678" />
-        <source>Variety</source>
-        <translation>Variedad</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_label.py" line="129" />
-        <location filename="../tilauscope/beancave_social_card.py" line="78" />
-        <location filename="../tilauscope/roast_properties.py" line="1197" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="700" />
-        <location filename="../tilauscope/label_printer.py" line="918" />
-        <location filename="../tilauscope/label_printer.py" line="679" />
-        <source>Altitude</source>
-        <translation>Altitud</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_social_card.py" line="65" />
@@ -29782,26 +29877,6 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
         <location filename="../tilauscope/roast_review_panel.py" line="589" />
         <source>Next batch</source>
         <translation>Siguiente lote</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="46" />
-        <location filename="../tilauscope/roast_insights.py" line="307" />
-        <location filename="../tilauscope/roast_insights.py" line="130" />
-        <source>dense</source>
-        <translation>denso</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="47" />
-        <location filename="../tilauscope/roast_insights.py" line="331" />
-        <location filename="../tilauscope/roast_insights.py" line="135" />
-        <source>standard</source>
-        <translation>estándar</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="53" />
-        <location filename="../tilauscope/roast_insights.py" line="158" />
-        <source>normal</source>
-        <translation>normal</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_social_card.py" line="117" />
@@ -29881,17 +29956,11 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
         <location filename="../tilauscope/cave/printing.py" line="1094" />
         <location filename="../tilauscope/cave/printing.py" line="983" />
         <location filename="../tilauscope/cave/printing.py" line="936" />
-        <location filename="../tilauscope/cave/viewer.py" line="2454" />
+        <location filename="../tilauscope/cave/viewer.py" line="2457" />
         <location filename="../tilauscope/tilau_exceptions.py" line="265" />
         <location filename="../tilauscope/routine_check.py" line="522" />
         <source>Success</source>
         <translation>Éxito</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_label.py" line="138" />
-        <location filename="../tilauscope/roast_card.py" line="223" />
-        <source>Tasting notes</source>
-        <translation>Notas de degustación</translation>
     </message>
     <message>
         <location filename="../tilauscope/alarms.py" line="1707" />
@@ -29953,15 +30022,6 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
         <location filename="../tilauscope/onboarding.py" line="1429" />
         <source>recognised · not configured</source>
         <translation>reconocido · no configurado</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="106" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="112" />
-        <location filename="../tilauscope/devices.py" line="950" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="143" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="173" />
-        <source>Colour</source>
-        <translation>Color</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_sack_wizard.py" line="245" />
@@ -30066,26 +30126,11 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
         <translation>Stock:</translation>
     </message>
     <message>
-        <location filename="../tilaucore/bean_text.py" line="20" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1067" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="348" />
-        <source>Farm:</source>
-        <translation>Granja:</translation>
-    </message>
-    <message>
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1068" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="768" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="351" />
         <source>Supplier:</source>
         <translation>Proveedor:</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_text.py" line="23" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1069" />
-        <location filename="../tilauscope/roast_properties.py" line="2825" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="356" />
-        <source>Altitude:</source>
-        <translation>Altitud:</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_sack_wizard.py" line="770" />
@@ -30266,32 +30311,6 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
         <translation>Nivel de tostado</translation>
     </message>
     <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="93" />
-        <location filename="../tilauscope/roast_properties.py" line="3083" />
-        <source>wants a faster roast</source>
-        <translation>quiere un tostado más rápido</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="95" />
-        <location filename="../tilauscope/roast_properties.py" line="3085" />
-        <source>takes a slower roast</source>
-        <translation>toma un tostado más lento</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="96" />
-        <location filename="../tilauscope/roast_properties.py" line="3087" />
-        <source>keeps the standard pace</source>
-        <translation>mantiene el ritmo estándar</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="116" />
-        <location filename="../tilauscope/roast_properties.py" line="5709" />
-        <location filename="../tilauscope/roast_properties.py" line="4807" />
-        <location filename="../tilauscope/roast_properties.py" line="4558" />
-        <source>Whole bean</source>
-        <translation>Grano entero</translation>
-    </message>
-    <message>
         <location filename="../tilauscope/roast_properties.py" line="4734" />
         <source>Medium Dark</source>
         <translation>Medio oscuro</translation>
@@ -30319,14 +30338,6 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
         <translation>DTR</translation>
     </message>
     <message>
-        <location filename="../tilaucore/roast_summary.py" line="103" />
-        <location filename="../tilauscope/cave/analysis.py" line="522" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="154" />
-        <location filename="../tilauscope/roast_properties.py" line="5608" />
-        <source>Roasted weight</source>
-        <translation>Peso del tostado</translation>
-    </message>
-    <message>
         <location filename="../tilauscope/cave/printing.py" line="988" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1345" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1339" />
@@ -30349,13 +30360,6 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
         <location filename="../tilauscope/roast_properties.py" line="6620" />
         <source>All</source>
         <translation>Todo</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_label.py" line="131" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1436" />
-        <location filename="../tilauscope/beancave_social_card.py" line="75" />
-        <source>SCA score</source>
-        <translation>Puntuación SCA</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_social_card.py" line="89" />
@@ -30425,7 +30429,7 @@ Modern: una pre-infusión corta fija (2-3 s de blooming, 7-8 s de remojo) seguid
     <message>
         <location filename="../tilauscope/cave/printing.py" line="1015" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1249" />
-        <location filename="../tilauscope/cave/viewer.py" line="1798" />
+        <location filename="../tilauscope/cave/viewer.py" line="1801" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1867" />
         <source>An unexpected error occurred</source>
         <translation>Se ha producido un error inesperado</translation>
@@ -30609,11 +30613,6 @@ Verifica que la impresora esté encendida y el rollo cargado, luego inténtalo d
         <location filename="../tilauscope/cave/printing.py" line="928" />
         <source>Save Label PDF</source>
         <translation>Guardar PDF de etiqueta</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_text.py" line="24" />
-        <source>SCA: {0}</source>
-        <translation>SCA: {0}</translation>
     </message>
 </context><context>
     <name>tilauscope_devices</name>
@@ -33795,6 +33794,11 @@ Vuelve a introducir tus contraseñas y claves API: asistente IA, MQTT.</translat
 </context><context>
     <name>tilauscope_label</name>
     <message>
+        <location filename="../tilaucore/roast_label.py" line="137" />
+        <source>Roasted on</source>
+        <translation>Tostado el</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/label_printer.py" line="571" />
         <source>Roasted bean</source>
         <translation>Grano tostado</translation>
@@ -33863,11 +33867,6 @@ Vuelve a introducir tus contraseñas y claves API: asistente IA, MQTT.</translat
         <location filename="../tilauscope/niimprint.py" line="904" />
         <source>cover is opened, cannot print</source>
         <translation>tapa abierta, no se puede imprimir</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_label.py" line="137" />
-        <source>Roasted on</source>
-        <translation>Tostado el</translation>
     </message>
 </context><context>
     <name>tilauscope_onboarding</name>
@@ -37996,6 +37995,194 @@ FC START</translation>
 </context><context>
     <name>tilauscope_roast_plan</name>
     <message>
+        <location filename="../tilaucore/roast_plan.py" line="701" />
+        <source>this roaster</source>
+        <translation>este tostador</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="705" />
+        <source>Below about {0}% on the {1}, the remaining heater power generally no longer sustains the rate of rise. This is a low-authority zone, not an electrical cut-off.</source>
+        <translation>Por debajo de aproximadamente {0}% en el {1}, la potencia de calefacción restante generalmente ya no sostiene la tasa de aumento. Esta es una zona de baja autoridad, no un corte eléctrico.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="710" />
+        <source>The planned pre-first-crack heater enters the {0}–{1}% low-margin zone on the {2}.</source>
+        <translation>El quemador previsto antes del primer crack entra en la zona de poco margen de {0}–{1} % en la {2}.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="1466" />
+        <location filename="../tilaucore/roast_plan.py" line="1457" />
+        <source>OUT OF SCOPE</source>
+        <translation>FUERA DE ALCANCE</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="1462" />
+        <source>CRASH</source>
+        <translation>CAÍDA</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="1471" />
+        <location filename="../tilaucore/roast_plan.py" line="1462" />
+        <source>at</source>
+        <translation>en</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="1471" />
+        <location filename="../tilaucore/roast_plan.py" line="1462" />
+        <source>during</source>
+        <translation>durante</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="1462" />
+        <source>RoR dip</source>
+        <translation>Caída del RoR</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="1471" />
+        <source>FLICK</source>
+        <translation>FLUCTUACIÓN</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="1471" />
+        <source>RoR bump</source>
+        <translation>Repunte del RoR</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="3129" />
+        <source>Geometry note: covering {0}°{1} in {2} of Maillard makes the reference curve rise: look at the charge setup or the Maillard duration.</source>
+        <translation>Nota de geometría: cubrir {0}°{1} en {2} de Maillard hace subir la curva de referencia: revise el ajuste de carga o la duración de Maillard.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="3132" />
+        <source>Geometry note: the reference curve falls to {3}°{1}/min before first crack to cover {0}°{1} in {2}.</source>
+        <translation>Nota de geometría: la curva de referencia cae a {3}°{1}/min antes del primer crack para cubrir {0}°{1} en {2}.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="3135" />
+        <source>Geometry note: the planned heater change is {4}% across a {2} Maillard: an unusual reference shape.</source>
+        <translation>Nota de geometría: el cambio de quemador previsto es del {4} % en un Maillard de {2}: una forma de referencia inusual.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="3193" />
+        <source>grid only</source>
+        <translation>solo cuadrícula</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="3194" />
+        <source>partial history</source>
+        <translation>historial parcial</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="3195" />
+        <source>consistent history</source>
+        <translation>historial consistente</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="3206" />
+        <source>Back-to-back ({0} min since last drop): charge {1}°, dry heater {2}%</source>
+        <translation>Consecutivos ({0} min desde la última descarga): carga {1}°, quemador de secado {2}%</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="4000" />
+        <source>Calibration: this bean's drying runs {0} min on this machine (plan window {1}-{2}) — dry heater adjusted {3}%</source>
+        <translation>Calibración: el secado de este grano lleva {0} min en esta máquina (ventana de plan {1}-{2}) — quemador de secado ajustado {3}%</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="4008" />
+        <source>Calibration: this bean's Maillard runs {0} min on this machine (plan window {1}-{2}) — Maillard heater adjusted {3}%</source>
+        <translation>Calibración: la fase Maillard de este grano lleva {0} min en esta máquina (ventana de plan {1}-{2}) — quemador Maillard ajustado {3}%</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="4115" />
+        <source>Colour feedback ({0} measured roast(s)): drop target adjusted {1}° vs grid ({2}°)</source>
+        <translation>Retorno de color ({0} tueste(s) medido(s)): objetivo de descarga ajustado {1}° respecto a la tabla ({2}°)</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="4155" />
+        <source>The measured colours of your last {0} roast(s) put the drop at {1}°, but the learned first crack ({2}°) is high for this roast level: reaching it over the planned development lifts the target to {3}°.</source>
+        <translation>Los colores medidos de su(s) último(s) {0} tueste(s) ponen el DROP a {1}°, pero el FIRST CRACK aprendido ({2}°) es alto para este nivel de tueste: alcanzarlo durante el desarrollo planificado eleva el objetivo a {3}°.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="4180" />
+        <source>The planned drop temperature asks development to speed up after first crack ({0} against {1}°/min entering the crack).</source>
+        <translation>La temperatura de descarga prevista exige que el desarrollo se acelere tras el primer crack ({0} frente a {1}°/min al entrar en el crack).</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="4359" />
+        <source>Charge burner from {0} roast(s) of the same process at this batch size, whatever the coffee: {1}% through drying.</source>
+        <translation>Quemador de CHARGE de {0} tueste(s) del mismo proceso a este tamaño de lote, sin importar el café: {1}% durante el secado.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="4364" />
+        <source>Heater profile learned from {0} matched roast(s): {1}/{2}/{3}% (dry/Maillard/dev)</source>
+        <translation>Perfil de quemador aprendido de {0} tostado(s) coincidente(s): {1}/{2}/{3}% (secado/Maillard/desarrollo)</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="4543" />
+        <source>On your last roasts of this coffee you brought the burner down to {0}% before dry end rather than waiting — the plan schedules that same reduction {1}s ahead of dry end. It heads off the rate-of-rise bump this bean shows there.</source>
+        <translation>En sus últimos tostados de este café redujo el quemador a {0}% antes del final del secado en lugar de esperar — el plan programa esa misma reducción {1}s antes del final del secado. Evita el aumento de RoR que este grano muestra allí.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5445" />
+        <source>Small batch: drying is short here, so Maillard is led at {0}°/min rather than the usual easing. Any slower and it would outlast drying, which this machine does not do.</source>
+        <translation>Lote pequeño: el secado es corto aquí, por lo que Maillard se lleva a {0}°/min en lugar de la facilidad habitual. Más lento y duraría más que el secado, lo cual esta máquina no hace.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5458" />
+        <source>Drying is planned at {0}°/min rather than faster: any shorter and Maillard would outlast it, which this machine does not do. From the dry end the curve keeps easing, to {1}°/min across Maillard.</source>
+        <translation>El secado se planifica a {0}°/min en lugar de más rápido: más corto y Maillard duraría más, lo cual esta máquina no hace. Desde el final seco, la curva sigue disminuyendo, a {1}°/min durante Maillard.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5603" />
+        <source>The planned development ratio ({0}%) lands outside the usual window for this roast level ({1}-{2}%) — the roast reaches first crack later than the style expects.</source>
+        <translation>La ratio de desarrollo prevista ({0} %) queda fuera de la ventana habitual para este nivel ({1}-{2} %): el tueste llega al primer crack más tarde de lo que espera el estilo.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5606" />
+        <source>The planned development ratio ({0}%) lands outside the usual window for this roast level ({1}-{2}%) — the roast reaches first crack earlier than the style expects.</source>
+        <translation>La ratio de desarrollo prevista ({0} %) queda fuera de la ventana habitual para este nivel ({1}-{2} %): el tueste llega al primer crack antes de lo que espera el estilo.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5744" />
+        <source>Burner before first crack {0}%: learned from the RoR fall of past roasts of this coffee</source>
+        <translation>Quemador antes del primer crack {0} %: aprendido de la caída del RoR en tuestes anteriores de este café</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5759" />
+        <source>The plan holds {0}% through drying, under the {1}% its turning-point timing was measured at: expect the turning point, and everything after it, a little later than printed.</source>
+        <translation>El plan mantiene {0}% durante el secado, por debajo del {1}% su tiempo de punto de giro fue medido: espere el punto de giro, y todo después de él, un poco más tarde que lo impreso.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5975" />
+        <source>{0} harvest ({1} roasts) · {2}</source>
+        <translation>{0} cosecha ({1} tuestes) · {2}</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="6147" />
+        <source>First crack landed hot relative to the drop target — only {0}°/min of rise left over the planned {1} of development (projected DTR {2}%). Watch for a flat or falling curve into drop.</source>
+        <translation>El primer crack fue caliente con relación al objetivo de descarga — solo {0}°/min de aumento disponible durante el {1} de desarrollo planeado (DTR proyectado {2}%). Observe una curva plana o descendente hacia la descarga.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="6154" />
+        <source>First crack landed cold relative to the drop target — reaching it in the planned {0} of development now needs a steep {1}°/min climb (projected DTR {2}%). Watch for a rushed development.</source>
+        <translation>El primer crack fue frío con relación al objetivo de descarga — alcanzarlo en el {0} de desarrollo planeado ahora requiere un aumento pronunciado de {1}°/min (DTR proyectado {2}%). Observe un desarrollo acelerado.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="6476" />
+        <source>Plan re-anchored at TP ({0}° @ {1})</source>
+        <translation>Plan re-anclado en TP ({0}° @ {1})</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="6481" />
+        <source>Plan re-anchored at DRY END ({0} vs plan) — FC forecast {1}, projected DTR {2}%</source>
+        <translation>Plan re-anclado en FIN SECADO ({0} vs plan) — pronóstico FC {1}, DTR proyectado {2}%</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="6486" />
+        <source>Plan re-anchored at FC ({0} vs plan) — DROP forecast {1}, projected DTR {2}%</source>
+        <translation>Plan re-anclado en FC ({0} vs plan) — pronóstico DESCARGAR {1}, DTR proyectado {2}%</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roast_plan_model.py" line="1512" />
         <location filename="../tilauscope/roast_plan_model.py" line="403" />
         <source>Weight to roast</source>
@@ -38367,194 +38554,6 @@ FC START</translation>
         <source>Historical Profile vs. Calculated Plan</source>
         <translation>Perfil histórico vs. plan calculado</translation>
     </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="701" />
-        <source>this roaster</source>
-        <translation>este tostador</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="705" />
-        <source>Below about {0}% on the {1}, the remaining heater power generally no longer sustains the rate of rise. This is a low-authority zone, not an electrical cut-off.</source>
-        <translation>Por debajo de aproximadamente {0}% en el {1}, la potencia de calefacción restante generalmente ya no sostiene la tasa de aumento. Esta es una zona de baja autoridad, no un corte eléctrico.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="710" />
-        <source>The planned pre-first-crack heater enters the {0}–{1}% low-margin zone on the {2}.</source>
-        <translation>El quemador previsto antes del primer crack entra en la zona de poco margen de {0}–{1} % en la {2}.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1466" />
-        <location filename="../tilaucore/roast_plan.py" line="1457" />
-        <source>OUT OF SCOPE</source>
-        <translation>FUERA DE ALCANCE</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1462" />
-        <source>CRASH</source>
-        <translation>CAÍDA</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1471" />
-        <location filename="../tilaucore/roast_plan.py" line="1462" />
-        <source>at</source>
-        <translation>en</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1471" />
-        <location filename="../tilaucore/roast_plan.py" line="1462" />
-        <source>during</source>
-        <translation>durante</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1462" />
-        <source>RoR dip</source>
-        <translation>Caída del RoR</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1471" />
-        <source>FLICK</source>
-        <translation>FLUCTUACIÓN</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1471" />
-        <source>RoR bump</source>
-        <translation>Repunte del RoR</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="3129" />
-        <source>Geometry note: covering {0}°{1} in {2} of Maillard makes the reference curve rise: look at the charge setup or the Maillard duration.</source>
-        <translation>Nota de geometría: cubrir {0}°{1} en {2} de Maillard hace subir la curva de referencia: revise el ajuste de carga o la duración de Maillard.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="3132" />
-        <source>Geometry note: the reference curve falls to {3}°{1}/min before first crack to cover {0}°{1} in {2}.</source>
-        <translation>Nota de geometría: la curva de referencia cae a {3}°{1}/min antes del primer crack para cubrir {0}°{1} en {2}.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="3135" />
-        <source>Geometry note: the planned heater change is {4}% across a {2} Maillard: an unusual reference shape.</source>
-        <translation>Nota de geometría: el cambio de quemador previsto es del {4} % en un Maillard de {2}: una forma de referencia inusual.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="3193" />
-        <source>grid only</source>
-        <translation>solo cuadrícula</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="3194" />
-        <source>partial history</source>
-        <translation>historial parcial</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="3195" />
-        <source>consistent history</source>
-        <translation>historial consistente</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="3206" />
-        <source>Back-to-back ({0} min since last drop): charge {1}°, dry heater {2}%</source>
-        <translation>Consecutivos ({0} min desde la última descarga): carga {1}°, quemador de secado {2}%</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4000" />
-        <source>Calibration: this bean's drying runs {0} min on this machine (plan window {1}-{2}) — dry heater adjusted {3}%</source>
-        <translation>Calibración: el secado de este grano lleva {0} min en esta máquina (ventana de plan {1}-{2}) — quemador de secado ajustado {3}%</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4008" />
-        <source>Calibration: this bean's Maillard runs {0} min on this machine (plan window {1}-{2}) — Maillard heater adjusted {3}%</source>
-        <translation>Calibración: la fase Maillard de este grano lleva {0} min en esta máquina (ventana de plan {1}-{2}) — quemador Maillard ajustado {3}%</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4115" />
-        <source>Colour feedback ({0} measured roast(s)): drop target adjusted {1}° vs grid ({2}°)</source>
-        <translation>Retorno de color ({0} tueste(s) medido(s)): objetivo de descarga ajustado {1}° respecto a la tabla ({2}°)</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4155" />
-        <source>The measured colours of your last {0} roast(s) put the drop at {1}°, but the learned first crack ({2}°) is high for this roast level: reaching it over the planned development lifts the target to {3}°.</source>
-        <translation>Los colores medidos de su(s) último(s) {0} tueste(s) ponen el DROP a {1}°, pero el FIRST CRACK aprendido ({2}°) es alto para este nivel de tueste: alcanzarlo durante el desarrollo planificado eleva el objetivo a {3}°.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4180" />
-        <source>The planned drop temperature asks development to speed up after first crack ({0} against {1}°/min entering the crack).</source>
-        <translation>La temperatura de descarga prevista exige que el desarrollo se acelere tras el primer crack ({0} frente a {1}°/min al entrar en el crack).</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4359" />
-        <source>Charge burner from {0} roast(s) of the same process at this batch size, whatever the coffee: {1}% through drying.</source>
-        <translation>Quemador de CHARGE de {0} tueste(s) del mismo proceso a este tamaño de lote, sin importar el café: {1}% durante el secado.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4364" />
-        <source>Heater profile learned from {0} matched roast(s): {1}/{2}/{3}% (dry/Maillard/dev)</source>
-        <translation>Perfil de quemador aprendido de {0} tostado(s) coincidente(s): {1}/{2}/{3}% (secado/Maillard/desarrollo)</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="4543" />
-        <source>On your last roasts of this coffee you brought the burner down to {0}% before dry end rather than waiting — the plan schedules that same reduction {1}s ahead of dry end. It heads off the rate-of-rise bump this bean shows there.</source>
-        <translation>En sus últimos tostados de este café redujo el quemador a {0}% antes del final del secado en lugar de esperar — el plan programa esa misma reducción {1}s antes del final del secado. Evita el aumento de RoR que este grano muestra allí.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5445" />
-        <source>Small batch: drying is short here, so Maillard is led at {0}°/min rather than the usual easing. Any slower and it would outlast drying, which this machine does not do.</source>
-        <translation>Lote pequeño: el secado es corto aquí, por lo que Maillard se lleva a {0}°/min en lugar de la facilidad habitual. Más lento y duraría más que el secado, lo cual esta máquina no hace.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5458" />
-        <source>Drying is planned at {0}°/min rather than faster: any shorter and Maillard would outlast it, which this machine does not do. From the dry end the curve keeps easing, to {1}°/min across Maillard.</source>
-        <translation>El secado se planifica a {0}°/min en lugar de más rápido: más corto y Maillard duraría más, lo cual esta máquina no hace. Desde el final seco, la curva sigue disminuyendo, a {1}°/min durante Maillard.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5603" />
-        <source>The planned development ratio ({0}%) lands outside the usual window for this roast level ({1}-{2}%) — the roast reaches first crack later than the style expects.</source>
-        <translation>La ratio de desarrollo prevista ({0} %) queda fuera de la ventana habitual para este nivel ({1}-{2} %): el tueste llega al primer crack más tarde de lo que espera el estilo.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5606" />
-        <source>The planned development ratio ({0}%) lands outside the usual window for this roast level ({1}-{2}%) — the roast reaches first crack earlier than the style expects.</source>
-        <translation>La ratio de desarrollo prevista ({0} %) queda fuera de la ventana habitual para este nivel ({1}-{2} %): el tueste llega al primer crack antes de lo que espera el estilo.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5744" />
-        <source>Burner before first crack {0}%: learned from the RoR fall of past roasts of this coffee</source>
-        <translation>Quemador antes del primer crack {0} %: aprendido de la caída del RoR en tuestes anteriores de este café</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5759" />
-        <source>The plan holds {0}% through drying, under the {1}% its turning-point timing was measured at: expect the turning point, and everything after it, a little later than printed.</source>
-        <translation>El plan mantiene {0}% durante el secado, por debajo del {1}% su tiempo de punto de giro fue medido: espere el punto de giro, y todo después de él, un poco más tarde que lo impreso.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5975" />
-        <source>{0} harvest ({1} roasts) · {2}</source>
-        <translation>{0} cosecha ({1} tuestes) · {2}</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="6147" />
-        <source>First crack landed hot relative to the drop target — only {0}°/min of rise left over the planned {1} of development (projected DTR {2}%). Watch for a flat or falling curve into drop.</source>
-        <translation>El primer crack fue caliente con relación al objetivo de descarga — solo {0}°/min de aumento disponible durante el {1} de desarrollo planeado (DTR proyectado {2}%). Observe una curva plana o descendente hacia la descarga.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="6154" />
-        <source>First crack landed cold relative to the drop target — reaching it in the planned {0} of development now needs a steep {1}°/min climb (projected DTR {2}%). Watch for a rushed development.</source>
-        <translation>El primer crack fue frío con relación al objetivo de descarga — alcanzarlo en el {0} de desarrollo planeado ahora requiere un aumento pronunciado de {1}°/min (DTR proyectado {2}%). Observe un desarrollo acelerado.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="6476" />
-        <source>Plan re-anchored at TP ({0}° @ {1})</source>
-        <translation>Plan re-anclado en TP ({0}° @ {1})</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="6481" />
-        <source>Plan re-anchored at DRY END ({0} vs plan) — FC forecast {1}, projected DTR {2}%</source>
-        <translation>Plan re-anclado en FIN SECADO ({0} vs plan) — pronóstico FC {1}, DTR proyectado {2}%</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="6486" />
-        <source>Plan re-anchored at FC ({0} vs plan) — DROP forecast {1}, projected DTR {2}%</source>
-        <translation>Plan re-anclado en FC ({0} vs plan) — pronóstico DESCARGAR {1}, DTR proyectado {2}%</translation>
-    </message>
 </context><context>
     <name>tilauscope_roast_review</name>
     <message>
@@ -38829,7 +38828,7 @@ FC START</translation>
         <translation>Grano sin nombre</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="297" />
+        <location filename="../tilauscope/roast_timeline.py" line="322" />
         <location filename="../tilauscope/beancave_social_card.py" line="149" />
         <source>Flavour notes</source>
         <translation>Notas de sabor</translation>
@@ -38865,7 +38864,7 @@ FC START</translation>
         <translation>Subida de desarrollo</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="420" />
+        <location filename="../tilauscope/roast_timeline.py" line="445" />
         <location filename="../tilauscope/beancave_roast_card.py" line="156" />
         <source>Agtron</source>
         <translation>Agtron</translation>
@@ -38886,82 +38885,97 @@ FC START</translation>
         <translation>Carga o largado no marcados</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="76" />
+        <location filename="../tilauscope/roast_timeline.py" line="102" />
+        <source>Filter</source>
+        <translation>Filtro</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_timeline.py" line="103" />
+        <source>Espresso</source>
+        <translation>Espresso</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_timeline.py" line="104" />
+        <source>Omni · filter and espresso</source>
+        <translation>Omni · filtro y espresso</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_timeline.py" line="112" />
         <source>Flat from here. Next time, freeze what you can't drink within the window.</source>
         <translation type="unfinished">Plano a partir de aquí. La próxima vez, congele lo que no pueda beber dentro de la ventana.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="80" />
+        <location filename="../tilauscope/roast_timeline.py" line="116" />
         <source>❄ Freeze what's left now, in sealed portions.</source>
         <translation type="unfinished">❄ Congele ahora lo que queda, en porciones selladas.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="85" />
+        <location filename="../tilauscope/roast_timeline.py" line="123" />
         <source>❄ Won't finish it today? Freeze it now in sealed portions.</source>
         <translation type="unfinished">❄ ¿No lo terminará hoy? Congélelo ahora en porciones selladas.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="89" />
+        <location filename="../tilauscope/roast_timeline.py" line="127" />
         <source>❄ Won't finish it by tomorrow? Freeze it now in sealed portions.</source>
         <translation type="unfinished">❄ ¿No lo terminará antes de mañana? Congélelo ahora en porciones selladas.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="93" />
+        <location filename="../tilauscope/roast_timeline.py" line="130" />
         <source>❄ Won't finish it in {0} days? Freeze it now in sealed portions.</source>
         <translation type="unfinished">❄ ¿No lo terminará en {0} días? Congélelo ahora en porciones selladas.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="291" />
+        <location filename="../tilauscope/roast_timeline.py" line="316" />
         <source>Origin</source>
         <translation>Origen</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="292" />
+        <location filename="../tilauscope/roast_timeline.py" line="317" />
         <source>Process</source>
         <translation>Proceso</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="293" />
+        <location filename="../tilauscope/roast_timeline.py" line="318" />
         <source>SCA</source>
         <translation>SCA</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="294" />
+        <location filename="../tilauscope/roast_timeline.py" line="319" />
         <source>Altitude</source>
         <translation>Altitud</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="295" />
+        <location filename="../tilauscope/roast_timeline.py" line="320" />
         <source>Density</source>
         <translation type="unfinished">Densidad</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="296" />
+        <location filename="../tilauscope/roast_timeline.py" line="321" />
         <source>Water activity</source>
         <translation>Actividad de agua</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="400" />
+        <location filename="../tilauscope/roast_timeline.py" line="425" />
         <source>Open this roast in TilauScope</source>
         <translation>Abrir este asado en TilauScope</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="418" />
+        <location filename="../tilauscope/roast_timeline.py" line="443" />
         <source>Roasted</source>
         <translation type="unfinished">Asado</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="422" />
+        <location filename="../tilauscope/roast_timeline.py" line="447" />
         <source>Best day</source>
         <translation>Mejor día</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="424" />
+        <location filename="../tilauscope/roast_timeline.py" line="449" />
         <source>Window</source>
         <translation>Ventana</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="541" />
+        <location filename="../tilauscope/roast_timeline.py" line="543" />
         <source>Not ready yet</source>
         <translation>Aún no está listo</translation>
     </message>
@@ -38976,67 +38990,171 @@ FC START</translation>
         <translation>Cerca del pico · beber pronto</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="552" />
+        <location filename="../tilauscope/roast_timeline.py" line="550" />
         <source>Past window</source>
         <translation>Pasada la ventana</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="568" />
+        <location filename="../tilauscope/roast_timeline.py" line="600" />
         <source>☕ Brew this coffee</source>
         <translation>☕ Preparar este café</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="575" />
+        <location filename="../tilauscope/roast_timeline.py" line="607" />
         <source>Colour / bean not linked</source>
         <translation>Color / grano no vinculado</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="764" />
+        <location filename="../tilauscope/roast_timeline.py" line="619" />
+        <source>{0} (the coffee's: this roast did not record one)</source>
+        <translation>{0} (el del café: este tueste no registró ninguno)</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_timeline.py" line="622" />
+        <source>Not set</source>
+        <translation>No definido</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_timeline.py" line="623" />
+        <source>Destination</source>
+        <translation>Destino</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_timeline.py" line="776" />
         <source>Agtron {0} · d+{1}→{2}</source>
         <translation>Agtron {0} · d+{1}→{2}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="823" />
+        <location filename="../tilauscope/roast_timeline.py" line="820" />
         <source>Brew planning - Tilauscope</source>
         <translation>Planificación de preparación - TilauScope</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="830" />
+        <location filename="../tilauscope/roast_timeline.py" line="827" />
         <source>◎ Today</source>
         <translation>◎ Hoy</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="865" />
-        <source>☕ Filter</source>
-        <translation>☕ Filtro</translation>
+        <location filename="../tilauscope/roast_timeline.py" line="887" />
+        <source>Espresso: {0} more days than filter · omni: both lines</source>
+        <translation>Espresso: {0} días más que el filtro · omni: ambas líneas</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="866" />
-        <source>⚙ Espresso</source>
-        <translation>⚙ Espresso</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/roast_timeline.py" line="925" />
+        <location filename="../tilauscope/roast_timeline.py" line="904" />
         <source>Today (dashed)</source>
         <translation>Hoy (punteado)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="932" />
+        <location filename="../tilauscope/roast_timeline.py" line="911" />
         <source>❄ Freeze by this day</source>
         <translation type="unfinished">❄ Congelar antes de este día</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="943" />
+        <location filename="../tilauscope/roast_timeline.py" line="922" />
         <source>Windows assume an opened bag at room temperature. Frozen coffee and unopened valve bags age far more slowly.</source>
         <translation type="unfinished">Las ventanas suponen una bolsa abierta a temperatura ambiente. El café congelado y las bolsas con válvula sin abrir envejecen mucho más despacio.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_timeline.py" line="963" />
+        <location filename="../tilauscope/roast_timeline.py" line="942" />
         <source>⏳ Scanning roast logs…</source>
         <translation>⏳ Escaneando registros de tostado…</translation>
     </message>
+    <message>
+        <source>☕ Filter</source>
+        <translation type="vanished">☕ Filtro</translation>
+    </message>
+    <message>
+        <source>⚙ Espresso</source>
+        <translation type="vanished">⚙ Espresso</translation>
+    </message>
 </context><context>
     <name>tilauscope_roast_setup</name>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="195" />
+        <source>💡 Last taste: {0} — {1} ({2})</source>
+        <translation>💡 Última cata: {0} — {1} ({2})</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="203" />
+        <source>Built on the {0} harvest ({1} roasts)</source>
+        <translation>Construido en la cosecha de {0} ({1} tuestes)</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="211" />
+        <source>Based on {0} roasts of this coffee</source>
+        <translation>Basado en {0} tuestes de este café</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="214" />
+        <source>Based on your reference roast of this coffee</source>
+        <translation>Basado en tu tueste de referencia de este café</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="217" />
+        <source>First roast of this coffee — the plan starts from its characteristics; expect to adjust after tasting.</source>
+        <translation>Primer tueste de este café — el plan comienza a partir de sus características; espera ajustar después de probar.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="221" />
+        <source>No earlier roast of this coffee could be used — the plan starts from its characteristics.</source>
+        <translation>No se pudo usar ningún tueste anterior de este café — el plan comienza a partir de sus características.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="241" />
+        <source>Timings and temperatures from the {0} crop's reference roast ({1}), until this crop has roasts of its own.</source>
+        <translation>Tiempos y temperaturas del tueste de referencia de la cosecha {0} ({1}), hasta que esta cosecha tenga tuestes propios.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="261" />
+        <location filename="../tilaucore/roast_plan_view.py" line="250" />
+        <source>Based on your reference roast of {0}.</source>
+        <translation>Basado en tu tueste de referencia de {0}.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="252" />
+        <source>The change asked by the last tasting is not applied: going back to the reference is the correction.</source>
+        <translation>El cambio pedido por la última cata no se aplica: volver a la referencia es la corrección.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="257" />
+        <source>Based on your reference roast of {0}, with the change asked by the last tasting.</source>
+        <translation>Basado en tu tueste de referencia de {0}, con el cambio pedido por la última cata.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="265" />
+        <source>Your reference roast is not used: its roast file was not found.</source>
+        <translation>Tu tueste de referencia no se usa: no se encontró su archivo de tueste.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="268" />
+        <source>Your reference roast ({0}) is not used: its tasting was not found.</source>
+        <translation>Tu tueste de referencia ({0}) no se usa: no se encontró su cata.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="271" />
+        <source>Your reference roast ({0}) is not used: it is excluded from learning.</source>
+        <translation>Tu tueste de referencia ({0}) no se usa: está excluido del aprendizaje.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="275" />
+        <source>Your reference roast ({0}) is not used: it was not tasted Yes.</source>
+        <translation>Tu tueste de referencia ({0}) no se usa: no fue catado como Sí.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="278" />
+        <source>Your reference roast ({0}) is not used: it was {1} g and this batch is {2} g.</source>
+        <translation>Tu tueste de referencia ({0}) no se usa: fue de {1} g y esta tanda es de {2} g.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="283" />
+        <source>Your reference roast ({0}) is not used: it was roasted {1} and this roast is {2}.</source>
+        <translation>Tu tueste de referencia ({0}) no se usa: fue tostado {1} y este tueste es {2}.</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan_view.py" line="288" />
+        <source>Your reference roast ({0}) is not used for this batch.</source>
+        <translation>Tu tueste de referencia ({0}) no se usa para esta tanda.</translation>
+    </message>
     <message>
         <location filename="../tilauscope/roast_properties.py" line="308" />
         <source>track batches</source>
@@ -40056,92 +40174,6 @@ Puedes tocar la tarjeta del medidor de color para completar este campo automáti
         <location filename="../tilauscope/roast_properties.py" line="6831" />
         <source>EVENTS ({0})</source>
         <translation>EVENTOS ({0})</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="195" />
-        <source>💡 Last taste: {0} — {1} ({2})</source>
-        <translation>💡 Última cata: {0} — {1} ({2})</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="203" />
-        <source>Built on the {0} harvest ({1} roasts)</source>
-        <translation>Construido en la cosecha de {0} ({1} tuestes)</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="211" />
-        <source>Based on {0} roasts of this coffee</source>
-        <translation>Basado en {0} tuestes de este café</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="214" />
-        <source>Based on your reference roast of this coffee</source>
-        <translation>Basado en tu tueste de referencia de este café</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="217" />
-        <source>First roast of this coffee — the plan starts from its characteristics; expect to adjust after tasting.</source>
-        <translation>Primer tueste de este café — el plan comienza a partir de sus características; espera ajustar después de probar.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="221" />
-        <source>No earlier roast of this coffee could be used — the plan starts from its characteristics.</source>
-        <translation>No se pudo usar ningún tueste anterior de este café — el plan comienza a partir de sus características.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="241" />
-        <source>Timings and temperatures from the {0} crop's reference roast ({1}), until this crop has roasts of its own.</source>
-        <translation>Tiempos y temperaturas del tueste de referencia de la cosecha {0} ({1}), hasta que esta cosecha tenga tuestes propios.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="261" />
-        <location filename="../tilaucore/roast_plan_view.py" line="250" />
-        <source>Based on your reference roast of {0}.</source>
-        <translation>Basado en tu tueste de referencia de {0}.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="252" />
-        <source>The change asked by the last tasting is not applied: going back to the reference is the correction.</source>
-        <translation>El cambio pedido por la última cata no se aplica: volver a la referencia es la corrección.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="257" />
-        <source>Based on your reference roast of {0}, with the change asked by the last tasting.</source>
-        <translation>Basado en tu tueste de referencia de {0}, con el cambio pedido por la última cata.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="265" />
-        <source>Your reference roast is not used: its roast file was not found.</source>
-        <translation>Tu tueste de referencia no se usa: no se encontró su archivo de tueste.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="268" />
-        <source>Your reference roast ({0}) is not used: its tasting was not found.</source>
-        <translation>Tu tueste de referencia ({0}) no se usa: no se encontró su cata.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="271" />
-        <source>Your reference roast ({0}) is not used: it is excluded from learning.</source>
-        <translation>Tu tueste de referencia ({0}) no se usa: está excluido del aprendizaje.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="275" />
-        <source>Your reference roast ({0}) is not used: it was not tasted Yes.</source>
-        <translation>Tu tueste de referencia ({0}) no se usa: no fue catado como Sí.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="278" />
-        <source>Your reference roast ({0}) is not used: it was {1} g and this batch is {2} g.</source>
-        <translation>Tu tueste de referencia ({0}) no se usa: fue de {1} g y esta tanda es de {2} g.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="283" />
-        <source>Your reference roast ({0}) is not used: it was roasted {1} and this roast is {2}.</source>
-        <translation>Tu tueste de referencia ({0}) no se usa: fue tostado {1} y este tueste es {2}.</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan_view.py" line="288" />
-        <source>Your reference roast ({0}) is not used for this batch.</source>
-        <translation>Tu tueste de referencia ({0}) no se usa para esta tanda.</translation>
     </message>
 </context><context>
     <name>tilauscope_sacks</name>

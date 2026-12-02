@@ -346,7 +346,7 @@ class MainActivity : Activity() {
                 if (pageLoaded) web.evaluateJavascript("window.onLicence && onLicence(${JSONObject.quote(argument)}, ${text?.let { JSONObject.quote(it) } ?: "null"})", null)
             }
             "open_source" -> try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_CODE))) } catch (error: ActivityNotFoundException) { /* no browser */ }
-            "unmark", "stop", "reset", "toggle_signal", "get_setup", "get_cave", "cave_start_empty", "get_coffees", "get_storage", "get_storage_room" -> service.execute(method)
+            "unmark", "stop", "reset", "toggle_signal", "get_setup", "get_cave", "cave_start_empty", "get_coffees", "get_storage", "get_storage_room", "get_planning" -> service.execute(method)
             // The desktop's BeanCave folder: the cave comes with the files that depend on it.
             "cave_pick" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_CAVE)
             "cave_import" -> pickedCave?.let { (stage, name) -> service.execute("cave_import", stage, name) }

@@ -145,6 +145,10 @@ coffee, and a coffee with no choice yet starts from the last one you made. The s
 on the PLAN tab and in the [guided assistant](the-guided-roast.md#the-panel) — one setting,
 three places to set it.
 
+The roast keeps what it was roasted for when the plan is in use, and the
+[rest calendar](brew.md#when-a-coffee-is-ready) rests it for that: filter, espresso, or both for
+omni.
+
 **Bean family** states what TilauScope read from the coffee's variety and what it did with it —
 for example *Bourbon — takes a slower roast (−4 °C on the charge)*. When the record names no
 variety, or names one that is not placed in a [family](glossary.md#bean-family), it says *not

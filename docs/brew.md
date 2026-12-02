@@ -16,22 +16,27 @@ coffee** prompt offered by the rest calendar below.
 ## When a coffee is ready
 
 **⋯ → Planning**, in the Roasts tab, opens a calendar of every roast in the catalogue, each
-shown as a bar across the days since it was roasted: too soon to brew, in its best window, or
-past its peak and fading. A lighter roast needs longer to rest and holds its peak longer once
-it gets there; a darker roast is ready sooner but fades sooner too. Espresso and other
-pressure methods want a few extra days' rest beyond filter, and the calendar shifts for
-either — a **☕ Filter / ⚙ Espresso** switch at the top applies that shift to the whole view
-at once.
+shown as a card in the roast's colour across the days since it was roasted: too soon to brew,
+in its best window, or past its peak and fading. A lighter roast needs longer to rest and holds
+its peak longer once it gets there; a darker roast is ready sooner but fades sooner too.
 
-Hovering a roast shows exactly where it stands — *ready in N days*, *N days left in its
-window*, or *past its window, drink soon* — along with the coffee's own details, and a
+Each roast rests for what it was roasted for — the [destination](preparing-a-roast.md#saying-what-the-coffee-is-for) chosen
+in its setup: *Filter*, *Espresso* or *[Omni](glossary.md#omni)*. Espresso and other pressure
+methods want three extra days' rest beyond filter. A filter or espresso roast has one line,
+marked with a filter or a cup; an [omni](glossary.md#omni) roast has two, filter above
+espresso, each with its own window. A roast that recorded no destination (roasted before
+TilauScope kept it, or without the plan) takes its coffee's, and its card says so; with
+neither, it shows both lines.
+
+Hovering a roast shows exactly where it stands, for each way it is brewed — *ready in N
+days*, *N days left in its window*, or *past its window, drink soon* — its destination, along with the coffee's own details, and a
 **☕ Brew this coffee** button that opens Dial-in directly on it, once it has a recorded
 colour and is linked to its coffee. A roast missing either says so instead of offering to
 brew it.
 
 These windows assume an opened bag kept at room temperature, as the line under the legend
 says. Frozen coffee, and a valve bag that has never been opened, age far more slowly. So each
-bar carries a **❄** at the end of its window: the day by which to freeze, in sealed portions,
+line carries a **❄** at the end of its own window: the day by which to freeze, in sealed portions,
 whatever will not be drunk in time. From a week before that day the roast's card says so —
 *Won't finish it in N days? Freeze it now in sealed portions* — and keeps saying it once the
 window is past, until the coffee is clearly stale; after that, the card only suggests freezing
@@ -46,17 +51,19 @@ way to go and look at how a coffee was roasted while judging when to brew it.
     do with how the roast itself was paced. See [After the roast](after-the-roast.md) for
     that.
 
-<!-- CAPTURE 11.1 [scene:brew_planning] — the rest calendar with the ⚙ Espresso target selected, several roasts
-at different stages: the legend must state the shifted days and the ❄ freeze mark, the line
-under the legend must be visible, and each bar must carry its ❄. -->
+<!-- CAPTURE 11.1 [scene:brew_planning] — the rest calendar with several roasts at different stages, each a card
+in its colour: an omni roast on two lines (filter above espresso), a filter roast and an espresso
+roast on one line each, a filter or a cup ahead of every line and a ❄ at the end of every line;
+the legend must state the filter days and the espresso shift, the line under the legend must be
+visible. -->
 
-![The rest calendar with the ⚙ Espresso target selected, several roasts at different stages: the legend must state the shifted days, and roasts whose windows do not overlap must share a line.](assets/brew-11.1.png)
+![The rest calendar: each roast a card in its colour, an omni roast on two lines, filter and espresso roasts on one, a ❄ at the end of every line.](assets/brew-11.1.png)
 
-<!-- CAPTURE 11.2 [scene:brew_planning_card] — the same calendar with the card open on a roast in the last week of its
-window, showing its window, the ❄ freeze advice and the ☕ Brew this coffee button; the card's
-window and the legend must agree. -->
+<!-- CAPTURE 11.2 [scene:brew_planning_card] — the same calendar with the card open on an omni roast in the last week
+of its filter window, showing its destination, both windows, the ❄ freeze advice and the ☕ Brew
+this coffee button; the card's windows and the bars must agree. -->
 
-![The same calendar with a roast's card open, showing its window and the ☕ Brew this coffee button.](assets/brew-11.2.png)
+![The same calendar with an omni roast's card open, showing its destination, both windows and the ☕ Brew this coffee button.](assets/brew-11.2.png)
 
 ---
 

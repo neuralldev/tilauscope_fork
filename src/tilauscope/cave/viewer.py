@@ -740,7 +740,10 @@ class ViewerMixin:
             return
         self._pending_brew_filepath = None
         self._pending_observe_filepath = None
-        dlg = RoastReadyDialog(str(self.alog_directory), self._metadata_cache.records, None, aw=self.aw)
+        # each coffee's destination, read here on the GUI thread: plain values for the scan
+        destinations = {u: getattr(b, 'destination', '') or '' for u, b in (getattr(self, 'uuidmap', None) or {}).items()}
+        dlg = RoastReadyDialog(str(self.alog_directory), self._metadata_cache.records, None, aw=self.aw,
+                               coffee_destinations=destinations)
         dlg.brew_requested.connect(self._on_timeline_brew_requested)
         dlg.observe_requested.connect(self._on_timeline_observe_requested)
         dlg.exec()

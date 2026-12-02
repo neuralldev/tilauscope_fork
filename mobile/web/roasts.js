@@ -10,7 +10,7 @@
 "use strict";
 var RoastsTab = (function () {
   var SORTS = [["recent", "Most recent"], ["oldest", "Oldest first"], ["coffee", "Coffee A–Z"]];
-  var rows = [], sort = "recent", filter = null, query = "", selected = null, detail = null, box = null, onOpenCoffee = null;
+  var rows = [], sort = "recent", filter = null, query = "", selected = null, wanted = null, detail = null, box = null, onOpenCoffee = null;
   var labelPrinter = Label.printer(drawPrint, function (text) { toast(text); });
   var cardSharer = RoastCard.sharer(function (m, a) { send(m, a); }, function (text) { toast(text); }); // the roast card's icon, beside the share
 
@@ -119,6 +119,11 @@ var RoastsTab = (function () {
     $("rsorts").querySelectorAll("button").forEach(function (b) { b.onclick = function () { sort = b.dataset.s; remember(); renderList(); }; });
     $("rfilter").innerHTML = filter ? '<button class="filt" id="rclear">' + esc(filter.name) + ' ✕</button><span class="sb">' + list.length + " roasts</span>" : "";
     if ($("rclear")) $("rclear").onclick = function () { filter = null; renderList(); };
+    if (wanted) { // asked for by another tab: selected and brought into view
+      var k = wanted, b = [].filter.call($("rlist").querySelectorAll(".rr"), function (x) { return x.dataset.k === k; })[0];
+      wanted = null;
+      if (b) { select(k); if (b.scrollIntoView) b.scrollIntoView({ block: "center" }); return; }
+    }
     if (!selected && list.length) select(key(list[0]));
   }
   function remember() { try { localStorage.setItem("roastSort", sort); } catch (e) { /* the sort is a convenience */ } }
@@ -400,7 +405,7 @@ var RoastsTab = (function () {
       try { sort = localStorage.getItem("roastSort") || "recent"; } catch (e) { sort = "recent"; }
       $("rsearch").oninput = function () { query = this.value; renderList(); };
     },
-    show: function (coffee) { filter = coffee || null; selected = null; send("get_roasts"); },
+    show: function (coffee, roast) { filter = coffee || null; selected = null; wanted = roast || null; send("get_roasts"); }, // roast: "origin/name", opened (Planning › Details)
     hide: function () { labelPrinter.watch(false); MeasureSheets.close(); }, // a panel left open would save to a roast no longer shown
     setPrinter: function (device) { labelPrinter.device = device && device.enabled ? device : null; },
     setDevices: function (d) {

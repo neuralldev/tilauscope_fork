@@ -142,6 +142,8 @@ def build_prediction_snapshot(
         "reference_roast_uuid": (str((plan.get("Reference Roast") or {}).get("roast_uuid") or "")
                                  if (plan.get("Reference Roast") or {}).get("status") == "used" else ""),
         "tasting_change": _tasting_change(plan, mode),
+        # What the roast is for ('filter' | 'omni' | 'espresso'): the rest calendar reads it.
+        "destination": str(plan.get("Roast Destination") or "").strip().lower(),
         "predicted": {
             "milestones": milestones,
             "target_color_agtron": round(float(target_color_agtron), 2),

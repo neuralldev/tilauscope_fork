@@ -25,61 +25,99 @@ from PyQt6.QtGui import (QPainter, QColor, QPen, QBrush, QFont, QWheelEvent, QLi
 from PyQt6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QFrame,
     QPushButton, QGraphicsView, QGraphicsScene, QGraphicsRectItem,
-    QGraphicsTextItem, QGraphicsProxyWidget,
+    QGraphicsTextItem, QGraphicsProxyWidget, QGraphicsPathItem,
     QDialog, QApplication, QWidget, QSizePolicy,
 )
 from PyQt6.QtCore import (
-    Qt, QTimer, QPoint, QSettings,
+    Qt, QTimer, QPoint,
     QRunnable, QThreadPool, QObject, pyqtSignal,
     QT_TRANSLATE_NOOP,   # declares strings the extractor must see when translate() is fed a variable
 )
 
 from tilauscope.tilauscope_types import THEME
 from tilauscope.alogmanager import AlogMetadata
-from tilauscope.brew_advisor import (DEGASSING_BANDS, degassing_band, rest_window,
-                                     BrewFamily)
-from tilaucore.roast_colour import roast_agtron
+from tilaucore.rest_window import (DEGASSING_BANDS, FREEZE_HINT_DAYS,  # noqa: F401
+                                   PRESSURE_REST_SHIFT_DAYS, FreezeAdvice, brew_methods,
+                                   degassing_band, destination_of, freeze_advice,
+                                   pack_lanes as _pack_lanes, plannable, rest_window)
+from tilaucore.roast_colour import get_agtron_color, roast_agtron
 from tilauscope.theme_qss import apply_tilau_theme
 
 _log: Final[logging.Logger] = logging.getLogger(__name__)
 
 # ── constants ──────────────────────────────────────────────────────────────────
 DAY_W: Final[int] = 44          # pixels per day
-ROW_H: Final[int] = 54          # height of each roast row
+ROW_H: Final[int] = 64          # height of each roast row (its card and the gap under it)
 ROW_GAP: Final[int] = 8         # vertical gap between rows
 HEADER_H: Final[int] = 36       # date axis height
 LABEL_H: Final[int] = 18        # roast name label height above bar
 BAR_H: Final[int] = 28          # bar height
+CARD_GUTTER: Final[int] = 30    # the card's edge before the roast day: room for each line's filter or cup
 SCENE_W_DAYS: Final[int] = 730  # total scene width in days (±1 year each side)
 ORIGIN_DAY: Final[int] = 365    # index of "today" in the scene (day 0 = today-365)
 
 
 # ── degassing window ───────────────────────────────────────────────────────────
-def _window_geom(agtron: float, family=None) -> tuple[int, int, int, int, str]:
-    """Return (ready, peak, peak_end, tail_end, theme_color_key) day-offsets for a
-    roast's degassing window, from the shared brew_advisor source of truth. The
-    optional brew family applies the pressure rest shift — the timeline passes the
-    method chosen in its header selector so the bars match the Brew Advisor."""
-    w = rest_window(agtron, 0, family)
-    return w.ready_day, w.peak_day, w.peak_end_day, w.tail_end_day, degassing_band(agtron).key
+def _window_geom(agtron: float, pressure: bool = False) -> tuple[int, int, int, int]:
+    """Return (ready, peak, peak_end, tail_end) day-offsets for a roast's degassing
+    window, from the shared core. *pressure* (espresso) applies the pressure rest
+    shift, so an espresso roast's bar matches the Brew Advisor."""
+    w = rest_window(agtron, 0, pressure)
+    return w.ready_day, w.peak_day, w.peak_end_day, w.tail_end_day
 
 
-# Freezing advice. The windows hold for an opened bag at room temperature; frozen
-# coffee ages far more slowly (SCA Freshness Handbook, Penn State 2019), so the
-# moment to freeze what will not be drunk is before the window closes.
-FREEZE_HINT_DAYS: Final[int] = 7   # the hint opens this many days before the window ends
+# What a roast was roasted for, as the card names it, and the colour of its line's icon.
+_METHOD_ICON: Final[dict[str, str]] = {"filter": "☕", "espresso": "⚙"}
+_METHOD_COLOUR: Final[dict[str, str]] = {"filter": "#89B4FA", "espresso": "#CBA6F7"}   # blue, mauve: as the tablet
+
+
+def _method_glyph(method: str, x: float, y: float, h: float) -> QGraphicsPathItem:
+    """The filter (funnel) or the cup ahead of a line, stroked in its colour on no
+    background, centred in an h-high line whose left edge is x."""
+    size = min(h, 13.0)
+    k, top = size / 12.0, y + (h - size) / 2
+    path = QPainterPath()
+    if method == "filter":
+        for i, (px, py) in enumerate(((0, 1), (12, 1), (7.5, 6.5), (7.5, 10), (4.5, 11.5), (4.5, 6.5), (0, 1))):
+            (path.moveTo if i == 0 else path.lineTo)(x + px * k, top + py * k)
+    else:
+        path.moveTo(x + 1 * k, top + 3 * k)
+        path.lineTo(x + 9 * k, top + 3 * k)
+        path.lineTo(x + 9 * k, top + 7 * k)
+        path.quadTo(x + 9 * k, top + 11.5 * k, x + 5 * k, top + 11.5 * k)
+        path.quadTo(x + 1 * k, top + 11.5 * k, x + 1 * k, top + 7 * k)
+        path.closeSubpath()
+        path.moveTo(x + 9 * k, top + 4.5 * k)
+        path.quadTo(x + 12 * k, top + 4.5 * k, x + 12 * k, top + 6.5 * k)
+        path.quadTo(x + 12 * k, top + 8.5 * k, x + 9 * k, top + 8.5 * k)
+    item = QGraphicsPathItem(path)
+    pen = QPen(QColor(_METHOD_COLOUR[method]), 1.5)
+    pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+    pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+    item.setPen(pen)
+    item.setBrush(QBrush(Qt.BrushStyle.NoBrush))
+    item.setZValue(6)
+    return item
+_DESTINATION_LABEL: Final[dict[str, str]] = {
+    "filter": QT_TRANSLATE_NOOP("tilauscope_roast_review", "Filter"),
+    "espresso": QT_TRANSLATE_NOOP("tilauscope_roast_review", "Espresso"),
+    "omni": QT_TRANSLATE_NOOP("tilauscope_roast_review", "Omni · filter and espresso"),
+}
 
 
 def _freeze_hint(today_off: int, peak_end: int, tail_end: int) -> str:
     """The freezing advice for a roast *today_off* days old, or "" when none applies."""
-    if today_off > tail_end:
+    advice = freeze_advice(today_off, peak_end, tail_end)
+    if advice is FreezeAdvice.NEXT_TIME:
         return QApplication.translate(
             "tilauscope_roast_review",
             "Flat from here. Next time, freeze what you can't drink within the window.")
-    if today_off > peak_end:   # past the ❄ mark: no later date to offer, freeze what is left
+    if advice is FreezeAdvice.NOW:   # past the ❄ mark: no later date to offer, freeze what is left
         return QApplication.translate(
             "tilauscope_roast_review",
             "❄ Freeze what's left now, in sealed portions.")
+    if advice is None:
+        return ""
     days_left = peak_end - today_off
     if days_left == 0:
         return QApplication.translate(
@@ -89,11 +127,9 @@ def _freeze_hint(today_off: int, peak_end: int, tail_end: int) -> str:
         return QApplication.translate(
             "tilauscope_roast_review",
             "❄ Won't finish it by tomorrow? Freeze it now in sealed portions.")
-    if 0 < days_left <= FREEZE_HINT_DAYS:
-        return QApplication.translate(
-            "tilauscope_roast_review",
-            "❄ Won't finish it in {0} days? Freeze it now in sealed portions.").format(days_left)
-    return ""
+    return QApplication.translate(
+        "tilauscope_roast_review",
+        "❄ Won't finish it in {0} days? Freeze it now in sealed portions.").format(days_left)
 
 
 # A .alog keeps its scalars at the head and its series at the tail, so the few
@@ -137,27 +173,6 @@ def _band_range(index: int) -> str:
     return f"{band.min_agtron:g}-{upper:g}"
 
 
-def _pack_lanes(spans: list[tuple[int, int]], gap: int = 4) -> tuple[list[int], int]:
-    """Assign each (x_start, x_end) span to the first lane it fits in. Returns one
-    lane index per span, in the caller's order, and the number of lanes used.
-
-    Greedy interval packing is only correct on spans ordered by their start, and
-    the scan delivers its rows newest-file-first — so the order is established
-    here rather than trusted from the caller."""
-    lane_ends: list[int] = []
-    lanes = [0] * len(spans)
-    for i in sorted(range(len(spans)), key=lambda k: spans[k][0]):
-        x_start, x_end = spans[i]
-        for lane, end in enumerate(lane_ends):
-            if x_start >= end + gap:
-                lanes[i], lane_ends[lane] = lane, max(end, x_end)
-                break
-        else:
-            lanes[i] = len(lane_ends)
-            lane_ends.append(x_end)
-    return lanes, len(lane_ends)
-
-
 def _get_agtron(filepath: Path) -> float:
     """Agtron reading of a roast, or 0.0 when there is none.
 
@@ -199,12 +214,14 @@ class _TimelineScanWorker(QRunnable):
         alog_directory: str,
         cache: dict[str, AlogMetadata],
         stop_event: threading.Event,
+        coffee_destinations: dict[str, str] | None = None,
     ) -> None:
         super().__init__()
         self.setAutoDelete(True)
         self._directory  = Path(alog_directory)
         self._cache      = cache          # filepath_str → AlogMetadata
         self._stop       = stop_event
+        self._coffee_destinations = dict(coffee_destinations or {})   # bean uuid → destination
         self.signals     = _ScanSignals()
 
     def run(self) -> None:
@@ -240,6 +257,8 @@ class _TimelineScanWorker(QRunnable):
             try:
                 fpath_str  = str(fpath)
                 meta       = self._cache.get(fpath_str)
+                if meta is not None and not plannable(meta.shared):
+                    continue   # a roast of the community library: a background curve, never brewed here
                 mtime      = fpath.stat().st_mtime
                 # Roast date must come from the .alog roastepoch, NOT the file mtime
                 # (mtime shifts on copy/sync and clusters all bars near today).
@@ -262,6 +281,10 @@ class _TimelineScanWorker(QRunnable):
                 # Collapse any run of backslashes-before-n (over-escaped beans field)
                 # and real newlines into a single <br>.
                 beans = re.sub(r"\\+n", "<br>", bean_field).replace("\n", "<br>")
+                # What it was roasted for: recorded in the roast, else its coffee's today
+                destination, destination_from = destination_of(
+                    meta.destination if meta is not None else "",
+                    self._coffee_destinations.get(meta.uuid, "") if meta is not None else "")
                 rows.append({
                     "name":      title,
                     "filename":  fpath.name,
@@ -270,6 +293,8 @@ class _TimelineScanWorker(QRunnable):
                     "agtron":    agtron,
                     "brewable":  brewable,
                     "beans":     beans,
+                    "destination":      destination,
+                    "destination_from": destination_from,
                 })
                 _log.debug("TimelineScanWorker: added %s date=%s agtron=%.1f",
                            fpath.name, roast_date, agtron)
@@ -512,6 +537,18 @@ class _TooltipWidget(QFrame):
         hl.addStretch()
         self._meta_layout.addWidget(row)
 
+    def _rest_state(self, today_off: int, ws: int, wp: int, we: int, wt: int) -> tuple[str, str]:
+        """(words, colour) of one rest window on day *today_off*."""
+        if today_off < ws:
+            return QApplication.translate("tilauscope_roast_review", "Not ready yet"), self._C_NOT_YET
+        if today_off <= we:
+            return QApplication.translate(
+                "tilauscope_roast_review",
+                "In window · best d+{0} · {1}d left").format(wp, we - today_off), self._C_IN_WIN
+        if today_off <= wt:
+            return QApplication.translate("tilauscope_roast_review", "Near peak · drink soon"), self._C_NEAR
+        return QApplication.translate("tilauscope_roast_review", "Past window"), self._C_PAST
+
     def populate(self, data: dict, accent_color: str) -> None:
         """Fill all fields from a rect data dict."""
         # Header
@@ -531,28 +568,23 @@ class _TooltipWidget(QFrame):
         self._set_row_value(self._row_roasted, data["date"].strftime("%d %b %Y"))
         agtron_txt = f"{data['agtron']:.1f}" if data['agtron'] > 0 else "N/A"
         self._set_row_value(self._row_agtron,  agtron_txt, accent_color)
-        self._set_row_value(self._row_peak,    f"d+{data['win_peak']}", accent_color)
-        self._set_row_value(self._row_window,  f"d+{data['win_s']} → d+{data['win_e']}")
+        windows = data["windows"]   # [(method, (ready, peak, peak_end, tail_end))], filter first
+        two = len(windows) > 1
 
-        # Status — 4 states, from the shared rest window carried in the rect data.
-        ws, wp, we, wt = data["win_s"], data["win_peak"], data["win_e"], data["tail_end"]
+        def each(text_of) -> str:   # one value per way it is brewed, its icon ahead when there are two
+            return "  ".join((f"{_METHOD_ICON[m]} " if two else "") + text_of(g) for m, g in windows)
+
+        self._set_row_value(self._row_peak, each(lambda g: f"d+{g[1]}"), accent_color)
+        self._set_row_value(self._row_window, each(lambda g: f"d+{g[0]} → d+{g[2]}"))
+
+        # Status — 4 states per way it is brewed, from the shared rest window.
         today_off = (date.today() - data["date"]).days   # the module's date, as the bars read it
-        if today_off < ws:
-            txt, col = QApplication.translate(
-                "tilauscope_roast_review", "Not ready yet"), self._C_NOT_YET
-        elif today_off <= we:
-            days_left = we - today_off
-            txt, col  = QApplication.translate(
-                "tilauscope_roast_review",
-                "In window · best d+{0} · {1}d left").format(wp, days_left), self._C_IN_WIN
-        elif today_off <= wt:
-            txt, col  = QApplication.translate(
-                "tilauscope_roast_review", "Near peak · drink soon"), self._C_NEAR
-        else:
-            txt, col  = QApplication.translate(
-                "tilauscope_roast_review", "Past window"), self._C_PAST
+        states = [self._rest_state(today_off, *g) for _m, g in windows]
+        col = states[0][1]
         self._dot.setStyleSheet(f"border-radius:3px; background:{col}; border:none;")
-        self._status_lbl.setText(txt)
+        self._status_lbl.setText("\n".join((f"{_METHOD_ICON[m]} " if two else "") + txt
+                                           for (m, _g), (txt, _c) in zip(windows, states, strict=True)))
+        ws, _wp, we, wt = windows[-1][1]   # freeze by the latest window's end: espresso's for omni
         hint = _freeze_hint(today_off, we, wt) if today_off >= ws else ""
         self._hint_lbl.setText(hint)
         self._hint_lbl.setVisible(bool(hint))
@@ -580,6 +612,15 @@ class _TooltipWidget(QFrame):
 
         # Meta
         self._clear_meta()
+        destination = data.get("destination", "")
+        if destination:
+            told = QApplication.translate("tilauscope_roast_review", _DESTINATION_LABEL[destination])
+            if data.get("destination_from") == "coffee":
+                told = QApplication.translate(
+                    "tilauscope_roast_review", "{0} (the coffee's: this roast did not record one)").format(told)
+        else:
+            told = QApplication.translate("tilauscope_roast_review", "Not set")
+        self._add_meta_pair(QApplication.translate("tilauscope_roast_review", "Destination"), told)
         beans_raw = data.get("beans", "").replace("<br>", "\n").replace("\\n", "\n")
         meta_map: dict[str, str] = {}
         for line in beans_raw.split("\n"):
@@ -669,6 +710,7 @@ class RoastReadyDialog(QDialog):
         alog_files: dict[str, AlogMetadata],
         parent: QWidget | None = None,
         aw: QWidget | None = None,    # ApplicationWindow — centering anchor
+        coffee_destinations: dict[str, str] | None = None,   # bean uuid → its destination today
     ) -> None:
         super().__init__(None)  # No parent — avoids embedding inside BeancaveDlg on macOS
         # ground=False: the grounded base would paint the rectangle opaque and
@@ -692,9 +734,8 @@ class RoastReadyDialog(QDialog):
         self._rows: list[dict] = []
         self._stop_event = threading.Event()
         self._old_pos    = QPoint()
-        # Targeted brew method (Filter/percolation vs Espresso/pressure) — shifts
-        # every window by the pressure rest and persists across sessions.
-        self._family     = self._read_family()
+        # A roast that recorded no destination takes its coffee's (Tilau, 2026-12-02)
+        self._coffee_destinations = dict(coffee_destinations or {})
         self._hover_key: str | None = None   # filepath of the currently shown tooltip
 
         # tooltip — native QWidget via QGraphicsProxyWidget (added to scene after build)
@@ -725,61 +766,17 @@ class RoastReadyDialog(QDialog):
         self._stop_event.set()
         super().closeEvent(event)
 
-    # ── targeted brew method (persisted) ────────────────────────────────────────
-    _FAMILY_KEY = "tilauscope/brew/target_family"
-
-    def _read_family(self) -> BrewFamily:
-        try:
-            v = QSettings().value(self._FAMILY_KEY, "", str)
-        except Exception:
-            v = ""
-        return BrewFamily.PRESSURE if v == BrewFamily.PRESSURE.value else BrewFamily.PERCOLATION
-
-    def _save_family(self) -> None:
-        try:
-            QSettings().setValue(self._FAMILY_KEY, self._family.value)
-        except Exception:
-            pass
-
-    def _set_family(self, family: BrewFamily) -> None:
-        if family == self._family:
-            return
-        self._family = family
-        self._save_family()
-        self._sync_family_buttons()
-        self._refresh_legend()
-        # Rebuild in place — no rescan needed — keeping the scroll position.
-        val = self._view.horizontalScrollBar().value()
-        self._build_scene()
-        self._view.horizontalScrollBar().setValue(val)
-
     def _refresh_legend(self) -> None:
-        """State each band's rest for the targeted brew method. Espresso shifts
-        every window, and the legend has to move with the bars it explains."""
+        """State each band's filter rest; the espresso shift is stated beside them.
+        The days come from the source the bars use, so they cannot disagree."""
         for lbl, index in zip(self._legend_lbls,
                               reversed(range(len(DEGASSING_BANDS))), strict=True):
             # min_agtron floored at 1: 0 reads as "unknown colour", not as dark.
-            win = rest_window(max(DEGASSING_BANDS[index].min_agtron, 1.0),
-                              0, self._family)
+            win = rest_window(max(DEGASSING_BANDS[index].min_agtron, 1.0), 0)
             lbl.setText(QApplication.translate(
                 "tilauscope_roast_review",
                 "Agtron {0} · d+{1}→{2}").format(
                     _band_range(index), win.ready_day, win.peak_end_day))
-
-    def _sync_family_buttons(self) -> None:
-        is_es = self._family == BrewFamily.PRESSURE
-        for btn, on in ((self._btn_filter, not is_es), (self._btn_espresso, is_es)):
-            btn.setStyleSheet(self._seg_btn_qss(on))
-
-    @staticmethod
-    def _seg_btn_qss(on: bool) -> str:
-        if on:
-            return (f"QPushButton {{ background:{THEME['ACCENT']}; color:{THEME['BG']};"
-                    f" border:none; border-radius:6px; padding:5px 13px; font-weight:700;"
-                    f" font-size:12px; }}")
-        return (f"QPushButton {{ background:transparent; color:{THEME['SUBTEXT']};"
-                f" border:none; border-radius:6px; padding:5px 13px;"
-                f" font-size:12px; }}")
 
     # ── brew hand-off ───────────────────────────────────────────────────────────
     def _on_prepare(self, filepath: str) -> None:
@@ -851,38 +848,12 @@ class RoastReadyDialog(QDialog):
             }}
             QPushButton:hover {{ background:{THEME['CRITICAL']}; color:{THEME['BG']}; }}
         """)
-        # targeted brew method (Filter / Espresso) — shifts every window & persists
-        seg_lbl = QLabel(QApplication.translate("Label", "Target"))
-        seg_lbl.setProperty('variant', 'eyebrow')
-        seg_lbl.setStyleSheet("border:none; background:transparent;")
-        seg = QFrame()
-        seg.setStyleSheet(
-            f"QFrame {{ background:{THEME['SURFACE']}; border:1px solid {THEME['BORDER']};"
-            f" border-radius:9px; }}")
-        seg_l = QHBoxLayout(seg)
-        seg_l.setContentsMargins(3, 3, 3, 3)
-        seg_l.setSpacing(2)
-        self._btn_filter = QPushButton(QApplication.translate("tilauscope_roast_review", "☕ Filter"))
-        self._btn_espresso = QPushButton(QApplication.translate("tilauscope_roast_review", "⚙ Espresso"))
-        for b in (self._btn_filter, self._btn_espresso):
-            b.setFixedHeight(26)
-            b.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_filter.clicked.connect(lambda: self._set_family(BrewFamily.PERCOLATION))
-        self._btn_espresso.clicked.connect(lambda: self._set_family(BrewFamily.PRESSURE))
-        seg_l.addWidget(self._btn_filter)
-        seg_l.addWidget(self._btn_espresso)
-
         hdr.addWidget(title)
         hdr.addStretch()
-        hdr.addWidget(seg_lbl)
-        hdr.addSpacing(6)
-        hdr.addWidget(seg)
-        hdr.addSpacing(14)
         hdr.addWidget(today_btn)
         hdr.addSpacing(10)
         hdr.addWidget(close_btn)
         content.addLayout(hdr)
-        self._sync_family_buttons()
 
         # ── legend ────────────────────────────────────────────────────────────
         legend_frame = QFrame()
@@ -913,6 +884,14 @@ class RoastReadyDialog(QDialog):
             leg_layout.addWidget(lbl)
             leg_layout.addSpacing(12)
         self._refresh_legend()
+        lbl_espresso = QLabel(QApplication.translate(
+            "tilauscope_roast_review",
+            "Espresso: {0} more days than filter · omni: both lines").format(PRESSURE_REST_SHIFT_DAYS))
+        lbl_espresso.setStyleSheet(
+            f"color:{THEME['SUBTEXT']}; font-size:11px;"
+            " border:none; background:transparent;"
+        )
+        leg_layout.addWidget(lbl_espresso)
         leg_layout.addStretch()
         # Today indicator swatch
         swatch_today = QFrame()
@@ -971,7 +950,8 @@ class RoastReadyDialog(QDialog):
 
     # ── scan ──────────────────────────────────────────────────────────────────
     def _start_scan(self) -> None:
-        worker = _TimelineScanWorker(self._alog_dir, self._cache, self._stop_event)
+        worker = _TimelineScanWorker(self._alog_dir, self._cache, self._stop_event,
+                                     self._coffee_destinations)
         worker.signals.results_ready.connect(self._on_scan_done)
         worker.signals.error.connect(lambda msg: _log.error("Timeline scan: %s", msg))
         QThreadPool.globalInstance().start(worker)
@@ -1042,26 +1022,25 @@ class RoastReadyDialog(QDialog):
         t_line.setZValue(10)
 
         # ── roast bars ────────────────────────────────────────────────────────
-        # Every window is measured first, then packed in one go: the packing has
-        # to see them all before it can place any (see _pack_lanes).
+        # One line per way the roast is brewed, as it was roasted for: filter or
+        # espresso alone, both for omni (filter above). Every window is measured
+        # first, then packed in one go: the packing has to see them all (see _pack_lanes).
         geoms = [(rec, (rec["date"] - origin).days,
-                  _window_geom(rec["agtron"], self._family)) for rec in self._rows]
-        lanes, lane_count = _pack_lanes(
-            [((off + g[0]) * DAY_W, (off + g[3]) * DAY_W) for _rec, off, g in geoms])
+                  [(m, _window_geom(rec["agtron"], m == "espresso"))
+                   for m in brew_methods(rec.get("destination", ""))]) for rec in self._rows]
+        lanes, lane_count = _pack_lanes(   # each card, from its gutter to its last window's end
+            [(off * DAY_W - CARD_GUTTER, (off + max(g[3] for _m, g in ws)) * DAY_W + 8)
+             for _rec, off, ws in geoms])
 
-        for lane_idx, (rec, day_offset, geom) in zip(lanes, geoms, strict=True):
+        for lane_idx, (rec, day_offset, windows) in zip(lanes, geoms, strict=True):
             roast_date: date = rec["date"]
             agtron      = rec["agtron"]
             brewable    = bool(rec.get("brewable", False))
-            ready, peak, peak_end, tail_end, col_key = geom
+            col_key     = degassing_band(agtron).key
             col = THEME.get(col_key, THEME['OVERLAY0'])
-
-            opt_x  = (day_offset + ready) * DAY_W
-            opt_w  = max(1, (peak_end - ready) * DAY_W)
-            tail_x = (day_offset + peak_end) * DAY_W
-            tail_w = max(1, (tail_end - peak_end) * DAY_W)
-
             bar_y = HEADER_H + lane_idx * ROW_H + LABEL_H
+            line_h = (BAR_H - 2) // 2   # one height per line: a filter or espresso roast is one thin line
+            lines_h = len(windows) * line_h + (len(windows) - 1) * 2
             op = 1.0 if brewable else 0.4   # dim non-brewable roasts (no colour/bean)
 
             data = {
@@ -1072,66 +1051,104 @@ class RoastReadyDialog(QDialog):
                 "filepath": rec.get("filepath", ""),
                 "brewable": brewable,
                 "col_key":  col_key,
-                "win_s":    ready,
-                "win_peak": peak,
-                "win_e":    peak_end,
-                "tail_end": tail_end,
+                "destination":      rec.get("destination", ""),
+                "destination_from": rec.get("destination_from", ""),
+                "windows":  windows,   # [(method, (ready, peak, peak_end, tail_end))]
             }
 
-            # roast name label (above bar) — greyed when not brewable
-            name_txt = rec["name"][:32]
-            lbl = self._scene.addText(name_txt, QFont("JetBrains Mono", 8))
+            # the roast's card, in its colour: a stripe, then a fade (Tilau, 2026-12-02)
+            card_x = day_offset * DAY_W - CARD_GUTTER - 4
+            card_y = bar_y - LABEL_H - 4
+            card_w = CARD_GUTTER + 4 + max(g[3] for _m, g in windows) * DAY_W + 8
+            card_h = LABEL_H + lines_h + 10   # as tall as its lines: one or two
+            swatch = QColor(get_agtron_color(agtron) if agtron > 0 else THEME["OVERLAY0"])
+            card_path = QPainterPath()
+            card_path.addRoundedRect(card_x, card_y, card_w, card_h, 8, 8)
+            fade = QLinearGradient(card_x, 0.0, card_x + card_w, 0.0)
+            for stop, alpha in ((0.0, 97), (0.55, 26)):
+                c = QColor(swatch); c.setAlpha(alpha)
+                fade.setColorAt(stop, c)
+            fade.setColorAt(1.0, QColor(49, 50, 68, 140))
+            card = QGraphicsPathItem(card_path)
+            card.setBrush(QBrush(fade))
+            card.setPen(QPen(QColor(255, 255, 255, 18), 1))
+            card.setZValue(-0.5)   # above the day grid, under the bars
+            card.setOpacity(op)
+            card.setData(0, data)   # anywhere on the card shows the roast's card
+            self._scene.addItem(card)
+            stripe_path = QPainterPath()
+            stripe_path.addRoundedRect(card_x, card_y, 4, card_h, 2, 2)
+            stripe = QGraphicsPathItem(stripe_path)
+            stripe.setBrush(QBrush(swatch))
+            stripe.setPen(QPen(Qt.PenStyle.NoPen))
+            stripe.setZValue(-0.4)
+            stripe.setOpacity(op)
+            self._scene.addItem(stripe)
+
+            # roast name, inside its card — greyed when not brewable
+            lbl = self._scene.addText(rec["name"][:32], QFont("JetBrains Mono", 8))
             lbl.setDefaultTextColor(QColor("white") if brewable else QColor(THEME["SUBTEXT"]))
-            lbl.setPos(opt_x, bar_y - LABEL_H - 2)
+            lbl.setPos(card_x + 8, card_y)
+            lbl.setZValue(3)
             lbl.setOpacity(op)
 
-            # near-peak tail (peak_end → tail_end): hatched, marks the break zone
-            tail = QGraphicsRectItem(tail_x, bar_y, tail_w, BAR_H)
-            tail.setBrush(QBrush(QColor(col), Qt.BrushStyle.FDiagPattern))
-            tail.setPen(QPen(QColor(col), 1))
-            tail.setOpacity(op)
-            tail.setData(0, data)
-            self._scene.addItem(tail)
+            for line, (method, (ready, peak, peak_end, tail_end)) in enumerate(windows):
+                y = bar_y + line * (line_h + 2)
+                glyph = _method_glyph(method, day_offset * DAY_W - CARD_GUTTER + 8, y, line_h)
+                glyph.setOpacity(op)
+                self._scene.addItem(glyph)
+                opt_x  = (day_offset + ready) * DAY_W
+                opt_w  = max(1, (peak_end - ready) * DAY_W)
+                tail_x = (day_offset + peak_end) * DAY_W
+                tail_w = max(1, (tail_end - peak_end) * DAY_W)
 
-            # optimal window bar (ready → peak_end): luminance gradient glowing at
-            # the theoretical best-drink day, fading toward both edges
-            grad = QLinearGradient(opt_x, 0.0, opt_x + opt_w, 0.0)
-            grad.setCoordinateMode(QLinearGradient.CoordinateMode.LogicalMode)
-            faint = QColor(col); faint.setAlpha(70)
-            full  = QColor(col); full.setAlpha(255)
-            mid   = QColor(col); mid.setAlpha(150)
-            pf = min(0.98, max(0.02, (peak - ready) / (peak_end - ready))) if peak_end > ready else 0.5
-            grad.setColorAt(0.0, faint)
-            grad.setColorAt(pf, full)
-            grad.setColorAt(1.0, mid)
-            rect = QGraphicsRectItem(opt_x, bar_y, opt_w, BAR_H)
-            rect.setBrush(QBrush(grad))
-            rect.setPen(QPen(Qt.PenStyle.NoPen))
-            rect.setOpacity(op)
-            rect.setData(0, data)
-            self._scene.addItem(rect)
+                # near-peak tail (peak_end → tail_end): hatched, marks the break zone
+                tail = QGraphicsRectItem(tail_x, y, tail_w, line_h)
+                tail.setBrush(QBrush(QColor(col), Qt.BrushStyle.FDiagPattern))
+                tail.setPen(QPen(QColor(col), 1))
+                tail.setOpacity(op)
+                tail.setData(0, data)
+                self._scene.addItem(tail)
 
-            # peak marker — bright vertical line at the best-drink day
-            peak_x = (day_offset + peak) * DAY_W
-            peak_line = self._scene.addLine(peak_x, bar_y - 3, peak_x, bar_y + BAR_H + 3,
-                                            QPen(QColor("white"), 2))
-            peak_line.setZValue(6)
-            peak_line.setOpacity(op)
+                # optimal window bar (ready → peak_end): luminance gradient glowing at
+                # the theoretical best-drink day, fading toward both edges
+                grad = QLinearGradient(opt_x, 0.0, opt_x + opt_w, 0.0)
+                grad.setCoordinateMode(QLinearGradient.CoordinateMode.LogicalMode)
+                faint = QColor(col); faint.setAlpha(70)
+                full  = QColor(col); full.setAlpha(255)
+                mid   = QColor(col); mid.setAlpha(150)
+                pf = min(0.98, max(0.02, (peak - ready) / (peak_end - ready))) if peak_end > ready else 0.5
+                grad.setColorAt(0.0, faint)
+                grad.setColorAt(pf, full)
+                grad.setColorAt(1.0, mid)
+                rect = QGraphicsRectItem(opt_x, y, opt_w, line_h)
+                rect.setBrush(QBrush(grad))
+                rect.setPen(QPen(Qt.PenStyle.NoPen))
+                rect.setOpacity(op)
+                rect.setData(0, data)
+                self._scene.addItem(rect)
 
-            # freeze-by marker at the end of the window
-            snow = QGraphicsTextItem("❄")
-            snow.setDefaultTextColor(QColor("white"))
-            snow.setFont(QFont(snow.font().family(), 11))
-            sb = snow.boundingRect()
-            snow.setPos(tail_x - sb.width() / 2, bar_y + (BAR_H - sb.height()) / 2)
-            snow.setZValue(7)
-            snow.setOpacity(op)
-            snow.setData(0, data)   # hovering the mark shows the roast's card, like the bar
-            self._scene.addItem(snow)
+                # peak marker — bright vertical line at the best-drink day
+                peak_x = (day_offset + peak) * DAY_W
+                peak_line = self._scene.addLine(peak_x, y - 3, peak_x, y + line_h + 3,
+                                                QPen(QColor("white"), 2))
+                peak_line.setZValue(6)
+                peak_line.setOpacity(op)
+
+                # freeze-by marker at the end of this line's own window: filter and espresso differ
+                snow = QGraphicsTextItem("❄")
+                snow.setDefaultTextColor(QColor("white"))
+                snow.setFont(QFont(snow.font().family(), 8))
+                sb = snow.boundingRect()
+                snow.setPos(tail_x - sb.width() / 2, y + (line_h - sb.height()) / 2)
+                snow.setZValue(7)
+                snow.setOpacity(op)
+                snow.setData(0, data)   # hovering the mark shows the roast's card, like the bar
+                self._scene.addItem(snow)
 
             # roast day marker (thin dotted tick)
             tick_x = day_offset * DAY_W
-            tick = self._scene.addLine(tick_x, bar_y, tick_x, bar_y + BAR_H,
+            tick = self._scene.addLine(tick_x, bar_y, tick_x, bar_y + lines_h,
                                        QPen(QColor("white"), 1, Qt.PenStyle.DotLine))
             tick.setZValue(5)
             tick.setOpacity(op)

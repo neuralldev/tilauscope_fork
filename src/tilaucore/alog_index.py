@@ -28,7 +28,7 @@ _log: Final[logging.Logger] = logging.getLogger(__name__)
 
 # Bump on any change to the fields extracted below: a mismatch forces a full
 # rebuild rather than serving entries that lack the new data.
-INDEX_SCHEMA: Final[int] = 9
+INDEX_SCHEMA: Final[int] = 10
 
 # Read windows. The head must cover every scalar key, the event lists AND the
 # whole 'timex' array — the burner readings below turn event indices into times
@@ -50,7 +50,7 @@ _SCALAR_KEYS: Final[tuple[str, ...]] = (
     'roastbatchprefix', 'roastbatchnr', 'ground_color', 'whole_color',
     'roastertype', 'machinesetup', 'pidSource',
     'ambientTemp', 'ambient_humidity', 'ambient_pressure',
-    'tilau_exclude_learning', 'tilau_simulated',
+    'tilau_exclude_learning', 'tilau_simulated', 'tilau_roast_destination',
 )
 _BLOCK_KEYS: Final[tuple[str, ...]] = ('weight', 'computed', 'tilau_roast_plan_snapshot', 'tilau_shared',
                                        'tilau_name_map')
@@ -126,6 +126,11 @@ class AlogMetadata:
     # Saved by TilauScope (it writes ``tilau_name_map`` in every roast; Artisan never
     # does): TilauScope took its stock when it started, BeanCave alone does not again.
     recorded_by_tilauscope: bool = False
+    # ── schema 10 ───────────────────────────────────────────────────────────
+    # What the roast was for ('filter' | 'omni' | 'espresso'), as written when it was
+    # roasted: the desktop's plan snapshot, or the tablet's ``tilau_roast_destination``.
+    # '' = not recorded (a roast without a plan, or older than the field).
+    destination: str = ""
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -376,6 +381,8 @@ def read_alog_metadata(path: Path) -> "AlogMetadata | None":
     plan_reference_uuid = (str(snapshot.get('reference_roast_uuid') or "")
                            if isinstance(snapshot, dict) else "")
     tasting_change = snapshot.get('tasting_change') if isinstance(snapshot, dict) else None
+    destination = ((snapshot.get('destination') if isinstance(snapshot, dict) else None)
+                   or values.get('tilau_roast_destination') or "")
 
     return AlogMetadata(
         filename=path.name,
@@ -414,6 +421,7 @@ def read_alog_metadata(path: Path) -> "AlogMetadata | None":
         heater_read=heater_read,
         plan_reference_uuid=plan_reference_uuid,
         tasting_change=tasting_change if isinstance(tasting_change, dict) else None,
+        destination=str(destination).strip().lower(),
     )
 
 

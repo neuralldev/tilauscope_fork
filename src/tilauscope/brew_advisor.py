@@ -50,6 +50,11 @@ from typing import Optional
 # Single shared roast-colour → Agtron converter, re-exported for callers that
 # import it from here (e.g. roast_timeline).
 from tilaucore.roast_colour import agtron_scale_for, roast_agtron
+# The rest window lives in the shared core: the desktop and the tablet read the same one.
+from tilaucore import rest_window as _rest
+from tilaucore.rest_window import (  # noqa: F401
+    DEGASSING_BANDS, NEAR_PEAK_TAIL_DAYS, PRESSURE_REST_SHIFT_DAYS, DegassingBand,
+    RestStatus, RestWindow, degassing_band)
 from tilauscope.tilauscope_types import AGTRON_SCALES, to_agtron, weight_loss_target  # noqa: F401
 # Water activity is judged in one place: the Storage tab owns the aw doctrine,
 # so the brew advisor reads the same zones instead of a second hardcoded opinion.
@@ -420,86 +425,16 @@ def grind_cat(um: int) -> GrindCat:
     return GrindCat.EXTRA_COARSE
 
 
-# ── Degassing / rest window (single source of truth) ──────────────────────
-# Shared by the Brew Advisor and the Brew Planning timeline so the two never
-# disagree. [S4]: bands are roast-coupled on both ends (dark ready/stales
-# sooner, light ready/holds later). Day values stay coarse — the science gives ranges.
-@dataclass(frozen=True)
-class DegassingBand:
-    key: str            # identity + THEME colour key for the timeline
-    min_agtron: float   # inclusive lower bound (bands listed lightest-first)
-    ready_day: int      # first brew-ready day (degassing stabilised)
-    peak_day: int       # best day to drink (centre of the sensory peak)
-    peak_end_day: int   # last day of the peak window before oxidative staling
-
-
-# peak_day is anchored on the sensory literature [S4]: most specialty coffees
-# peak 7-10 days off roast; darker roasts peak earlier, lighter later.
-DEGASSING_BANDS: tuple[DegassingBand, ...] = (
-    DegassingBand("VERY_LIGHT_ROAST", 90, 7, 14, 30),   # Agtron >= 90
-    DegassingBand("LIGHT_ROAST",      70, 5, 11, 25),   # 70-90
-    DegassingBand("MED_ROAST",        45, 3,  8, 18),   # 45-70
-    DegassingBand("DARK_ROAST",        0, 2,  5, 14),   # < 45
-)
-# Pressure brewing (espresso/moka) tolerates residual CO2 poorly → rest longer.
-PRESSURE_REST_SHIFT_DAYS: int = 3
-# Oxidative tail after the peak window: still drinkable but past its best;
-# staling is gradual, not a cliff, so the grace band before "stale" stays generous.
-NEAR_PEAK_TAIL_DAYS: int = 14
-
-
-def degassing_band(agtron: float) -> DegassingBand:
-    """Return the degassing band for an Agtron value. Unknown colour (<=0)
-    falls back to the neutral medium band, never the darkest."""
-    if agtron <= 0:
-        return next(b for b in DEGASSING_BANDS if b.key == "MED_ROAST")
-    for b in DEGASSING_BANDS:
-        if agtron >= b.min_agtron:
-            return b
-    return DEGASSING_BANDS[-1]
-
-
-# ── Rest status (single interpretation of the degassing bands) ─────────────
-# The bands above give the numbers; this gives their reading. Every surface
-# that talks about freshness must go through here so none can disagree.
-class RestStatus(Enum):
-    FRESH = "fresh"          # still degassing, extraction unstable
-    OPTIMAL = "optimal"      # inside the peak window
-    NEAR_PEAK = "near_peak"  # past peak but still good (oxidative tail)
-    STALE = "stale"          # clearly oxidised, irreversibly flat
-
-
-@dataclass(frozen=True)
-class RestWindow:
-    status: RestStatus
-    ready_day: int       # effective (family-shifted) first brew-ready day
-    peak_day: int        # effective best day to drink
-    peak_end_day: int    # effective last day of the peak window
-    tail_end_day: int    # last near-peak day before "clearly stale"
-    days_off: int
-
-
+# ── Degassing / rest window (single source of truth: tilaucore.rest_window) ──
+# Shared by the Brew Advisor, the desktop's Brew Planning timeline and the
+# tablet's Planning, so none of them can disagree.
 def rest_window(agtron: float, days_off: int,
                 family: Optional["BrewFamily"] = None) -> RestWindow:
     """Classify how rested a roast is, from its colour and age. Optional brew
     family applies the pressure rest shift ([S4]); pass None for a method-
     agnostic reading (used by the timeline and the startup toast). days_off < 0
     (unknown) is treated as FRESH so callers can simply skip it."""
-    band = degassing_band(agtron)
-    shift = _rest_shift(family) if family is not None else 0
-    ready = band.ready_day + shift
-    peak = band.peak_day + shift
-    peak_end = band.peak_end_day + shift
-    tail_end = peak_end + NEAR_PEAK_TAIL_DAYS
-    if days_off < 0 or days_off < ready:
-        status = RestStatus.FRESH
-    elif days_off <= peak_end:
-        status = RestStatus.OPTIMAL
-    elif days_off <= tail_end:
-        status = RestStatus.NEAR_PEAK
-    else:
-        status = RestStatus.STALE
-    return RestWindow(status, ready, peak, peak_end, tail_end, days_off)
+    return _rest.rest_window(agtron, days_off, family is not None and _rest_shift(family) > 0)
 
 
 # ── Taste feedback → diagnosis (pure) ─────────────────────────────────────

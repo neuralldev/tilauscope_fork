@@ -33,7 +33,7 @@ from tilaucore.stock_from_roasts import recount_roasts
 from tilaucore.roast_colour import AGTRON_SCALES
 from tilaucore.roast_label import label_data, lines_30mm
 
-from . import alog, catalogue, coffee_share, config as configuration, cracks, machine, mqtt, storage
+from . import alog, catalogue, coffee_share, config as configuration, cracks, machine, mqtt, planning, storage
 from .automation import AutoMarks
 from .follow import LEVER_OF, FollowedRoast, live as follow_live
 from .alarms import (ANCHOR_WORDS, ARTISAN_ACTIONS, Act, AlarmLists, TabletAlarms, from_unit, in_unit, rows_in_unit,
@@ -592,6 +592,12 @@ class Demo:
         """The storage room alone, polled while the Storage tab is open: its humidity is all that moves."""
         return json.dumps({"room": storage.room(self.config or configuration.default(), self._mqtt_raw)})
 
+    def get_planning(self) -> str:
+        """BeanCave › Planning: this cave's roasts (the tablet's and the computer's) with their rest windows."""
+        beans = {b.uuid: b for b in self.cave.beans()} if self.cave and self.cave.state()["present"] else {}
+        records = self.roasts.records() if self.roasts else []
+        return json.dumps(planning.planning(records, beans, date.today()))
+
     def save_storage(self, data: str) -> str:
         """The storage room's sensor ({sensor: {topic, field} or None}), or how a coffee is kept
         ({uuid, conditioning}; this tablet keeping the coffees only)."""
@@ -1020,9 +1026,16 @@ class Demo:
         """The roast as the desktop reads it (.alog content)."""
         config = self.config or configuration.default()
         machine = catalogue.MACHINES.get(config["machine"]) if config["machine"] else None
-        return alog.profile(self.session, levers=configuration.levers(config) if config["machine"] else self.lever_setup,
-                            operator=config["operator"],
-                            roaster=roaster_display_name(machine["manufacturer"], machine["model"]) if machine else "")
+        profile = alog.profile(self.session, levers=configuration.levers(config) if config["machine"] else self.lever_setup,
+                               operator=config["operator"],
+                               roaster=roaster_display_name(machine["manufacturer"], machine["model"]) if machine else "")
+        # What the roast is for, as the plan read it: the coffee's own destination, else the last one chosen
+        # (RoastPlanEngine._destination_for). The rest calendars read it back (alog_index.destination).
+        bean = self._bean_of(profile)
+        destination = str(getattr(bean, "destination", "") or "").strip().lower()
+        profile["tilau_roast_destination"] = destination if destination in ROAST_DESTINATION_KEYS \
+            else self._plan_settings()["roast_destination"]
+        return profile
 
     def roast_label(self, data: str = "") -> str:
         """The lines of the desktop's 30 mm label: of a listed roast ({origin, name}), else of the roast just over.
