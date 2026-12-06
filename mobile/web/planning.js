@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Tilau
 // This file is part of TilauScope.
 
-// BeanCave › Planning: the desktop's rest calendar (⋯ → Planning) for a finger. Each roast is a bar across the days
+// BeanCave › Planning: the desktop's rest calendar (Planning icon) for a finger. Each roast is a bar across the days
 // since it was roasted: resting, ready, then drink soon, with ❄ where its window closes. A roast follows what it was
 // roasted for: one bar for filter or espresso, two for omni (filter above espresso). The core reads every
 // roast's windows (tilaucore.rest_window, through planning.py); the page only draws them and the roast's sheet.

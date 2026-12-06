@@ -41,7 +41,7 @@ from tilauscope.tilauscope_types import (THEME)
 from tilauscope.sack_manager import SackChipsRow  # sack labels (Lot 1, §9.3)
 from tilauscope.beancave_catalogue import CatalogueListWidget, svg_icon  # rich catalogue list (Lot 5)
 from tilauscope.beancave_bean_sheet import BeanSheetWidget  # read-first bean sheet (Lot 5)
-from tilauscope.cave.viewer_detail import menu_qss
+from tilauscope.cave.viewer_detail import PaletteIconButton, button_action, menu_qss, palette_group
 from tilauscope.cave.common import (
     _SVG_DENSITY,
     _svg_bytes_to_icon)
@@ -768,34 +768,33 @@ class BeanTabBuildMixin:
         _actions_layout.addWidget(self.roast)
         _actions_layout.addWidget(self.plan_button)
 
-        # Label, QR and card are one gesture — sharing the coffee — behind one
-        # button; the three buttons stay the source of truth for enabled state.
-        self.share_button = QPushButton(
-            QApplication.translate("tilauscope_beancave", "Share & print").replace("&", "&&") + "  ▾")
-        self.share_button.setStyleSheet("QPushButton::menu-indicator { image: none; width: 0; }")
-        self.share_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.share_button.setToolTip(QApplication.translate(
-            "tilauscope_beancave", "Print a label, make a QR code or a shareable card of this coffee."))
-        _share_menu = QMenu(self.share_button)
-        _share_menu.setStyleSheet(menu_qss())
-        _share_actions = []
-        for _text, _btn in (
-                (QApplication.translate("tilauscope_common", "Print a label"), self.generate_label_button),
-                (QApplication.translate("tilauscope_beancave", "QR code"), self.generate_qr_button),
-                (QApplication.translate("tilauscope_beancave", "Shareable card (image)"), self.generate_card_button)):
-            _act = _share_menu.addAction(_text)
-            _act.triggered.connect(_btn.click)
-            _share_actions.append((_act, _btn))
+        # Sharing the coffee — label, QR, card, the coffee itself in one file — as a
+        # palette of icons, each named with a line of help in its tooltip. The three
+        # hidden buttons stay the source of truth for enabled state.
+        for _btn in (self.generate_label_button, self.generate_qr_button, self.generate_card_button):
             _btn.setVisible(False)
-        # The coffee itself — record, reference roast, tasting — in one file.
-        _share_menu.addSeparator()
-        _share_coffee = _share_menu.addAction(QApplication.translate("tilauscope_beancave", "Share this coffee…"))
-        _share_coffee.triggered.connect(self.on_share_coffee)
-        _share_actions.append((_share_coffee, self.generate_card_button))
-        _share_menu.aboutToShow.connect(
-            lambda: [act.setEnabled(btn.isEnabled()) for act, btn in _share_actions])
-        self.share_button.setMenu(_share_menu)
-        _actions_layout.addWidget(self.share_button)
+        self.bean_share_palette = palette_group([
+            PaletteIconButton(
+                button_action(self.generate_label_button,
+                              QApplication.translate("tilauscope_common", "Print a label")),
+                "M3 4h8l10 10-7 7L4 11V4zM7.5 7.5h.01",
+                QApplication.translate("tilauscope_beancave", "A PDF label for this coffee's bag")),
+            PaletteIconButton(
+                button_action(self.generate_qr_button, QApplication.translate("tilauscope_beancave", "QR code")),
+                "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18v2M18 14h2",
+                QApplication.translate("tilauscope_beancave", "Scan it to open this coffee")),
+            PaletteIconButton(
+                button_action(self.generate_card_button,
+                              QApplication.translate("tilauscope_beancave", "Shareable card (image)")),
+                "M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01",
+                QApplication.translate("tilauscope_beancave", "An image of this coffee, sized for social networks")),
+            PaletteIconButton(
+                button_action(self.generate_card_button,
+                              QApplication.translate("tilauscope_beancave", "Share this coffee…"), self.on_share_coffee),
+                "M12 15V4M8 8l4-4 4 4M5 14v5h14v-5",
+                QApplication.translate("tilauscope_beancave", "Its record, reference roast and tasting, in one file")),
+        ])
+        _actions_layout.addWidget(self.bean_share_palette)
 
         for _hidden in (self.update_button, self.clear_button, self.add_button, self.new_crop_button,
                         self.inject_from_ai_button, self.flavorselector):

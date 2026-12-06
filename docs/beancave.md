@@ -100,8 +100,9 @@ rather than leaving its zones cramped at the top.
 
 Under the record, **Roast this coffee** opens the [roast setup sheet](preparing-a-roast.md) for
 it, and **Plan** opens the same sheet on its PLAN tab, to see — and compare — what a batch of it
-would look like before roasting it. **Share & print** holds the bean label, its QR code and the
-shareable card; the bin at the far end deletes the record, after asking, and gives its sack
+would look like before roasting it. After them, a group of icons shares the coffee: **Print a
+label** (a PDF label for its bag), **QR code**, **Shareable card (image)** and **Share this
+coffee…**; resting the pointer on an icon names it with a line of help. The bin at the far end deletes the record, after asking, and gives its sack
 labels back to the pool.
 
 Each zone's edit button states what it covers — *Edit name, origin, year and stock*, *Edit farm,
@@ -279,7 +280,7 @@ A bean record can be exported as a **landscape image sized for social networks**
 roast — green coffee, roast level, key figures and the curve on one card (see
 [After the roast](after-the-roast.md#sharing-a-roast) for the roast card).
 
-Labels for beans, roasts and sacks print from here — a bean's from **Share & print** on its
+Labels for beans, roasts and sacks print from here — a bean's from the **Print a label** icon on its
 record — each carrying a QR code that opens the
 corresponding record. The **📷 SCAN** button reads those codes with the webcam; a phone camera
 works too — see [Labels and QR](labels-and-qr.md) for printing and scanning in full.
@@ -293,7 +294,7 @@ works too — see [Labels and QR](labels-and-qr.md) for printing and scanning in
 ## Sharing a coffee
 
 A coffee can travel as one file, ending in `.tilaucoffee`: to another roaster who roasts the same
-coffee, or to your own other computer. **Share & print › Share this coffee…** on its record opens
+coffee, or to your own other computer. The **Share this coffee…** icon on its record opens
 the window, and two tabs choose who it is for.
 
 **With another roaster** packs a starting point: the coffee's record without its stock, bags or
@@ -408,7 +409,7 @@ keeps only the roasts made on the same roaster as yours; it fills in blue while 
 **Mine** shows the roasts you published. Nothing is downloaded until you open the tab.
 
 Selecting a roast downloads it and shows its full roast card, the same as
-[Export → Roast card](after-the-roast.md#sharing-a-roast): key figures, the curve with its rate of
+[Roast card](after-the-roast.md#sharing-a-roast): key figures, the curve with its rate of
 rise, the phases, the settings played and the key moments. The rate of rise is recalculated by
 your TilauScope, so it can differ slightly from what its roaster saw. Below the card: their
 tasting (or *Not tasted*) with its flavours, and the machine it was roasted on — on another
@@ -420,7 +421,7 @@ machine, the curve is one to read, not to copy.
 ### Publishing a roast
 
 Any roast of a coffee in your BeanCave can be published, with or without a ★, successful or not.
-Open it in **Roasts**, then **Export → Publish to the library…**. The window lists what goes to the
+Open it in **Roasts**, then click the **Publish to the library…** icon. The window lists what goes to the
 library — the coffee's origin, process and flavours, this roast and its curve, your tasting, your
 brewing settings — and what stays on this computer: your name and organisation, stock, sacks and
 price, the room's conditions and altitude, file locations and alarms. The roast is cleaned as for
@@ -478,7 +479,7 @@ over the one asked for. Roast as usual
 in Artisan. When Artisan saves the roast, BeanCave takes its green weight off the coffee's stock,
 once per roast.
 
-**After the roast.** In the **Roasts** tab, select the roast, then **⋯ More → Roast result**: the
+**After the roast.** In the **Roasts** tab, select the roast, then click the **Record result…** icon: the
 roasted weight, colour, defects and notes are written into the roast file itself. Close that roast
 in Artisan first: saving it there afterwards would put back what Artisan held.
 

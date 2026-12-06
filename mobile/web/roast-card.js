@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Tilau
 // This file is part of TilauScope.
 
-// The roast card, the desktop's (Roasts › Export › Roast card, src/tilauscope/beancave_roast_card.py): a
+// The roast card, the desktop's (Roasts › Roast card icon, src/tilauscope/beancave_roast_card.py): a
 // 3200 × 1800 PNG handed to the system's share sheet. What it shows comes from the core (call "roast_card":
 // tilaucore.roast_card through tilauscope_mobile.roasts.card_data); this draws it on the desktop's layout,
 // with the system's sans serif and the desktop's JetBrains Mono for the figures (fonts/, copied at build).

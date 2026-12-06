@@ -9892,7 +9892,8 @@ class ApplicationWindow(QMainWindow):
                                         # CALMAILLARD/CAL2 = calibration phase 2 (grains, apres DE),
                                         # CALSTATE = etat des deux phases sur le port serie de la sonde
                                         if c1 in ("CAL", "CALEMPTY", "CAL1", "CALMAILLARD", "CAL2",
-                                                  "CALSTATE", "START", "STOP", "DEBUG", "NODEBUG"):
+                                                  "CALSTATE", "START", "STOP", "DEBUG", "NODEBUG",
+                                                  "SIM", "NOSIM"):
                                             self.tilauambientSendMessageSignal.emit(c1)
                                 ##  tilaumqtt(<topic>,<command>) : command is packed and reprocessed ## TILAU ##
                                 elif c.startswith('tilaumqtt'):
@@ -18580,6 +18581,13 @@ class ApplicationWindow(QMainWindow):
                 _logd.info(f"tilauscope emit send command c={target}")
             elif target == "NODEBUG":
                 self.bleTilauScopeDevice.bme280.stopDebug()
+                _logd.info(f"tilauscope emit send command c={target}")
+            elif target == "SIM":
+                # valeurs d'ambiance simulees ; jamais actif seul, perdu au reboot de la sonde
+                self.bleTilauScopeDevice.bme280.startSimulation()
+                _logd.info(f"tilauscope emit send command c={target}")
+            elif target == "NOSIM":
+                self.bleTilauScopeDevice.bme280.stopSimulation()
                 _logd.info(f"tilauscope emit send command c={target}")
                 
     @pyqtSlot(str)

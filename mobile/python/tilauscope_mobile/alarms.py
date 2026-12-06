@@ -65,7 +65,8 @@ EXTRACTOR_SPEED = (30, 100) # the AirWave's speed range (desktop: AirwaveSpeed)
 # The crack counter's commands as the desktop names them (tilauambient.send_command), exact words only:
 # "CAL" is the start of "CALMAILLARD". Their codes are the probe firmware's audio commands.
 AMBIENT_COMMANDS = {"CAL": 0x0000, "CALEMPTY": 0x0000, "CAL1": 0x0000, "CALMAILLARD": 0x0006, "CAL2": 0x0006,
-                    "CALSTATE": 0x0003, "START": 0x0001, "STOP": 0x0002, "DEBUG": 0x0010, "NODEBUG": 0x0011}
+                    "CALSTATE": 0x0003, "START": 0x0001, "STOP": 0x0002, "DEBUG": 0x0010, "NODEBUG": 0x0011,
+                    "SIM": 0x0030, "NOSIM": 0x0031}
 TOAST_S = 4.0 # how long a fired alarm stays in the roast screen's toast
 # One count for every roast of the process: the roast screen shows an id once, and stays open from roast to roast.
 _FIRED = itertools.count(1)

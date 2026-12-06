@@ -21,23 +21,27 @@ says is checked without building the dialog; the widgets only show it.
 
 from __future__ import annotations
 
+import html
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QCursor
+from PyQt6.QtCore import QEvent, QObject, QSize, Qt, pyqtSignal
+from PyQt6.QtGui import QColor, QCursor, QIcon, QPainter, QPen
 from PyQt6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QLabel, QPushButton, QSizePolicy,
-                             QVBoxLayout)
+                             QToolButton, QVBoxLayout, QWidget)
 
 # The summary of a roast (facts, tiles, level of a colour) lives in the library
 # shared with the tablet.
 from tilaucore import roast_summary as _summary
 from tilaucore.roast_summary import DASH, RoastFacts, colour_category, mss, roast_facts  # noqa: F401
-from tilauscope.theme_qss import tint
+from tilauscope.beancave_catalogue import svg_pixmap
+from tilauscope.theme_qss import tint, tooltip_qss
 from tilauscope.tilauscope_types import THEME, format_money
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Callable, Mapping, Sequence
+
+    from PyQt6.QtGui import QAction, QPaintEvent
 
 @dataclass(frozen=True, slots=True)
 class TileText:
@@ -406,3 +410,120 @@ class CurveMessageLabel(QLabel):
     def setText(self, text: str | None) -> None:  # noqa: N802
         super().setText(text or '')
         self.setVisible(bool(text))
+
+
+def palette_group_qss() -> str:
+    """A group of the Roasts tab's action palette: an inset strip of icon buttons."""
+    return (f"QFrame#paletteGroup {{ background:{THEME['SURFACE']};border:1px solid {THEME['BORDER']};"
+            f"border-radius:12px; }}"
+            f"QToolButton {{ background:transparent;border:1px solid transparent;border-radius:9px;padding:0; }}"
+            f"QToolButton:hover:enabled {{ background:{THEME['BORDER']};border-color:{THEME['SURFACE2']}; }}"
+            f"QToolButton:pressed {{ background:{THEME['SURFACE1']}; }}"
+            + tooltip_qss())
+
+
+class PaletteIconButton(QToolButton):
+    """One icon of the Roasts tab's action palette.
+
+    The icon stands alone; the tooltip carries the action's name and one line of
+    help. The QAction stays the source of truth for the text and the enabled
+    state, and the button follows it — disabled, it still shows its tooltip.
+    """
+
+    def __init__(self, action: QAction, svg_d: str, hint: str) -> None:
+        super().__init__()
+        self._action = action
+        self._hint = hint
+        icon = QIcon(svg_pixmap(svg_d, THEME['TEXT'], 18, 1.8))
+        icon.addPixmap(svg_pixmap(svg_d, THEME['SURFACE2'], 18, 1.8), QIcon.Mode.Disabled)
+        self.setIcon(icon)
+        self.setIconSize(QSize(18, 18))
+        self.setFixedSize(36, 34)
+        self.clicked.connect(action.trigger)
+        action.changed.connect(self._follow_action)
+        self._follow_action()
+
+    def _follow_action(self) -> None:
+        self.setEnabled(self._action.isEnabled())
+        self.setCursor(QCursor(Qt.CursorShape.PointingHandCursor if self._action.isEnabled()
+                               else Qt.CursorShape.ArrowCursor))
+        self.setAccessibleName(self._action.text())
+        self.setToolTip(
+            f"<b>{html.escape(self._action.text())}</b><br>"
+            f"<span style='color:{THEME['SUBTEXT']}'>{html.escape(self._hint)}</span>")
+
+
+def palette_group(buttons: Sequence[QWidget]) -> QFrame:
+    """An inset strip of palette icons, as one group."""
+    frame = QFrame()
+    frame.setObjectName("paletteGroup")
+    frame.setStyleSheet(palette_group_qss())
+    lay = QHBoxLayout(frame)
+    lay.setContentsMargins(3, 3, 3, 3)
+    lay.setSpacing(4)
+    for button in buttons:
+        lay.addWidget(button)
+    return frame
+
+
+def button_action(button: QPushButton, text: str, slot: Callable[..., object] | None = None) -> QAction:
+    """An action for the palette that follows a button's enabled state, and clicks it
+    unless another slot is given — for screens where a hidden button stays the holder
+    that the rest of the code enables."""
+    from PyQt6.QtGui import QAction  # noqa: PLC0415
+    action = QAction(text, button)
+    action.triggered.connect(slot if slot is not None else button.click)
+    _EnabledMirror(button, action)
+    return action
+
+
+class _EnabledMirror(QObject):
+    """Copies a button's enabled state onto an action whenever it changes."""
+
+    def __init__(self, button: QPushButton, action: QAction) -> None:
+        super().__init__(button)
+        self._action = action
+        action.setEnabled(button.isEnabled())
+        button.installEventFilter(self)
+
+    def eventFilter(self, obj: QObject | None, event: QEvent | None) -> bool:  # noqa: N802
+        try:
+            if event is not None and event.type() == QEvent.Type.EnabledChange and isinstance(obj, QPushButton):
+                self._action.setEnabled(obj.isEnabled())
+        except Exception:  # pylint: disable=broad-except
+            pass   # an exception in a virtual closes the app
+        return False
+
+
+class PrinterPaletteButton(PaletteIconButton):
+    """The label printer's icon in the palette: a dot for its state, the state's
+    words in the tooltip. Keeps the `update_status(text, colour)` the printing
+    code already calls."""
+
+    def __init__(self, action: QAction, svg_d: str) -> None:
+        self._dot = QColor(THEME['CRITICAL'])
+        self._status = QApplication.translate("tilauscope_beancave", "Printer: Disconnected")
+        super().__init__(action, svg_d,
+                         QApplication.translate("tilauscope_beancave", "This roast's label, on the label printer"))
+
+    def update_status(self, text: str, color_hex: str) -> None:
+        self._status = text
+        self._dot = QColor(color_hex)
+        self._follow_action()
+        self.update()
+
+    def _follow_action(self) -> None:
+        super()._follow_action()
+        self.setToolTip(self.toolTip() + f"<br><span style='color:{self._dot.name()}'>{html.escape(self._status)}</span>")
+
+    def paintEvent(self, event: QPaintEvent | None) -> None:  # noqa: N802
+        super().paintEvent(event)
+        try:
+            p = QPainter(self)
+            p.setRenderHint(QPainter.RenderHint.Antialiasing)
+            p.setPen(QPen(QColor(THEME['SURFACE']), 2))
+            p.setBrush(self._dot)
+            p.drawEllipse(self.width() - 13, 3, 9, 9)
+            p.end()
+        except Exception:  # pylint: disable=broad-except
+            pass   # an exception in a virtual closes the app

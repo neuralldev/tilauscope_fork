@@ -83,11 +83,20 @@ room temperature, humidity and pressure, and those readings are stored in the ro
 when the sheet is confirmed. The day's conditions are recorded and accounted for without
 being typed in, and the plan is redrawn when the room changes.
 
-The window remembers the probe's last reading. When the probe does not answer — a plan
-prepared on a laptop away from the roaster, or a probe switched off — the window shows that
-reading greyed out, with its age (*last reading · 3 days ago*), and the plan is built on it
-until the probe answers again. A probe that has never been read says *waiting for probe* and
-names what the plan uses, for example *Plan uses 20 °C and sea-level pressure*.
+The window shows only what the probe reads now. A room changes from one day to the next, so no
+past reading is kept: when the probe gives no reading, the window says why and names what the
+plan uses instead, for example *Plan uses 20 °C and sea-level pressure*.
+
+| The window says | Because |
+|---|---|
+| *waiting for probe* | The window has just opened; the probe has not been read yet. |
+| *connected* | The probe answers but gives no reading yet, or its readings stopped for a few seconds. |
+| *live* | The probe reads the room. |
+| *offline* | The probe is switched off or out of reach. |
+| *no sensor* | The probe answers, but without its room sensor: a struck-through chip takes the place of the readings. |
+
+Without a reading, the room can be noted from any thermometer and hygrometer on the bench, in the
+roast's properties.
 
 Without an ambient probe, a **☂ WEATHER** window takes its place. It does nothing until it is
 tapped: **Tap for local weather** reads the temperature, humidity, pressure and altitude of your town
@@ -111,12 +120,12 @@ coffee was **grown** is a different figure: it only stands in for the bean's den
 
 <!-- CAPTURE 5.17 [scene:setup_weather] — the ☂ WEATHER window beside the sheet (no ambient probe configured): once
 before the tap (*Tap for local weather*), once with a reading (temperature, humidity, altitude,
-town and time). CAPTURE 5.18 [scene:setup_ambient_last] — the 🌡 AMBIENT window with the probe switched off, showing its
-last reading greyed with its age. -->
+town and time). CAPTURE 5.18 [scene:setup_ambient_no_sensor] — the 🌡 AMBIENT window with a probe that answers
+without its room sensor: the struck-through chip, *no sensor* and what the plan uses. -->
 
 ![The WEATHER window before a tap, and with a reading.](assets/preparing-a-roast-5.17.png)
 
-![The AMBIENT window with the probe off, on its last reading.](assets/preparing-a-roast-5.18.png)
+![The AMBIENT window with a probe that has no room sensor.](assets/preparing-a-roast-5.18.png)
 
 Room **temperature** matters more here than it looks: the beans start at it, and ten degrees
 between a winter morning and a summer afternoon is worth roughly twenty seconds of drying on a

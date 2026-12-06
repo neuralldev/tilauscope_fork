@@ -8,14 +8,14 @@
     printed recipe card to work from at the machine.
 
 Brewing lives inside **BeanCave**, reached from a roast rather than from a separate menu:
-either **⋯ → Dial-in** in the Roasts tab, on a specific roast, or the **☕ Brew this
+either the **Dial-in** icon in the Roasts tab, on a specific roast, or the **☕ Brew this
 coffee** prompt offered by the rest calendar below.
 
 ---
 
 ## When a coffee is ready
 
-**⋯ → Planning**, in the Roasts tab, opens a calendar of every roast in the catalogue, each
+The **Planning** icon, in the Roasts tab, opens a calendar of every roast in the catalogue, each
 shown as a card in the roast's colour across the days since it was roasted: too soon to brew,
 in its best window, or past its peak and fading. A lighter roast needs longer to rest and holds
 its peak longer once it gets there; a darker roast is ready sooner but fades sooner too.

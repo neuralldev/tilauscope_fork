@@ -19,10 +19,8 @@ GreenBean) and RoastResultDialog (shown after a roast to record weight/colour/no
 
 from __future__ import annotations
 import html
-import json
 import logging
 import re
-import time
 from typing import TYPE_CHECKING, Any, Final
 from datetime import datetime
 from pathlib import Path
@@ -582,6 +580,15 @@ _SVG_PRESSURE = (
     '<circle cx="10" cy="10" r="1.5" fill="{color}"/>'
     '</svg>'
 )
+_SVG_NO_SENSOR = (   # the probe's sensor chip, struck through
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">'
+    '<rect x="12" y="12" width="28" height="28" rx="5" fill="none" stroke="{color}" stroke-width="2.5"'
+    ' stroke-dasharray="4 3"/>'
+    '<path d="M20 6v6M32 6v6M20 40v6M32 40v6M6 20h6M6 32h6M40 20h6M40 32h6" stroke="{color}"'
+    ' stroke-width="2.5" stroke-linecap="round"/>'
+    '<line x1="9" y1="43" x2="43" y2="9" stroke="#fab387" stroke-width="3" stroke-linecap="round"/>'
+    '</svg>'
+)
 
 
 def _svg_pixmap(svg_template: str, color: str, size: int = 20):
@@ -633,18 +640,6 @@ def _plan_uses_text(card) -> str:  # noqa: ANN001
     return QApplication.translate("tilauscope_roast_setup", "Plan uses {0} and sea-level pressure").format(temp)
 
 
-def _age_text(epoch: float) -> str:
-    """How long ago a reading was taken, in words."""
-    secs = max(0.0, time.time() - epoch)
-    if secs < 120:
-        return QApplication.translate("tilauscope_common", "just now")
-    if secs < 3600:
-        return QApplication.translate("tilauscope_roast_setup", "{0} min ago").format(int(secs // 60))
-    if secs < 2 * 86400:
-        return QApplication.translate("tilauscope_roast_setup", "{0} h ago").format(int(secs // 3600))
-    return QApplication.translate("tilauscope_roast_setup", "{0} days ago").format(int(secs // 86400))
-
-
 class _AmbientFloatWindow(QDialog):
     """
     Small always-on-top card displaying live ambient temperature, humidity
@@ -663,13 +658,13 @@ class _AmbientFloatWindow(QDialog):
     · If no device is available when the card opens it waits, showing
       "waiting for probe", and wires up as soon as one appears (checked on
       each timer tick).
-    · Every valid reading is remembered. While the probe is silent (a plan
-      prepared away from the roaster) the card shows the last one, greyed and
-      dated, and the plan is built on it.
+    · Nothing is remembered from one session to the next: a room changes, so a
+      past reading is not this roast's. Without a reading (probe off, or a probe
+      without its BME280 sensor) the card says so and the plan uses its defaults.
     """
 
     POLL_INTERVAL_MS: Final[int] = 4_000
-    LAST_READING_KEY: Final[str] = "tilauscope/ambient_last_reading"
+    STALE_TICKS:      Final[int] = 2   # ticks in a row without a reading before the values are dropped
     CARD_WIDTH:       Final[int] = 140   # same width as scale card
 
     def __init__(self, parent: 'RoastSetupDialog') -> None:
@@ -691,11 +686,13 @@ class _AmbientFloatWindow(QDialog):
         self._humidity:float|None = None
         self._pressure:float|None = None
         self._altitude:float|None = None
-        self._reading_time: float | None = None   # epoch of the values above
-        self._showing_last = False                # values on screen are a past reading
+        self._failed_ticks = 0   # ticks in a row the probe gave no reading
+
+        # Build 5 and earlier kept the last reading across sessions: drop it.
+        QSettings().remove("tilauscope/ambient_last_reading")
 
         self._build_ui()
-        self._load_last_reading()
+        self._show_no_reading(QApplication.translate("tilauscope_roast_setup", "waiting for probe"))
 
         # ── Polling timer (main-thread, safe to update widgets directly) ──────
         self._timer = QTimer(self)
@@ -801,6 +798,13 @@ class _AmbientFloatWindow(QDialog):
         header.setAlignment(Qt.AlignmentFlag.AlignCenter)
         cl.addWidget(header)
 
+        # A probe without its sensor: shown in place of the metric rows
+        self._no_sensor_icon = QLabel()
+        self._no_sensor_icon.setPixmap(_svg_pixmap(_SVG_NO_SENSOR, THEME['SUBTEXT'], 52))
+        self._no_sensor_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._no_sensor_icon.setVisible(False)
+        cl.addWidget(self._no_sensor_icon)
+
         # Metric rows
         self._temp_row,  self._temp_val  = self._make_row(_SVG_TEMP,     THEME['ACCENT'])
         self._hum_row,   self._hum_val   = self._make_row(_SVG_HUM,      THEME['ACCENT'])
@@ -853,9 +857,9 @@ class _AmbientFloatWindow(QDialog):
     @pyqtSlot()
     def _on_probe_connected(self) -> None:
         self._probe_live = True
-        # A remembered reading stays on screen, dated, until the first live one.
-        if not self._showing_last:
-            self._show_live_frame()
+        # The card turns live on the first reading: a probe without its sensor never gives one.
+        if not self._live_frame:
+            self._show_no_reading(QApplication.translate("tilauscope_roast_setup", "connected"))
         self._timer.start()
         _logd.debug("AmbientCard: probe connected – polling started")
 
@@ -863,20 +867,8 @@ class _AmbientFloatWindow(QDialog):
     def _on_probe_disconnected(self) -> None:
         # The timer keeps running: it is also the re-attach watchdog.
         self._probe_live = False
-        if self._reading_time is not None:
-            self._show_last_reading()
-        else:
-            self._set_border(THEME['BORDER'])
-            self._status_lbl.setText(QApplication.translate("tilauscope_roast_setup", "offline"))
-            self._status_lbl.setStyleSheet(f"color: {THEME['SUBTEXT']}; font-size: 9px;")
-            self._live_frame = False
-            self._note_lbl.setStyleSheet(f"color: {THEME['SUBTEXT']}; font-size: 9px;")
-            self._note_lbl.setText(_plan_uses_text(self))
-            self._note_lbl.setVisible(True)
-            self._temp_val.setText("––")
-            self._hum_val.setText("––")
-            self._press_val.setText("––")
-            self.adjustSize()
+        self._forget_reading()
+        self._show_no_reading(QApplication.translate("tilauscope_roast_setup", "offline"))
         _logd.debug("AmbientCard: probe disconnected")
 
     # ── Card states ───────────────────────────────────────────────────────────
@@ -893,14 +885,15 @@ class _AmbientFloatWindow(QDialog):
     def refresh_plan_note(self) -> None:
         """Say what the plan is built on under a reading."""
         self._note_lbl.setText(_plan_uses_text(self))
-        self._note_lbl.setStyleSheet(
-            f"color: {THEME['SUCCESS'] if self.pressure else THEME['YELLOW']}; font-size: 9px;")
+        colour = THEME['SUBTEXT'] if self._temperature is None \
+            else THEME['SUCCESS'] if self.pressure else THEME['YELLOW']
+        self._note_lbl.setStyleSheet(f"color: {colour}; font-size: 9px;")
         self._note_lbl.setVisible(True)
         self.adjustSize()
 
     def _show_live_frame(self) -> None:
         self._live_frame = True
-        self._showing_last = False
+        self._set_metric_rows(True)
         self._set_border(THEME['ACCENT'])
         self._status_lbl.setText(QApplication.translate("tilauscope_roast_setup", "live"))
         self._status_lbl.setStyleSheet(
@@ -910,59 +903,39 @@ class _AmbientFloatWindow(QDialog):
         self._press_val.setStyleSheet(f"color: {THEME['TEXT']}; font-size: 12px; font-weight: bold;")
         self.adjustSize()
 
-    def _show_last_reading(self) -> None:
+    def _set_metric_rows(self, shown: bool) -> None:
+        """The three metric rows, or the no-sensor picture in their place."""
+        for row in (self._temp_row, self._hum_row, self._press_row):
+            for k in range(row.count()):
+                row.itemAt(k).widget().setVisible(shown)
+        self._no_sensor_icon.setVisible(not shown)
+
+    def _show_no_reading(self, status: str, no_sensor: bool = False) -> None:
+        """No reading to show: say why, and what the plan is built on instead."""
         self._live_frame = False
-        """The remembered reading, greyed and dated so it never reads as live."""
-        if self._temperature is None or self._reading_time is None:
-            return
-        self._showing_last = True
-        dim = THEME['SUBTEXT']
         self._set_border(THEME['BORDER'])
-        temp = self._temperature if self._aw.qmc.mode == "C" else fromCtoFstrict(self._temperature)
-        unit = "°F" if self._aw.qmc.mode == "F" else "°C"
+        self._set_metric_rows(not no_sensor)
+        dim = THEME['SUBTEXT']
         self._temp_row.itemAt(0).widget().setPixmap(_svg_pixmap(_SVG_TEMP, dim, 18))
         self._hum_row.itemAt(0).widget().setPixmap(_svg_pixmap(_SVG_HUM, dim, 18))
-        self._temp_val.setText(f"{temp:.1f} {unit}")
-        self._hum_val.setText(f"{self._humidity:.0f} %" if self._humidity is not None else "––")
-        self._press_val.setText(f"{self._pressure:.0f} hPa" if self._pressure is not None else "––")
         for val in (self._temp_val, self._hum_val, self._press_val):
+            val.setText("––")
             val.setStyleSheet(f"color: {dim}; font-size: 12px; font-weight: bold;")
-        self._status_lbl.setText(
-            QApplication.translate("tilauscope_roast_setup", "last reading") + "\n" + _age_text(self._reading_time))
-        self._status_lbl.setStyleSheet(f"color: {THEME['WARNING']}; font-size: 9px;")
-        self._note_lbl.setText(QApplication.translate("tilauscope_roast_setup", "Plan uses it until the probe answers"))
+        self._status_lbl.setText(status)
+        self._status_lbl.setStyleSheet(
+            f"color: {THEME['WARNING'] if no_sensor else dim}; font-size: 9px;")
+        self._note_lbl.setStyleSheet(f"color: {dim}; font-size: 9px;")
+        self._note_lbl.setText(_plan_uses_text(self))
         self._note_lbl.setVisible(True)
         self.adjustSize()
 
-    def _load_last_reading(self) -> None:
-        """Start from the remembered reading, or say what the plan uses without one."""
-        try:
-            last = json.loads(str(QSettings().value(self.LAST_READING_KEY, "") or ""))
-            self._temperature = float(last["t"])
-            self._humidity = float(last["h"]) if last.get("h") is not None else None
-            self._pressure = float(last["p"]) if last.get("p") is not None else None
-            self._altitude = float(last["a"]) if last.get("a") is not None else None
-            self._reading_time = float(last["at"])
-        except (ValueError, TypeError, KeyError, AttributeError):
-            self._temperature = self._humidity = self._pressure = self._altitude = None
-            self._reading_time = None
-        if self._reading_time is not None:
-            self._show_last_reading()
-        else:
-            self._set_border(THEME['BORDER'])
-            self._status_lbl.setStyleSheet(f"color: {THEME['SUBTEXT']}; font-size: 9px;")
-            self._live_frame = False
-            self._note_lbl.setStyleSheet(f"color: {THEME['SUBTEXT']}; font-size: 9px;")
-            self._note_lbl.setText(_plan_uses_text(self))
-            self._note_lbl.setVisible(True)
-            self.adjustSize()
-
-    def _remember_reading(self) -> None:
-        if self._temperature is None or self._reading_time is None:
-            return
-        QSettings().setValue(self.LAST_READING_KEY, json.dumps({
-            "t": self._temperature, "h": self._humidity, "p": self._pressure,
-            "a": self._altitude, "at": self._reading_time}))
+    def _forget_reading(self) -> None:
+        """Drop the values: the plan goes back to its defaults."""
+        had = self._temperature is not None
+        self._temperature = self._humidity = self._pressure = self._altitude = None
+        on_reading = getattr(self._parent_dialog, "_on_ambient_reading", None)
+        if had and callable(on_reading):
+            on_reading()
 
     # ── Polling tick ──────────────────────────────────────────────────────────
 
@@ -989,7 +962,24 @@ class _AmbientFloatWindow(QDialog):
             return
 
         if not getattr(data, 'valid', False):
-            return   # stale/invalid packet – keep showing last good values
+            if getattr(data, 'no_sensor', False):
+                self._failed_ticks = 0
+                if not self._no_sensor_icon.isVisibleTo(self):
+                    self._forget_reading()
+                    self._show_no_reading(QApplication.translate("tilauscope_roast_setup", "no sensor"), no_sensor=True)
+                return
+            self._failed_ticks += 1
+            if self._failed_ticks < self.STALE_TICKS:
+                return   # one missed reading changes nothing on screen
+            if self._no_sensor_icon.isVisibleTo(self):
+                # No longer the no-sensor frame: what the probe sends now says nothing of a missing sensor.
+                self._show_no_reading(QApplication.translate("tilauscope_roast_setup", "connected"))
+            elif self._live_frame:
+                # The probe stays connected but its readings stopped: they are no longer the room's.
+                self._forget_reading()
+                self._show_no_reading(QApplication.translate("tilauscope_roast_setup", "connected"))
+            return
+        self._failed_ticks = 0
 
         temp  = data.temperature * 1.0 if self._aw.qmc.mode =="C" else fromCtoFstrict(data.temperature)
         hum   = data.humidity
@@ -1002,8 +992,7 @@ class _AmbientFloatWindow(QDialog):
         self._pressure    = press
         alt = getattr(data, 'altitude', None)
         self._altitude    = float(alt) if alt is not None and -500.0 <= float(alt) <= 6000.0 else None
-        self._reading_time = time.time()   # persisted once, on close
-        if self._showing_last or not self._live_frame:
+        if not self._live_frame:
             self._show_live_frame()
         tc    = _temp_color(temp)
         hc    = _hum_color(hum)
@@ -1031,7 +1020,6 @@ class _AmbientFloatWindow(QDialog):
     def closeEvent(self, event) -> None:  # noqa: ANN001
         self._timer.stop()
         self._detach_device()
-        self._remember_reading()
         super().closeEvent(event)
 
 _SVG_ALTITUDE = (
@@ -3951,15 +3939,14 @@ class RoastSetupDialog(QDialog):
 
             # if ambient values are detectable and window exists
             room = self._room_window()
-            # A remembered probe reading is not this roast's ambient: it is not recorded.
-            if room is not None and not getattr(room, "_showing_last", False):
+            if room is not None:
                 if room.humidity is not None:
                     qmc.ambient_humidity = room.humidity
                 if room.pressure is not None:
                     qmc.ambient_pressure = room.pressure
                 if room.temperature is not None:
                     qmc.ambientTemp = room.temperature
-            # The assistant plans on the room this sheet planned with, a remembered reading included.
+            # The assistant plans on the room this sheet planned with.
             self._aw._tilau_planned_room = getattr(self, "_planned_ambient", None)
 
             # Trigger redraw / dirty flag if a profile is loaded

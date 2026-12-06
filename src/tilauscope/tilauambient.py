@@ -62,20 +62,22 @@ class TILAUAMBIENT_UUID(StrEnum):
     TILAU_DROP_DOOR_UUID       = "f3b6e2a0-8c4e-4e1f-9c2d-1a7f5b9a1c06" # drop door contact, read (tilaucore.drop_door)
 
 class TilauAmbientData:
-    __slots__ = ('temperature', 'humidity', 'pressure', 'altitude', 'valid')
+    __slots__ = ('temperature', 'humidity', 'pressure', 'altitude', 'valid', 'no_sensor')
   
     temperature:float
     humidity:float
     pressure:float
     altitude:float
     valid:bool
+    no_sensor:bool   # the probe answered but has no BME280 value (never valid)
     
-    def __init__(self, t:float, h:float, p:float, a:float, v:bool):
+    def __init__(self, t:float, h:float, p:float, a:float, v:bool, no_sensor:bool = False):
         self.temperature = t
         self.humidity = h
         self.pressure = p
         self.altitude = a
         self.valid = v
+        self.no_sensor = no_sensor
 
 class TilauAudioData:
     __slots__ = ('counter', 'validity')
@@ -107,6 +109,7 @@ class TilauAmbientProtocol(TilauBaseProtocol):
     #   [15:17] footer    uint16  0xAAAA
     # Checksum couvre payload[2:14] = 12 bytes de données
     _STRUCT = struct.Struct('<hhiiB')  # h=int16 signed, i=int32 signed — supports negative temperatures
+    NO_SENSOR_TEMP_X10: Final = -32768  # firmware sentinel (INT16_MIN): BME280 absent or NaN read
 
     def parse_full_message(self, payload: bytearray) -> TilauAmbientData:
         if len(payload) < 17:
@@ -128,6 +131,12 @@ class TilauAmbientProtocol(TilauBaseProtocol):
         if header != 0x5555 or footer != 0xAAAA:
             _logd.warning(f"ambient: header/footer invalides h=0x{header:04X} f=0x{footer:04X}")
             return TilauAmbientData(0, 0, 0, 0, False)
+
+        # No BME280 on the probe (or a NaN read): the firmware sends INT16_MIN.
+        # Not a fault worth a warning every second: simply no reading.
+        if temp_x10 == self.NO_SENSOR_TEMP_X10:
+            _logd.debug("ambient: probe reports no sensor value")
+            return TilauAmbientData(0, 0, 0, 0, False, no_sensor=True)
 
         # Temperature plausibility gate: ambient roasting band -10..50 °C.
         # Out-of-band -> whole reading invalid (clean gate for sampling + plan consumer).
@@ -198,6 +207,8 @@ COMMAND_RUN_MAILLARD_CALIBRATION = 0x0006  # phase 2 : grains dans le tambour, a
 COMMAND_AUDIO_SELFTEST  = 0x0007
 COMMAND_DEBUG_ON        = 0x0010
 COMMAND_DEBUG_OFF       = 0x0011
+COMMAND_AMBIENT_SIM_ON  = 0x0030   # simulated ambient values (never on by itself, not persisted)
+COMMAND_AMBIENT_SIM_OFF = 0x0031
 # Les anciennes COMMAND_RAISERATIO/DECREASERATIO (0x0006/0x0007, 0x0506/0x0507)
 # ont ete retirees du firmware : 0x0006 et 0x0007 y sont desormais la calibration
 # MAILLARD et l'auto-test d'acquisition. Ne pas les reintroduire.
@@ -455,6 +466,23 @@ class TilauAmbientBLE(ClientBLE, TilauAmbientProtocol, TilauAudioProtocol): # py
         _logd.info("probe serial debug disabled")
         return True
 
+    def startSimulation(self) -> bool:
+        """Probe sends simulated ambient values (COMMAND_AMBIENT_SIM_ON), BME280 or not.
+
+        Off again on reboot: the firmware never simulates by itself.
+        """
+        if not self._send_audio(COMMAND_AMBIENT_SIM_ON, "startSimulation"):
+            return False
+        _logd.info("probe ambient simulation enabled")
+        return True
+
+    def stopSimulation(self) -> bool:
+        """Back to the BME280; without one, the probe reports no reading."""
+        if not self._send_audio(COMMAND_AMBIENT_SIM_OFF, "stopSimulation"):
+            return False
+        _logd.info("probe ambient simulation disabled")
+        return True
+
 class TilauAmbient(QObject): # pyright: ignore [reportGeneralTypeIssues] # Argument to class must be a base class
     connected_signal = pyqtSignal()
     disconnected_signal = pyqtSignal()
@@ -567,6 +595,8 @@ class TilauAmbient(QObject): # pyright: ignore [reportGeneralTypeIssues] # Argum
         #   STOP   -> arreter le comptage
         #   DEBUG  -> activer la verbosite serie etendue sur la sonde
         #   NODEBUG -> desactiver la verbosite serie etendue
+        #   SIM    -> valeurs d'ambiance simulees (jamais actif seul, perdu au reboot)
+        #   NOSIM  -> retour au BME280 (sans BME280 : aucune valeur)
         #
         # Correspondance exacte (pas de startswith) : "CAL" est un prefixe de
         # "CALMAILLARD", un match par prefixe lancerait la phase 1 a la place de la 2.
@@ -581,6 +611,8 @@ class TilauAmbient(QObject): # pyright: ignore [reportGeneralTypeIssues] # Argum
             "STOP":        (self.bme280.stopCountingCracks,       "counting cracks stopped"),
             "DEBUG":       (self.bme280.startDebug,               "probe debug enabled"),
             "NODEBUG":     (self.bme280.stopDebug,                "probe debug disabled"),
+            "SIM":         (self.bme280.startSimulation,          "probe ambient simulation enabled"),
+            "NOSIM":       (self.bme280.stopSimulation,           "probe ambient simulation disabled"),
         }
 
         messages = commands.split(',')

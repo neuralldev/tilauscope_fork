@@ -754,47 +754,6 @@ class _DensityFloatWindow(QDialog):
             return
         self.density_picked.emit(self._net_g * 1000.0 / self._volume_ml)
 
-class NiimbotStatusOverlay(QWidget):
-    """
-    The label printer's state, at the foot of the Roasts tab's Export menu: a
-    plain QWidget — icon and label — that the menu carries as a widget action.
-    """
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        lay = QHBoxLayout(self)
-        lay.setContentsMargins(8, 4, 8, 4)
-        lay.setSpacing(5)
-
-        self.icon_label = QLabel("🖨️")
-        self.icon_label.setStyleSheet("font-size: 13px; background: transparent; border: none;")
-
-        self.status_label = QLabel(QApplication.translate("tilauscope_beancave", "Printer: Disconnected"))
-        self._apply_style(THEME['CRITICAL'])
-
-        lay.addWidget(self.icon_label)
-        lay.addWidget(self.status_label)
-
-        self.setStyleSheet(f"""
-            NiimbotStatusOverlay {{
-                background-color: {THEME['SURFACE']};
-                border: 1px solid {THEME['BORDER']};
-                border-radius: 8px;
-            }}
-        """)
-
-    def _apply_style(self, color_hex: str):
-        self.status_label.setStyleSheet(f"""
-            color: {color_hex};
-            font-size: 11px;
-            font-weight: bold;
-            background: transparent;
-            border: none;
-        """)
-
-    def update_status(self, text: str, color_hex: str):
-        self.status_label.setText(text)
-        self._apply_style(color_hex)
-
 class AwReadingOverlay(QFrame):
     def __init__(self, parent=None):
         # Using WindowStaysOnTopHint and FramelessWindowHint to match Beancave's custom dialog style

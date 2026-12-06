@@ -1551,7 +1551,7 @@ class LifecycleMixin:
     @override
     def showEvent(self, event):
         super().showEvent(event)
-        # The printer's state lives in the Export menu of the Roasts tab: nothing to show or move.
+        # The printer's state is the dot on the Roasts tab's printer icon: nothing to show or move.
 
     def directory_validity_check(self, directory: str) -> bool:
         path_obj = Path(directory)

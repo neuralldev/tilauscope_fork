@@ -160,7 +160,8 @@ crack-listening sensitivity is a setting of its own, independent of the general 
 detection settings in [Configuration → DETECTION](configuration.md#-detection--how-milestones-get-marked-automatically).
 The probe is read in the background, once a second: if it stops answering, its channels show no
 reading after three seconds while the rest of the recording carries on, and the crack count can
-lag the curve by up to one second.
+lag the curve by up to one second. A probe built without its room sensor still counts cracks and
+watches the drop door; the AMBIENT window then says *no sensor*.
 
 ---
 

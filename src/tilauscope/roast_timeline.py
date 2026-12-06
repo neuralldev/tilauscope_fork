@@ -13,6 +13,7 @@
 # AUTHOR
 # TiLau 2025
 
+import html
 import re
 import threading
 from pathlib import Path
@@ -21,7 +22,7 @@ from typing import Final
 import logging
 
 from PyQt6.QtGui import (QPainter, QColor, QPen, QBrush, QFont, QWheelEvent, QLinearGradient,
-                         QPainterPath, QRegion)
+                         QImage, QPainterPath, QRegion)
 from PyQt6.QtWidgets import (
     QVBoxLayout, QHBoxLayout, QLabel, QFrame,
     QPushButton, QGraphicsView, QGraphicsScene, QGraphicsRectItem,
@@ -29,7 +30,7 @@ from PyQt6.QtWidgets import (
     QDialog, QApplication, QWidget, QSizePolicy,
 )
 from PyQt6.QtCore import (
-    Qt, QTimer, QPoint,
+    Qt, QTimer, QPoint, QBuffer, QByteArray, QIODevice,
     QRunnable, QThreadPool, QObject, pyqtSignal,
     QT_TRANSLATE_NOOP,   # declares strings the extractor must see when translate() is fed a variable
 )
@@ -67,15 +68,12 @@ def _window_geom(agtron: float, pressure: bool = False) -> tuple[int, int, int, 
 
 
 # What a roast was roasted for, as the card names it, and the colour of its line's icon.
-_METHOD_ICON: Final[dict[str, str]] = {"filter": "☕", "espresso": "⚙"}
 _METHOD_COLOUR: Final[dict[str, str]] = {"filter": "#89B4FA", "espresso": "#CBA6F7"}   # blue, mauve: as the tablet
 
 
-def _method_glyph(method: str, x: float, y: float, h: float) -> QGraphicsPathItem:
-    """The filter (funnel) or the cup ahead of a line, stroked in its colour on no
-    background, centred in an h-high line whose left edge is x."""
-    size = min(h, 13.0)
-    k, top = size / 12.0, y + (h - size) / 2
+def _method_path(method: str, x: float, top: float, size: float) -> QPainterPath:
+    """The filter (funnel) or the cup, drawn in a size-square whose top-left is (x, top)."""
+    k = size / 12.0
     path = QPainterPath()
     if method == "filter":
         for i, (px, py) in enumerate(((0, 1), (12, 1), (7.5, 6.5), (7.5, 10), (4.5, 11.5), (4.5, 6.5), (0, 1))):
@@ -90,14 +88,52 @@ def _method_glyph(method: str, x: float, y: float, h: float) -> QGraphicsPathIte
         path.moveTo(x + 9 * k, top + 4.5 * k)
         path.quadTo(x + 12 * k, top + 4.5 * k, x + 12 * k, top + 6.5 * k)
         path.quadTo(x + 12 * k, top + 8.5 * k, x + 9 * k, top + 8.5 * k)
-    item = QGraphicsPathItem(path)
-    pen = QPen(QColor(_METHOD_COLOUR[method]), 1.5)
+    return path
+
+
+def _method_pen(method: str, width: float = 1.5) -> QPen:
+    pen = QPen(QColor(_METHOD_COLOUR[method]), width)
     pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
     pen.setCapStyle(Qt.PenCapStyle.RoundCap)
-    item.setPen(pen)
+    return pen
+
+
+def _method_glyph(method: str, x: float, y: float, h: float) -> QGraphicsPathItem:
+    """The filter or the cup ahead of a line, stroked in its colour on no background,
+    centred in an h-high line whose left edge is x."""
+    size = min(h, 13.0)
+    item = QGraphicsPathItem(_method_path(method, x, y + (h - size) / 2, size))
+    item.setPen(_method_pen(method))
     item.setBrush(QBrush(Qt.BrushStyle.NoBrush))
     item.setZValue(6)
     return item
+
+
+_METHOD_IMG: dict[str, str] = {}
+
+
+def _method_img(method: str) -> str:
+    """The same filter or cup as the bars, as an inline image for the card's text: both
+    drawn alike, where a ☕ emoji beside a ⚙ glyph did not match (Tilau, 2026-12-05)."""
+    if method not in _METHOD_IMG:
+        scale, size = 3, 12   # drawn at 3x, shown at 12 px: sharp on Retina
+        image = QImage(size * scale, size * scale, QImage.Format.Format_ARGB32_Premultiplied)
+        image.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(image)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(_method_pen(method, 1.5 * scale))
+        pad = 1.5 * scale / 2
+        painter.drawPath(_method_path(method, pad, pad, size * scale - 2 * pad))
+        painter.end()
+        data = QByteArray()
+        buffer = QBuffer(data)
+        buffer.open(QIODevice.OpenModeFlag.WriteOnly)
+        image.save(buffer, "PNG")
+        _METHOD_IMG[method] = (f'<img src="data:image/png;base64,{bytes(data.toBase64()).decode()}"'
+                               f' width="{size}" height="{size}" align="middle">')
+    return _METHOD_IMG[method]
+
+
 _DESTINATION_LABEL: Final[dict[str, str]] = {
     "filter": QT_TRANSLATE_NOOP("tilauscope_roast_review", "Filter"),
     "espresso": QT_TRANSLATE_NOOP("tilauscope_roast_review", "Espresso"),
@@ -570,9 +606,11 @@ class _TooltipWidget(QFrame):
         self._set_row_value(self._row_agtron,  agtron_txt, accent_color)
         windows = data["windows"]   # [(method, (ready, peak, peak_end, tail_end))], filter first
         two = len(windows) > 1
+        # Two windows draw their icons, which turns the labels to rich text: escape the words then.
+        esc = html.escape if two else str
 
         def each(text_of) -> str:   # one value per way it is brewed, its icon ahead when there are two
-            return "  ".join((f"{_METHOD_ICON[m]} " if two else "") + text_of(g) for m, g in windows)
+            return "&nbsp;&nbsp;".join((f"{_method_img(m)}&nbsp;" if two else "") + esc(text_of(g)) for m, g in windows)
 
         self._set_row_value(self._row_peak, each(lambda g: f"d+{g[1]}"), accent_color)
         self._set_row_value(self._row_window, each(lambda g: f"d+{g[0]} → d+{g[2]}"))
@@ -582,7 +620,7 @@ class _TooltipWidget(QFrame):
         states = [self._rest_state(today_off, *g) for _m, g in windows]
         col = states[0][1]
         self._dot.setStyleSheet(f"border-radius:3px; background:{col}; border:none;")
-        self._status_lbl.setText("\n".join((f"{_METHOD_ICON[m]} " if two else "") + txt
+        self._status_lbl.setText("<br>".join((f"{_method_img(m)}&nbsp;" if two else "") + esc(txt)
                                            for (m, _g), (txt, _c) in zip(windows, states, strict=True)))
         ws, _wp, we, wt = windows[-1][1]   # freeze by the latest window's end: espresso's for omni
         hint = _freeze_hint(today_off, we, wt) if today_off >= ws else ""

@@ -18,8 +18,8 @@ tracks — the pool of ids, assigning and releasing one — is covered in
 
 | Label | Printed from | What it shows | Its QR opens |
 |---|---|---|---|
-| **Roast label** | The Roasts tab → **Export** → **Label (PDF)** or **Print label** | Bean, origin, roast date, key roast figures, flavour notes, a QR | The roast's record |
-| **Green bean label** | A coffee's record → **Print label** | Supplier, crop, process, variety, altitude, moisture, water activity, cupping notes, a QR | The coffee's record |
+| **Roast label** | The Roasts tab → the **Label (PDF)** or **Print label** icon | Bean, origin, roast date, key roast figures, flavour notes, a QR | The roast's record |
+| **Green bean label** | A coffee's record → the **Print a label** icon | Supplier, crop, process, variety, altitude, moisture, water activity, cupping notes, a QR | The coffee's record |
 | **Sack label** | The sack labels tool (see [Sacks, stock and conservation](sacks-and-storage.md)) | A label id and a QR — nothing else | Whichever coffee currently holds that id |
 
 Roast and bean labels print as a PDF sized to the label itself — 10×15 cm by default, or 7×9 cm
@@ -28,7 +28,7 @@ printer set to print at 100% (no "fit to page") puts it straight onto a sleeve o
 cutting needed. Sack labels print directly to a Niimbot thermal printer, sized for its 50×30 mm
 roll.
 
-In the Roasts tab, select a roast and choose **Export → Label (PDF)**, then choose where to
+In the Roasts tab, select a roast and click the **Label (PDF)** icon, then choose where to
 save it. The label uses that roast's saved data and linked coffee, independently of the curve preview.
 
 Labels are printed from BeanCave only, once a coffee or a roast is selected there. At the end
@@ -69,7 +69,8 @@ label needs, or while another label is still printing.
 
 While BeanCave is open, the printer's status keeps itself current: an open cover shows within a
 few seconds, and a printer that stops answering — switched off, or gone to sleep — shows
-**Printer: Not responding — check it is on**. Every print button stays unavailable until the
+**Printer: Not responding — check it is on**. In the Roasts tab, the state is a dot on the
+**Print label** icon, and its words are in the icon's tooltip. Every print button stays unavailable until the
 printer answers again.
 
 ### While a label is printing

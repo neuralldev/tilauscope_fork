@@ -277,7 +277,8 @@ function renderLeft() {
   $("left").innerHTML = '<div class="card"><div class="eb">THE COFFEE</div><span class="nm">' + esc(coffee.name) + '</span><span class="sb">' +
     esc([coffee.country, coffee.process, coffee.varieties, coffee.sca > 0 ? "SCA " + coffee.sca.toFixed(1) : ""].filter(Boolean).join(" · ")) + "</span>" +
     '<div class="stock"><b class="num">' + Math.round(coffee.stock_g) + ' g</b><span>in stock</span></div><div class="fam">🌱 Bean family <b>' + esc(coffee.family) + "</b></div></div>" +
-    '<div class="card"><div class="eb">ROOM · PROBE' + (room && room.temperature_c != null ? '<span class="st">' + DeviceCards.dot("var(--green)") + "live</span>" : "") + "</div>" +
+    '<div class="card"><div class="eb">ROOM · PROBE' + (room && room.temperature_c != null ? '<span class="st">' + DeviceCards.dot("var(--green)") + "live</span>"
+      : room && room.no_sensor ? '<span class="st" style="color:var(--peach)">' + DeviceCards.dot("var(--peach)") + "no sensor</span>" : "") + "</div>" +
     (devices.probe ? '<div class="room num"><div><span>Temperature</span><b>' + (room && room.temperature_c != null ? shownT(room.temperature_c).toFixed(1) + " " + deg() : "—") +
       "</b></div><div><span>Humidity</span><b>" + (room && room.humidity_pct != null ? Math.round(room.humidity_pct) + " %" : "—") + '</b></div></div><span class="sb">Kept with the roast at Charge.</span>'
       : '<span class="sb">No room probe in Settings › Devices.</span>') + "</div>";

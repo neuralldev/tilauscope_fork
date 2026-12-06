@@ -105,7 +105,7 @@ result form, and an older or imported file can simply be missing fields.
 
 In the Roasts tab, a roast saved without its result opens under a banner that says so:
 **Record result** opens the exact same result form as the one shown at DROP — weight, colour,
-notes — whenever it is convenient to fill it in. **⋯ → Record result…** opens it for any roast,
+notes — whenever it is convenient to fill it in. The **Record result…** icon opens it for any roast,
 to correct one already filled in. Confirming it writes the result into the roast file.
 
 ![The Roasts tab with an incomplete roast selected, its Record result banner above the figures](assets/after-the-roast-8.1.png)
@@ -187,14 +187,19 @@ Beside the roast's name, **Load in Artisan** opens the roast in Artisan's own vi
 analysis, drawn with bean temperature, its [projection](glossary.md#projection) and its rate of
 rise — see [Configuration](configuration.md#artisan-settings-tilauscope-keeps-fixed).
 **Background** loads it as a comparison curve behind whatever is roasting or being reviewed next.
-**Export** holds the roast's label — as a PDF, or printed on the paired label printer, whose state
-shows at the foot of the menu — the roast card and an image of the curve; see
-[Sharing a roast](#sharing-a-roast). **Publish to the library…** puts the roast in the
-[Library](beancave.md#the-library) for other roasters. The **⋯** menu holds the rest: **Record result…**,
-**Taste…** (see [Tasting](#tasting)), **Planning**, **Dial-in**, **Data** and **Refresh list**.
+After them, two groups of icons hold the rest. Resting the pointer on an icon names it with a
+line of help, and an icon is greyed while it cannot apply. The first group shares the roast:
+**Label (PDF)**, **Print label** on the paired label printer, **Roast card (PNG)** and
+**Curve image (PNG)** (see [Sharing a roast](#sharing-a-roast)), and **Publish to the library…**,
+which puts the roast in the [Library](beancave.md#the-library) for other roasters. A dot on the
+printer's icon gives its state — green when it is ready, amber when it needs a look (cover open,
+labels running low), red when it cannot print — and its tooltip says why, or how many labels are
+left. The second group is about the roast itself: **Record result…**, **Taste…** (see
+[Tasting](#tasting)), **Planning**, **Dial-in**, **Data** and **Refresh list**. While several
+roasts are compared, the sharing group is hidden.
 
 !!! note
-    **Planning** and **Dial-in**, in the **⋯** menu, are about brewing the roast rather
+    **Planning** and **Dial-in** are about brewing the roast rather
     than reading it back — see [Filter coffee and espresso (Brew)](brew.md).
 
 ### Reading the curve
@@ -289,7 +294,7 @@ and released: the milestone at its new place, and above the plot the pill naming
 
 ### Reading back every sample
 
-**⋯ → Data** opens a full, read-only table of everything recorded — every sample, every phase
+The **Data** icon opens a full, read-only table of everything recorded — every sample, every phase
 metric — with a navigator down the side that jumps straight to any milestone. Time is shown
 from when recording actually started, so the preheat before CHARGE can be read too. Nothing
 here can be changed; it exists for a real, unhurried read of the roast, when the curve alone
@@ -486,9 +491,9 @@ Roasts tab. See [Labels and QR](labels-and-qr.md#what-each-label-carries).
 
 ![Roast result with weight, colour, notes and Tipping marked.](assets/after-the-roast-8.8b.png)
 
-<!-- CAPTURE 8.9 — the result form reopened from ⋯ → Record result… on an older roast, batch and metrics shown across the top -->
+<!-- CAPTURE 8.9 — the result form reopened from the Record result… icon on an older roast, batch and metrics shown across the top -->
 
-![The result form reopened from ⋯ → Record result… on an older roast, batch and metrics shown across the top.](assets/after-the-roast-8.9.png)
+![The result form reopened from the Record result… icon on an older roast, batch and metrics shown across the top.](assets/after-the-roast-8.9.png)
 
 <!-- CAPTURE 8.10 — the AI Summary panel docked beside the result form -->
 
@@ -501,7 +506,7 @@ Roasts tab. See [Labels and QR](labels-and-qr.md#what-each-label-carries).
 
 A roast is judged in the cup, once it has rested. When a roast in the Roasts tab has rested
 long enough, a line under its figures asks *Rested and ready — how did it taste?* with
-**Taste**; **⋯ → Taste…** opens the same form at any time.
+**Taste**; the **Taste…** icon opens the same form at any time.
 
 The form asks one question per block. First *Would you roast it the same way again?* —
 **👍 Yes**, **🤏 Almost** or **👎 No**. When the coffee has an
@@ -566,7 +571,7 @@ roast list beside it with the ★ before that roast's batch number. -->
 
 ## Sharing a roast
 
-**Export → Roast card (PNG)** exports the selected roast as a **3200 × 1800 landscape PNG**, to share or keep.
+The **Roast card (PNG)** icon exports the selected roast as a **3200 × 1800 landscape PNG**, to share or keep.
 Across the top: the coffee's identity, date and roaster, then three columns of figures —
 total duration, development time and share, and how much the bean temperature rose during development;
 green and roasted weights and weight loss; measured colour (ground or whole bean), energy used,
@@ -586,9 +591,9 @@ its figures with **Charge or drop not marked** in place of the curve.
 
 This is the roast's counterpart to the bean record's own card
 (see [BeanCave](beancave.md#sharing-and-printing)).
-**Export → Curve image (PNG)** is simpler: a plain image of the curve exactly as it is displayed, crack ticks included, with the roast's summary cards (weight, time, drop temperature, colour, energy) above it.
+The **Curve image (PNG)** icon is simpler: a plain image of the curve exactly as it is displayed, crack ticks included, with the roast's summary cards (weight, time, drop temperature, colour, energy) above it.
 
-<!-- CAPTURE 8.19 [scene:roast_export] — Export → Roast card (PNG) of a completed roast: key figures, the curve with its milestones and settings lanes, the Key moments column. -->
+<!-- CAPTURE 8.19 [scene:roast_export] — Roast card (PNG) of a completed roast: key figures, the curve with its milestones and settings lanes, the Key moments column. -->
 
 ![An exported roast card: key figures, the curve with its milestones and the settings played, and the key moments.](assets/after-the-roast-8.19.png)
 

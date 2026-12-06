@@ -66,6 +66,8 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
     private var humidity: Double? = null
     private var pressure: Double? = null
     private var altitude: Double? = null
+    private var noSensor = false // the probe answers without its BME280: no reading will come
+    private var noSensorAt = 0L
     private var readAt = 0L
     private var answerAt = 0L // last read answered, valid or not
 
@@ -80,6 +82,10 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
             }
             if (temperature != null && SystemClock.elapsedRealtime() - readAt > MAX_AGE_MS) {
                 temperature = null; humidity = null; pressure = null; altitude = null
+                publish()
+            }
+            if (noSensor && SystemClock.elapsedRealtime() - noSensorAt > MAX_AGE_MS) {
+                noSensor = false
                 publish()
             }
             if (cracks != null && SystemClock.elapsedRealtime() - cracksAt > MAX_AGE_MS) {
@@ -241,7 +247,19 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
         if (bytes.getShort(0).toInt() and 0xffff != 0x5555 || bytes.getShort(15).toInt() and 0xffff != 0xAAAA) return
         if (sum != (data[14].toInt() and 0xff)) return
         val temperatureX10 = bytes.getShort(2).toInt()
-        if (temperatureX10 !in -100..500) return // outside the room band: the whole reading is dropped
+        if (temperatureX10 == Short.MIN_VALUE.toInt()) { // the firmware's "no sensor" (desktop)
+            temperature = null; humidity = null; pressure = null; altitude = null
+            noSensor = true
+            noSensorAt = SystemClock.elapsedRealtime()
+            publish()
+            return
+        }
+        val hadNoSensor = noSensor
+        noSensor = false // a sensor answers, in the room band or not
+        if (temperatureX10 !in -100..500) { // outside the room band: the whole reading is dropped
+            if (hadNoSensor) publish()
+            return
+        }
         val humidityX10 = bytes.getShort(4).toInt()
         val pressureX10 = bytes.getInt(6)
         temperature = temperatureX10 / 10.0
@@ -322,6 +340,7 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
         countAsked = false
         cracks = null
         temperature = null; humidity = null; pressure = null; altitude = null
+        noSensor = false
     }
 
     private fun drop() {
@@ -350,6 +369,7 @@ class AmbientLink(private val context: Context, private val onState: (JSONObject
             .put("door", doorFrame ?: JSONObject.NULL)
             .put("door_seq", doorSeq)
             .put("door_age_ms", if (doorFrame != null) SystemClock.elapsedRealtime() - doorAt else 0L)
+            .put("no_sensor", noSensor)
             .put("command_failed", failed))
         failed = false
     }

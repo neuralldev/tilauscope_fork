@@ -60,7 +60,7 @@ from tilauscope.cave.common import (
     _log, _logd, _PLOT_PALETTE, _safe_filename,
     ror_span_samples, recompute_profile_deltas, ALOG_CACHE_MAX)
 from tilauscope.cave.widgets import (
-    ZoomToggleButton, CanvasContainer, HoverTooltip, NiimbotStatusOverlay)
+    ZoomToggleButton, CanvasContainer, HoverTooltip)
 from tilauscope.cave.workers import (
     _AlogLoadWorker, _AlogListWorker)
 from tilauscope.cave.roast_list import (
@@ -68,8 +68,8 @@ from tilauscope.cave.roast_list import (
     RoastListView, RoastRow, RoastRowDelegate, RoastSearchField, fold, roast_count_text)
 from tilauscope.widgets.controls import SegmentedControl
 from tilauscope.cave.viewer_detail import (
-    DASH, CurveMessageLabel, KpiTile, ResultBanner, SharedBanner, TastingBanner, comparison_tiles, custom_range_error, energy_tile,
-    menu_qss, roast_facts, roast_tiles)
+    DASH, CurveMessageLabel, KpiTile, PaletteIconButton, PrinterPaletteButton, ResultBanner, SharedBanner, TastingBanner,
+    comparison_tiles, custom_range_error, energy_tile, menu_qss, palette_group, roast_facts, roast_tiles)
 
 
 class ViewerMixin:
@@ -163,69 +163,76 @@ class ViewerMixin:
             # carries the reference inside the prepared roast instead.
             self.load_artisan_background_button_viewer.hide()
 
-        # Export: the label, the card, the curve image — and the printer's state.
-        self.export_button = _vbtn("M7 2v7M4 6l3 3 3-3M2.5 11.5h9",
-                                   QT_TRANSLATE_NOOP("tilauscope_beancave", "Export"))
-        self.export_button.setStyleSheet(
-            "QPushButton { padding-right: 22px; }"
-            "QPushButton::menu-indicator { subcontrol-origin: padding;"
-            " subcontrol-position: center right; right: 8px; }")
-        self.export_button.setEnabled(False)
-        export_menu = QMenu(self.export_button)
-        export_menu.setStyleSheet(menu_qss())
-        self.print_pdf_label_action = export_menu.addAction(
-            QApplication.translate("tilauscope_beancave", "Label (PDF)"))
-        self.print_pdf_label_action.triggered.connect(self.generate_and_print_pdf_label)
-        self.print_label_action = export_menu.addAction(
-            QApplication.translate("tilauscope_beancave", "Print label"))
-        self.print_label_action.triggered.connect(self.generate_and_print_label)
-        self.print_label_action.changed.connect(self._sync_print_label_text)
-        self.roast_card_action = export_menu.addAction(
-            QApplication.translate("tilauscope_beancave", "Roast card (PNG)"))
-        self.roast_card_action.triggered.connect(self.on_export_roast_card)
-        self.curve_image_action = export_menu.addAction(
-            QApplication.translate("tilauscope_beancave", "Curve image (PNG)"))
-        export_menu.addSeparator()
-        self.publish_roast_action = export_menu.addAction(
-            QApplication.translate("tilauscope_beancave", "Publish to the library…"))
-        self.publish_roast_action.triggered.connect(self.on_publish_roast)
-        export_menu.addSeparator()
-        self.niimbot_overlay = NiimbotStatusOverlay()
-        printer_state = QWidgetAction(export_menu)
-        printer_state.setDefaultWidget(self.niimbot_overlay)
-        export_menu.addAction(printer_state)
-        self.export_button.setMenu(export_menu)
+        # One roast's actions as a palette of icons: the name and a line of help
+        # sit in each tooltip. A share strip (label, card, curve, library — and the
+        # printer, whose dot tells its state) and a strip for the roast itself.
+        # The QActions stay the source of truth for text and enabled state.
+        def _action(text: str, slot: Any = None) -> QAction:
+            act = QAction(text, self)
+            if slot is not None:
+                act.triggered.connect(slot)
+            return act
 
-        self.more_button = QPushButton("⋯")
-        self.more_button.setProperty('variant', 'icon')
-        self.more_button.setFixedSize(34, 30)
-        self.more_button.setToolTip(QApplication.translate("tilauscope_beancave", "More actions"))
-        self.more_button.setStyleSheet("QPushButton::menu-indicator { image: none; width: 0px; }")
-        more_menu = QMenu(self.more_button)
-        more_menu.setStyleSheet(menu_qss())
-        self.roast_finished_action = more_menu.addAction(
-            QApplication.translate("tilauscope_beancave", "Record result…"))
-        self.roast_finished_action.triggered.connect(self.on_roast_finished_clicked)
-        self.taste_action = more_menu.addAction(QApplication.translate("tilauscope_beancave", "Taste…"))
-        self.taste_action.triggered.connect(self._open_tasting)
-        self.planning_action = more_menu.addAction(QApplication.translate("tilauscope_beancave", "Planning"))
-        self.planning_action.triggered.connect(self.show_roast_ready_view)
-        self.dial_in_action = more_menu.addAction(QApplication.translate("tilauscope_beancave", "Dial-in"))
-        self.dial_in_action.triggered.connect(self.show_barista_expert_view)
-        self.data_action = more_menu.addAction(QApplication.translate("tilauscope_beancave", "Data"))
-        self.data_action.triggered.connect(self.show_data_reader_view)
-        more_menu.addSeparator()
-        self.refresh_action = more_menu.addAction(QApplication.translate("tilauscope_beancave", "Refresh list"))
-        self.refresh_action.triggered.connect(self.list_alog_files)
-        self.more_button.setMenu(more_menu)
-        for menu in (export_menu, more_menu):
-            for action in menu.actions():
-                action.setMenuRole(QAction.MenuRole.NoRole)   # macOS moves look-alikes of Quit or About
+        self.print_pdf_label_action = _action(
+            QApplication.translate("tilauscope_beancave", "Label (PDF)"), self.generate_and_print_pdf_label)
+        self.print_label_action = _action(
+            QApplication.translate("tilauscope_beancave", "Print label"), self.generate_and_print_label)
+        self.roast_card_action = _action(
+            QApplication.translate("tilauscope_beancave", "Roast card (PNG)"), self.on_export_roast_card)
+        self.curve_image_action = _action(
+            QApplication.translate("tilauscope_beancave", "Curve image (PNG)"))
+        self.publish_roast_action = _action(
+            QApplication.translate("tilauscope_beancave", "Publish to the library…"), self.on_publish_roast)
+        self.roast_finished_action = _action(
+            QApplication.translate("tilauscope_beancave", "Record result…"), self.on_roast_finished_clicked)
+        self.taste_action = _action(QApplication.translate("tilauscope_beancave", "Taste…"), self._open_tasting)
+        self.planning_action = _action(
+            QApplication.translate("tilauscope_beancave", "Planning"), self.show_roast_ready_view)
+        self.dial_in_action = _action(
+            QApplication.translate("tilauscope_beancave", "Dial-in"), self.show_barista_expert_view)
+        self.data_action = _action(
+            QApplication.translate("tilauscope_beancave", "Data"), self.show_data_reader_view)
+        self.refresh_action = _action(
+            QApplication.translate("tilauscope_beancave", "Refresh list"), self.list_alog_files)
         for action in (self.print_pdf_label_action, self.print_label_action, self.roast_card_action,
-                       self.curve_image_action, self.publish_roast_action, self.roast_finished_action, self.planning_action,
-                       self.dial_in_action, self.data_action):
+                       self.curve_image_action, self.publish_roast_action, self.roast_finished_action, self.taste_action,
+                       self.planning_action, self.dial_in_action, self.data_action):
             action.setEnabled(False)
-        self._sync_print_label_text()
+
+        self.niimbot_overlay = PrinterPaletteButton(
+            self.print_label_action,
+            "M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z")
+
+        self.roast_share_palette = palette_group([
+            PaletteIconButton(self.print_pdf_label_action, "M7 3h7l4 4v14H7zM14 3v4h4M9.5 12.5h5M9.5 16h5",
+                              QApplication.translate("tilauscope_beancave", "Save the label as a PDF")),
+            self.niimbot_overlay,
+            PaletteIconButton(self.roast_card_action, "M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01",
+                              QApplication.translate("tilauscope_beancave", "An image of this roast, to share")),
+            PaletteIconButton(self.curve_image_action, "M4 4v16h16M7 16c3-1 4-7 7-8s3 2 5 1",
+                              QApplication.translate("tilauscope_beancave", "The curve alone, as an image")),
+            PaletteIconButton(self.publish_roast_action, "M12 15V4M8 8l4-4 4 4M5 14v5h14v-5",
+                              QApplication.translate("tilauscope_beancave", "Share this roast with the community")),
+        ])
+        self.roast_palette = palette_group([
+            PaletteIconButton(self.roast_finished_action, "M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M9 13.5l2 2 4-4",
+                              QApplication.translate("tilauscope_beancave", "Colour, weight and notes after the roast")),
+            PaletteIconButton(self.taste_action,
+                              "M5 9h12v4a6 6 0 0 1-12 0zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5v2.5M11 3.5v2.5M14 3.5v2.5",
+                              QApplication.translate("tilauscope_beancave", "Score this roast in the cup")),
+            PaletteIconButton(self.planning_action, "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3",
+                              QApplication.translate("tilauscope_beancave", "When this coffee is ready to drink")),
+            PaletteIconButton(self.dial_in_action, "M4 18a8 8 0 1 1 16 0M12 18l4-5M12 18h.01",
+                              QApplication.translate("tilauscope_beancave", "Grind and recipe for this coffee")),
+            PaletteIconButton(self.data_action, "M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14",
+                              QApplication.translate("tilauscope_beancave", "Every value recorded during the roast")),
+            PaletteIconButton(self.refresh_action,
+                              "M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4",
+                              QApplication.translate("tilauscope_beancave", "Read the roast folder again")),
+        ])
+        self.palette_divider = QFrame()
+        self.palette_divider.setFixedSize(1, 22)
+        self.palette_divider.setStyleSheet(f"background:{THEME['SURFACE1']};")
 
         # ── The detail head: the roast on screen, or the roasts compared ──────
         self.roast_detail_title = QLabel("")
@@ -249,7 +256,7 @@ class ViewerMixin:
         title_row.setSpacing(6)
         title_row.addWidget(self.roast_detail_title, 1)
         for widget in (self.load_artisan_button_viewer, self.load_artisan_background_button_viewer,
-                       self.export_button, self.more_button):
+                       self.palette_divider, self.roast_share_palette, self.roast_palette):
             title_row.addWidget(widget)
         meta_row = QHBoxLayout()
         meta_row.addWidget(self.roast_detail_meta, 1)
@@ -611,6 +618,7 @@ class ViewerMixin:
         layout.addLayout(filters)
 
         self._roast_model = RoastListModel(self)
+        self._roast_model.modelReset.connect(self._sync_planning_enabled)
         self._roast_proxy = RoastFilterProxy(self)
         self._roast_proxy.setSourceModel(self._roast_model)
         self._roast_proxy.set_sort(self.roast_sort_combo.currentData() or SORT_RECENT)
@@ -1207,6 +1215,14 @@ class ViewerMixin:
     def shown_roasts(self) -> list[str]:
         """File names the list shows, top to bottom."""
         return [self._roast_proxy.row_at(row).fname for row in range(self._roast_proxy.rowCount())]
+
+    def _sync_planning_enabled(self) -> None:
+        """Planning shows every roast: it needs the folder to hold some, not a selection.
+        The list only ever changes by a reset, so its modelReset is the one place to follow."""
+        try:
+            self.planning_action.setEnabled(self.roast_count() > 0)
+        except Exception:  # pylint: disable=broad-except
+            _logd.exception("planning state")
 
     def roast_count(self) -> int:
         """How many roasts the folder holds."""
@@ -1899,16 +1915,6 @@ class ViewerMixin:
         if len(self._selected_fnames) > 1 and self.select_roast(self._selected_fnames[0]):
             self.load_roast_data_and_plot()
 
-    @pyqtSlot()
-    def _sync_print_label_text(self) -> None:
-        """Say so when it is the printer, not the selection, that keeps a label from printing."""
-        if getattr(self, "_niimbot_connected", False):
-            text = QApplication.translate("tilauscope_beancave", "Print label")
-        else:
-            text = QApplication.translate("tilauscope_beancave", "Print label — printer not connected")
-        if self.print_label_action.text() != text:
-            self.print_label_action.setText(text)
-
     # ── The curve card's choices ─────────────────────────────────────────────
 
     @staticmethod
@@ -2230,11 +2236,12 @@ class ViewerMixin:
         # One roast's actions: greyed with none selected, out of the way while comparing.
         mono = enabled and not multi
         alone = getattr(self.aw, 'tilau_standalone', False)
-        for button in (self.load_artisan_button_viewer, self.load_artisan_background_button_viewer,
-                       self.export_button):
+        for button in (self.load_artisan_button_viewer, self.load_artisan_background_button_viewer):
             button.setVisible(not multi and not (alone and button is self.load_artisan_background_button_viewer))
             button.setEnabled(mono)
-        for action in (self.roast_finished_action, self.print_pdf_label_action, self.planning_action,
+        self.roast_share_palette.setVisible(not multi)
+        self.palette_divider.setVisible(not multi)
+        for action in (self.roast_finished_action, self.taste_action, self.print_pdf_label_action,
                        self.dial_in_action, self.curve_image_action, self.roast_card_action,
                        self.publish_roast_action, self.data_action):
             action.setEnabled(mono)
