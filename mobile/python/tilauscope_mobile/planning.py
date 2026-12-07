@@ -36,7 +36,7 @@ def planning(records: list, beans: dict, today: date) -> dict:
         day = (today - date.fromtimestamp(m.roastepoch)).days
         if not 0 <= day <= HORIZON_DAYS:
             continue
-        colour, _ = roast_agtron(m.ground_color, m.whole_color, "")
+        colour, _ = roast_agtron(m.ground_color, m.whole_color, m.color_system)
         bean = beans.get(m.uuid)
         destination, source = destination_of(m.destination, bean.destination if bean else "")
         scale = agtron_scale_for(colour) if colour > 0 else None

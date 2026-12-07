@@ -45,6 +45,12 @@ _PANEL_W     = 370
 _GAP         = 14   # pixels between owner right edge and panel left edge
 
 
+def _not_configured() -> str:
+    """What the panel shows when no AI provider is set up yet."""
+    return "⚠  " + QApplication.translate(
+        "tilauscope_ai", "AI provider not configured.\nOpen Settings → TilauScope → Configure AI Provider.")
+
+
 class AIFloatPanel(QWidget):
     """
     Floating AI streaming panel.
@@ -470,9 +476,7 @@ class AIFloatPanel(QWidget):
 
         ai = self._live_ai_config()
         if ai is None or not getattr(ai, "engine", None) or not getattr(ai, "apikey", None):
-            self._text_area.setPlainText(
-                "⚠  AI provider not configured.\n"
-                "Open Settings → TilauScope → Configure AI Provider.")
+            self._text_area.setPlainText(_not_configured())
             self._set_status("error", THEME["CRITICAL"])
             return
         payload = self._resolve_payload()
@@ -500,8 +504,7 @@ class AIFloatPanel(QWidget):
         ai = self._live_ai_config()
 
         if ai is None or not getattr(ai, "engine", None) or not getattr(ai, "apikey", None):
-            msg = "⚠  AI provider not configured.\nOpen Settings → TilauScope → Configure AI Provider."
-            self._text_area.setPlainText(msg)
+            self._text_area.setPlainText(_not_configured())
             self._set_status("error", THEME["CRITICAL"])
             return
 

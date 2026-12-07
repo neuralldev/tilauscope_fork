@@ -396,3 +396,28 @@ class Library:
             raise LibraryError("refused")
         path = f"/v1/coffees/{coffee_id}"
         self._call("DELETE", path, self._signed("DELETE", path, sign, b""))
+
+
+def search_own(library: Library, ids: Sequence[str], text: str = "", roaster: str = "",
+               cursor: str = "") -> tuple[Page, int | None]:
+    """One page of the roasts published from here (``ids``, oldest first), and their count.
+
+    The relay takes MAX_IDS ids a request, so they are asked a batch at a time. The cursor
+    is "end:inner": this batch is the MAX_IDS ids before ``end``, counted from the oldest,
+    so a withdrawal or a new publication while scrolling moves no batch still to come. The
+    count is None for a search over several batches: it is not known here. A batch with no
+    match is passed over, so a page is empty only once no batch is left."""
+    index, _, inner = cursor.partition(":")
+    end = min(int(index), len(ids)) if index.isdigit() else len(ids)
+    while True:
+        start = max(0, end - MAX_IDS)
+        found = library.search(text=text, roaster=roaster, ids=ids[start:end], cursor=inner)
+        after = f"{end}:{found.next}" if found.next else f"{start}:" if start > 0 else ""
+        if found.cards or not after:
+            break
+        # nothing in this batch: the next one, never an empty page while older roasts remain
+        index, _, inner = after.partition(":")
+        end = int(index)
+    filtered = bool(text.strip() or roaster)
+    total = found.total if len(ids) <= MAX_IDS else None if filtered else len(ids)
+    return Page(cards=found.cards, next=after, total=found.total), total

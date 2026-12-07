@@ -1,4 +1,33 @@
 ## [5.0] 2026-11-28
+build 7
+* 🐛 [fix(guide)] : AUTO can no longer be armed, or resumed from its pause, while the bean probe sends no reading; it arms again once the probe is back
+* 🐛 [fix(window)] : on a Skywalker V2, a TilauScope window opened while the roaster's link is down starts with the burner, air and drum sliders and the setpoint greyed out, instead of usable sliders that reached nothing
+* 🐛 [fix(window)] : on a Skywalker V1 or a Cubean, the burner and air sliders are greyed out while the box's link is down, and once it is back they show what the box really does
+* 🐛 [fix(preheat)] : preheating stops, with a message, when the roaster's link is lost, instead of staying cold while the screen showed its last level; on a Cubean, whose box keeps its heat on a lost link, the burner is turned off as soon as the link is back
+* 🐛 [fix(window)] : Space, Enter and P typed in the TilauScope window no longer reach Artisan, which could turn monitoring or recording off mid-roast, mark an event or switch its own PID mode
+* 🐛 [fix(window)] : the phase blocks start again from 0 at CHARGE, instead of showing the previous roast's phase durations in back-to-back roasts
+* 🐛 [fix(window)] : changing a PID setting while preheating keeps the "no reading" alert on screen when the probe is silent
+* 🐛 [fix(artisan)] : Artisan 5.0's dashboard view is not offered, nor its button, as for the other Artisan views TilauScope replaces
+* 🐛 [fix(backup)] : Restore no longer deletes the BeanCave it has just restored when the BeanCave folder sits inside the roast folder, nor a roast whose name macOS stores in another Unicode form, and a broken link in the folder no longer stops it
+* 🐛 [fix(beancave)] : a BeanCave saved on Windows opens on macOS again, instead of showing an empty, locked library and a plan without coffee
+* 🐛 [fix(beancave)] : a coffee moved from another computer is no longer taken from stock a second time for the roasts the other computer already took, whether its record is added, replaced or kept
+* 🐛 [fix(beancave)] : every imported roast arrives without alarms or programs, a moved one too, whatever the file says it is
+* 🐛 [fix(beancave)] : a coffee's reference ★ is kept while iCloud has not downloaded its roast, and is still removed when that roast was deleted
+* 🐛 [fix(beancave)] : in the community library, Mine lists every publication instead of the 50 most recent
+* 🐛 [fix(beancave)] : a roast measured with a Tonino or Colorette is planned and listed at its own level, on the desktop roast list, the Android prototype and the iPad app, instead of reading its value as Agtron
+* 🐛 [fix(setup)] : the first-time setup no longer stops on the machine's energy step after a partial reset, and Artisan's CONTROL button no longer stays hidden until a restart after the device setup
+* 🐛 [fix(pid)] : the calibration cools the drum with the air and extractor levels the roaster declares for cooling (75 % air on the Skywalker V2), else 80 %, even when the roaster catalogue cannot be read
+* 🐛 [fix(remote)] : a phone pairing code with non-ASCII characters is refused with the usual message instead of closing the connection
+* 🐛 [fix(i18n)] : the "AI provider not configured" message, the "A phone" name, and the alarm sidebar's event names, ALARM, Action and IF are translated
+* 🐛 [fix(library)] : the community library refuses a roast dated later than tomorrow, keeps its daily publication limit when publications arrive together, gives the slot back when a publication could not be stored, and clears its past days' counters at each publication
+* 🐛 [fix(skywalker)] : after a reconnection with the burner guard disarmed, the burner slider shows 0 as the roaster does, instead of its old level
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, a roast whose title is very long is saved, instead of failing to save and being lost at the next START
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, a followed roast drives the AirWave as it is (0 turns it off, speeds kept within 30–100 %), nothing is sent or noted as sent to an AirWave that is not connected, and a burner or air echo without a bean probe reading still confirms the lever
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, a lever moved after the preheat's safety stop is neither shown nor recorded, since it is not sent
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, a coffee's sheet finds its shared roast in the computer's folder too, and a shared coffee brings no brewing settings, as on the desktop
+* 🐛 [fix(android)] : on the Android prototype, the roaster is read once a second after back-to-back roasts instead of twice
+* 🐛 [fix(ipad)] : on the iPad app, the screen stays on during the cooling too, and closing the app during a roast or the cooling turns the burner off and runs the end of roast up to the cooling wait
+* 🐛 [fix(ipad)] : on the iPad app, a Bluetooth write the roaster or the probe does not acknowledge no longer holds the queue for 30 s, and a late or lost acknowledgement no longer slows every later command
 build 6
 * ⚡ [feat(roast_setup)] : the AMBIENT window says *no sensor*, with a struck-through chip in place of the readings, when the ambient probe answers without its room sensor, and the plan uses its defaults (translated into French, German, Spanish, Italian and Chinese); on the Android prototype and the iPad app, the ROOM · PROBE card of Roast Setup says the same, in English
 * ⚡ [feat(roast_setup)] : the AMBIENT window no longer keeps the probe's last reading from one session to the next: a probe switched off shows *offline*, a connected probe whose readings stop shows *connected*, and the plan uses its defaults, since a past reading is not this roast's room

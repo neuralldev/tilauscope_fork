@@ -85,7 +85,7 @@ class PairingManager:
         if time.time() > exp:
             self._pt = None
             return False
-        if not hmac.compare_digest(tok, token):
+        if not hmac.compare_digest(tok.encode(), token.encode()):  # bytes: a non-ASCII str raises
             return False
         self._pt = None  # one-time
         return True
@@ -198,7 +198,7 @@ class PairingManager:
             token = str(dev.get('token', '')) if dev else ''
         if not token:
             return False
-        if not hmac.compare_digest(token, device_token or ''):
+        if not hmac.compare_digest(token.encode(), str(device_token or '').encode()):  # bytes: a non-ASCII str raises
             return False
 
         with self._lock:

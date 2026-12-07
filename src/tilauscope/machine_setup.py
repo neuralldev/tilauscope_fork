@@ -308,7 +308,8 @@ _ENERGY_RATINGS: Final[dict[str, tuple[int, str, type]]] = {
     'ratingunits': (4, 'ratingunits_setup', int),
     'sourcetypes': (4, 'sourcetypes_setup', int),
     'load_etypes': (4, 'load_etypes_setup', int),
-    'presssure_percents': (4, 'presssure_percents_setup', bool),
+    'presssure_percents': (4, 'pressure_percents_setup', bool),   # older presets: Artisan's old typo
+    'pressure_percents': (4, 'pressure_percents_setup', bool),    # the corrected key, read after it as Artisan does
     'loadevent_zeropcts': (4, 'loadevent_zeropcts_setup', int),
     'loadevent_hundpcts': (4, 'loadevent_hundpcts_setup', int),
     'meterlabels': (2, 'meterlabels_setup', str),
@@ -327,7 +328,7 @@ _ENERGY_RATINGS: Final[dict[str, tuple[int, str, type]]] = {
 # machine; the meters belong to the site and stay.
 _ENERGY_FACTORY: Final[dict[str, object]] = {
     'loadlabels_setup': [''] * 4, 'loadratings_setup': [0.0] * 4, 'ratingunits_setup': [0] * 4,
-    'sourcetypes_setup': [0] * 4, 'load_etypes_setup': [0] * 4, 'presssure_percents_setup': [False] * 4,
+    'sourcetypes_setup': [0] * 4, 'load_etypes_setup': [0] * 4, 'pressure_percents_setup': [False] * 4,
     'loadevent_zeropcts_setup': [0] * 4, 'loadevent_hundpcts_setup': [100] * 4,
     'preheatDuration_setup': 0, 'preheatenergies_setup': [0.0] * 4,
     'betweenbatchDuration_setup': 0, 'betweenbatchenergies_setup': [0.0] * 4,

@@ -131,7 +131,7 @@ class BuildMixin:
         older install, both land there. The normalised value is written back
         so nothing downstream has to know about the levels we no longer have.
         """
-        level = QSettings().value("tilauscope/operator_level")
+        level = QSettings().value("tilauscope/operator_level", "", type=str)
         if level not in ("guided", "expert"):
             level = "guided"
             QSettings().setValue("tilauscope/operator_level", level)

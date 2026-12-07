@@ -644,7 +644,7 @@ class TilauMqttPorts:
 
     def load_mqtt_sensors(self) -> MQTTSensorConfig:
         settings = QSettings()
-        raw = settings.value(MQTT_SENSORS_KEY, None)
+        raw = settings.value(MQTT_SENSORS_KEY, "", type=str)
         if not raw:
             return MQTTSensorConfig(sensors=[])
         try:

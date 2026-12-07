@@ -85,6 +85,7 @@ class SessionService : Service() {
     private var releaseWhenIdle = false // the roast ended while the roaster still cools: leave once it is let go
     private var extractor: AirWaveLink? = null // main thread only
     private var extractorRoast = false // the roast screen holds the link: its values are settings
+    private var extractorUp: Boolean? = null // last link state told to the session
     private var extractorLevel: Int? = null // last level handed to the session
     private var ambient: AmbientLink? = null // main thread only
     private var ambientUp = false // main thread only: the ambient probe answers now
@@ -361,7 +362,12 @@ class SessionService : Service() {
     }
 
     private fun onExtractor(state: JSONObject) {
-        if (state.optString("state") == "connected") extras(state, mapOf("inlet" to "inlet_c", "catalyst" to "catalyst_c"))
+        val up = state.optString("state") == "connected"
+        if (up != extractorUp) { // away, the session neither sends to it nor notes a speed as sent
+            extractorUp = up
+            execute("extractor_link", state.optString("state"))
+        }
+        if (up) extras(state, mapOf("inlet" to "inlet_c", "catalyst" to "catalyst_c"))
         // Off is recorded as 0, like a lever at its lowest.
         if (extractorRoast && state.optString("state") == "connected" && !state.isNull("power") && !state.isNull("speed")) {
             val level = if (state.getBoolean("power")) state.getInt("speed") else 0

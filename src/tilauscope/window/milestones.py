@@ -277,6 +277,10 @@ class MilestonesMixin:
                 self.last_update_second = -1
                 self.handle_preheat(False)
                 self.start_roast(auto=True)
+                # back to back, the blocks still hold the last roast: the live loop
+                # writes only the running phase and the ones behind it
+                for p in self.phases.values():
+                    p.update_stats(0, 1)
                 self.set_phase("DRY", 0)
                 self.mark_button_active(0)
                 self.roast_bridge.notify_phase("DRY")

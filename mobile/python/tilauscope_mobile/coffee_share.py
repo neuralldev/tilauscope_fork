@@ -19,7 +19,7 @@ import time
 
 from tilaucore import coffee_share as core, ed25519, tasting_log
 from tilaucore.archive import ArchiveError
-from tilaucore.coffee_library import LIBRARY_URL, MAX_IDS, CardError, Library, LibraryError, card_from, card_to_json
+from tilaucore.coffee_library import LIBRARY_URL, CardError, Library, LibraryError, card_from, card_to_json, search_own
 from tilaucore.privacy import Profile, sanitize_text
 from tilaucore.roasters import canonical_roaster_name, roaster_identity_key
 
@@ -100,9 +100,9 @@ def apply(path: str, cave, roasts) -> dict:
     for uuid, roast in package.roasts.items():
         if _norm(uuid) in held:
             continue
-        roast = dict(roast)
-        if shared: # the sender's alarms and programs never run here, whatever the package says
-            roast = core.disarm(roast)
+        # alarms and programs never run here, whatever mode the package says it is (Tilau, 2026-12-06)
+        roast = core.disarm(roast)
+        if shared:
             roast["tilau_shared"] = {"shared_on": package.manifest.get("created", ""), "roaster": str(roast.get("roastertype") or "")}
             roast["tilau_exclude_learning"] = True
         name = core.roast_file_name(bean.name[:NAME_CHARS], roast, uuid, shared)
@@ -112,7 +112,7 @@ def apply(path: str, cave, roasts) -> dict:
     for uuid, tasting in package.tastings.items():
         if _norm(uuid) not in kept:
             tasting_log.record(str(cave.directory), uuid, tasting)
-    if package.brews:
+    if not shared and package.brews: # a coffee's brew settings come with MOVE only, as on the desktop
         cave.add_brews(bean.uuid, package.brews)
     return {"uuid": bean.uuid, "name": bean.name, "added": added, "roasts": written}
 
@@ -120,11 +120,12 @@ def apply(path: str, cave, roasts) -> dict:
 def theirs(uuid: str, cave, roasts, machine: str) -> dict:
     """The shared roast a coffee came with (the newest): its card and day, for the coffee's sheet; no card when it has none."""
     bean = next((b for b in cave.beans() if b.uuid.lower() == uuid.lower()), None)
-    found = [m for o, m in roasts.records() if o == "shared" and m.shared and (m.uuid or "").lower() == uuid.lower()]
+    # any folder: one imported on the computer reaches the tablet with the computer's roasts
+    found = [(o, m) for o, m in roasts.records() if m.shared and (m.uuid or "").lower() == uuid.lower()]
     if bean is None or not found:
         return {"uuid": uuid, "card": None, "shared_on": ""}
-    meta = max(found, key=lambda m: m.roastepoch or m.mtime)
-    profile = ast.literal_eval(roasts.path("shared", meta.filename).read_text(encoding="utf-8"))
+    origin, meta = max(found, key=lambda found: found[1].roastepoch or found[1].mtime)
+    profile = ast.literal_eval(roasts.path(origin, meta.filename).read_text(encoding="utf-8"))
     return {"uuid": uuid, "card": _card_view(bean, profile, machine), "shared_on": str((profile.get("tilau_shared") or {}).get("shared_on") or "")[:10]}
 
 
@@ -316,15 +317,8 @@ class Browser:
             if own:
                 if not mine: # no id would filter nothing: none published, none shown
                     return {"machine": machine, "total": 0, "next": "", "cards": [], "mine": 0}
-                # The cursor is "end:inner": this batch is the MAX_IDS ids before `end`, counted from the oldest, so a
-                # withdrawal or a new publication while scrolling moves no batch still to come.
-                index, _, inner = cursor.partition(":")
-                end = min(int(index), len(mine)) if index.isdigit() else len(mine)
-                start = max(0, end - MAX_IDS)
-                found = self._library.search(text=text, roaster=roaster, ids=mine[start:end], cursor=inner)
-                after = f"{end}:{found.next}" if found.next else f"{start}:" if start > 0 else ""
-                filtered = bool(text.strip() or roaster)
-                total = found.total if len(mine) <= MAX_IDS else None if filtered else len(mine) # None: not known here
+                found, total = search_own(self._library, mine, text=text, roaster=roaster, cursor=cursor)
+                after = found.next
             else:
                 found = self._library.search(text=text, roaster=roaster, cursor=cursor)
                 after, total = found.next, found.total

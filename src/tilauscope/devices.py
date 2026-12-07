@@ -2757,11 +2757,11 @@ class TilauscopeConfigDlg(QDialog):
             s = QSettings()
             key = self._SLIDER_VIS_BACKUP_KEY
             if readonly:
-                if s.value(key, None) is None:  # snapshot once, on entering read-only
+                if not s.contains(key):  # snapshot once, on entering read-only
                     s.setValue(key, ",".join(str(int(v)) for v in aw.eventslidervisibilities))
                 aw.eventslidervisibilities = [0] * n
             else:
-                backup = s.value(key, None)
+                backup = s.value(key, "", type=str)
                 if backup:
                     try:
                         vals = [int(x) for x in str(backup).split(",") if x != ""]

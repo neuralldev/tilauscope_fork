@@ -120,8 +120,10 @@ class LifecycleMixin:
 
     def refresh_preheat_status(self) -> None:
         """Refresh the preheat banner after a PID control change."""
-        if self.preheating:
-            self.msg_lbl.setText(self.str_preheating + self.get_pid_status())
+        if self.preheating and not self._no_reading_shown:   # the probe alert stays, as in the live loop
+            status = self.get_pid_status()
+            self.prev_pidtext = status  # as handle_preheat: the live loop's cache is this text
+            self.msg_lbl.setText(f"{self.str_preheating}<br>{status}")
 
     # update display on DROP, then inform artisan
     def handle_drop(self):
@@ -678,7 +680,7 @@ class LifecycleMixin:
 
             ti = qmc.timeindex
             timex = qmc.timex
-            if ti[0] <= -1 or len(timex) <= ti[0]:
+            if not self._milestone_marked(0) or len(timex) <= ti[0]:
                 # recording, drum not charged yet: the roast is still preheating
                 self.current_event = None
                 self.handle_preheat(True)

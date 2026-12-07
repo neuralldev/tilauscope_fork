@@ -92,7 +92,7 @@ def _memory_of(last: Any, count: int, tastings: dict[str, RoastTasting], mode: s
     loss_pct = None
     if last.weight_in_g > 0 and 0 < last.weight_out_g < last.weight_in_g:
         loss_pct = (last.weight_in_g - last.weight_out_g) / last.weight_in_g * 100.0
-    _agtron, basis = roast_agtron(last.ground_color, last.whole_color, '')
+    _agtron, basis = roast_agtron(last.ground_color, last.whole_color, getattr(last, 'color_system', ''))
     colour = float(_agtron) if basis else None
     epoch = int(last.roastepoch or last.mtime or 0)
     today = (now or datetime.now().astimezone()).date()

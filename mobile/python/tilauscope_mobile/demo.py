@@ -212,6 +212,7 @@ class Demo:
         self._follow_paused = False # the link dropped: the playback waits for the operator to resume it
         self._tp = TurningPoint() # the roast's turning point, found live, drawn on the curve; the alarms, AUTO and the playback read it
         self._follow_extractor: deque = deque() # the speeds the playback sent and the AirWave has not confirmed yet
+        self._extractor_up = False # the AirWave's link, as the app reports it (extractor_link)
         self._auto_event = {"seq": 0, "kind": None, "milestone": None} # the latest, for the screen's toast
         self._plan_targets: dict | None = None # Dry end and FC this roast follows; None by hand
         self._live_plan: dict | None = None # the plan this roast follows, re-anchored at Dry end and FC (GUIDED-SPEC)
@@ -622,7 +623,7 @@ class Demo:
         rows = []
         for origin, m in self.roasts.records():
             bean = beans.get(m.uuid)
-            colour, basis = roast_agtron(m.ground_color, m.whole_color, "")
+            colour, basis = roast_agtron(m.ground_color, m.whole_color, m.color_system)
             tasting = tastings.get(m.roast_uuid) if m.roast_uuid else None
             rows.append({"origin": origin, "name": m.filename, "epoch": m.roastepoch, "title": m.title,
                          "coffee": bean.name if bean else m.title, "bean_uuid": m.uuid,
@@ -884,6 +885,8 @@ class Demo:
             # (Tilau 2026-11-21): the link holds it until it is back. Heat never, whoever asks.
             if alarm is None or lever == "burner":
                 return
+        if lever != "extractor" and self._stopped_by_fault: # never sent (_send): shown or recorded, it would lie
+            return
         self.levers[lever] = value
         self.pending.add(lever) # confirmed by the machine at the next tick
         if self.session.state == "recording":
@@ -1457,8 +1460,8 @@ class Demo:
             if not machine.has_et(self._machine()):
                 et = None # the bean temperature again, from a roaster with no environment probe
             self._live = (self.clock(), Reading(float(reading["bt"]), None if et is None or et <= 0 else float(et)))
-        except (KeyError, TypeError, ValueError): # no bean probe reading (-1): not a sample
-            return
+        except (KeyError, TypeError, ValueError): # no bean probe reading (-1): not a sample,
+            pass # but its echoes are still the machine's
         for lever in ("burner", "air"):
             echo = reading.get(lever)
             if lever in self.levers and type(echo) is int:
@@ -2099,15 +2102,28 @@ class Demo:
         at = self._replay_marks.get(milestone)
         return None if at is None else self.now >= at
 
-    def extractor_command(self, op: str, value: str) -> None:
+    def extractor_link(self, state: str) -> None:
+        """The AirWave's link, from the app at each change: away, nothing goes to it nor is noted as sent."""
+        self._extractor_up = state == "connected"
+
+    def _extractor_driven(self) -> bool:
+        """A real roast with an AirWave declared: its commands go to it."""
         extractor = ((self.config or {}).get("devices") or {}).get("extractor")
-        if extractor and extractor.get("enabled") and self._real():
+        return bool(extractor and extractor.get("enabled") and self._real())
+
+    def _extractor_reachable(self) -> bool:
+        return self._extractor_driven() and self._extractor_up
+
+    def extractor_command(self, op: str, value: str) -> None:
+        if self._extractor_reachable():
             self._devices_out.append({"device": "extractor", "op": op, "value": value})
 
     def pilot_extractor(self, value: int) -> None:
         """AUTO's extractor speed: sent to the AirWave, held as its value so the echo reads as AUTO's.
         Within the AirWave's own range (AirWaveLink.SPEED_MIN/MAX): a speed it clamps would echo back as a hand."""
         value = max(AIRWAVE_SPEED[0], min(AIRWAVE_SPEED[1], value))
+        if self._extractor_driven() and not self._extractor_up: # never sent: held as AUTO's, it would never echo back
+            return
         self.extractor_command("speed", str(value))
         if self.levers.get("extractor") != value:
             self.levers["extractor"] = value
@@ -2228,11 +2244,17 @@ class Demo:
     def _follow_move(self, lever: str, value: float) -> None:
         percent = max(0, min(100, int(round(value))))
         if lever == "extractor": # the AirWave, as its own buttons would; its echo records the setting
-            extractor = ((self.config or {}).get("devices") or {}).get("extractor")
             last = self._follow_extractor[-1] if self._follow_extractor else None
-            if extractor and extractor.get("enabled") and self._real() and percent != last:
-                self._devices_out.append({"device": "extractor", "op": "speed", "value": str(percent)})
-                self._follow_extractor.append(percent)
+            # Off is recorded as 0; a speed goes out within the AirWave's range, as its echo will read it
+            target = percent and max(AIRWAVE_SPEED[0], min(AIRWAVE_SPEED[1], percent))
+            if self._extractor_reachable() and target != last:
+                if target == 0:
+                    self._devices_out.append({"device": "extractor", "op": "power", "value": "off"})
+                else:
+                    if last == 0 or self.levers.get("extractor") == 0:
+                        self._devices_out.append({"device": "extractor", "op": "power", "value": "on"})
+                    self._devices_out.append({"device": "extractor", "op": "speed", "value": str(target)})
+                self._follow_extractor.append(target)
             return
         if lever in self.levers:
             self._lever(lever, percent)

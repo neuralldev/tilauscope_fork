@@ -115,6 +115,9 @@ greencave_headers = [
 
 # Path to the JSON file
 BEANCAVE_FILE_NAME: Final[str] = "beancave.json"
+#: Read with or without the byte-order mark Windows writes: a library restored or
+#: shared across systems opens on both. Writing keeps each system's own encoding.
+CAVE_READ_ENCODING: Final[str] = "utf-8-sig"
 
 
 # ─── SVG inline : expand (état normal) ───────────────────────────────────────
@@ -222,7 +225,7 @@ def load_cave_beans() -> list:
         if not (cave_file.exists() and cave_file.is_file() and os.access(str(cave_file), os.R_OK)):
             _logd.error(f'Beancave file not readable: {cave_file}')
             return []
-        content = cave_file.read_text(encoding='utf-8-sig' if _IS_WINDOWS else 'utf-8')
+        content = cave_file.read_text(encoding=CAVE_READ_ENCODING)
         cave = from_json(BeanCaveContainer, content)
         return cave.green_beans or []
     except json.JSONDecodeError as e:
@@ -253,7 +256,7 @@ def save_bean_destination(bean_uuid: str, destination: str, beancave: object | N
     cave_file = Path(directory).expanduser() / BEANCAVE_FILE_NAME
     encoding = 'utf-8-sig' if _IS_WINDOWS else 'utf-8'
     try:
-        cave = from_json(BeanCaveContainer, cave_file.read_text(encoding=encoding))
+        cave = from_json(BeanCaveContainer, cave_file.read_text(encoding=CAVE_READ_ENCODING))
         record = next((b for b in cave.green_beans or [] if b.uuid == bean_uuid), None)
         if record is None:
             return False

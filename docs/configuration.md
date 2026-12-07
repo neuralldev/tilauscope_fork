@@ -473,7 +473,10 @@ Roasts go to row, and Restore and restart. -->
 
 Artisan's **View** and **Roast** menus and six entries of its **Config** menu — **Sampling...**,
 **Curves...**, **Phases...**, **Axes...**, **Autosave...** and **Batch...** — are not offered,
-and their keyboard shortcuts do not open them either. The roast menu's background and profile
+and their keyboard shortcuts do not open them either. Neither is Artisan's dashboard view.
+In the TilauScope window, **Space**, **Enter** and **P** do not reach Artisan: there they would
+turn monitoring or recording off, mark an event or switch Artisan's own PID mode in the middle of
+a roast. The roast menu's background and profile
 switch are covered by TilauScope's own background curve. **Config → Events...** opens without
 its **Config** tab: the [CONTROLS](#-controls--control-names-and-milestone-commands) tab replaces
 it.

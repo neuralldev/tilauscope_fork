@@ -196,6 +196,7 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
     fun connect(address: String, roast: Boolean = false, endScript: List<String> = emptyList()): Boolean = handler.post {
         if (roast && state == "cooling" && gatt != null && address == this.address) {
             // Back to back: the cooling stops and the next roast takes this link, its burner verified at 0.
+            handler.removeCallbacks(tick) // the verification starts its own reading loop
             script.clear()
             afterScript = null
             send(bridge?.coolingOff ?: TC4_BRIDGES[0].coolingOff)

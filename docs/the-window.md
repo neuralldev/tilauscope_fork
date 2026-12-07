@@ -478,7 +478,8 @@ the machine closed, a setting sent from here would reach nothing. They come to l
 
 For the same reason, on a Skywalker V2 linked over Bluetooth, the burner, air and drum levers
 and the **SV** row are greyed out from the moment the link opens until the roaster answers,
-and again whenever the link drops; they come back as soon as it does. The extractor lever stays
+and again whenever the link drops; they come back as soon as it does. On a Skywalker V1 or a
+Cubean, the burner and air levers follow the same rule. The extractor lever stays
 usable throughout: it drives another machine.
 
 On a read-only machine, these controls are absent entirely — see

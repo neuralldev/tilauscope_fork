@@ -415,7 +415,8 @@ either state, so preheating also stops if the burner has been held at zero for t
 without the reading recovering — rather than staying at zero, silently, for the whole
 preheat. All of these delays are counted on the sampling interval, which TilauScope fixes at one
 reading per second. An interrupted or sensor-degraded preheat
-is never used to recalibrate the controller.
+is never used to recalibrate the controller. Preheating also stops, with a message, when the
+link to the roaster drops: heat is never re-applied on its own once the link is back.
 
 In **Simulator**, replay can run faster than real time. TilauPID therefore does not apply its
 wall-clock jump, frozen-sensor or missing-update tests to replayed samples; a fast but valid

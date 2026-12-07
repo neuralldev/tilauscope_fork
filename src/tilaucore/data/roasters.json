@@ -18,6 +18,7 @@
         "charge_modulation_max_c": 5.0,
         "plan_model_version": "skywalker-v2-p2.1",
         "preheat_max_burner_pct": 80.0,
+        "cooling_air_pct": 80.0,
         "plan_alarms": {
             "on_air_pct": 0,
             "start_air_pct": 20,

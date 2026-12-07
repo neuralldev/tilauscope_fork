@@ -531,11 +531,12 @@ class LifecycleMixin:
         if directory != Path(self.alog_directory):
             _logd.debug(f"roast index of {directory} dropped: no longer the ALog folder")
             return
+        indexed = self._metadata_cache.records   # before this pass: still names a file iCloud evicted since
         self._metadata_cache.records = updated_records
 
         # Instantly rebuild lookups from memory without firing off another background thread
         self.update_alog_uuid_indexes()
-        self._drop_lost_references(directory)
+        self._drop_lost_references(directory, {**indexed, **updated_records})
         # An absent folder (a drive not mounted yet) indexes as empty: kept as the first count,
         # every old roast would come off the stock once the folder is back.
         if getattr(self.aw, 'tilau_standalone', False) and directory.is_dir():
@@ -640,12 +641,25 @@ class LifecycleMixin:
         if self.alog_directory and Path(self.alog_directory).is_dir():
             self._roasts_watcher.addPath(str(self.alog_directory))
 
-    def _drop_lost_references(self, directory: Path) -> None:
-        """A reference ★ goes with its roast file, deleted outside TilauScope; an unreachable folder clears nothing."""
+    def _drop_lost_references(self, directory: Path, indexed: dict | None = None) -> None:
+        """A reference ★ goes with its roast file, deleted outside TilauScope; an unreachable folder clears nothing.
+
+        [indexed]: the records before this pass, which still name a file iCloud has since evicted.
+        Every record of the folder seen this session is kept, so an evicted file stays known on
+        the passes after its eviction, when the index no longer holds it."""
         if getattr(self, "cave", None) is None or not directory.is_dir():
             return
-        from tilauscope.roast_memory import lost_references  # noqa: PLC0415
-        lost = lost_references(self.cave.green_beans, self._metadata_cache.records.values())
+        from tilauscope.roast_memory import evicted_roasts, lost_references  # noqa: PLC0415
+        seen_in, seen = getattr(self, '_records_seen', (None, {}))
+        if seen_in != directory:
+            seen = {}
+        seen.update(self._metadata_cache.records if indexed is None else indexed)
+        self._records_seen = (directory, seen)
+        evicted = evicted_roasts(directory, seen)
+        if evicted is None:
+            return   # a roast iCloud has not downloaded, never indexed: which one is unknown
+        lost = [bean for bean in lost_references(self.cave.green_beans, self._metadata_cache.records.values())
+                if bean.reference_roast_uuid not in evicted]   # not downloaded yet is not deleted
         if not lost:
             return
         for bean in lost:

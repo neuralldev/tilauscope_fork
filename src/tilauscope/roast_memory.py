@@ -24,7 +24,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Callable, Iterable
+from pathlib import Path
+import stat
+from typing import Any, Callable, Iterable, Mapping
 
 # The last-roast memory lives in the library shared with the tablet; the
 # reference state and the tasting readiness stay here until the plan moves.
@@ -85,6 +87,32 @@ def _designated(ref: str, records: list, tastings: dict[str, RoastTasting],
             and last.tasting is not None and last.tasting.verdict != 'yes'):
         return ReferenceState('drift', memory)
     return ReferenceState('used', memory)
+
+
+def _dataless(path: Path) -> bool:
+    """A file iCloud evicted in place (macOS 14+): its name kept, its content still in the cloud."""
+    try:
+        return bool(getattr(path.lstat(), 'st_flags', 0) & getattr(stat, 'SF_DATALESS', 0x40000000))
+    except OSError:
+        return False
+
+
+def evicted_roasts(directory: Path, indexed: Mapping[Any, Any]) -> set[str] | None:
+    """The roasts iCloud has not downloaded, in the folder the index reads (its top level).
+
+    iCloud leaves `.name.alog.icloud` in place of such a file, or (macOS 14+) keeps its name
+    with no content (dataless); unreadable offline, the index misses it. One of a file once
+    indexed names its roast; one of a file never indexed holds an unknown roast: None,
+    nothing can be said lost."""
+    uuid_of = {Path(str(path)).name: str(getattr(meta, 'roast_uuid', '') or '') for path, meta in indexed.items()}
+    names = [placeholder.name[1:-len('.icloud')] for placeholder in directory.glob('.*.alog.icloud')]
+    names += [path.name for path in directory.glob('*.alog') if _dataless(path)]
+    evicted: set[str] = set()
+    for name in names:
+        if name not in uuid_of:
+            return None
+        evicted.add(uuid_of[name])
+    return evicted
 
 
 def lost_references(beans: Iterable[Any], records: Iterable[Any]) -> list[Any]:

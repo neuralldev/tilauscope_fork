@@ -68,12 +68,17 @@ class SkyCommand(ClientBLE):
 
     def __init__(self,
                     connected_handler:'Callable[[], None]|None' = None,
-                    disconnected_handler:'Callable[[], None]|None' = None) -> None:
+                    disconnected_handler:'Callable[[], None]|None' = None,
+                    echo_handler:'Callable[[int, int], None]|None' = None) -> None:
         super().__init__()
 
         # handlers
         self._connected_handler = connected_handler
         self._disconnected_handler = disconnected_handler
+        # given the first (burner, airflow) echo after each (re)connection: the box may
+        # have changed its outputs while the link was down (the V1's stops after 10 s)
+        self._echo_handler = echo_handler
+        self._echo_pending:bool = False
 
         # latest telemetry (Celsius / %), guarded by _lock as the sampling thread reads it
         self._lock = threading.Lock()
@@ -161,6 +166,11 @@ class SkyCommand(ClientBLE):
             self._bt = bt
             self._burner = burner
             self._airflow = airflow
+            hand_over = self._echo_pending and burner >= 0 and airflow >= 0
+            if hand_over:
+                self._echo_pending = False
+        if hand_over and self._echo_handler is not None:
+            self._echo_handler(burner, airflow)
 
     # ── device contract (Celsius / % accessors, like the other BLE devices) ───
     def getBTET(self) -> tuple[float,float]:
@@ -188,6 +198,8 @@ class SkyCommand(ClientBLE):
     def on_connect(self) -> None:
         # init the TC4 channel map, then start the drum: the box boots, and stops everything after
         # 10 s without a command, with the drum stopped; a reconnection mid-roast restarts it too
+        with self._lock:
+            self._echo_pending = True
         self.send_command(self.CHAN_INIT)
         self.send_command(self.DRUM_ON)
         # asserting the burner OFF here is not needed on the V1: the box boots with the heat at 0

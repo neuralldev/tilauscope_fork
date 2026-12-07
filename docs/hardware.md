@@ -46,9 +46,11 @@ sliders, guidance becomes advice rather than a control to move.
 TilauScope records the missing readings as gaps in the curve rather than repeating the last
 value, keeps reconnecting on its own, and says so on screen. On the Skywalker V2, the burner,
 air and drum sliders and the setpoint are greyed out while the link is down, since nothing they
-send can reach the roaster; the extractor slider stays usable. Once the link is back, heat is not
+send can reach the roaster; the extractor slider stays usable. This holds for a TilauScope window
+opened while the link is already down. Once the link is back, heat is not
 re-applied: the burner slider shows the roaster's actual output, and resuming heat or pressing
-STOP is your decision. A burner that does not confirm it is off when the link opens, or that runs
+STOP is your decision. A preheat running when the link drops stops, with a message: start it
+again once the roaster is back. A burner that does not confirm it is off when the link opens, or that runs
 above its command, is also reported on screen.
 
 A roaster switched on after monitoring has started is found on its own: TilauScope keeps trying
@@ -75,6 +77,11 @@ does.
     box keeps its heat, drum and air when the Bluetooth link drops: nothing cuts the burner until
     the link is back. Keep the roaster close to the computer, or
     roast over USB.
+
+    On both, the burner and air sliders are greyed out while the box's link is down, and once it
+    is back they show what the box is really doing. A preheat cut by a dropout stops; on the
+    Cubean, TilauScope turns the burner off as soon as the link returns, so the box does not keep
+    heating with nothing in control.
     The Cubean's roast plan uses general values until roasts on it are measured.
 
 <!-- CAPTURE 9.1 — the roaster model picker, list open. -->

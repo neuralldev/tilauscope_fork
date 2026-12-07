@@ -40,7 +40,7 @@ from PyQt6.QtWidgets import (QApplication, QCheckBox, QFrame, QHBoxLayout, QLabe
 
 from tilaucore import coffee_share as core
 from tilaucore.beans import GreenBean
-from tilaucore.coffee_library import LIBRARY_URL, Card, CardError, Library, LibraryError, Page, Sign, card_from
+from tilaucore.coffee_library import LIBRARY_URL, Card, CardError, Library, LibraryError, Page, Sign, card_from, search_own
 from tilaucore.roasters import canonical_roaster_name
 from tilaucore.ror import RoRSettings, rate_of_rise
 from tilauscope import library_identity
@@ -120,6 +120,15 @@ def published_ids() -> list[str]:
 
 def _set_published(ids: list[str]) -> None:
     QSettings().setValue(PUBLISHED_KEY, ids)
+
+
+def _page_of(library: Any, filters: dict[str, Any], cursor: str = "") -> Page:
+    """One page for the filters: Mine is asked a batch of ids at a time, as the relay takes them.
+    Its total is -1 when a search spans several batches: not known here."""
+    if "ids" in filters:
+        page, total = search_own(library, filters["ids"], text=filters["text"], cursor=cursor)
+        return Page(cards=page.cards, next=page.next, total=-1 if total is None else total)
+    return library.search(**filters, cursor=cursor)
 
 
 def _label(text: str, name: str = "", css: str = "", wrap: bool = False) -> QLabel:
@@ -736,13 +745,13 @@ class LibraryTab(QWidget):
             self._retry.hide()
             self._pages.setCurrentIndex(0)
         library, filters = self._library, self._query_filters
-        self._run(f"{_PAGE}:{self._query}", lambda: library.search(**filters))
+        self._run(f"{_PAGE}:{self._query}", lambda: _page_of(library, filters))
 
     def _load_more(self) -> None:
         self._more = "loading"
         self._sync_more()
         library, filters, cursor = self._library, self._query_filters, self._next
-        self._run(f"{_MORE}:{self._query}", lambda: library.search(**filters, cursor=cursor))
+        self._run(f"{_MORE}:{self._query}", lambda: _page_of(library, filters, cursor))
 
     @pyqtSlot()
     def _maybe_more(self) -> None:
@@ -903,8 +912,9 @@ class LibraryTab(QWidget):
 
     def _refresh(self) -> None:
         self._update_mine_count()
-        self._count.setText(QApplication.translate("tilauscope_beancave", "1 roast · newest first") if self._total == 1 else
-                            QApplication.translate("tilauscope_beancave", "{0} roasts · newest first").format(self._total))
+        shown = self._total if self._total >= 0 else len(self._cards)   # -1: a search over several batches of Mine
+        self._count.setText(QApplication.translate("tilauscope_beancave", "1 roast · newest first") if shown == 1 else
+                            QApplication.translate("tilauscope_beancave", "{0} roasts · newest first").format(shown))
         self._sync_more()
         if not self._cards:
             self._explain_nothing()
@@ -1232,7 +1242,8 @@ class LibraryTab(QWidget):
             row.hide()
             row.deleteLater()
             self._cards = [c for c in self._cards if c.id != coffee_id]
-            self._total = max(0, self._total - 1)
+            if self._total > 0:   # -1 (not known) stays -1
+                self._total -= 1
         self._refresh()
         self._refetch()
         if card is not None:

@@ -442,6 +442,12 @@ class TilauTC4BLE(QObject):
         self._restore_pending = False
         if self._guard_armed:
             await self._restore_after_drop()
+        else:
+            # GUARD,OF: air and drum stay as the roaster has them, but the burner was
+            # verified at 0 on reconnect — the slider shows it, heat is never re-applied.
+            self._cmd_burner = 0
+            last_bt = self._latest[1] if self._latest else -1.0
+            self.roastInterrupted.emit("link_recovered", float(last_bt), 0)
 
     async def _restore_after_drop(self) -> None:
         """Re-assert mechanical state after a reconnect into a live roast.

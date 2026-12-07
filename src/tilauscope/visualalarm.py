@@ -37,6 +37,26 @@ _log: Final[logging.Logger] = logging.getLogger(__name__)
 from tilauscope.theme_qss import apply_tilau_theme
 
 
+# Each alarm's "from" event as its code names it: the AI narrative's own words (English prompt).
+ALARM_EVENTS: Final[dict[int, str]] = {
+    9: "ON", -1: "START", 0: "CHARGE", 8: "TP", 1: "DRY END",
+    2: "FC START", 3: "FC END", 4: "SC START", 5: "SC END",
+    6: "DROP", 7: "COOL END", 10: "IF ALARM",
+}
+
+
+def alarm_event_names() -> dict[int, str]:
+    """The same events for the screen, in Artisan's words (its alarm table's "from" list)."""
+    return {
+        9: QApplication.translate('ComboBox', 'ON'), -1: QApplication.translate('ComboBox', 'START'),
+        0: QApplication.translate('Label', 'CHARGE'), 8: QApplication.translate('ComboBox', 'TP'),
+        1: QApplication.translate('Label', 'DRY END'), 2: QApplication.translate('Label', 'FC START'),
+        3: QApplication.translate('Label', 'FC END'), 4: QApplication.translate('Label', 'SC START'),
+        5: QApplication.translate('Label', 'SC END'), 6: QApplication.translate('Label', 'DROP'),
+        7: QApplication.translate('ComboBox', 'COOL END'), 10: QApplication.translate('tilauscope_common', 'IF ALARM'),
+    }
+
+
 class AlarmTimelineDialog(QDialog):
     def __init__(self, parent:QWidget, alarm_source_list:list[str], aw:'ApplicationWindow') -> None:
         super().__init__(parent)
@@ -336,7 +356,7 @@ class AlarmTimelineDialog(QDialog):
         if not alarm_objects:
             return ("", "")
 
-        EVENT_NAMES  = self.timeline_widget.EVENT_NAMES
+        EVENT_NAMES  = ALARM_EVENTS
         ACTION_LIST  = self.timeline_widget.ACTION_LIST
         ALARM_CONDS  = self.timeline_widget.ALARM_CONDS
 
@@ -468,11 +488,7 @@ class AlarmTimelineWidget(QWidget):
         self._pinch_start_factor: float = 1.0  # accumulator for native pinch gesture
 
         self.alarm_objects: list[AlarmItem] = []
-        self.EVENT_NAMES = {
-            9: "ON", -1: "START", 0: "CHARGE", 8: "TP", 1: "DRY END",
-            2: "FC START", 3: "FC END", 4: "SC START", 5: "SC END",
-            6: "DROP", 7: "COOL END", 10: "IF ALARM"
-        }
+        self.EVENT_NAMES = alarm_event_names()
 
         self.ACTION_LIST = {
             0: QApplication.translate('ComboBox','Pop Up'),
@@ -665,7 +681,7 @@ class AlarmTimelineWidget(QWidget):
                     + QApplication.translate("tilauscope_alarms", "at")
                     + f" +{d.offset}s "
                     + QApplication.translate("tilauscope_alarms", "do"))
-        return f"#{d.index+1} | {self.EVENT_NAMES.get(d.event_code, 'ALARM')} +{d.offset}s"
+        return f"#{d.index+1} | {self.EVENT_NAMES.get(d.event_code, QApplication.translate('tilauscope_alarms', 'ALARM'))} +{d.offset}s"
 
     def paintEvent(self, event):
         with QPainter(self) as painter:
@@ -750,10 +766,10 @@ class AlarmTimelineWidget(QWidget):
                 header = self._card_header(alarm.data)
 
                 if alarm.data.action == 25 or (8 <= alarm.data.action <= 25):
-                    body = f"{self.ACTION_LIST.get(alarm.data.action, 'Action')}"
+                    body = f"{self.ACTION_LIST.get(alarm.data.action, QApplication.translate('Label', 'Action'))}"
                     body += f" ({alarm.data.msg})\n" if alarm.data.msg else ""
                 else:
-                    body = f"{self.ACTION_LIST.get(alarm.data.action, 'Action')}={alarm.data.msg}"
+                    body = f"{self.ACTION_LIST.get(alarm.data.action, QApplication.translate('Label', 'Action'))}={alarm.data.msg}"
                 if alarm.data.alarm_source != -3:
                     if alarm.data.alarm_source + 3 < len(self.alarm_source_list):
                         source_txt = self.alarm_source_list[alarm.data.alarm_source + 3]

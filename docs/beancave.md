@@ -342,8 +342,10 @@ TilauScope.
   to copy.
 
 A file made by a newer TilauScope, a damaged one, or one far larger than any coffee package is
-refused and nothing changes. A roast from another roaster arrives without alarms or programs,
-even if the file still held some.
+refused and nothing changes. Every imported roast arrives without alarms or programs, a coffee
+moved from your other computer included, even if the file still held some. The roasts of a moved
+coffee are not taken from stock here: your other computer already took them, whichever record
+you keep.
 
 <!-- CAPTURE 3.12 [scene:coffee_import] — the Import coffee window for a coffee shared by another roaster: the origin
 line, WHAT YOU GET with their reference roast, their tasting and their brewing settings, and the caption on shared

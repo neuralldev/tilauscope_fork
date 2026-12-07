@@ -51,7 +51,7 @@ class SackPool:
     @staticmethod
     def next_number() -> int:
         try:
-            return int(QSettings().value(_KEY_NEXT, 1))
+            return int(QSettings().value(_KEY_NEXT, 1, type=int))
         except (TypeError, ValueError):
             return 1
 
@@ -63,7 +63,7 @@ class SackPool:
     @staticmethod
     def free_entries() -> list[tuple[str, str]]:
         """Released labels as (sack_id, iso-date) pairs, oldest first."""
-        raw = QSettings().value(_KEY_FREE, "")
+        raw = QSettings().value(_KEY_FREE, "", type=str)
         try:
             entries = json.loads(raw) if raw else []
             pairs = [(str(e[0]), str(e[1])) for e in entries if e and e[0]]
@@ -104,7 +104,7 @@ class SackPool:
     # identification step even though no bag was ever released.
     @staticmethod
     def printed_ids() -> list[str]:
-        raw = QSettings().value(_KEY_PRINTED, "")
+        raw = QSettings().value(_KEY_PRINTED, "", type=str)
         try:
             ids = [str(i) for i in (json.loads(raw) if raw else []) if i]
         except (json.JSONDecodeError, TypeError) as e:

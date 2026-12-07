@@ -1049,7 +1049,7 @@ class PrintingMixin:
             return
         if coffee_share.apply_import(package, beans=self.cave.green_beans, preview=plan,
                                      alog_directory=self.alog_directory, cave_directory=self.beancave_directory,
-                                     replace_record=replace):
+                                     replace_record=replace, stock_taken_roasts=self.cave.stock_taken_roasts):
             if not self.save_green_beans():
                 self.populate_table()
                 return   # BeanCave has said why the library was not saved

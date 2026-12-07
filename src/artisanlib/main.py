@@ -835,6 +835,8 @@ class VMToolbar(NavigationToolbar): # pylint: disable=abstract-method
         self.edit_curve_parameters_action:QAction|None = None
 
         self.dashboard_tool:QAction|None = next(tool for tool in cast(list[QAction], self.findChildren(QAction)) if tool.text() == 'Dashboard')
+        if self.dashboard_tool is not None: ## TILAU ## Artisan's dashboard never shows (dashboard.show_dashboard)
+            self.dashboard_tool.setVisible(False)
 
         self.home_tool:QAction|None = next(tool for tool in cast(list[QAction], self.findChildren(QAction)) if tool.text() == QApplication.translate('Toolbar', 'Home'))
         self.back_tool:QAction|None = next(tool for tool in cast(list[QAction], self.findChildren(QAction)) if tool.text() == QApplication.translate('Toolbar', 'Back'))
@@ -25568,6 +25570,12 @@ class ApplicationWindow(QMainWindow):
                 self.tilau_suspend_render = False
         else:
             self.tilauscope_main = TilauScope(self, message)
+            ## TILAU ## the link's state signal only reaches a window that already
+            ## exists: one opened while the roaster is out of reach starts greyed
+            if self.bleSkywalkerDevice is not None and not self.bleSkywalkerDevice.connected:
+                self.qmc._on_skywalker_state('disconnected')
+            if self.skycommand is not None and not self.skycommand.is_connected():
+                self.qmc._on_skycommand_link(False)
             self.tilauscope_main.setWindowModality(Qt.WindowModality.NonModal)
             self.tilauscope_main.setParent(None)  # <-- coupe le lien z-order
             self.tilauscope_main.show()

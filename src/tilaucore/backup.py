@@ -343,15 +343,25 @@ def restore_files(path: Path, manifest: Manifest, targets: Mapping[str, Path],
                     progress(done + 1, len(members))
             # Every file moved in first, in every folder; only then the ones the backup lacks removed:
             # a move that fails half-way leaves extra files behind, never a folder half emptied.
-            incoming = {key: {p.relative_to(staged[key]) for p in _walk(staged[key])} for key in hosts}
+            # What was moved in is known by file identity, not by name: a folder restored
+            # inside another (the BeanCave in the roast folder) is not the outer folder's to
+            # remove, and APFS keeps the old name of a file replaced in the other Unicode form.
+            incoming = {key: [p.relative_to(staged[key]) for p in _walk(staged[key])] for key in hosts}
+            moved_in: set[tuple[int, int]] = set()
+            moved_paths: set[Path] = set()   # for a volume without file ids (st_ino 0: some network shares)
             for key, base in hosts.items():
                 for relative in incoming[key]:
                     final = base / relative
                     final.parent.mkdir(parents=True, exist_ok=True)
                     os.replace(staged[key] / relative, final)
-            for key, base in hosts.items():
+                    stat = final.lstat()
+                    moved_in.add((stat.st_dev, stat.st_ino))
+                    moved_paths.add(final)
+            for base in hosts.values():
                 for existing in _walk(base):
-                    if existing.relative_to(base) not in incoming[key]:
+                    stat = existing.lstat()  # a link is its own file: never its target's identity, never broken
+                    kept = existing in moved_paths if stat.st_ino == 0 else (stat.st_dev, stat.st_ino) in moved_in
+                    if not kept:
                         existing.unlink()
         finally:
             for folder in staged.values():

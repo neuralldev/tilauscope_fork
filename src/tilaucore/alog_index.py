@@ -28,7 +28,7 @@ _log: Final[logging.Logger] = logging.getLogger(__name__)
 
 # Bump on any change to the fields extracted below: a mismatch forces a full
 # rebuild rather than serving entries that lack the new data.
-INDEX_SCHEMA: Final[int] = 10
+INDEX_SCHEMA: Final[int] = 11
 
 # Read windows. The head must cover every scalar key, the event lists AND the
 # whole 'timex' array — the burner readings below turn event indices into times
@@ -47,7 +47,7 @@ _UUID_RE: Final = _re.compile(r'uuid:\s*([a-fA-F0-9-]{36})')
 # key -> whether a missing value is tolerable (all are: defaults apply)
 _SCALAR_KEYS: Final[tuple[str, ...]] = (
     'roastisodate', 'roastepoch', 'roastUUID', 'title', 'beans', 'mode',
-    'roastbatchprefix', 'roastbatchnr', 'ground_color', 'whole_color',
+    'roastbatchprefix', 'roastbatchnr', 'ground_color', 'whole_color', 'color_system',
     'roastertype', 'machinesetup', 'pidSource',
     'ambientTemp', 'ambient_humidity', 'ambient_pressure',
     'tilau_exclude_learning', 'tilau_simulated', 'tilau_roast_destination',
@@ -131,6 +131,10 @@ class AlogMetadata:
     # roasted: the desktop's plan snapshot, or the tablet's ``tilau_roast_destination``.
     # '' = not recorded (a roast without a plan, or older than the field).
     destination: str = ""
+    # ── schema 11 ───────────────────────────────────────────────────────────
+    # The meter the colours were read on (Artisan's ``color_system``): a Tonino 110 is
+    # not an Agtron 110. '' = not recorded, read as Agtron.
+    color_system: str = ""
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -422,6 +426,7 @@ def read_alog_metadata(path: Path) -> "AlogMetadata | None":
         plan_reference_uuid=plan_reference_uuid,
         tasting_change=tasting_change if isinstance(tasting_change, dict) else None,
         destination=str(destination).strip().lower(),
+        color_system=str(values.get('color_system') or ""),
     )
 
 

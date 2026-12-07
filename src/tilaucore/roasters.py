@@ -422,6 +422,7 @@ class Roaster:
     plan_model_version: str | None = None
     plan_alarms: dict[str, float] | None = None
     lever_response: dict | None = None
+    cooling_air_pct: float | None = None   # air and extractor of a cooling with no cooling block (PID autotune)
 
     ## Time rule of this roaster model (RoastPlan-Timing-Review-2026-10-29):
     ## drying = base + per_load × (charge / optimal batch), in minutes, and
@@ -567,7 +568,7 @@ class Roaster:
 MACHINE_DEFAULT_KEYS: Final[tuple[str, ...]] = (
     "ambient_dry_min_per_10k", "ambient_dry_reference_g", "charge_neutral_c", "charge_process_offset_c",
     "charge_ceiling_by_process_c", "charge_floor_c", "charge_modulation_max_c", "plan_model_version",
-    "preheat_max_burner_pct", "plan_alarms", "lever_response")
+    "preheat_max_burner_pct", "plan_alarms", "lever_response", "cooling_air_pct")
 
 
 def _roaster_entries(data: "list | dict") -> list:
@@ -718,6 +719,7 @@ class RoasterContext:
     plan_model_version: "str | None" = None
     plan_alarms: "dict[str, float] | None" = None
     lever_response: "dict | None" = None
+    cooling_air_pct: float | None = None
     preheat_max_burner_pct: "float | None" = None   # the declared heater_max_pct, else the default
 
     @classmethod

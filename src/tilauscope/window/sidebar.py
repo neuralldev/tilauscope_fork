@@ -43,7 +43,7 @@ from tilaucore.roast_analysis import marked
 from tilauscope.artisan_message_ticker import ArtisanMessageTicker
 from tilauscope.theme_qss import with_tooltip
 from tilauscope.tilauscope_types import THEME
-from tilauscope.visualalarm import AlarmData
+from tilauscope.visualalarm import AlarmData, alarm_event_names
 from tilauscope.widgets.badges import EventFiredBadge
 
 
@@ -94,12 +94,6 @@ _COL_BASE      = THEME['BG']
 
 class TriggeredAlarmBadge(QFrame):
 
-    # Static mappings — built once at class definition, shared across all instances
-    EVENT_NAMES: dict[int, str] = {
-        9: "ON", -1: "START", 0: "CHARGE", 8: "TP", 1: "DRY END",
-        2: "FC START", 3: "FC END", 4: "SC START", 5: "SC END", 6: "DROP",
-        7: "COOL END", 10: "IF ALARM",
-    }
     ALARM_CONDS: list[str] = ['<', '>', '=', '\u2260']
 
     def __init__(self, alarm_data: AlarmData, aw: ApplicationWindow, action_list: dict,
@@ -201,19 +195,20 @@ class TriggeredAlarmBadge(QFrame):
                 f"{QApplication.translate('tilauscope_window', 'do')}"
             )
         else:
-            header = f"{self.EVENT_NAMES.get(alarm.event_code, 'ALARM')} +{alarm.offset}s"
+            header = (f"{alarm_event_names().get(alarm.event_code, QApplication.translate('tilauscope_window', 'ALARM'))}"
+                      f" +{alarm.offset}s")
         # Annotation Box
         if alarm.action == 25 or alarm.action >= 8 and alarm.action <= 25:
-            body =  f"{self.ACTION_LIST.get(alarm.action, 'Action')}"
+            body =  f"{self.ACTION_LIST.get(alarm.action, QApplication.translate('Label', 'Action'))}"
             body += f" ({alarm.msg})\n" if alarm.msg else ""
         else:
-            body = f"{self.ACTION_LIST.get(alarm.action, 'Action')}={alarm.msg}"
+            body = f"{self.ACTION_LIST.get(alarm.action, QApplication.translate('Label', 'Action'))}={alarm.msg}"
         if alarm.alarm_source != -3:
             if alarm.alarm_source +3 < len(self.alarm_source_list):
                 source_txt = self.alarm_source_list[alarm.alarm_source+3]
             else:
                 source_txt = self.alarm_source_list[3]
-            body += f"\nIF {source_txt} {self.ALARM_CONDS[alarm.alarm_cond]} {alarm.alarm_temperature}"
+            body += f"\n{QApplication.translate('tilauscope_window', 'IF')} {source_txt} {self.ALARM_CONDS[alarm.alarm_cond]} {alarm.alarm_temperature}"
         return f"{header}\n{body}"
 
 

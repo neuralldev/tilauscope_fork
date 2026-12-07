@@ -6484,6 +6484,11 @@ class RoastAssistantPanel(QWidget):
             return  # already selected; MANUAL is the explicit way out
         _pk = {self._PHASE_DRY: "DRY", self._PHASE_MAI: "MAI",
                self._PHASE_DEV: "DEV"}.get(self._current_phase)
+        if self._bt_stale:
+            # Silent bean probe: AUTO was paused for it and no tick watches the
+            # roast until it is back — neither resume nor arm on it. The page is
+            # frozen on _on_data_stale's alert, which already says why.
+            return
         if self._ap_state == "paused":
             self._ap.arm(_pk)
             return

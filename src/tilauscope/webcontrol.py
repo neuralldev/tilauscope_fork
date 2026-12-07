@@ -634,10 +634,10 @@ class TilauWebControl:
         try:
             if self._pairing is not None:
                 info = self._pairing.list_devices().get(did) or {}
-                return str(info.get('name') or 'A phone')
+                return str(info.get('name') or '')
         except Exception:  # noqa: BLE001
             pass
-        return 'A phone'
+        return ''  # unnamed: the takeover dialog names it, translated on the GUI thread
 
     # ---- set_slider coalescing (§6 debounce) --------------------------------
 

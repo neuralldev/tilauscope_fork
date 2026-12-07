@@ -89,6 +89,7 @@ from tilauscope.pid_semantics import (
     narrate_pid,
 )
 from tilauscope.roasters import Roaster, RoasterManager
+from tilaucore.roasters import machine_value
 from tilauscope.tilaupid_adaptative import (
     law_context_prefix,
     quadratic_thermal_gain_c_per_pct,
@@ -1170,7 +1171,8 @@ class PIDAutotune(QDialog):
     # 0 = airflow, 1 = drum, 2 = damper (AirWave extraction), 3 = burner.
     _AIRFLOW_SLIDER: Final[int] = 0
     _EXTRACTOR_SLIDER: Final[int] = 2
-    _COOLING_PCT: Final[int] = 80
+    # Only when roasters.json cannot be read: its common default (cooling_air_pct).
+    _COOLING_FALLBACK_PCT: Final[int] = 80
     # Above this the extractor cools the drum interior on this rig.
     _EXTRACTOR_COOLING_PCT: Final[int] = 30
     # Fallbacks only: the machine profile declares both (protocol section 3.4).
@@ -1352,7 +1354,7 @@ class PIDAutotune(QDialog):
         """
         try:
             self.aw.tilaupidSliderCommandSignal.emit(
-                self._AIRFLOW_SLIDER, self._COOLING_PCT, True
+                self._AIRFLOW_SLIDER, self._cooling_levels()[0], True
             )
         except Exception:  # noqa: BLE001 - never mask the stop that called us
             _log.exception("PID calibration could not open the airflow")
@@ -1360,10 +1362,26 @@ class PIDAutotune(QDialog):
             return
         try:
             self.aw.tilaupidSliderCommandSignal.emit(
-                self._EXTRACTOR_SLIDER, self._COOLING_PCT, True
+                self._EXTRACTOR_SLIDER, self._cooling_levels()[1], True
             )
         except Exception:  # noqa: BLE001
             _log.exception("PID calibration could not open the extractor")
+
+    def _cooling_levels(self) -> tuple[int, int]:
+        """(air %, extractor %) of the machine's cooling block, the one AUTO sets at DROP;
+        a lever it leaves out, or a machine without one, reads cooling_air_pct (roasters.json).
+        Never raises: a catalogue that cannot be read still leaves a hot drum cooled."""
+        try:
+            roaster = self._calibration_roaster(str(getattr(self.aw, "tilau_roaster", "") or ""))
+            default = machine_value(roaster, "cooling_air_pct")
+            block = getattr(roaster, "cooling", None)
+            air = getattr(block, "air_pct", None)
+            extractor = getattr(block, "extractor_pct", None)
+            return (int(round(air if air is not None else default)),
+                    int(round(extractor if extractor is not None else default)))
+        except Exception:  # noqa: BLE001 - the cooling must go out whatever the catalogue does
+            _log.exception("PID calibration could not read the machine's cooling: %s %%", self._COOLING_FALLBACK_PCT)
+            return self._COOLING_FALLBACK_PCT, self._COOLING_FALLBACK_PCT
 
     def _extractor_is_paired(self) -> bool:
         return (
@@ -2906,7 +2924,7 @@ class CalibrationReadinessDialog(QDialog):
                 "The heater is off and the fan is now running at {cooling}% to cool "
                 "the machine. Look at the machine — if necessary, use its physical "
                 "heat cut-off. Confirm below only when the heater is really off."
-            ).format(cooling=self.assistant._COOLING_PCT)
+            ).format(cooling=self.assistant._cooling_levels()[0])
             + "\n\n"
             + result
         )

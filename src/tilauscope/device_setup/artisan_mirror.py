@@ -206,7 +206,7 @@ def add_extra_device(aw: 'ApplicationWindow', device_id: int) -> int:
 
 def hide_control_readouts(aw: 'ApplicationWindow') -> None:
     """okEvent ≈3602-3606: PID buttons and LCDs start hidden before the device is set."""
-    aw.buttonCONTROL.setVisible(False)
+    aw.buttonCONTROLwidget.setVisible(False)
     aw.LCD6frame.setVisible(False)
     aw.LCD7frame.setVisible(False)
     aw.qmc.resetlinecountcaches()

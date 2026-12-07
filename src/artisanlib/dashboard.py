@@ -417,15 +417,19 @@ class Dashboard(QWidget):
         self.aw.ntb.locLabel.setText('')
 
     def enable_dashboard_toggle_toolbutton(self) -> None:
+        ## TILAU ## the dashboard never shows in TilauScope: its button neither
         if self.aw.ntb.dashboard_tool is not None:
-            self.aw.ntb.dashboard_tool.setVisible(True)
+            self.aw.ntb.dashboard_tool.setVisible(False)
 
     def disable_dashboard_toggle_toolbutton(self) -> None:
         if self.aw.ntb.dashboard_tool is not None:
             self.aw.ntb.dashboard_tool.setVisible(False)
 
     def show_dashboard(self) -> None:
-        if not (self.aw.qmc.designerflag or self.aw.comparator is not None):
+        ## TILAU ## Artisan's dashboard (donations, artisan.plus) never opens:
+        ## TilauScope has its own screens for all of it (audit 2026-12-06, P4-23)
+        return
+        if not (self.aw.qmc.designerflag or self.aw.comparator is not None):  # pylint: disable=unreachable
             self.update_dashboard(force=True)
             self.aw.stack.setCurrentIndex(1)
             # always update tool icons

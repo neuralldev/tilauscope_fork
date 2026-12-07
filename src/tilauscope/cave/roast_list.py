@@ -136,7 +136,7 @@ def make_row(fname: str, epoch: int, label: str, title: str,
         batch = roast_batch_tag(meta.batch_prefix, meta.batch_nr)
         # Ground when measured, else its estimate from the whole bean. The scale
         # stays the one the row's raw reading is on: the index keeps no other.
-        colour, _basis = roast_agtron(meta.ground_color, max(meta.whole_color, 0.0), '')
+        colour, _basis = roast_agtron(meta.ground_color, max(meta.whole_color, 0.0), getattr(meta, 'color_system', ''))
         colour_ground = _basis == 'ground'
         weight_in, weight_out = meta.weight_in_g, meta.weight_out_g
     words = (title, process, str(crop) if crop else '',

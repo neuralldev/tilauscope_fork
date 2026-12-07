@@ -50,7 +50,7 @@ from tilauscope.sack_manager import SackPool, confirm_release, prompt_release_if
 from tilauscope.bean_qualifiers import physical_qualifier  # plain-language reading of density/humidity/aw
 from tilauscope.tilau_wheel import FlavorSelectorDialog
 from tilauscope.cave.common import (
-    _log, _logd, greencave_headers, BEANCAVE_FILE_NAME,
+    _log, _logd, greencave_headers, BEANCAVE_FILE_NAME, CAVE_READ_ENCODING,
     _atomic_write_text, NUMERIC_COLUMNS, set_combo_value)
 from tilauscope.cave.widgets import (
     SmoothHoverFilter,
@@ -1217,7 +1217,7 @@ class BeanTabMixin:
 
         if str(self.beancave_directory) != '' and self._is_readable_directory(Path(self.beancave_directory)) and self._is_readable_file(beancave_file_path):
             try:
-                content = beancave_file_path.read_text(encoding='utf-8-sig' if _IS_WINDOWS else 'utf-8')
+                content = beancave_file_path.read_text(encoding=CAVE_READ_ENCODING)
                 self.cave = from_json(BeanCaveContainer, content)
                 self.green_beans = self.cave.green_beans
                 updated = False

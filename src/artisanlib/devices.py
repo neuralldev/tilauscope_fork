@@ -4816,7 +4816,7 @@ class DeviceAssignmentDlg(ArtisanResizeablDialog):
                 ####  DEVICE 211 is +SR900 State/Time but +DEVICE cannot be set as main device
                 ##########################
                 ##########################
-                ####  DEVICE 212 is TILAU TRP
+                ####  DEVICE 212 is TILAU Difluid AirWave (ids from device_registry.TILAU_DEVICES; TRP is 223/224) ## TILAU ##
                 ##########################
                 ## TILAU ##  main-device selection for dynamically registered BLE/TRP devices
                 elif meter in [d["label"] for d in self.aw.qmc.tilau_devices.values()]:
@@ -5061,7 +5061,7 @@ class DeviceAssignmentDlg(ArtisanResizeablDialog):
                 9, # 209
                 9, # 210
                 9, # 211
-                9  # 212 ## TILAU
+                9  # 212 ## TILAU Difluid AirWave: BLE, its serial settings unused
                 ]
             #init serial settings of extra devices
             for i, _ in enumerate(self.aw.qmc.extradevices):

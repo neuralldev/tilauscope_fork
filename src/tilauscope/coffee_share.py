@@ -149,12 +149,17 @@ def _roast_file(folder: Path, coffee: str, roast: dict[str, Any], uuid: str, sha
 
 
 def apply_import(package: core.Package, *, beans: list[GreenBean], preview: ImportPreview,
-                 alog_directory: str | Path, cave_directory: str | Path, replace_record: bool = False) -> bool:
-    """Bring the package in; True when ``beans`` changed and must be saved.
+                 alog_directory: str | Path, cave_directory: str | Path, replace_record: bool = False,
+                 stock_taken_roasts: list[str] | None = None) -> bool:
+    """Bring the package in; True when ``beans`` or ``stock_taken_roasts`` changed and must be saved.
 
     Nothing already here is deleted or overwritten: a roast this machine holds
     is skipped, a tasting it holds is kept. A shared coffee leaves an existing
     record alone; a moved one replaces it only when asked.
+
+    A moved coffee's roasts were taken from stock on the other computer, whichever
+    record is kept here: they are added to ``stock_taken_roasts`` (the library's,
+    None before its first count) so this computer never takes them from its own.
     """
     from tilaucore import tasting_log  # noqa: PLC0415
     from tilauscope import brew_log  # noqa: PLC0415
@@ -166,12 +171,17 @@ def apply_import(package: core.Package, *, beans: list[GreenBean], preview: Impo
     elif not shared and replace_record:
         beans[beans.index(preview.existing)] = package.bean
         changed = True
+    if not shared and stock_taken_roasts is not None:
+        taken = [uuid for uuid in preview.new_roasts if uuid not in stock_taken_roasts]
+        stock_taken_roasts.extend(taken)
+        changed = changed or bool(taken)   # the list is saved with the library
 
     folder = Path(alog_directory)
     for uuid in preview.new_roasts:
-        roast = dict(package.roasts[uuid])
+        # Disarmed whatever the package says it is: its mode is written by whoever wrote it,
+        # and the plan builds its own alarms (Tilau, 2026-12-06).
+        roast = core.disarm(package.roasts[uuid])
         if shared:
-            roast = core.disarm(roast)
             roast["tilau_shared"] = {"shared_on": package.manifest.get("created", ""),
                                      "roaster": str(roast.get("roastertype") or "")}
             roast["tilau_exclude_learning"] = True

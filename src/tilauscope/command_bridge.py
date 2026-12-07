@@ -24,6 +24,8 @@ from PyQt6.QtWidgets import (
     QApplication, QDialog, QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout,
 )
 
+from tilaucore.guidance_phase import milestone_marked
+
 _log = logging.getLogger(__name__)
 
 # Skywalker rig slider index map (see roast_asssistant._read_slider_pct):
@@ -158,7 +160,7 @@ class CommandBridge(QObject):
             elif kind == 'discard':
                 res = self._do_discard(job.get('confirm'))
             elif kind == 'confirm_takeover':
-                res = self._confirm_takeover(job.get('requester_name') or 'A phone')
+                res = self._confirm_takeover(job.get('requester_name') or QApplication.translate("tilauscope_webclient", "A phone"))
             elif kind == 'interface':
                 res = self.refresh_interface()
             else:
@@ -236,7 +238,7 @@ class CommandBridge(QObject):
     def _midroast(self) -> bool:
         try:
             ti = self._aw.qmc.timeindex
-            return bool(ti and ti[0] > -1 and ti[6] == 0)  # CHARGE marked, no DROP
+            return milestone_marked(ti, 0) and not milestone_marked(ti, 6)  # CHARGE marked, no DROP
         except Exception:  # noqa: BLE001
             return False
 
@@ -332,7 +334,7 @@ class CommandBridge(QObject):
             if not qmc.timex or len(qmc.timex) < 3:
                 return {'status': 'rejected', 'reason': 'NOTHING_TO_SAVE', 'saved': False}
             ti = qmc.timeindex
-            if not (ti and ti[0] != -1 and ti[6] != 0):  # CHARGE and DROP marked
+            if not (milestone_marked(ti, 0) and milestone_marked(ti, 6)):  # CHARGE and DROP marked
                 return {'status': 'rejected', 'reason': 'INCOMPLETE_ROAST', 'saved': False}
             from PyQt6.QtCore import QSettings
             alog_dir = QSettings().value('alogDirectory', '', str)

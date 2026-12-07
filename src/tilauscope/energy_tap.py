@@ -40,6 +40,7 @@ from typing import Any, Final
 
 from PyQt6.QtCore import QObject, QSettings, pyqtSlot
 
+from tilaucore.guidance_phase import milestone_marked
 from tilauscope.roasters import canonical_roaster_name
 from tilauscope.energy_model import (
     CHANNELS, EXTRACTOR, HEATER_FROM_ARTISAN, HEATER_FROM_CONFIG, ROASTER, SOURCE_CURVE, SOURCE_RATED,
@@ -317,7 +318,7 @@ class EnergyTap(QObject):
         qmc = self._aw.qmc
         try:
             ti = qmc.timeindex
-            return bool(qmc.flagstart) and ti[0] > -1 and not ti[6] > 0
+            return bool(qmc.flagstart) and milestone_marked(ti, 0) and not milestone_marked(ti, 6)
         except Exception:  # noqa: BLE001
             return False
 

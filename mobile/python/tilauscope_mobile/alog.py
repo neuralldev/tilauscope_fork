@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import tempfile
 
+from tilaucore.coffee_share import NAME_BYTES
 from tilaucore.milestones import turning_point
 from tilaucore.units import c_from_f as fromFtoCstrict
 from tilaucore.units import event_from_slider as event_value
@@ -211,6 +212,8 @@ def profile(session: Session, *, levers: dict, operator: str = "", roaster: str 
 def file_name(data: dict) -> str:
     """As the desktop names a roast: title, then yy-mm-dd_hhmm."""
     title = "".join(ch for ch in data["title"] if ch not in '/\\:*?"<>|')
+    # A file name holds 255 bytes: the title keeps the first NAME_BYTES, cut between two characters.
+    title = title.encode("utf-8")[:NAME_BYTES].decode("utf-8", "ignore").rstrip()
     stamp = datetime.strptime(f'{data["roastisodate"]} {data["roasttime"]}', "%Y-%m-%d %H:%M:%S") \
         if data["roastisodate"] else datetime(1970, 1, 1)
     return f"{title}_{stamp.strftime('%y-%m-%d_%H%M')}.alog"
