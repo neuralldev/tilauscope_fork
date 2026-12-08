@@ -1609,7 +1609,7 @@ class Demo:
     def set_alarm_list(self, name: str) -> str:
         """The list every roast runs ("" for none), kept in the configuration across coffees."""
         if self.config is None or self.config_path is None:
-            raise ValueError("Set the tablet up first")
+            raise ValueError("Set TilauScope up first")
         if name and (self.alarm_lists is None or name not in self.alarm_lists.names()):
             raise ValueError("No such alarm list")
         self.config = configuration.save(self.config_path, {**self.config, "alarm_list": name or None})
@@ -1618,7 +1618,7 @@ class Demo:
     def import_alarms(self, path: str, name: str) -> str:
         """An .alrm file picked on the tablet, kept as a list; it becomes the active one."""
         if self.alarm_lists is None:
-            raise ValueError("Set the tablet up first")
+            raise ValueError("Set TilauScope up first")
         text = Path(path).read_text(encoding="utf-8")
         unit = (self.config or {}).get("unit", "C")
         if unit != "C": # an .alrm says no unit: read in the one shown, kept in °C (UNIT-SPEC decision 3)
@@ -1704,7 +1704,7 @@ class Demo:
     def new_alarm_list(self) -> str:
         """An empty list, opened at once."""
         if self.alarm_lists is None:
-            raise ValueError("Set the tablet up first")
+            raise ValueError("Set TilauScope up first")
         self.alarm_lists.folder.mkdir(parents=True, exist_ok=True)
         name = self.alarm_lists.new_name()
         self.alarm_lists.save(name, [])

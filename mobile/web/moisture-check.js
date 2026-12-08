@@ -12,16 +12,16 @@ var MoistureCheck = (function () {
   var TICK = '<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="10" fill="#A6E3A1"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#1E1E2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ALERT = '<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="none" stroke="#F38BA8" stroke-width="1.8"/><path d="M10 5.5v5.5" stroke="#F38BA8" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.2" fill="#F38BA8"/></svg>';
   var PROBLEMS = {
-    lost: ["The meter could not be reached", "Switch it on, keep it close to the tablet, then try again."],
+    lost: ["The meter could not be reached", "Switch it on, keep it close by, then try again."],
     bluetooth_off: ["Bluetooth is off", "Turn it on, then try again."],
-    denied: ["The tablet needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
+    denied: ["TilauScope needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
   };
 
   function measured() { return link.reading_id > 0 && (link.moisture != null || link.density != null || link.temp_c != null); }
 
   function pill() {
-    if (measured()) return '<div class="ck-pill ok">' + TICK + "<span><b>Check done</b><small>A full measurement reached the tablet.</small></span></div>";
-    if (link.state === "connected") return '<div class="ck-pill ok">' + TICK + "<span><b>Connected</b><small>The tablet listens to the meter.</small></span></div>";
+    if (measured()) return '<div class="ck-pill ok">' + TICK + "<span><b>Check done</b><small>A full measurement came in.</small></span></div>";
+    if (link.state === "connected") return '<div class="ck-pill ok">' + TICK + "<span><b>Connected</b><small>TilauScope listens to the meter.</small></span></div>";
     if (link.state === "connecting") return '<div class="ck-pill"><span class="ck-dot pulse"></span><span><b>Connecting…</b></span></div>';
     return "";
   }
@@ -45,7 +45,7 @@ var MoistureCheck = (function () {
 
   function problem() {
     var p = link.state === "lost" && wasConnected ? ["The meter stopped answering",
-      "Switch the meter on and keep it close to the tablet: the tablet reconnects by itself."] : PROBLEMS[link.state];
+      "Switch the meter on and keep it close by: TilauScope reconnects by itself."] : PROBLEMS[link.state];
     if (!p) return "";
     return '<div class="ck-card bad"><div style="display:flex;align-items:center;gap:12px">' + ALERT + "<b>" + p[0] + "</b></div><small>" + p[1] +
       '</small><button class="ck-btn primary" id="mk-retry" style="align-self:flex-start">Try again</button></div>';
@@ -54,7 +54,7 @@ var MoistureCheck = (function () {
   function draw() {
     if (!box) return;
     var right = problem() || (link.state === "connected" ? (measured() ? reading() : waiting()) : "");
-    box.innerHTML = '<div class="ck"><div class="ck-left"><h1>Check the moisture &amp; density meter</h1><div class="lede">The tablet connects to ' + esc(name) +
+    box.innerHTML = '<div class="ck"><div class="ck-left"><h1>Check the moisture &amp; density meter</h1><div class="lede">TilauScope connects to ' + esc(name) +
       " and shows each measurement it sends.</div>" + pill() + (measured() ? '<div class="ck-card"><small>Measure again on the meter to replace the reading.</small></div>' : "") +
       '</div><div class="ck-right">' + right + "</div></div>";
     var retry = document.getElementById("mk-retry");

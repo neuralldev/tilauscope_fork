@@ -292,6 +292,9 @@ for fn in sorted((SOURCE / 'includes').iterdir()):
         copy_file(fn, TARGETSTR)
 
 xcopy_files(SOURCE / 'includes' / 'Machines', INCLUDES + 'Machines')
+# Machine presets beside the exe too: getResourcePath() resolves Machines\ there,
+# for Config › Machine and the first-run wizard alike.
+xcopy_files(SOURCE / 'includes' / 'Machines', TARGETSTR + 'Machines')
 xcopy_files(SOURCE / 'includes' / 'Themes', INCLUDES + 'Themes')
 xcopy_files(SOURCE / 'includes' / 'Icons', INCLUDES + 'Icons')
 xcopy_files(SOURCE / 'includes' / 'Icons',    TARGETSTR + 'Icons')

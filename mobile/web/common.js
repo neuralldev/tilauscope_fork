@@ -7,6 +7,13 @@
 var $ = function (id) { return document.getElementById(id); };
 var send = function (method, arg) { if (window.TilauBridge) TilauBridge.call(method, arg || ""); };
 var go = function (page) { location.href = page; };
+// A phone held in landscape (PHONE-SPEC D2): the same query as common.css. A window that crosses it (split screen)
+// reloads its page, which lays itself out again.
+var PHONE = window.matchMedia("(max-height: 520px)");
+PHONE.addEventListener("change", function () { location.reload(); });
+// A page not yet fitted to a phone (no `<body class="fits">`) keeps the tablet's 1000 px floor: shrunk to the phone's
+// width, nothing goes off the side; its height scrolls. Until its own lot (PHONE-SPEC §6).
+if (PHONE.matches && !document.body.classList.contains("fits")) document.documentElement.style.zoom = Math.min(1, innerWidth / 1000);
 // Text for HTML, attribute values included: imported file names and coffee records may hold quotes.
 function esc(t) {
   return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")

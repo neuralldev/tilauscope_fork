@@ -12,6 +12,10 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
 /* The pages hold from 1000×660 (an iPad window at its minimum, ios TilauApp; an Android tablet with its bars) up:
    in a smaller window the page keeps that size and scrolls, nothing is cut off. */
 html{overflow:auto}body{min-width:1000px;min-height:660px}
+/* A phone held in landscape (PHONE-SPEC D2): less than 520 px high, which a tablet never is. A page already fitted
+   to a phone (`<body class="fits">`) has no floor there (D4) and compacts from 640×330 up; the others keep the
+   tablet's size and scroll until their own lot is done, rather than overlap. */
+@media (max-height:520px){body.fits{min-width:0;min-height:0}}
 button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;padding:0;background:transparent}
 button:active{filter:brightness(1.25)}
 button:disabled{cursor:default;filter:none}

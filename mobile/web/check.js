@@ -13,11 +13,11 @@ var Check = (function () {
   var CLOCK = '<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#F9E2AF" stroke-width="1.8"/><path d="M10 5.5V10l3 2" fill="none" stroke="#F9E2AF" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var ALERT = '<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="none" stroke="#F38BA8" stroke-width="1.8"/><path d="M10 5.5v5.5" stroke="#F38BA8" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.2" fill="#F38BA8"/></svg>';
   var PROBLEMS = {
-    burner_unconfirmed: ["The burner could not be confirmed off", "The roaster did not answer in time, so the tablet let go of it and sent nothing else. Switch the roaster off and on again, keep it close to the tablet, then try again."],
-    failed: ["The roaster could not be reached", "Switch it on, keep it close to the tablet, then try again."],
-    lost: ["The roaster stopped answering", "The tablet let go of it. Keep it close to the tablet, then try again."],
+    burner_unconfirmed: ["The burner could not be confirmed off", "The roaster did not answer in time, so TilauScope let go of it and sent nothing else. Switch the roaster off and on again, keep it close by, then try again."],
+    failed: ["The roaster could not be reached", "Switch it on, keep it close by, then try again."],
+    lost: ["The roaster stopped answering", "TilauScope let go of it. Keep it close by, then try again."],
     bluetooth_off: ["Bluetooth is off", "Turn it on, then try again."],
-    denied: ["The tablet needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
+    denied: ["TilauScope needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
   };
 
   function temp(v) { return v == null ? "—" : shownT(v).toFixed(1); }
@@ -49,7 +49,7 @@ var Check = (function () {
   }
 
   function airCard() {
-    var sub = "The tablet raises the air " + (fromAir != null ? "from " + fromAir + " % " : "") + "to " + (link.test_air || 60) + " % for " + (link.test_seconds || 10) + " seconds, then stops the roaster.";
+    var sub = "TilauScope raises the air " + (fromAir != null ? "from " + fromAir + " % " : "") + "to " + (link.test_air || 60) + " % for " + (link.test_seconds || 10) + " seconds, then stops the roaster.";
     var running = link.test_left != null;
     if (!live() && !running && !finished()) return '<div class="ck-card wait"><div class="ck-head"><span><b>Air</b><small>' + esc(sub) + '</small></span><button class="ck-btn" disabled>Test</button></div></div>';
     if (answer === "yes" && !running)
@@ -87,7 +87,7 @@ var Check = (function () {
     if (!box || heldWhilePressed(box, draw)) return;
     var title = answer === "yes" ? "The roaster answers" : "Check the link";
     var lede = answer === "yes" ? "Temperatures arrive and the commands reach the machine. The roaster is stopped." :
-      "The tablet reads the temperatures, moves the air for " + (link.test_seconds || 10) + " seconds, then stops the roaster.";
+      "TilauScope reads the temperatures, moves the air for " + (link.test_seconds || 10) + " seconds, then stops the roaster.";
     box.innerHTML = '<div class="ck"><div class="ck-left"><h1>' + title + '</h1><div class="lede">' + lede + "</div>" + burnerPill() + temps() +
       '</div><div class="ck-right">' + problem() + airCard() + "</div></div>";
     var on = function (id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; };

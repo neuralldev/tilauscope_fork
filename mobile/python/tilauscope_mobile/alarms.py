@@ -298,7 +298,7 @@ class TabletAlarms:
         if not a.on:
             why = "Off in this list"
         if anchor not in ("if_alarm", "on", "start", "charge", "tp", "dry_end", "first_crack", "drop"):
-            why = why or "This milestone is not marked on the tablet"
+            why = why or "This milestone is not marked here"
         return {"when": when, "what": what, "why": why, "phase": self._phase(i, set())}
 
     def probe(self, source: int) -> tuple[str, str | None]:
@@ -311,7 +311,7 @@ class TabletAlarms:
             name = DESKTOP_ONLY.get(key, (f"{key} 1", f"{key} 2"))[channel]
             if name in LEVERS:
                 name = self.levers.get(name, {}).get("name") or name.capitalize()
-            return name, "This device of the computer is not read on the tablet"
+            return name, "This device of the computer is not read here"
         return CHANNELS[key][2][channel], None
 
     def _what(self, a: Alarm, why: str | None) -> tuple[str, str | None]:
@@ -327,26 +327,26 @@ class TabletAlarms:
                          and (self.setup.event_buttons[n - 1].kind not in (4, 9) or self.setup.event_buttons[n - 1].command)]
             label = ", ".join(str(n) for n in numbers) or a.text
             if not pressable:
-                why = why or "This button is not on the tablet's roaster setup"
+                why = why or "This button is not in the roaster setup here"
             return f"Button {label}", why
         if a.action == POPUP:
             return f"Message “{a.text}”", why
         if a.action == AIRWAVE:
             if not self.extractor:
-                why = why or "No extractor in the tablet's setup"
+                why = why or "No extractor in the setup here"
             elif not _extractor_commands(a.text):
-                why = why or "The tablet runs FAN, MODE and POWER only"
+                why = why or "Only FAN, MODE and POWER run here"
             return extractor_sentence(a.text), why
         if a.action == AMBIENT:
             if not self.ambient:
-                why = why or "No TilauAmbient in the tablet's setup"
+                why = why or "No TilauAmbient in the setup here"
             elif not _ambient_commands(a.text):
                 why = why or "Unknown TilauAmbient command"
             return f"TilauAmbient {a.text}", why
         name = ARTISAN_ACTIONS.get(a.action, f"Action {a.action}")
         if a.action in (19, 20):
             return name, why or "The preheat is set in Roast Setup"
-        return name, why or "Not run on the tablet"
+        return name, why or "Not run here"
 
     def _phase(self, i: int, seen: set) -> str:
         a = self.rows[i]

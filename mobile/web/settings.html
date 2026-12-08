@@ -212,14 +212,14 @@ window.onSnapshot = function (method, d) {
     // What the picked folder holds, and Import in our own words (the system picker cannot say it).
     var v = d.reply;
     openSheet("<h3>Roasts from the computer</h3><p>" + (v.new + v.already + v.invalid) + " files in “" + esc(v.folder) + "”.</p>" +
-      '<div class="facts"><div><span>To import</span><b class="num">' + v.new + '</b></div><div><span>Already on the tablet</span><b class="num">' + v.already +
+      '<div class="facts"><div><span>To import</span><b class="num">' + v.new + '</b></div><div><span>Already here</span><b class="num">' + v.already +
       '</b></div><div><span>Not a roast file</span><b class="num">' + v.invalid + "</b></div></div>" +
       '<div style="display:flex;justify-content:flex-end;gap:10px"><button class="btn primary" id="imp-go"' +
       (v.new ? "" : " disabled") + ">Import " + (v.new ? v.new + " roasts" : "") + "</button></div>", function () { send("roasts_import_cancel"); });
     $("imp-go").onclick = function () { send("roasts_import_confirm"); closeSheet(); };
   } else if (method === "import_roasts" && d.reply) {
     var n = d.reply;
-    openSheet("<h3>Roasts from the computer</h3><div class=\"facts\"><div><span>Imported</span><b class=\"num\">" + n.imported + "</b></div><div><span>Already on the tablet</span><b class=\"num\">" +
+    openSheet("<h3>Roasts from the computer</h3><div class=\"facts\"><div><span>Imported</span><b class=\"num\">" + n.imported + "</b></div><div><span>Already here</span><b class=\"num\">" +
       n.already + "</b></div><div><span>Not a roast file</span><b class=\"num\">" + n.invalid + "</b></div></div><p>They show in BeanCave › Roasts, marked from the computer.</p>" +
       '<div style="display:flex;justify-content:flex-end"><button class="btn primary" id="imp-ok">Done</button></div>');
     $("imp-ok").onclick = closeSheet;
@@ -342,8 +342,8 @@ function heardNow(kind, address) { return heard.some(function (h) { return h.kin
 
 function renderDevices() {
   var cat = setup.catalogue, m = draft.machine ? cat.machines[draft.machine] : null;
-  var html = '<div><h1>Devices</h1><div class="lede">The tablet looks for them while this page is open. Nothing is sent to them here.</div></div>';
-  if (scanState === "denied") html += '<div class="note">The tablet needs permission to look for Bluetooth devices. <button class="btn" id="retry">Allow</button></div>';
+  var html = '<div><h1>Devices</h1><div class="lede">TilauScope looks for them while this page is open. Nothing is sent to them here.</div></div>';
+  if (scanState === "denied") html += '<div class="note">TilauScope needs permission to look for Bluetooth devices. <button class="btn" id="retry">Allow</button></div>';
   if (scanState === "bluetooth_off") html += '<div class="note">Bluetooth is off. Turn it on, then try again. <button class="btn" id="retry">Try again</button></div>';
   html += '<div class="panel"><div class="row"><span class="k"><b>Roaster</b><small>' + esc(m ? [m.manufacturer, m.model].filter(Boolean).join(" ") : "No machine chosen") + "</small></span>" +
     '<span class="field" style="display:flex;align-items:center">' + esc(draft.roaster ? draft.roaster.name + " · " + draft.roaster.address.slice(-5) : "Not linked") + "</span>" +
@@ -408,7 +408,7 @@ function currencyLabel(code) { return '<b>' + esc(code) + '</b><span class="sym"
 function roastsRow() {
   var held = roastCount ? roastCount.tablet + " made here · " + roastCount.computer + " from the computer" : "";
   return '<div class="row"><span class="k"><b>Roasts</b><small>' + held + '</small></span><span style="flex:1"></span>' +
-    '<button class="btn" id="rs-import">Import from the computer…</button><button class="btn primary" id="rs-send">Send the tablet\'s roasts…</button></div>';
+    '<button class="btn" id="rs-import">Import from the computer…</button><button class="btn primary" id="rs-send">Send the roasts made here…</button></div>';
 }
 function currencyRow() {
   var code = draft.currency || systemCurrency();
@@ -427,20 +427,20 @@ function renderCave() {
   var tablet = draft.cave_owner !== "computer";
   var html = '<div><h1>BeanCave</h1><div class="lede">Your green coffees and their tastings, in the same files as TilauScope on a computer.</div></div>' +
     '<div class="panel"><div class="row"><span class="k"><b>Stock kept by</b><small>Who decreases the stock at each roast</small></span><div class="seg">' +
-    '<button data-o="tablet"' + (tablet ? ' class="on"' : "") + '>This tablet<small>Coffees edited here</small></button>' +
+    '<button data-o="tablet"' + (tablet ? ' class="on"' : "") + '>This device<small>Coffees edited here</small></button>' +
     '<button data-o="computer"' + (tablet ? "" : ' class="on"') + ">A computer<small>TilauScope desktop</small></button></div></div>";
   if (cave && cave.present) {
     var from = (cave.source ? "from " + cave.source + " " : "") + "on " + day(cave.since);
-    html += '<div class="row"><span class="k"><b>' + (tablet ? "On this tablet" : "Copy from the computer") + "</b><small>" +
+    html += '<div class="row"><span class="k"><b>' + (tablet ? "On this device" : "Copy from the computer") + "</b><small>" +
       (cave.source ? "Imported " + esc(from) : "Started empty " + day(cave.since)) + (tablet ? "" : " · read only") + "</small></span>" + facts(cave) + "</div>";
-    if (!tablet) html += '<div class="row"><span class="k"><b>To send back</b><small>Applied once by the computer</small></span><span class="status" style="flex:1">Nothing waiting. Roasts and measurements made on the tablet will wait here.</span></div>';
+    if (!tablet) html += '<div class="row"><span class="k"><b>To send back</b><small>Applied once by the computer</small></span><span class="status" style="flex:1">Nothing waiting. Roasts and measurements made on this device will wait here.</span></div>';
     html += '<div class="row"><span class="k"><b>BeanCave files</b><small>beancave.json · tastings.json · brewlog.json</small></span><span style="flex:1"></span>' +
       '<button class="btn" id="cv-import">Import the BeanCave…</button><button class="btn primary" id="cv-export">Send the BeanCave…</button></div>' + roastsRow() + currencyRow() + "</div>" +
       '<div class="note">Import: choose the BeanCave folder of TilauScope; the coffees and their tastings are read together. Send: put the files in the BeanCave folder of TilauScope on the computer, replacing the ones there.</div>';
   } else if (cave) {
-    html += roastsRow() + currencyRow() + '</div><div class="empty"><b>No coffee on this tablet yet</b><p>' + (tablet ?
+    html += roastsRow() + currencyRow() + '</div><div class="empty"><b>No coffee here yet</b><p>' + (tablet ?
       "Import the BeanCave folder of TilauScope desktop, or start an empty BeanCave and add your coffees here." :
-      "Import the BeanCave folder of TilauScope desktop: the tablet keeps a read-only copy.") + '</p><div style="display:flex;gap:12px">' +
+      "Import the BeanCave folder of TilauScope desktop: TilauScope keeps a read-only copy.") + '</p><div style="display:flex;gap:12px">' +
       (tablet ? '<button class="btn" id="cv-empty">Start empty</button>' : "") + '<button class="btn primary" id="cv-import">Import the BeanCave…</button></div></div>';
   } else html += roastsRow() + currencyRow() + "</div>";
   $("main").innerHTML = html;
@@ -462,16 +462,16 @@ $("scrim").onclick = function (e) { if (e.target !== this) return; var dismiss =
 // The picked folder: refused unless every BeanCave file in it reads, compared before it replaces the tablet's.
 function previewFile(p) {
   if (!p.valid) {
-    openSheet('<h3 style="color:var(--red)">' + esc(p.reason) + '</h3><p>Folder “' + esc(p.source) + '”. Nothing was changed on the tablet.</p>' +
+    openSheet('<h3 style="color:var(--red)">' + esc(p.reason) + '</h3><p>Folder “' + esc(p.source) + '”. Nothing was changed here.</p>' +
       '<div style="display:flex;justify-content:flex-end"><button class="btn primary" id="sh-ok">OK</button></div>');
     $("sh-ok").onclick = closeSheet;
     return;
   }
   if (!cave || !cave.present) { send("cave_import"); return; }
-  openSheet("<h3>Replace the BeanCave on this tablet?</h3><div class=\"cmp\"><div><span>On this tablet</span><b class=\"num\">" + cave.coffees + " coffees</b><small>" + cave.in_stock +
+  openSheet("<h3>Replace the BeanCave on this device?</h3><div class=\"cmp\"><div><span>On this device</span><b class=\"num\">" + cave.coffees + " coffees</b><small>" + cave.in_stock +
     " in stock · " + cave.tastings + " tastings · since " + day(cave.since) + '</small></div><div><span>In the folder</span><b class="num">' + p.coffees + " coffees</b><small>" + p.in_stock +
     " in stock · " + p.tastings + " tastings · " + esc(p.source) + "</small></div></div><p>Files in the folder: " + p.files.join(" · ") +
-    ".</p><p>The folder replaces the tablet's coffees, tastings and brews. Send them first to keep a copy of what the tablet holds.</p>" +
+    ".</p><p>The folder replaces the coffees, tastings and brews held here. Send them first to keep a copy of them.</p>" +
     '<div style="display:flex;gap:12px;justify-content:flex-end"><button class="btn" id="sh-export">Send first…</button>' +
     '<button class="btn danger" id="sh-replace">Replace</button></div>');
   $("sh-export").onclick = function () { send("cave_export"); };
@@ -607,7 +607,7 @@ function renderSheetLive() {
     '<span style="color:var(--green)">●</span> heard ' + h.age_s + " s ago " + (h.value == null ? '<b style="color:var(--peach)">no number</b>' : "<b>" + (mqSheet.s.feeds === "room_c" ? shownT(h.value).toFixed(1) + " " + deg() : Math.round(h.value) + " " + MQ_UNIT[mqSheet.s.feeds]) + "</b>");
 }
 
-window.onRoastsSent = function (n) { if (!n) toast("No roast saved on this tablet yet"); };
+window.onRoastsSent = function (n) { if (!n) toast("No roast saved here yet"); };
 
 document.querySelectorAll(".tab").forEach(function (b) { b.onclick = function () { selectTab(b.dataset.t); }; });
 if (fromCave) $("back").lastChild.textContent = "BeanCave";

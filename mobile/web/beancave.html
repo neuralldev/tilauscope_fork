@@ -472,7 +472,7 @@ function render() {
 function renderNone() {
   $("seg").classList.add("hidden");
   $("list").innerHTML = "";
-  $("sheet").innerHTML = '<div class="empty"><b>No coffee on this tablet yet</b><p>' + (cave.present ?
+  $("sheet").innerHTML = '<div class="empty"><b>No coffee here yet</b><p>' + (cave.present ?
     (cave.editable ? "Your BeanCave is empty. Add a coffee with + New coffee, or import the BeanCave folder of TilauScope desktop in Settings › BeanCave." :
       "Your BeanCave is empty. Import the BeanCave folder of TilauScope desktop in Settings › BeanCave.") :
     "Import the BeanCave folder of TilauScope desktop, or start an empty BeanCave, in Settings › BeanCave.") +

@@ -176,7 +176,7 @@ class Cave:
 
     def start_empty(self) -> dict:
         if self.path.exists():
-            raise ValueError("A BeanCave is already on the tablet")
+            raise ValueError("A BeanCave is already here")
         return self.replace(EMPTY, "")
 
     def save_bean(self, bean_uuid: str | None, zone: str, values: dict) -> str:

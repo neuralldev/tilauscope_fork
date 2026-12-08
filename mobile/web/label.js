@@ -132,7 +132,7 @@ var Label = (function () {
   function base64(bytes) { var s = ""; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
 
   var PRINTER_ICON = "M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z", PRINTED_ICON = "M6 13.5l4.5 4.5L20 8";
-  var NOT_FOUND = "Label printer not found: turn it on, the tablet finds it by itself";
+  var NOT_FOUND = "Label printer not found: turn it on, TilauScope finds it by itself";
   var PROBLEMS = {
     cover_open: "The printer cover is open: close it, then touch the printer again",
     no_answer: "The printer did not answer, nothing was printed: touch the printer again",

@@ -12,12 +12,12 @@ var PrinterCheck = (function () {
   var TICK = '<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="10" fill="#A6E3A1"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#1E1E2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ALERT = '<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="none" stroke="#F38BA8" stroke-width="1.8"/><path d="M10 5.5v5.5" stroke="#F38BA8" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.2" fill="#F38BA8"/></svg>';
   var PROBLEMS = {
-    lost: ["The printer could not be reached", "Switch it on, keep it close to the tablet, then try again."],
+    lost: ["The printer could not be reached", "Switch it on, keep it close by, then try again."],
     bluetooth_off: ["Bluetooth is off", "Turn it on, then try again."],
-    denied: ["The tablet needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
+    denied: ["TilauScope needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
   };
   var FAILURES = {
-    no_answer: ["The printer did not answer", "Nothing was printed. Keep it close to the tablet, then print again."],
+    no_answer: ["The printer did not answer", "Nothing was printed. Keep it close by, then print again."],
     cover_open: ["The cover is open", "Close the printer cover, then print again. Nothing was printed."]
   };
   // Roll types as the printer reports them from the roll's tag (desktop Niimprint_PaperType).
@@ -84,7 +84,7 @@ var PrinterCheck = (function () {
     if (p === "sending" || p === "printing")
       return '<div class="ck-card on"><b>Printing…</b>' + preview() + '<div class="pc-prog"><div><span>' + (p === "sending" ? "Sending the label to the printer" : "The printer is printing the label") +
         '</span><span class="num">' + (p === "sending" ? link.progress + " %" : "") + '</span></div><div class="ck-bar"><i style="width:' + (p === "sending" ? link.progress : 100) + '%"></i></div></div>' +
-        "<small>Keep the tablet close until the label is out.</small></div>";
+        "<small>Keep this device close until the label is out.</small></div>";
     if (p === "printed")
       return '<div class="ck-card"><div style="display:flex;align-items:center;gap:12px">' + TICK + "<b>The label is out</b></div><small>Check that the text is sharp and the frame complete.</small>" +
         preview() + '<button class="ck-btn" id="pk-print" style="align-self:flex-start">Print again</button></div>';
@@ -101,8 +101,8 @@ var PrinterCheck = (function () {
 
   function problem() {
     var p = link.state === "lost" && wasConnected ? ["The printer stopped answering", link.print === "unconfirmed" ?
-      "The label may have come out correctly or blank. Switch the printer on and keep it close to the tablet: the tablet reconnects by itself." :
-      "Switch the printer on and keep it close to the tablet: the tablet reconnects by itself."] : PROBLEMS[link.state];
+      "The label may have come out correctly or blank. Switch the printer on and keep it close by: TilauScope reconnects by itself." :
+      "Switch the printer on and keep it close by: TilauScope reconnects by itself."] : PROBLEMS[link.state];
     if (!p) return "";
     return '<div class="ck-card bad"><div style="display:flex;align-items:center;gap:12px">' + ALERT + "<b>" + p[0] + "</b></div><small>" + p[1] +
       '</small><button class="ck-btn primary" id="pk-retry" style="align-self:flex-start">Try again</button></div>';
@@ -111,7 +111,7 @@ var PrinterCheck = (function () {
   function draw() {
     if (!box) return;
     var right = problem() || (link.state === "connected" ? printCard() : "");
-    box.innerHTML = '<div class="ck"><div class="ck-left"><h1>Check the label printer</h1><div class="lede">The tablet connects to ' + esc(name) +
+    box.innerHTML = '<div class="ck"><div class="ck-left"><h1>Check the label printer</h1><div class="lede">TilauScope connects to ' + esc(name) +
       ", reads its state and prints one test label.</div>" + pill() + stats() + '</div><div class="ck-right">' + right + "</div></div>";
     var on = function (id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; };
     on("pk-retry", connect);

@@ -288,7 +288,7 @@ function renderStock() {
   var g = parseInt($("green").value, 10) || 0;
   if (cave.owner === "computer") {
     $("stockbox").innerHTML = '<div class="info">The computer keeps this stock: it takes the green weight off when it receives this roast. ' +
-      "If the tablet cannot reach it when the roast starts, it tells you, and the computer's stock stays as it is.</div>";
+      "If TilauScope cannot reach it when the roast starts, it tells you, and the computer's stock stays as it is.</div>";
     return;
   }
   var html = '<button class="check" id="decrease"><span class="box' + (decrease ? " on" : "") + '">' + (decrease ? "✓" : "") + "</span>Decrease the stock by this weight</button>";

@@ -12,10 +12,10 @@ var ExtractorCheck = (function () {
   var TICK = '<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="10" fill="#A6E3A1"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#1E1E2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ALERT = '<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="none" stroke="#F38BA8" stroke-width="1.8"/><path d="M10 5.5v5.5" stroke="#F38BA8" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.2" fill="#F38BA8"/></svg>';
   var PROBLEMS = {
-    failed: ["The extractor could not be reached", "Switch it on, keep it close to the tablet, then try again."],
-    lost: ["The extractor stopped answering", "Keep it close to the tablet, then try again."],
+    failed: ["The extractor could not be reached", "Switch it on, keep it close by, then try again."],
+    lost: ["The extractor stopped answering", "Keep it close by, then try again."],
     bluetooth_off: ["Bluetooth is off", "Turn it on, then try again."],
-    denied: ["The tablet needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
+    denied: ["TilauScope needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
   };
 
   function live() { return link.state === "connected" && link.ready; }
@@ -23,7 +23,7 @@ var ExtractorCheck = (function () {
 
   function pill() {
     if (finished()) return '<div class="ck-pill ok">' + TICK + "<span><b>Check done</b><small>Speed and power are back as they were; the link is closed.</small></span></div>";
-    if (live()) return '<div class="ck-pill ok">' + TICK + "<span><b>Connected</b><small>The extractor accepted the tablet as TilauScope.</small></span></div>";
+    if (live()) return '<div class="ck-pill ok">' + TICK + "<span><b>Connected</b><small>The extractor accepted this device as TilauScope.</small></span></div>";
     if (link.state === "connecting") return '<div class="ck-pill"><span class="ck-dot pulse"></span><span><b>Connecting…</b></span></div>';
     return "";
   }
@@ -42,9 +42,9 @@ var ExtractorCheck = (function () {
 
   function speedCard() {
     var running = link.test_left != null;
-    var sub = running || finished() ? "The tablet changes the speed from " + link.test_from + " % to " + link.test_speed + " % for " + link.test_seconds + " seconds, then puts it back." +
+    var sub = running || finished() ? "TilauScope changes the speed from " + link.test_from + " % to " + link.test_speed + " % for " + link.test_seconds + " seconds, then puts it back." +
       (wasOff ? " It is switched on for the check and off again after." : "") :
-      "The tablet changes the speed for 10 seconds, then puts it back. The mode does not change.";
+      "TilauScope changes the speed for 10 seconds, then puts it back. The mode does not change.";
     if (!live() && !running && !finished()) return '<div class="ck-card wait"><div class="ck-head"><span><b>Speed</b><small>' + esc(sub) + '</small></span><button class="ck-btn" disabled>Test</button></div></div>';
     if (answer === "yes" && !running)
       return '<div class="ck-card done"><div class="ck-head"><span><b>Speed</b><small>' + (everEchoed ? "Confirmed by the extractor, heard by you." : "Heard by you.") +
@@ -75,7 +75,7 @@ var ExtractorCheck = (function () {
 
   function draw() {
     if (!box) return;
-    box.innerHTML = '<div class="ck"><div class="ck-left"><h1>Check the extractor</h1><div class="lede">The tablet connects to ' + esc(name) +
+    box.innerHTML = '<div class="ck"><div class="ck-left"><h1>Check the extractor</h1><div class="lede">TilauScope connects to ' + esc(name) +
       ", reads its temperatures, and changes its speed for 10 seconds.</div>" + pill() + readings() +
       '</div><div class="ck-right">' + problem() + speedCard() + "</div></div>";
     var on = function (id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; };

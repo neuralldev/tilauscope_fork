@@ -36,7 +36,7 @@ var RoastsTab = (function () {
     if (r.simulated) return '<span class="tag sim">simulated · not used by plans</span>';
     if (r.origin === "shared") return '<span class="tag pc">shared</span>'; // outside learning by default: its origin is the news
     if (r.excluded) return '<span class="tag exc">excluded from learning</span>';
-    return r.origin === "computer" ? '<span class="tag pc">from the computer</span>' : '<span class="tag">this tablet</span>';
+    return r.origin === "computer" ? '<span class="tag pc">from the computer</span>' : '<span class="tag">made here</span>';
   }
   function dot(r) {
     if (!r.swatch) return '<span class="rdot ring" style="border-color:var(--muted)"></span>';
@@ -90,8 +90,8 @@ var RoastsTab = (function () {
     el.className = "ce-scrim";
     el.innerHTML = '<div class="ecard rdel"><div class="rdh"><span class="rdi">' + BIN + '</span><span><b>Delete this roast?</b><small>' +
       esc((r.coffee || r.title) + " · " + day(r.epoch) + " · " + time(r.epoch)) + "</small></span></div>" +
-      "<p>The roast file is removed from this tablet. The green stock does not change.</p>" +
-      (r.origin === "computer" ? '<p class="rdn">For a roast from the computer: only this tablet\'s copy goes; the computer keeps its file.</p>' : "") +
+      "<p>The roast file is removed from this device. The green stock does not change.</p>" +
+      (r.origin === "computer" ? '<p class="rdn">For a roast from the computer: only this device\'s copy goes; the computer keeps its file.</p>' : "") +
       '<div class="rda"><button class="rdgo" id="rdgo">' + BIN + "Delete</button></div></div>";
     el.onclick = function (e) { if (e.target === el) el.remove(); };
     document.body.appendChild(el);
@@ -111,7 +111,7 @@ var RoastsTab = (function () {
       if (h !== head) { head = h; html += '<div class="gh">' + esc(h) + (sort === "coffee" ? "<small>" + counts[h] + "</small>" : "") + "</div>"; }
       html += row(r);
     });
-    $("rlist").innerHTML = html || '<div class="none">' + (rows.length ? "No roast matches" : "No roast on this tablet yet. Roasts saved after a roast, and those imported from the computer in Settings › BeanCave, show here.") + "</div>";
+    $("rlist").innerHTML = html || '<div class="none">' + (rows.length ? "No roast matches" : "No roast on this device yet. Roasts saved after a roast, and those imported from the computer in Settings › BeanCave, show here.") + "</div>";
     opened = null;
     $("rlist").querySelectorAll(".rr").forEach(function (b) { b.onclick = function () { select(b.dataset.k); }; });
     $("rlist").querySelectorAll(".rlane").forEach(swipe);

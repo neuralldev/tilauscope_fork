@@ -125,14 +125,14 @@ function render() {
 }
 
 function renderMachine() {
-  var cat = setup.catalogue, html = '<div><h1>Which roaster do you use?</h1><div class="lede">The tablet talks to it over Bluetooth.</div></div><div class="grid3">';
+  var cat = setup.catalogue, html = '<div><h1>Which roaster do you use?</h1><div class="lede">TilauScope talks to it over Bluetooth.</div></div><div class="grid3">';
   Object.keys(cat.machines).forEach(function (key) {
     var m = cat.machines[key], sel = draft.machine === key;
     html += '<button class="mcard' + (sel ? " sel" : "") + '" data-m="' + key + '"><span style="display:flex;align-items:center"><span class="brand2">' + esc(m.manufacturer) +
       '</span><span style="flex:1"></span>' + (sel ? TICK : "") + '</span><span style="display:flex;align-items:baseline;gap:10px"><span class="model">' +
       esc(m.model) + '</span><span style="flex:1"></span><span class="badge">' + esc(m.link) + "</span></span></button>";
   });
-  html += '</div><div style="display:flex;flex-direction:column;gap:8px"><span class="label">NOT AVAILABLE ON THE TABLET YET</span><div class="chips">';
+  html += '</div><div style="display:flex;flex-direction:column;gap:8px"><span class="label">NOT AVAILABLE HERE YET</span><div class="chips">';
   cat.unavailable.forEach(function (u) { html += '<span class="chipx">' + esc(u[0]) + "<small>" + esc(u[1]) + "</small></span>"; });
   $("body").innerHTML = html + "</div></div>";
   $("body").querySelectorAll(".mcard").forEach(function (b) {
@@ -148,7 +148,7 @@ function renderMachine() {
 }
 
 function problem() {
-  if (scanState === "denied") return '<div class="problem">The tablet needs permission to look for Bluetooth devices.<button class="btn ghost" id="retry" style="align-self:flex-start">Allow</button></div>';
+  if (scanState === "denied") return '<div class="problem">TilauScope needs permission to look for Bluetooth devices.<button class="btn ghost" id="retry" style="align-self:flex-start">Allow</button></div>';
   if (scanState === "bluetooth_off") return '<div class="problem">Bluetooth is off. Turn it on, then try again.<button class="btn ghost" id="retry" style="align-self:flex-start">Try again</button></div>';
   return "";
 }
@@ -157,7 +157,7 @@ function renderConnection() {
   var m = setup.catalogue.machines[draft.machine];
   var found = heard.filter(function (h) { return h.kind === "machine" && h.key === draft.machine; });
   var html = '<div style="flex:1;display:flex;gap:40px;min-height:0"><div style="width:400px;display:flex;flex-direction:column">' +
-    "<h1>Switch on your<br>" + esc([m.manufacturer, m.model].filter(Boolean).join(" ")) + '</h1><div class="lede">Keep it close to the tablet. It appears here as soon as it is found.</div>' +
+    "<h1>Switch on your<br>" + esc([m.manufacturer, m.model].filter(Boolean).join(" ")) + '</h1><div class="lede">Keep it close by. It appears here as soon as it is found.</div>' +
     '<div class="pinger"><span></span><span></span><b>' + BT + "</b></div></div>" +
     '<div style="flex:1;display:flex;flex-direction:column;gap:12px">' + problem() + '<span class="label">FOUND NEARBY</span>';
   found.forEach(function (f) {
@@ -167,7 +167,7 @@ function renderConnection() {
       esc(f.name) + " · " + esc(f.address.slice(-5)) + '</span></span><span style="flex:1"></span>' + bars(f.rssi) + "</button>";
   });
   if (!found.length && scanState === "scanning") html += '<div class="looking"><span style="width:8px;height:8px;border-radius:4px;background:var(--muted)"></span>Still looking…</div>';
-  html += '<span style="flex:1"></span><div class="note"><span style="color:var(--yellow)">●</span>Next connects to the roaster. Before anything else, the tablet makes sure the burner is off.</div></div></div>';
+  html += '<span style="flex:1"></span><div class="note"><span style="color:var(--yellow)">●</span>Next connects to the roaster. Before anything else, TilauScope makes sure the burner is off.</div></div></div>';
   $("body").innerHTML = html;
   if ($("retry")) $("retry").onclick = function () { send("scan_start"); };
   $("body").querySelectorAll(".found").forEach(function (b) {

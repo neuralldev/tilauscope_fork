@@ -44,11 +44,11 @@ var LibraryTab = (function () {
   // What happened and what to do, for a library error while publishing or withdrawing (library_tab.failure_sentence).
   function sendFailure(kind) {
     if (kind === "offline") return "The library cannot be reached. Check the internet connection, then try again.";
-    if (kind === "rate") return "The library takes a limited number of coffees from each tablet per day. Try again tomorrow.";
-    if (kind === "local") return "TilauScope could not write the coffee on this tablet. Check the free space, then try again.";
+    if (kind === "rate") return "The library takes a limited number of coffees from each device per day. Try again tomorrow.";
+    if (kind === "local") return "TilauScope could not write the coffee on this device. Check the free space, then try again.";
     if (kind === "too_large") return "This roast is too large for the library and cannot be published.";
-    if (kind === "not_mine") return "This tablet has no record of publishing this coffee, so it cannot withdraw it. Withdraw it from the device that published it.";
-    return "The library did not accept the request. Check that this tablet's date and time are correct, then try again.";
+    if (kind === "not_mine") return "This device has no record of publishing this coffee, so it cannot withdraw it. Withdraw it from the device that published it.";
+    return "The library did not accept the request. Check that this device's date and time are correct, then try again.";
   }
 
   function mmss(s) { return Math.floor(s / 60) + ":" + ("0" + Math.round(s % 60)).slice(-2); }
@@ -119,9 +119,9 @@ var LibraryTab = (function () {
     openSheet('<div class="tsheet" role="dialog" aria-label="' + esc(r.name) + '"><h3>' + esc(r.name) + ' <span class="blendtag">' + (r.mode === "move" ? "MOVED" : "SHARED") + "</span></h3>" +
       '<div class="sb" style="font-size:15px">' + esc(where(r)) + "</div>" + (c ? curve(c, 590, 150) + tiles(c) + machineLine(c) : "") +
       chipsOf(counts) +
-      (computer ? '<div class="mach other">On this tablet only: the next exchange with your computer removes it.</div>' : "") +
+      (computer ? '<div class="mach other">On this device only: the next exchange with your computer removes it.</div>' : "") +
       '<div class="tacts" style="justify-content:space-between">' +
-      (computer ? '<button class="btn ico" id="cs-send">' + ICON.send + "Send the file to the computer</button>" : '<span class="sb" style="font-size:15px">Nothing on this tablet is replaced.</span>') +
+      (computer ? '<button class="btn ico" id="cs-send">' + ICON.send + "Send the file to the computer</button>" : '<span class="sb" style="font-size:15px">Nothing here is replaced.</span>') +
       '<button class="go ico" id="cs-import">' + ICON.down + "Import</button></div>" +
       "</div>");
     seen = r;
@@ -189,7 +189,7 @@ var LibraryTab = (function () {
       roastZone(c) + '<div class="lb-bar"><div class="lb-said"><div class="zh">THEIR TASTING</div>' +
       '<div class="lb-verdict' + (verdict ? "" : " not") + '">' + (verdict || "Not tasted") + "</div>" + chipsOf(c.flavours) + "</div>" +
       (c.mine ? '<button class="btn danger-o" id="lb-withdraw"' + (withdrawing ? " disabled" : "") + ">Withdraw from the library</button></div>" +
-        '<div class="lb-pub">Published ' + esc(roastDay(c.published)) + " · other roasters can import it now.<small>Published from this tablet: only this tablet can withdraw it.</small></div>"
+        '<div class="lb-pub">Published ' + esc(roastDay(c.published)) + " · other roasters can import it now.<small>Published from this device: only this device can withdraw it.</small></div>"
         : '<button class="go ico" id="lb-import"' + (getting ? " disabled" : "") + ">" + ICON.down + "Import this coffee</button></div>" + machineLine(c));
     if (c.mine) $("lb-withdraw").onclick = function () { withdrawSheet(c); };
     else $("lb-import").onclick = function () { getting = c.id; draw(); send("library_get", c.id); };
@@ -297,7 +297,7 @@ var LibraryTab = (function () {
     function list(items) { return items.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join(""); }
     openSheet('<div class="tsheet pub" role="dialog" aria-label="Publish to the library"><div class="pub-h"><span class="pub-ic">' + ICON.cloud + "</span><div><h3>Publish this roast of " +
       esc(r.coffee) + '</h3><span class="sb">' + esc([roastDay(r.day), r.batch_g + " g", r.machine].filter(Boolean).join(" · ")) + "</span></div></div>" +
-      '<div class="pub-cols"><div class="pub-go"><div class="zh">GOES TO THE LIBRARY</div>' + list(goes) + '</div><div class="pub-stay"><div class="zh">STAYS ON THIS TABLET</div>' + list(stays) + "</div></div>" +
+      '<div class="pub-cols"><div class="pub-go"><div class="zh">GOES TO THE LIBRARY</div>' + list(goes) + '</div><div class="pub-stay"><div class="zh">STAYS ON THIS DEVICE</div>' + list(stays) + "</div></div>" +
       '<p class="sb" style="font-size:14px">Withdrawing it later removes it from the library, not from the roasters who already imported it.</p>' +
       '<button class="pub-ok" id="pub-ok" role="switch" aria-checked="false"><span class="sw"></span>Any roaster may use this coffee and adapt it.</button>' +
       '<div class="tacts" style="justify-content:flex-end;align-items:center;gap:14px"><span class="sb">Touch outside to cancel</span><button class="go" id="pub-go" disabled>Publish</button></div></div>');

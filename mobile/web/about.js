@@ -55,7 +55,7 @@ function renderAbout() {
     '<div class="panel about-free"><b>Free software</b><p>You may use, study, share and change TilauScope under the GNU Affero General Public License, version 3 or later. It comes with no warranty.</p>' +
     '<div class="about-btns"><button class="btn" id="about-own" style="color:var(--blue);border-color:transparent;background:rgba(137,180,250,.14)">Read the licence</button>' +
     '<button class="btn" id="about-source">Source code ↗</button></div></div>' +
-    '<p class="about-note">© 2026 Tilau · Roast files use the format of Artisan Roaster Scope, so roasts move between the tablet and the desktop.</p></div>' +
+    '<p class="about-note">© 2026 Tilau · Roast files use the format of Artisan Roaster Scope, so roasts move between this app and the desktop.</p></div>' +
     '<div class="about-parts"><b>Built with</b><p>Each part keeps its own licence. Tap one to read it.</p><div class="panel">' +
     parts.map(function (p, i) {
       var v = p.v[app.platform];

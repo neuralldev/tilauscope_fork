@@ -80,7 +80,7 @@ def validate(data: dict) -> dict:
     clean["unit"] = data.get("unit", "C") # shown and typed only: the tablet keeps °C (UNIT-SPEC)
     owner = data.get("cave_owner", "tablet")
     if owner not in CAVE_OWNERS:
-        raise ValueError("The stock is kept by this tablet or by a computer")
+        raise ValueError("The stock is kept by this device or by a computer")
     clean["cave_owner"] = owner
     currency = data.get("currency") or ""
     if currency and not (isinstance(currency, str) and len(currency) == 3 and currency.isascii() and currency.isupper()):

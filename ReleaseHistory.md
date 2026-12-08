@@ -1,4 +1,7 @@
 ## [5.0] 2026-11-28
+build 8
+* ⚡ [feat(ipad)] : the iPad app becomes one app for iPhone and iPad, under a new identifier: it arrives as a new app, so export BeanCave and the roasts from the former iPad app and import them into the new one; on a phone, the iPhone and the Android prototype open in landscape, out of the camera's way, with the tablet's screens until they are fitted to a phone's height
+* ⚡ [feat(android)] : on the Android prototype and the iPad app, messages no longer say "tablet": TilauScope connects, reconnects or asks for permission, and labels read *This device*, *Already here*, *Send the roasts made here…*, *sampling late*
 build 7
 * 🐛 [fix(guide)] : AUTO can no longer be armed, or resumed from its pause, while the bean probe sends no reading; it arms again once the probe is back
 * 🐛 [fix(window)] : on a Skywalker V2, a TilauScope window opened while the roaster's link is down starts with the burner, air and drum sliders and the setpoint greyed out, instead of usable sliders that reached nothing
