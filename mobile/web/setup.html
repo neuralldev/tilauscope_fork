@@ -56,9 +56,28 @@ h1{margin:0;font-size:28px;font-weight:600;line-height:1.2}
 .pinger span{position:absolute;inset:0;border-radius:50%;border:2px solid var(--blue);animation:ping 2.4s ease-out infinite}
 .pinger span+span{animation-delay:1.2s}
 .pinger b{position:absolute;left:75px;top:75px;width:70px;height:70px;border-radius:35px;background:rgba(137,180,250,.14);display:flex;align-items:center;justify-content:center}
+/* A phone held in landscape (PHONE-SPEC 5.3): the steps and the buttons stay on screen, the body scrolls inside itself */
+@media (max-height:520px){
+ #page{padding:8px 16px;gap:8px}
+ .steps{gap:8px}.steps .lead{font-size:13px}.step{font-size:12px;gap:6px}.step i{width:18px;height:18px;font-size:10px}.rail{width:14px}
+ #body{gap:10px!important;overflow-y:auto}
+ h1{font-size:19px}.lede{margin-top:2px;font-size:13px;line-height:1.4}
+ .grid3,.grid2{gap:8px}
+ .mcard{height:64px;padding:6px 12px;border-radius:14px}.mcard svg{width:18px;height:18px}.mcard .badge{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mcard .model{font-size:17px}.mcard .brand2{font-size:12px}
+ .chipx{height:26px;padding:0 10px;font-size:12px}
+ .found{height:56px;padding:0 14px;border-radius:14px;gap:12px}.found .t{font-size:16px}.found .s{font-size:12px}
+ .looking{height:44px;font-size:13px}
+ .note{padding:8px 12px;font-size:12px;line-height:1.4}
+ .problem{padding:10px 12px;font-size:13px}
+ .drow{height:54px;padding:0 12px;gap:10px;border-radius:14px}.drow .ic{width:32px;height:32px}.drow .t{font-size:15px}.drow .s{font-size:12px}
+ .foot{gap:8px}.foot .small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .btn{height:42px;padding:0 16px;border-radius:12px;font-size:14px;flex:none}.btn.primary,.btn.finish{padding:0 22px}
+ .pinger{width:110px;height:110px;margin-top:10px}.pinger b{left:27px;top:27px;width:56px;height:56px;border-radius:28px}
+ #conn{gap:16px!important}#conn>div:first-child{width:240px!important}
+}
 </style>
 </head>
-<body>
+<body class="fits">
 <script src="common.js"></script>
 <script src="check.js"></script>
 <div id="page">
@@ -130,7 +149,7 @@ function renderMachine() {
     var m = cat.machines[key], sel = draft.machine === key;
     html += '<button class="mcard' + (sel ? " sel" : "") + '" data-m="' + key + '"><span style="display:flex;align-items:center"><span class="brand2">' + esc(m.manufacturer) +
       '</span><span style="flex:1"></span>' + (sel ? TICK : "") + '</span><span style="display:flex;align-items:baseline;gap:10px"><span class="model">' +
-      esc(m.model) + '</span><span style="flex:1"></span><span class="badge">' + esc(m.link) + "</span></span></button>";
+      esc(m.model) + '</span><span style="flex:1"></span><span class="badge">' + esc(PHONE.matches ? m.link.replace(/^Bluetooth · (?=.)/, "") : m.link) + "</span></span></button>"; // a phone: the lede already says Bluetooth
   });
   html += '</div><div style="display:flex;flex-direction:column;gap:8px"><span class="label">NOT AVAILABLE HERE YET</span><div class="chips">';
   cat.unavailable.forEach(function (u) { html += '<span class="chipx">' + esc(u[0]) + "<small>" + esc(u[1]) + "</small></span>"; });
@@ -156,7 +175,7 @@ function problem() {
 function renderConnection() {
   var m = setup.catalogue.machines[draft.machine];
   var found = heard.filter(function (h) { return h.kind === "machine" && h.key === draft.machine; });
-  var html = '<div style="flex:1;display:flex;gap:40px;min-height:0"><div style="width:400px;display:flex;flex-direction:column">' +
+  var html = '<div id="conn" style="flex:1;display:flex;gap:40px;min-height:0"><div style="width:400px;display:flex;flex-direction:column">' +
     "<h1>Switch on your<br>" + esc([m.manufacturer, m.model].filter(Boolean).join(" ")) + '</h1><div class="lede">Keep it close by. It appears here as soon as it is found.</div>' +
     '<div class="pinger"><span></span><span></span><b>' + BT + "</b></div></div>" +
     '<div style="flex:1;display:flex;flex-direction:column;gap:12px">' + problem() + '<span class="label">FOUND NEARBY</span>';

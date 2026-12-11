@@ -88,6 +88,7 @@ var Check = (function () {
     var title = answer === "yes" ? "The roaster answers" : "Check the link";
     var lede = answer === "yes" ? "Temperatures arrive and the commands reach the machine. The roaster is stopped." :
       "TilauScope reads the temperatures, moves the air for " + (link.test_seconds || 10) + " seconds, then stops the roaster.";
+    if (PHONE.matches) lede = lede.split(". ")[0] + (lede.indexOf(". ") > 0 ? "." : ""); // its first sentence on a phone (PHONE-SPEC 5.3)
     box.innerHTML = '<div class="ck"><div class="ck-left"><h1>' + title + '</h1><div class="lede">' + lede + "</div>" + burnerPill() + temps() +
       '</div><div class="ck-right">' + problem() + airCard() + "</div></div>";
     var on = function (id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; };

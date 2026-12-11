@@ -14,6 +14,11 @@ var CaveEdit = (function () {
     altitude: "Altitude", price_per_kg: "Price", is_blend: "Type", bean1_ratio: "This bean", bean2_name: "Component 2", bean3_name: "Component 3",
     category: "Category", process: "Process", species: "Species", varieties: "Varieties", density: "Density", last_humidity: "Humidity",
     water_activity: "Water activity", screen_size: "Screen size", sca: "SCA score", flavour_notes: "Flavour notes", tips: "Roasting tips / memo" };
+  // The measures with a short range, set on the wheel: [lowest, highest, step, likely value], inside the core's
+  // bounds (bean_edit.NUMBERS). A long range (altitude, density, score, stock, price) stays typed.
+  var WHEELS = { crop: [2000, new Date().getFullYear() + 1, 1, new Date().getFullYear()],
+    bean1_ratio: [0, 100, 1, 50], bean2_ratio: [0, 100, 1, 50], bean3_ratio: [0, 100, 1, 50],
+    last_humidity: [0, 15, 0.1, 11], water_activity: [0, 1, 0.01, 0.55] };
   var UNITS = { weight_left: "g", altitude: "m", bean1_ratio: "%", bean2_ratio: "%", bean3_ratio: "%", density: "g/l", last_humidity: "%" };
   var cave = null, ed = null, devices = {}, sc = null, wt = null, mt = null, trace = [], measuredAt = null, onSaved = null;
 
@@ -123,6 +128,11 @@ var CaveEdit = (function () {
       el.oninput = function () { ed.v[el.dataset.k] = el.value; ed.got[el.dataset.k] = false; ed.bad[el.dataset.k] = false; el.classList.remove("got", "bad"); gate(); };
       el.onfocus = function () { setTimeout(function () { el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 350); };
     });
+    // The short-range measures on the wheel (WHEELS); the others stay typed.
+    $("ce-form").querySelectorAll("[data-n]").forEach(function (el) {
+      var k = el.dataset.k, w = WHEELS[k];
+      if (w) Wheel.field(el, { name: LABELS[k], unit: UNITS[k], min: w[0], max: w[1], step: w[2], start: w[3] });
+    });
     $("ce-form").querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { pick(b.dataset.p); }; });
     $("ce-form").querySelectorAll("[data-b]").forEach(function (b) { b.onclick = function () { ed.v.is_blend = b.dataset.b === "1"; render(); }; });
     var m = $("ce-measure"); if (m) m.onclick = function () { ed.density = !ed.density; if (ed.density) { if (devices.moisture) wakeMoisture(); if (DeviceCards.scaleDensity(devices)) wakeScale(); } render(); };
@@ -183,8 +193,8 @@ var CaveEdit = (function () {
       function (g) { take("weight_left", g); });
     if (d) DeviceCards.density(d, sc, !!devices.scale, ed.volume, function (v) { ed.volume = v; renderDevices(); }, function (v) { take("density", v); });
     if (a) {
-      if (!devices.water) a.innerHTML = card("wait", "💧 WATER ACTIVITY", "", '<div class="ce-hint">No AquaGauge in Settings › Devices. Type the aw, or pair the probe there.</div>');
-      else if (!wt || wt.state !== "connected") a.innerHTML = card("wait", "💧 WATER ACTIVITY", dot("var(--muted)") + "probe not connected…", '<div class="ce-hint">Switch the AquaGauge on. You can type the aw meanwhile.</div>');
+      if (!devices.water) a.innerHTML = card("wait", "💧 WATER ACTIVITY", "", '<div class="ce-hint">No AquaGauge in Settings › Devices. Touch the aw to set it, or pair the probe there.</div>');
+      else if (!wt || wt.state !== "connected") a.innerHTML = card("wait", "💧 WATER ACTIVITY", dot("var(--muted)") + "probe not connected…", '<div class="ce-hint">Switch the AquaGauge on. Touch the aw to set it meanwhile.</div>');
       else if (wt.measuring) {
         var el = measuredAt ? Math.round((Date.now() - measuredAt) / 1000) : 0;
         a.innerHTML = card("", "💧 WATER ACTIVITY", dot("var(--blue)") + "Measuring · " + Math.floor(el / 60) + ":" + ("0" + el % 60).slice(-2),

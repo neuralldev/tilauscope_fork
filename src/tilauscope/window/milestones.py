@@ -275,6 +275,7 @@ class MilestonesMixin:
         if data == 0:  # CHARGE
             if buttonState:
                 self.last_update_second = -1
+                # the last roast's card is over (handle_preheat keeps it aside for an undo)
                 self.handle_preheat(False)
                 self.start_roast(auto=True)
                 # back to back, the blocks still hold the last roast: the live loop
@@ -295,6 +296,9 @@ class MilestonesMixin:
                 for p in self.phases.values():
                     p.set_active(False)
                 self.handle_preheat(True)
+                # CHARGE undone: the preheat goes on, and its last roast's card with it
+                self.aw._tilau_last_roast = getattr(self, '_last_roast_at_charge', None)
+                self._last_roast_at_charge = None
                 self.mark_button_active(0, state=True)
                 self.roast_bridge.notify_phase("PREHEAT")
         elif data == 1:  # DRY END

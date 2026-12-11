@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later
+     Copyright (c) 2026 Tilau
+     This file is part of TilauScope. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>TilauScope Coffee</title>
+<link rel="stylesheet" href="common.css">
+<style>
+#app{height:100%;display:flex;flex-direction:column}
+.ehead{height:60px;flex:none;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--overlay)}
+.ehead b{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#search{width:260px;height:44px;flex:none;margin-left:auto;border-radius:12px;border:1px solid var(--line);background:transparent;padding:0 14px;font:inherit;font-size:15px;color:var(--text);outline:none;-webkit-user-select:text;user-select:text}
+#search:focus{border-color:var(--blue)}
+#none{height:44px;flex:none;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-size:14px;color:var(--sub);white-space:nowrap}
+/* The tablet: a grid of cards, three a row; it scrolls down */
+#cards{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:14px;padding:18px 20px}
+.cf{min-height:190px;border-radius:18px;background:var(--surface);border:1px solid var(--overlay);padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-align:left;color:var(--text)}
+.cf.now{border:2px solid var(--blue);padding:13px 15px}
+.cf.out{opacity:.45}
+.cf .tag{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+.cf.now .tag{color:var(--blue)}.cf .tag.low{color:var(--peach)}.cf .tag.new{color:var(--accent)}
+.cf .nm{font-size:19px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cf .sb{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf .st{display:flex;align-items:baseline;gap:6px;margin-top:auto}.cf .st b{font-family:ui-monospace,monospace;font-size:24px;font-weight:600;color:var(--green)}
+.cf .st span{font-size:12px;color:var(--muted)}.cf.low .st b{color:var(--peach)}.cf.out .st b{color:var(--muted)}
+.cf .last{font-size:12px;color:var(--muted);line-height:1.35}
+.none{grid-column:1/-1;padding:30px 4px;text-align:center;color:var(--sub);font-size:15px}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;padding:14px}
+.empty>div{width:440px;border-radius:20px;background:var(--surface);border:1px dashed var(--line);padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.empty b{font-size:17px}.empty p{margin:0;font-size:14px;color:var(--sub)}
+.go{height:48px;padding:0 22px;border-radius:14px;background:var(--accent);color:var(--bg);font-size:15px;font-weight:700}
+.link{height:40px;padding:0 12px;font-size:14px;color:var(--blue)}
+/* A phone held in landscape (PHONE-SPEC): one row of cards that slides sideways */
+@media (max-height:520px){
+ .ehead{height:46px;padding:0 12px;gap:10px}.ehead b{font-size:16px}
+ #search{width:150px;height:36px;font-size:14px}
+ #none{height:36px;padding:0 10px;font-size:13px}
+ #cards{display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;gap:10px;padding:10px 12px}
+ .cf{width:236px;flex:none;min-height:0;padding:12px 14px;gap:6px}.cf.now{padding:11px 13px}
+ .cf .nm{font-size:17px}.cf .st b{font-size:20px}
+ .none{padding:20px 4px}
+ .empty>div{padding:16px;gap:8px}
+}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:14px;background:var(--overlay);font-size:15px;display:none;z-index:40}
+</style>
+</head>
+<body class="fits">
+<script src="common.js"></script>
+<div id="app">
+ <div class="ehead"><button class="eback" id="back" aria-label="Back to the roast"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Which coffee are you roasting?</b><input id="search" class="hidden" type="search" placeholder="Search" aria-label="Search a coffee"><button id="none" class="hidden">No coffee</button></div>
+ <div id="cards" class="hidden"></div>
+ <div class="empty hidden" id="empty"><div><b>No coffee in the cave yet</b><p>Coffees are added in BeanCave when they arrive.</p><button class="go" id="tocave">Open BeanCave</button><button class="link" id="without">Roast without a coffee</button></div></div>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+// The coffee of the next roast, chosen from the roast screen: one card a coffee, touched to open its Roast Setup.
+// The coffee in use (or else the last roasted) first, then the latest roasted; those out of stock last, greyed.
+var cave = null, asked = false, dropping = false; // dropping: the choice is being dropped, the roast screen next
+
+function toast(text) { var t = $("toast"); t.textContent = text; t.style.display = "block"; setTimeout(function () { t.style.display = "none"; }, 3500); }
+function kgs(g) { return g >= 1000 ? (g / 1000).toFixed(1) + " kg" : Math.round(Math.max(0, g)) + " g"; }
+function plain(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+function lastAt(c) { return c.memory && c.memory.epoch ? c.memory.epoch : 0; }
+
+window.onSnapshot = function (method, d) {
+  if (method === "get_coffees") {
+    if (!d || !d.reply) return;
+    cave = d.reply; splashDone(); render();
+    return;
+  }
+  if (method === "choose_coffee") {
+    if (d) go(dropping ? "roast.html" : "roast-setup.html"); else toast("The coffee is chosen between roasts");
+    dropping = false;
+    return;
+  }
+  if (!d || d.reply) return;
+  if (!asked) { asked = true; send("get_coffees"); }
+};
+
+function ordered() {
+  var list = cave.coffees.slice().sort(function (a, b) {
+    var out = (a.stock_g > 0 ? 0 : 1) - (b.stock_g > 0 ? 0 : 1);
+    if (out) return out;
+    var now = (b.uuid === cave.chosen) - (a.uuid === cave.chosen);
+    if (now) return now;
+    return lastAt(b) - lastAt(a) || plain(a.name).localeCompare(plain(b.name));
+  });
+  var q = plain($("search").value).trim();
+  return q ? list.filter(function (c) { return plain([c.name, c.country, c.process, c.varieties, c.supplier, c.farm].join(" ")).indexOf(q) >= 0; }) : list;
+}
+
+function card(c, first) {
+  var batch = c.memory && c.memory.weight_in_g > 0 ? c.memory.weight_in_g : 250;
+  var out = !(c.stock_g > 0), low = !out && c.stock_g < 2 * batch, now = first && !out && (c.uuid === cave.chosen || lastAt(c) > 0);
+  var tag = out ? '<span class="tag">OUT OF STOCK</span>' : low ? '<span class="tag low">ONE BATCH LEFT</span>' :
+    !c.memory ? '<span class="tag new">NEVER ROASTED</span>' : now ? '<span class="tag">' + (c.uuid === cave.chosen ? "IN USE" : "LAST ROASTED") + "</span>" : '<span class="tag">&nbsp;</span>';
+  var sub = [c.country, (c.process || "").split(" / ")[0]].filter(Boolean).join(" · ");
+  var last = c.memory && c.memory.epoch ? "Last roast " + new Date(c.memory.epoch * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) +
+    (c.memory.level ? " · " + c.memory.level : "") : "No roast yet: the plan starts from its bean family";
+  return '<button class="cf' + (now ? " now" : "") + (low ? " low" : "") + (out ? " out" : "") + '" data-u="' + esc(c.uuid) + '">' + tag +
+    '<span class="nm">' + esc(c.name || "—") + '</span><span class="sb">' + esc(sub) + "</span>" +
+    '<span class="st"><b>' + kgs(c.stock_g).replace(" ", "</b><span>") + " in stock</span></span>" + // the number big, its unit with the words
+    '<span class="last">' + esc(last) + "</span></button>";
+}
+
+function render() {
+  var none = !cave.present || !cave.coffees.length;
+  $("empty").classList.toggle("hidden", !none);
+  $("cards").classList.toggle("hidden", none);
+  $("search").classList.toggle("hidden", none);
+  $("none").classList.toggle("hidden", !cave.chosen); // a coffee chosen: the next roast can name none
+  if (none) return;
+  var list = ordered();
+  $("cards").innerHTML = list.length ? list.map(function (c, i) { return card(c, i === 0); }).join("") : '<div class="none">No coffee matches</div>';
+  $("cards").querySelectorAll(".cf").forEach(function (b) { b.onclick = function () { send("choose_coffee", b.dataset.u); }; });
+}
+
+$("back").onclick = function () { go("roast.html"); };
+$("without").onclick = function () { go("roast.html"); };
+$("tocave").onclick = function () { go("beancave.html"); };
+$("none").onclick = function () { dropping = true; send("choose_coffee", ""); };
+$("search").oninput = function () { if (cave) render(); };
+</script>
+</body>
+</html>

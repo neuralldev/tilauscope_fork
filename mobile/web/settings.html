@@ -57,7 +57,7 @@ input.field:focus{border-color:var(--blue)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp div{background:var(--surface);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .cmp span{font-size:12px;color:var(--muted)}.cmp b{font-size:18px}.cmp small{font-size:13px;color:var(--sub)}
 .curbtn{height:48px;min-width:250px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px;display:flex;align-items:center;gap:10px;font-size:16px;text-align:left}
-.curbtn .sym{color:var(--sub)}.curbtn .chev{margin-left:auto;color:var(--muted)}
+.curbtn .sym{color:var(--sub)}.curbtn .chev{margin-left:auto;color:var(--muted);width:auto;height:auto;background:none}
 .tag{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 .sheet:has(.curgrid){width:660px}
 .curgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -145,9 +145,53 @@ input.field:focus{border-color:var(--blue)}
 .lic-head{display:flex;align-items:baseline;gap:12px}.lic-head span{font-size:15px;color:var(--sub)}
 .lic-sub{font-size:13px!important;color:var(--muted)!important}
 .lic-text{flex:1;min-height:0;overflow-y:auto;margin:0;background:var(--surface);border-radius:16px;padding:18px 20px;font-family:ui-monospace,"SF Mono",monospace;font-size:13px;line-height:1.55;color:var(--sub);white-space:pre-wrap}
+/* A phone held in landscape (PHONE-SPEC 5.5): the side nav whole (pictos, names, subtitles) and narrower, Back and the
+   title on one line; the content scrolls inside itself; rows, fields and sheets lower */
+@media (max-height:520px){
+ nav{width:184px;padding:6px 8px;gap:3px;display:grid;grid-template-columns:auto 1fr;align-content:start;overflow-y:auto}
+ #back{height:34px;margin:0;padding:0 6px 0 2px;font-size:14px}
+ nav h2{margin:0 0 0 4px;font-size:17px;align-self:center}
+ .tab{grid-column:1/-1;height:40px;padding:0 8px;gap:8px;font-size:14px;border-radius:11px}.tab small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tab span{min-width:0}
+ main{padding:10px 14px;gap:10px}
+ h1{font-size:19px}.lede{margin-top:2px;font-size:13px}
+ .panel{border-radius:14px;padding:2px 14px}
+ .row{gap:10px;min-height:52px}
+ .row .k{width:140px}.row .k b{font-size:14px}.row .k small{font-size:11px}
+ /* a row with two buttons or figures: its name on a line of its own, what it does under it */
+ .row:has(.btn + .btn),.row:has(.facts),.row:has(.curbtn){flex-wrap:wrap;row-gap:6px;padding:8px 0}
+ .row:has(.btn + .btn)>.k,.row:has(.facts)>.k,.row:has(.curbtn)>.k{width:100%}
+ .btn{white-space:nowrap}
+ .field{height:40px;padding:0 10px;font-size:15px;border-radius:10px;min-width:0}
+ .head{gap:10px;height:32px}.head span:first-child{width:140px!important}.head span:last-child{width:136px!important} /* the Controls columns, as the rows */
+ .stepper{width:136px;height:40px}.stepper button{width:40px;height:40px}.stepper b{font-size:15px}
+ .note{padding:10px 12px;font-size:13px;line-height:1.4;gap:10px}
+ .btn{height:40px;padding:0 12px;font-size:13px;border-radius:12px}
+ .pick{height:44px;padding:0 12px;border-radius:12px}
+ .seg{border-radius:12px;padding:3px;gap:3px}.seg button{height:36px;padding:0 12px;font-size:14px;border-radius:9px}
+ .facts{gap:8px}.facts div{padding:6px 10px;border-radius:12px}.facts b{font-size:18px}
+ .empty{padding:16px;gap:8px}.empty b{font-size:17px}.empty p{font-size:13px}
+ .sheet{padding:14px 16px;gap:10px;max-height:calc(100% - 16px);overflow-y:auto;border-radius:18px}.sheet h3{font-size:18px}.sheet p{font-size:13px}
+ .curbtn{height:40px;min-width:0;flex:none;white-space:nowrap}.curgrid button{height:40px;font-size:14px}
+ .ib{width:40px;height:40px}
+ .lrow{height:50px;padding:0 12px;gap:10px}.lrow b{font-size:15px}.chev{width:36px;height:36px}
+ .rowin{height:auto;min-height:44px;flex-wrap:wrap;row-gap:4px;padding:4px 6px;gap:6px}.c{height:30px;padding:0 10px;font-size:13px} /* an alarm's chips go on a second line rather than off the side */
+ .grip{padding:6px 2px}.arow .num{min-width:32px;height:28px;margin-right:0}.bell{padding:4px}
+ #zsheet{left:184px;max-height:88%;padding:16px 16px 12px;gap:8px;border-radius:18px 18px 0 0}
+ .zl{width:70px;font-size:13px}.seg-b{height:36px;padding:0 10px;font-size:14px}
+ .step button{width:44px;height:38px}.step b{font-size:19px;min-width:70px}
+ .tiles{gap:6px;grid-template-columns:repeat(5,1fr)}.tile{height:56px;gap:3px;border-radius:12px}.tile small{font-size:10.5px}
+ .mq-grid{gap:8px;padding:2px 0 10px}.mq-row{min-height:44px;gap:8px}
+ .chipb{height:36px;padding:0 12px;font-size:13px}
+ #ckbox .ck-left{width:220px} /* a check beside the nav: the right column keeps room for its cards */
+ .live{height:40px}
+ .about{gap:16px}.about-side{width:240px;gap:10px}.about-id b{font-size:20px}.about-logo{width:48px;height:48px;border-radius:14px}
+ .about-free{padding:12px 14px;gap:8px}.about-parts{padding-top:0}
+ .sheet:has(.lic-text){height:calc(100% - 16px)}.lic-text{padding:12px 14px;font-size:12px}
+}
 </style>
 </head>
-<body>
+<body class="fits">
 <script src="common.js"></script>
 <script src="check.js"></script>
 <script src="extractor-check.js"></script>

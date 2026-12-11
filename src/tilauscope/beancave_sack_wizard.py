@@ -238,8 +238,7 @@ class NewSackWizard(QDialog):
         # ⚖ Acaia capture — _ScaleFloatWindow reads `_aw` (tare) and calls
         # `receive_scale_weight` on its parent dialog.
         self._aw = getattr(host, 'aw', None)
-        self._scale_window: QDialog | None = None
-        self._scale_was_connected = False
+        self._scale = None   # ScaleLink once its window is shown
 
         self._page_titles = {
             self._PAGE_ESSENTIALS: QApplication.translate("tilauscope_common", "Essentials"),
@@ -1522,31 +1521,27 @@ class NewSackWizard(QDialog):
     # ── Acaia scale capture (same float window as ROAST SETUP) ───────────────
     def _show_scale_window(self) -> None:
         try:
-            sm = getattr(self._aw, 'scale_manager', None)
-            if sm is None or not sm.is_scale1_configured():
+            if self._scale is None:
+                from tilauscope.roast_properties import ScaleLink
+                self._scale = ScaleLink(self)
+            window = self._scale.window
+            if window is None:
                 return
-            if self._scale_window is None:
-                from tilauscope.roast_properties import _ScaleFloatWindow
-                self._scale_window = _ScaleFloatWindow(self)  # type: ignore[arg-type]
-                self._scale_was_connected = sm.is_scale1_connected()
-                sm.scale1_weight_changed_signal.connect(self._scale_window.update_weight)
-                sm.scale1_stable_weight_changed_signal.connect(self._scale_window.update_weight)
-                sm.scale1_disconnected_signal.connect(self._scale_window.scale_disconnected)
-                if not self._scale_was_connected:
-                    sm.connect_scale1_signal.emit(False)
-                else:
-                    last = sm.get_scale1_last_weight()
-                    if last is not None:
-                        self._scale_window.update_weight(last)
-            self._scale_window.move(*annex_pos(self, self._scale_window, 60))
-            self._scale_window.show()
-            self._scale_window.raise_()
+            window.move(*annex_pos(self, window, 60))
+            window.show()
+            window.raise_()
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
             _logd.exception('wizard scale window unavailable')
 
     def _hide_scale_window(self) -> None:
-        if self._scale_window is not None and self._scale_window.isVisible():
-            self._scale_window.hide()
+        window = self._scale.window if self._scale is not None else None
+        if window is not None and window.isVisible():
+            window.hide()
+
+    def request_scale_connect(self) -> None:
+        # _ScaleFloatWindow contract: a click with no reading asks for the scale again.
+        if self._scale is not None:
+            self._scale.request_connect()
 
     def receive_scale_weight(self, weight: float) -> None:
         # _ScaleFloatWindow contract: click on the live reading lands here.
@@ -1557,27 +1552,10 @@ class NewSackWizard(QDialog):
         self._refresh_essentials_mode()
 
     def _teardown_scale(self) -> None:
-        if self._scale_window is None:
-            return
-        sm = getattr(self._aw, 'scale_manager', None)
-        if sm is not None:
-            for _sig, _slot in (
-                (sm.scale1_weight_changed_signal, self._scale_window.update_weight),
-                (sm.scale1_stable_weight_changed_signal, self._scale_window.update_weight),
-                (sm.scale1_disconnected_signal, self._scale_window.scale_disconnected),
-            ):
-                try:
-                    _sig.disconnect(_slot)
-                except (TypeError, RuntimeError):
-                    pass
-            try:
-                # only release the scale if the wizard was the one to grab it
-                if not self._scale_was_connected:
-                    sm.disconnect_scale1_signal.emit()
-            except Exception:  # noqa: BLE001  pylint: disable=broad-except
-                _logd.exception('wizard scale disconnect failed')
-        self._scale_window.close()
-        self._scale_window = None
+        link, self._scale = self._scale, None
+        if link is not None:
+            link.close(release=True)   # a scale this window woke is let go, as the tablet does
+            link.deleteLater()
 
     # ── 💧 AquaGauge capture (same annex window as the zone editor) ──────────
     def _show_aw_window(self) -> None:

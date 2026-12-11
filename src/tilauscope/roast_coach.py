@@ -41,6 +41,7 @@ from PyQt6.QtWidgets import QApplication
 
 # The arrival-pair level reading lives in the library shared with the tablet.
 from tilaucore.roast_levels import arrival_uncertainty_c, measured_level, probe_drop_offset_c  # noqa: F401
+from tilaucore.roast_analysis import widen_weight_loss_band
 from tilauscope.tilauscope_types import (
     ARRIVAL_UNCERTAINTY_DEFAULT_C, ROASTING_BASIC_BASE, RoastingPhase, dominant_dev_ror_event,
     estimate_ror_dt, find_turning_point_index, get_ror_ideal_band, normalize_timeindex,
@@ -53,7 +54,6 @@ _log: Final[logging.Logger] = logging.getLogger(__name__)
 # band comparison is widened by the uncertainty of its own measurement
 # rather than compared to a bare edge.
 _MILESTONE_MARK_TOLERANCE_S: Final[float] = 5.0   # when first crack was called, by ear
-_WEIGHT_READING_TOLERANCE_G: Final[float] = 1.0   # what a batch weight on file is worth
 
 # Phase-duration ranges BeanCave keeps in the settings, before any are stored.
 DEFAULT_DURATION_RULES: Final[dict[str, tuple[float, float]]] = {
@@ -297,24 +297,13 @@ def _basis(data: dict, ctx: Any, bean: Any) -> _Basis:
         w_out = float(computed.get('weightout') or 0.0)
     except (TypeError, ValueError):
         w_in = w_out = 0.0
-    if w_in > 0 and w_out > 0:
-        wl_tol = 100.0 * _WEIGHT_READING_TOLERANCE_G * (1.0 / w_in + w_out / (w_in ** 2))
-        wl_lo -= wl_tol
-        wl_hi += wl_tol
-
-    # The floor follows the roast level (lighter roasts lose less); a known
-    # process only *widens the top* — it must not raise the floor above the
-    # level, which would wrongly flag a light natural as low.
-    wl_hint = ""
-    if bean:
-        proc = (getattr(bean, 'process', '') or '').lower()
-        if any(p in proc for p in ['natural', 'honey', 'anaerobic']):
-            # Surface sugars and looser chaff cost a little extra, but the
-            # water and the development are already in the target itself.
-            wl_hi += 1.0
-            wl_hint = QApplication.translate("tilauscope_beancave", "(natural/honey)")
-        elif 'washed' in proc:
-            wl_hint = QApplication.translate("tilauscope_beancave", "(washed)")
+    # The same widening the back-to-back card applies on both apps.
+    wl_lo, wl_hi, process_kind = widen_weight_loss_band(
+        wl_lo, wl_hi, w_in, w_out, (getattr(bean, 'process', '') or '') if bean else '')
+    wl_hint = {
+        "natural": QApplication.translate("tilauscope_beancave", "(natural/honey)"),
+        "washed": QApplication.translate("tilauscope_beancave", "(washed)"),
+    }.get(process_kind, "")
 
     level_label = (
         QApplication.translate("tilauscope_beancave", "({0} roast)").format(level)

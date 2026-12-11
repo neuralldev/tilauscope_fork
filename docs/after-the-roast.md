@@ -101,7 +101,9 @@ is made. See [Correcting a milestone](the-window.md#correcting-a-milestone).
 
 A roast is not always completed on the spot — a batch relaunched with **Restart batch**
 (see [The guided roast](the-guided-roast.md#cooling-and-the-next-batch)) saves without its
-result form, and an older or imported file can simply be missing fields.
+result form, and an older or imported file can simply be missing fields. The weight and the
+whole-bean colour of a relaunched batch can be entered during the next preheat, on the
+**Last roast** card; what is still missing is completed here.
 
 In the Roasts tab, a roast saved without its result opens under a banner that says so:
 **Record result** opens the exact same result form as the one shown at DROP — weight, colour,

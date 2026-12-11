@@ -17,8 +17,9 @@ import statistics
 from dataclasses import dataclass
 from typing import Final, NamedTuple
 
+from tilaucore.alog_index import _to_grams
 from tilaucore.numeric import moving_average
-from tilaucore.roast_levels import ROASTING_BASIC_BASE, RoasterBasicPlanPerPhase
+from tilaucore.roast_levels import ROASTING_BASIC_BASE, RoasterBasicPlanPerPhase, measured_level
 
 
 # ── RoR (Rate-of-Rise, bean temperature) phase classifier ───────────────────
@@ -494,6 +495,55 @@ def weight_loss_target_from_plan(plan: dict | None) -> WeightLossTarget | None:
     return weight_loss_target(plan.get("Target Agtron"),
                               moisture_pct=_num("Bean Humidity"),
                               dev_time_min=_num("Development Phase (min)"))
+
+
+# What one batch weight on file is worth: a loss read from two of them is no finer.
+WEIGHT_READING_TOLERANCE_G: Final[float] = 1.0
+
+
+def widen_weight_loss_band(low: float, high: float, green_g: float, roasted_g: float,
+                           process: str) -> tuple[float, float, str]:
+    """A level's weight-loss band as a roast is judged on it: (low, high, process kind).
+
+    Widened by what the two weights on file are worth, once, so every check
+    inherits the same tolerant edges. The floor follows the roast level
+    (lighter roasts lose less); a known process only widens the top — a
+    natural, honey or anaerobic lot loses a little more to surface sugars and
+    looser chaff, while its water and development are already in the target.
+    The kind is 'natural', 'washed' or '' for the caller's hint.
+    """
+    if green_g > 0 and roasted_g > 0:
+        tolerance = 100.0 * WEIGHT_READING_TOLERANCE_G * (1.0 / green_g + roasted_g / (green_g ** 2))
+        low -= tolerance
+        high += tolerance
+    proc = (process or "").lower()
+    if any(p in proc for p in ("natural", "honey", "anaerobic")):
+        return low, high + 1.0, "natural"
+    return low, high, "washed" if "washed" in proc else ""
+
+
+def roast_weight_loss_band(profile: dict, ctx, process: str, roasted_g: float) -> tuple[float, float]:
+    """The band a saved roast's weight loss reads as in range at, its level read from its arrival pair.
+
+    `roasted_g` is the roasted weight being judged, which the profile may not hold yet. A level that
+    cannot be read falls back to Medium, as the coach does.
+    """
+    computed = profile.get("computed") if isinstance(profile.get("computed"), dict) else {}
+    level, _ = measured_level(computed, str(profile.get("mode") or "C"), ctx)
+
+    def _num(value) -> float:
+        try:
+            return float(value or 0.0)
+        except (TypeError, ValueError):
+            return 0.0
+    t_fcs, t_drop = _num(computed.get("FCs_time")), _num(computed.get("DROP_time"))
+    target = weight_loss_target(level if level and _plan_by_name(level) else "Medium",
+                                moisture_pct=_num(profile.get("moisture_greens")),
+                                dev_time_min=(t_drop - t_fcs) / 60.0 if 0 < t_fcs < t_drop else 0.0)
+    weight = profile.get("weight") or []
+    green_g = _num(computed.get("weightin")) or (_to_grams(weight, 0) if weight else 0.0)
+    low, high, _ = widen_weight_loss_band(target.low, target.high, green_g, roasted_g, process)
+    return low, high
 
 
 _FC_BURNER_TRIAL_MAX_PCT: Final = 5.0

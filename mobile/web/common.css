@@ -11,7 +11,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
  font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden}
 /* The pages hold from 1000×660 (an iPad window at its minimum, ios TilauApp; an Android tablet with its bars) up:
    in a smaller window the page keeps that size and scrolls, nothing is cut off. */
-html{overflow:auto}body{min-width:1000px;min-height:660px}
+html{overflow:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%} /* iOS never enlarges a text on its own: the sizes are the ones written */
+body{min-width:1000px;min-height:660px}
 /* A phone held in landscape (PHONE-SPEC D2): less than 520 px high, which a tablet never is. A page already fitted
    to a phone (`<body class="fits">`) has no floor there (D4) and compacts from 640×330 up; the others keep the
    tablet's size and scroll until their own lot is done, rather than overlap. */
@@ -76,6 +77,20 @@ header{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 
 .ck-btn:disabled{color:var(--muted)}
 .ck-link{height:44px;padding:0 14px;border-radius:12px;color:var(--sub);font-size:14px;font-weight:600}
 .ck-ok{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--green)}
+/* On a phone (PHONE-SPEC 5.3): narrower left column, each column scrolls inside itself, tighter type */
+@media (max-height:520px){
+ .ck{gap:14px}.ck h1{font-size:19px}.ck .lede{font-size:13px;line-height:1.4}
+ .ck-left{width:260px;gap:8px;overflow-y:auto}.ck-right{gap:8px;overflow-y:auto}
+ .ck small{font-size:12px;line-height:1.35}
+ .ck-pill{padding:7px 12px;gap:10px;font-size:14px;border-radius:12px}
+ .ck-temps{padding:6px 14px 2px;border-radius:14px}.ck-live{font-size:12px;padding-bottom:2px}
+ .ck-trow{padding:3px 0;font-size:13px}.ck-trow b{font-size:18px!important}
+ .ck-card{padding:10px 14px;gap:8px;border-radius:14px}.ck-card b{font-size:16px}
+ .ck-head{flex-wrap:wrap;gap:8px}.ck-head>span:first-child{flex:1 1 150px} /* a narrow card: its button goes under its text */
+ .ck-line{gap:10px}.ck-line b{font-size:20px}
+ .ck-ask{padding-top:8px;gap:8px}.ck-ask b{font-size:14px}
+ .ck-btn{height:40px;padding:0 14px;border-radius:12px;font-size:14px}.ck-link{height:36px;padding:0 10px;font-size:13px}
+}
 /* Water activity meter check (water-check.js) */
 #ckbox>.ck{min-width:0}
 .wc-steps{margin:0;padding-left:22px;color:var(--sub);font-size:15px;line-height:1.7}
@@ -168,3 +183,22 @@ header{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 
 .ms-foot{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.ms-foot b{color:var(--text)}
 .ms-link{height:40px;padding:0 10px;color:var(--sub);font-size:14px;font-weight:600;background:transparent}
 .ms-type{display:flex;gap:10px}.ms-type .ms-in{font-size:18px}.ms-type .ms-btn{flex:none}
+/* Value wheel (wheel.js): over the page, or over a host panel (.wh-over) */
+.wh-veil{--wh-h:240px;position:fixed;inset:0;z-index:50;background:rgba(17,17,27,.8);display:flex;align-items:center;justify-content:center}
+.wh-veil.wh-over{position:absolute;inset:-6px;z-index:5;border-radius:22px}
+.wh-card{width:340px;max-width:calc(100% - 24px);background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.wh-over .wh-card{width:100%;max-width:none}
+.wh-head{display:flex;align-items:center;gap:8px;padding:0 4px}
+.wh-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.wh-name{font-size:17px;font-weight:600}.wh-now{font-size:13px;color:var(--muted)}
+.wh-box{position:relative;height:var(--wh-h)}
+.wh-band{position:absolute;left:0;right:0;top:calc((var(--wh-h) - 48px) / 2);height:48px;border-radius:14px;border:1px solid}
+.wh-list{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;
+ -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wh-list::-webkit-scrollbar{display:none}
+.wh-pad{height:calc((var(--wh-h) - 48px) / 2)}
+.wh-list button{display:block;width:100%;height:48px;scroll-snap-align:center;font-size:18px;color:var(--muted)}
+.wh-list button.near{font-size:22px;color:var(--sub)}
+.wh-list button.sel{font-size:30px;font-weight:700;color:var(--text)}
+@media (max-height:520px){.wh-veil:not(.wh-over){--wh-h:192px}.wh-veil .wh-card{padding:10px 12px;gap:6px}
+ .wh-veil.wh-over{--wh-h:168px}} /* over a phone panel: a band stays above and below, to touch and close it */

@@ -24,7 +24,7 @@ import dataclasses
 import logging
 from datetime import datetime
 
-from PyQt6.QtCore import Qt, QThread, pyqtSlot
+from PyQt6.QtCore import Qt, QThread
 from PyQt6.QtWidgets import (
     QApplication,
     QComboBox,
@@ -156,8 +156,7 @@ class ZoneEditorDialog(QDialog):
         self._zone = zone
         self._create = create
         self._aw = getattr(host, 'aw', None)
-        self._scale_window: QDialog | None = None
-        self._scale_was_connected = False
+        self._scale = None   # ScaleLink once its window is shown
         self._density_win: QDialog | None = None
         self._density_was_connected = False
         self._aw_win: _AwFloatWindow | None = None
@@ -694,67 +693,32 @@ class ZoneEditorDialog(QDialog):
 
     def _show_scale_window(self) -> None:
         try:
-            sm = getattr(self._aw, 'scale_manager', None)
-            if sm is None or not sm.is_scale1_configured():
+            if self._scale is None:
+                from tilauscope.roast_properties import ScaleLink
+                self._scale = ScaleLink(self)
+            window = self._scale.window
+            if window is None:
                 return
-            if self._scale_window is None:
-                from tilauscope.roast_properties import _ScaleFloatWindow
-                self._scale_window = _ScaleFloatWindow(self)  # type: ignore[arg-type]
-                self._scale_was_connected = sm.is_scale1_connected()
-                sm.scale1_weight_changed_signal.connect(self._scale_window.update_weight)
-                sm.scale1_stable_weight_changed_signal.connect(self._scale_window.update_weight)
-                sm.scale1_disconnected_signal.connect(self._scale_window.scale_disconnected)
-                sm.scale1_connected_signal.connect(self._on_scale_connected)
-                if not self._scale_was_connected:
-                    # a scale that is off must not read "tap to use"
-                    self._scale_window.scale_connecting()
-                    sm.connect_scale1_signal.emit(False)
-                else:
-                    last = sm.get_scale1_last_weight()
-                    if last is not None:
-                        self._scale_window.update_weight(last)
-            self._scale_window.move(*annex_pos(self, self._scale_window, 40))
-            self._scale_window.show()
-            self._scale_window.raise_()
+            window.move(*annex_pos(self, window, 40))
+            window.show()
+            window.raise_()
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
             _logd.exception("zone editor scale window unavailable")
 
-    @pyqtSlot()
-    def _on_scale_connected(self) -> None:
-        if self._scale_window is None:
-            return
-        self._scale_window.scale_ready()
-        sm = getattr(self._aw, 'scale_manager', None)
-        last = sm.get_scale1_last_weight() if sm is not None else None
-        if last is not None:
-            self._scale_window.update_weight(last)
+    def request_scale_connect(self) -> None:
+        # _ScaleFloatWindow contract: a click with no reading asks for the scale again.
+        if self._scale is not None:
+            self._scale.request_connect()
 
     def receive_scale_weight(self, weight: float) -> None:
         # _ScaleFloatWindow contract: click on the live reading lands here.
         self.stock_spin.setValue(float(weight))
 
     def _teardown_scale(self) -> None:
-        if self._scale_window is None:
-            return
-        sm = getattr(self._aw, 'scale_manager', None)
-        if sm is not None:
-            for _sig, _slot in (
-                (sm.scale1_weight_changed_signal, self._scale_window.update_weight),
-                (sm.scale1_stable_weight_changed_signal, self._scale_window.update_weight),
-                (sm.scale1_disconnected_signal, self._scale_window.scale_disconnected),
-                (sm.scale1_connected_signal, self._on_scale_connected),
-            ):
-                try:
-                    _sig.disconnect(_slot)
-                except (TypeError, RuntimeError):
-                    pass
-            try:
-                if not self._scale_was_connected:
-                    sm.disconnect_scale1_signal.emit()
-            except Exception:  # noqa: BLE001  pylint: disable=broad-except
-                _logd.exception("zone editor scale disconnect failed")
-        self._scale_window.close()
-        self._scale_window = None
+        link, self._scale = self._scale, None
+        if link is not None:
+            link.close(release=True)   # a scale this window woke is let go, as the tablet does
+            link.deleteLater()
 
     # ── 💧 Aw annex window (characteristics only) ────────────────────────────
     def _show_aw_window(self) -> None:

@@ -120,7 +120,10 @@ ideally Essentials](assets/beancave-3.5.png)
 
 **Stock** accepts a live weight: with a scale configured, clicking the ⚖ reading captures the
 exact figure instead of a typed approximation — *With a scale configured, click the ⚖ reading to
-capture the exact weight.*
+capture the exact weight.* The reading behaves as on the [Roast Setup sheet](preparing-a-roast.md#weighing-from-the-scale): a scale that has
+gone idle is asked again for about a minute and tapping the empty value asks once more. When the
+editor closes, a scale it woke is let go; a scale already connected stays connected. The weight
+fields of **New sack** work the same way.
 
 **Density** can be measured the same way, from a fixed-volume container, with **Measure**. If no
 scale is set up, the dialog says so plainly — *No scale configured* — rather than offering a

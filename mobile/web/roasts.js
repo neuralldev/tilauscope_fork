@@ -180,7 +180,7 @@ var RoastsTab = (function () {
     if (tile.dataset.m === "weigh") {
       var scale = devices.scale;
       if (scale) wake("scale", "scale_connect", JSON.stringify({ address: scale.address, name: scale.name }));
-      MeasureSheets.weigh({ configured: !!scale, saved: tile.querySelector(".val").textContent,
+      MeasureSheets.weigh({ configured: !!scale, saved: tile.querySelector(".val").textContent, green: d.green_g,
         onUse: function (g) { edit(d, "roasted", g); },
         onClose: function () { letGo("scale"); } }); // as the desktop: the scale it woke is let go
     } else {

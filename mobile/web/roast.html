@@ -24,6 +24,10 @@
 #coffee{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--line);font-size:13px;font-weight:500;max-width:420px;white-space:nowrap}
 #coffee.short{border-color:var(--peach);background:rgba(250,179,135,.10)}
 #coffee .dot{width:8px;height:8px;border-radius:4px;flex:none}
+/* No coffee chosen between roasts: the chip asks for one (Start still roasts without) */
+#coffee.ask{background:var(--peach);border-color:var(--peach);color:var(--bg);font-weight:700;max-width:none;animation:askring 1.6s ease-out infinite}
+#coffee.ask .dot{display:none}
+@keyframes askring{0%{box-shadow:0 0 0 0 rgba(250,179,135,.55)}100%{box-shadow:0 0 0 10px rgba(250,179,135,0)}}
 #coffeename{overflow:hidden;text-overflow:ellipsis}
 main{flex:1;min-height:0;display:flex;gap:16px;padding:0 16px 16px}
 
@@ -102,6 +106,15 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 .lrow .val i{position:absolute;left:0;bottom:0;height:4px;opacity:.8}
 #rare{display:flex;gap:8px}
 .chip{flex:1;height:48px;border-radius:14px;background:var(--surface);border:1px solid var(--overlay);display:flex;align-items:center;gap:8px;padding:0 12px}
+/* The last roast of a back to back, completed during this preheat: each value is a zone to touch */
+/* The last roast floats on the curve, empty in preheat: the column has no room left there */
+#lastroast{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));
+ display:flex;flex-direction:column;gap:12px;padding:16px 18px;background:var(--bg);border:1px solid rgba(249,226,175,.4);
+ border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#lastroast .lrt{font-size:15px;font-weight:600}#lastroast .lrs{font-size:13px;color:var(--sub)}
+#lastroast .lrcells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#lastroast .lrcell{background:var(--surface);border:none;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text);min-height:64px}
+#lastroast .lrv{font-size:18px}#lastroast .lrd{font-size:12px;color:var(--sub);text-align:center}
 .chip .k{font-size:13px;color:var(--sub)}
 .chip b{font-size:18px;font-weight:700}
 .chip small{font-size:12px;color:var(--muted)}
@@ -150,14 +163,6 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 .overlay{position:absolute;inset:-6px;z-index:5;background:rgba(17,17,27,.8);border-radius:22px;display:flex;align-items:center}
 .sheetcard{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:10px}
 .sheethead{display:flex;align-items:center;gap:8px;padding:0 4px}
-#wheelbox{position:relative;height:240px}
-#wheelband{position:absolute;left:0;right:0;top:96px;height:48px;border-radius:14px;border:1px solid}
-#wheel{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;
- -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
-#wheel::-webkit-scrollbar{display:none}
-#wheel button{display:block;width:100%;height:48px;scroll-snap-align:center;font-size:18px;color:var(--muted)}
-#wheel button.near{font-size:22px;color:var(--sub)}
-#wheel button.sel{font-size:30px;font-weight:700;color:var(--text)}
 
 #alarmchip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:15px;border:1px solid rgba(249,226,175,.35);
  background:rgba(249,226,175,.10);color:var(--yellow);font-size:13px;font-weight:500;white-space:nowrap}
@@ -302,7 +307,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  #printlabel,#cardshare{width:38px;height:38px;border-radius:19px}
  .sumgrid,.sumtop,.sumcols,.sumcol{gap:6px}
  .sumtop .sum,.sumcols .sum{padding:6px 10px}.sumtop .sum .v{font-size:18px}.sumcols .sum .v{font-size:15px}.sumcols .ccell .cv{font-size:16px}
- .sum .k{font-size:11.5px}.sumtop .sum .d,.sumcols .sum .d{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sum .k{font-size:11.5px}.sumtop .sum .d,.sumcols .sum .d{font-size:10.5px;line-height:1.15} /* a note goes on two lines rather than being cut */
  aside{width:300px;gap:7px}
  #readings{padding:8px 12px}
  .reading{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:baseline}
@@ -333,7 +338,8 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  .big .t{font-size:22px}.big .s{display:none}
  #newroast{width:76px;border-radius:16px;font-size:13px}
  #save .glyph{width:36px;height:36px}#save.ask .t{font-size:18px}
- .sheetcard{padding:12px 10px 10px;gap:8px}
+ .sheetcard{padding:12px 10px 10px;gap:8px;max-height:calc(100% - 56px);overflow-y:auto}.sheetcard>*{flex:none} /* a tall panel scrolls inside itself: a dark band stays above and below to touch and close it */
+ #lastroast{padding:10px 12px;gap:8px}#lastroast .lrcell{min-height:52px;padding:6px 8px;gap:2px}
 }
 /* The smallest phones (640×330): narrower column, lower capsules */
 @media (max-height:350px){
@@ -349,11 +355,12 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  .stp .name,.stp .time{font-size:10px;line-height:12px}
  .actions{height:42px}
  #save{padding:0 10px;gap:8px}#save .glyph{width:30px;height:30px}#save .t{font-size:18px}#save.ask .t{font-size:15px}
+ #skiphint{padding:3px 10px;gap:8px;font-size:11.5px;line-height:1.15;border-radius:10px}#skiphint svg{width:16px;height:16px} /* the save hint takes the milestones' height, so New roast and Save stay in place */
  /* The end card: what is left to do (weigh, colour) still shows whole on the lowest phone */
  #endcard{padding:8px 10px;gap:4px}#endcard>div:first-child svg{width:24px;height:24px}
  #printlabel,#cardshare{width:30px;height:30px}
  .sumgrid,.sumtop,.sumcols,.sumcol{gap:4px}
- .sum .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sumtop .sum,.sumcols .sum{padding:4px 8px}.sumtop .sum .v{font-size:17px}
  .ccell{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:6px;padding:4px 8px}.sumcols .ccell .cv{font-size:15px}
 }
 
@@ -362,6 +369,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 <body class="fits">
 <script src="common.js"></script>
 <script src="measure-sheets.js"></script>
+<script src="wheel.js"></script>
 <script src="label-metrics.js"></script>
 <script src="label.js"></script>
 <script src="roast-card.js"></script>
@@ -384,6 +392,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  </header>
  <main>
   <section id="chart" aria-label="Roast curve">
+   <div id="lastroast" class="hidden"></div>
    <div class="hidden" id="modes" role="group" aria-label="What the roast follows">
     <button data-mode="hand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 14a1.5 1.5 0 0 1 2.3-1.9L8 14"/></svg>By hand</button>
     <button data-mode="plan"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c4 0 5-9 9-11s5 1 9-5"/><circle cx="3" cy="20" r="1.5"/><circle cx="21" cy="4" r="1.5"/></svg>The plan</button>
@@ -426,8 +435,8 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
    <div class="scrim" id="skipped" style="z-index:6">
     <div class="card" id="skipcard">
      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="rgba(250,179,135,.15)"/><path d="M17 24h11M24 19l5 5-5 5" fill="none" stroke="#FAB387" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 18v12" stroke="#FAB387" stroke-width="2.4" stroke-linecap="round"/></svg>
-     <span style="font-size:18px;font-weight:700">Skipping the record of this roast</span>
-     <span style="font-size:14px;color:var(--sub)">Going back to back: the next roast is ready</span>
+     <span style="font-size:18px;font-weight:700">Saved without weight and colour</span>
+     <span style="font-size:14px;color:var(--sub)">Going back to back: add them while the next one heats</span>
      <span id="skipbar"><i></i></span>
     </div>
    </div>
@@ -533,17 +542,6 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 
    <div class="overlay hidden" id="statussheet"><div class="sheetcard" id="statuscard"></div></div>
 
-   <div class="overlay hidden" id="roller">
-    <div class="sheetcard" id="rollercard">
-     <div class="sheethead">
-      <span class="ldot" id="rollerdot" style="width:10px;height:10px"></span>
-      <span id="rollername" style="font-size:17px;font-weight:600"></span>
-      <span style="flex:1"></span>
-      <span id="rollernow" class="num" style="font-size:13px;color:var(--muted)"></span>
-     </div>
-     <div id="wheelbox"><div id="wheelband"></div><div id="wheel"></div></div>
-    </div>
-   </div>
   </aside>
  </main>
 </div>
@@ -783,54 +781,31 @@ function openRoller(key) {
     pick: function (v) { if (real) send("extractor_speed", String(v)); else setLever(key, v); } });
 }
 
-// One wheel for lever values and weights: scroll, then touch a value.
-var wheelOpts = null;
+// The shared wheel (wheel.js), over the right panel: lever values and weights by hand.
 function openWheel(o) {
-  wheelOpts = o; rollerKey = o.key;
-  var wheel = $("wheel");
-  $("rollerdot").style.background = o.color;
-  $("rollername").textContent = o.name;
-  $("rollernow").textContent = o.now == null ? "" : "now " + o.now + " " + o.unit;
-  $("wheelband").style.borderColor = o.color;
-  $("wheelband").style.background = o.color + "1f";
-  wheel.innerHTML = '<div style="height:96px"></div>';
-  for (var v = o.min; v <= o.max; v += o.step) {
-    var b = document.createElement("button");
-    b.className = "num"; b.textContent = v; b.dataset.v = v;
-    b.onclick = function (e) { e.stopPropagation(); var pick = wheelOpts.pick; closeRoller(); pick(+this.dataset.v); };
-    wheel.appendChild(b);
-  }
-  wheel.insertAdjacentHTML("beforeend", '<div style="height:96px"></div>');
-  $("roller").classList.remove("hidden");
-  var start = o.now == null ? o.min : Math.max(o.min, Math.min(o.max, o.now));
-  wheel.scrollTop = (start - o.min) / o.step * 48;
-  highlightWheel();
+  o.host = $("aside");
+  o.onClose = function () { rollerKey = null; };
+  Wheel.open(o);
+  rollerKey = o.key; // after open: a wheel already open closes first
 }
-
-function highlightWheel() {
-  if (!wheelOpts) return;
-  var step = wheelOpts.step;
-  var wheel = $("wheel"), pick = wheelOpts.min + Math.round(wheel.scrollTop / 48) * step;
-  wheel.querySelectorAll("button").forEach(function (b) {
-    var d = Math.abs(+b.dataset.v - pick) / step;
-    b.className = "num" + (d === 0 ? " sel" : d === 1 ? " near" : "");
-  });
-}
-
-function closeRoller() { rollerKey = null; wheelOpts = null; $("roller").classList.add("hidden"); }
+function closeRoller() { Wheel.close(); }
 
 /* ---------- colour meter ---------- */
 
 // The meter measures on its own button. Its readings fill the shared colour panel (measure-sheets.js):
 // 1 to 5 readings of the same sample, averaged, kept by Save. A reading taken before the summary waits there.
-var colourDevice = null, cm = null, seenReading = null, waiting = [], COLOUR_MIN = 20, COLOUR_MAX = 130;
+var colourDevice = null, cm = null, seenReading = null, waiting = [];
 
 window.onColour = function (d) {
   cm = d;
   MeasureSheets.meter(d);
   if (d.reading_id != null) {
     if (seenReading == null) seenReading = d.reading_id; // older than this screen
-    else if (d.reading_id !== seenReading) { seenReading = d.reading_id; waiting.push(d.reading); }
+    else if (d.reading_id !== seenReading) {
+      seenReading = d.reading_id;
+      // an open panel (the summary's, or the last roast's card) takes it now; else it waits for the summary
+      if (MeasureSheets.isOpen("colour")) MeasureSheets.reading(d.reading); else waiting.push(d.reading);
+    }
   }
   if (snap) render();
 };
@@ -870,9 +845,9 @@ function colourRow() {
     }).join("") + "</div>";
   el.querySelectorAll("[data-hand]").forEach(function (b) {
     b.onclick = function () {
-      var k = b.dataset.hand, now = snap.colours[k];
-      openWheel({ key: null, name: "Colour · " + (k === "whole" ? "whole beans" : "ground"), color: "#CBA6F7", min: COLOUR_MIN, max: COLOUR_MAX,
-        step: 1, now: now == null ? null : Math.round(now), unit: "", pick: function (v) { send("colour", k + ":" + v); } });
+      // typed in the colour panel, as in the BeanCave: a long range with a decimal is no wheel
+      MeasureSheets.colour({ levels: snap.colour_levels || [], configured: !!colourDevice, basis: b.dataset.hand,
+        onSave: function (basis, v) { send("colour", basis + ":" + v); } });
     };
   });
   setTimeout(takeWaitingReadings, 0); // once the summary is in the page
@@ -884,7 +859,7 @@ function colourRow() {
 
 // Green before the roast, roasted in the summary, whole grams everywhere; by hand
 // on the wheel when no scale answers.
-var scaleDevice = null, sc = null, weighKind = null, WEIGH_MIN = 50, WEIGH_MAX = 1000;
+var scaleDevice = null, sc = null, weighKind = null, weighTarget = null, WEIGH_MIN = 50, WEIGH_MAX = 1000;
 var WEIGH = { green: ["Green coffee", "#A6E3A1"], roasted: ["Roasted coffee", "#FAB387"] };
 
 window.onScale = function (d) {
@@ -919,16 +894,59 @@ function renderWeights() {
   $("greenchip").onclick = function () { openWeigh("green"); };
 }
 
-function weighByHand(kind) {
-  var now = snap.weights_g[kind];
-  openWheel({ key: null, name: WEIGH[kind][0], color: WEIGH[kind][1], min: WEIGH_MIN, max: WEIGH_MAX, step: 1,
-    now: now != null ? now : kind === "roasted" && snap.weights_g.green != null ? Math.round(snap.weights_g.green * 0.85) : 250,
-    unit: "g", pick: function (v) { send("weight", kind + ":" + v); } });
+// `target`: a weight for another roast than the one on screen ({saved(), green, pick(v)}), the last roast's card.
+/* ---------- the last roast (back to back) ---------- */
+
+// Saved without its roasted weight or whole colour, it is completed here while this roast heats, if the operator
+// wants: each value is written into its file at once. Gone at Charge, with no reminder (validated 2026-12-10).
+function editLastRoast(field, value) {
+  var last = snap && snap.last_roast;
+  if (last) send("edit_roast", JSON.stringify({ origin: "tablet", name: last.name, field: field, value: value }));
 }
 
-function openWeigh(kind) {
-  if (!scaleDevice || !scaleLive()) { weighByHand(kind); return; }
-  weighKind = kind; sheetKey = null; sheetRow = null;
+var lastRoastShown = "";
+function renderLastRoast(m) {
+  var last = snap.last_roast, show = !!last && !snap.interrupted && (snap.state === "idle" || (snap.state === "recording" && m.charge == null));
+  $("lastroast").classList.toggle("hidden", !show);
+  if (!show) { lastRoastShown = ""; return; }
+  var key = JSON.stringify(last);
+  if (key === lastRoastShown || heldWhilePressed($("lastroast"), function () { renderLastRoast(m); })) return;
+  lastRoastShown = key;
+  var level = last.level_agtron != null ? colourLevel(last.level_agtron) : null; // its estimated ground colour, as the desktop
+  var weightNote = last.loss_pct == null ? "Tap to weigh" : last.loss_pct.toFixed(1) + " % lost" + (last.loss_word ? " · " + last.loss_word : "");
+  var colourNote = [last.whole != null ? (level ? level[0] : "") : "Tap to add", last.planned != null ? "planned " + last.planned : ""]
+    .filter(Boolean).join(" · ");
+  $("lastroast").innerHTML = '<span style="display:flex;flex-direction:column;gap:2px"><span class="lrt"></span>' +
+    '<span class="lrs">Weigh it and add its colour while this one heats</span></span>' +
+    '<div class="lrcells"><button class="lrcell" id="lrweight" aria-label="Roasted weight of the last roast"><span class="lrv num"></span><span class="lrd"></span></button>' +
+    '<button class="lrcell" id="lrcolour" aria-label="Whole-bean colour of the last roast"><span class="lrv num"></span><span class="lrd"></span></button></div>';
+  $("lastroast").querySelector(".lrt").textContent = "Last roast" + (last.label ? " · " + last.label : "");
+  var w = $("lrweight"), c = $("lrcolour");
+  w.children[0].textContent = last.roasted == null ? "— g" : last.roasted + " g";
+  w.children[1].textContent = weightNote;
+  w.children[1].style.color = last.loss_word === "in range" ? "var(--green)" : last.loss_word ? "var(--peach)" : "";
+  c.children[0].textContent = last.whole == null ? "— Agtron" : last.whole.toFixed(1) + " Agtron";
+  c.children[1].textContent = colourNote;
+  w.onclick = function () {
+    openWeigh("roasted", { green: last.green_g, pick: function (v) { editLastRoast("roasted", v); },
+      saved: function () { return snap.last_roast ? snap.last_roast.roasted : null; } });
+  };
+  c.onclick = function () {
+    MeasureSheets.colour({ levels: snap.colour_levels || [], configured: !!colourDevice, basis: "whole",
+      onSave: function (basis, v) { if (basis === "whole") editLastRoast("whole", v); else toast("Whole beans only here"); } });
+  };
+}
+
+function weighByHand(kind, target) {
+  var now = target ? target.saved() : snap.weights_g[kind], green = target ? target.green : snap.weights_g.green;
+  openWheel({ key: null, name: WEIGH[kind][0], color: WEIGH[kind][1], min: WEIGH_MIN, max: WEIGH_MAX, step: 1,
+    now: now, start: kind === "roasted" && green != null ? Math.round(green * 0.9) : 250, // not weighed yet: green less 10 %, the middle of the usual loss
+    unit: "g", pick: target ? target.pick : function (v) { send("weight", kind + ":" + v); } });
+}
+
+function openWeigh(kind, target) {
+  if (!scaleDevice || !scaleLive()) { weighByHand(kind, target); return; }
+  weighKind = kind; weighTarget = target || null; sheetKey = null; sheetRow = null;
   $("sheetdot").style.background = WEIGH[kind][1];
   $("sheetname").textContent = WEIGH[kind][0];
   $("sheetnote").innerHTML = '<span style="color:var(--green)">● Scale connected</span>';
@@ -939,9 +957,12 @@ function openWeigh(kind) {
     '<button class="wlink" id="whand">Enter by hand</button></div></div>';
   $("wtare").onclick = function () { send("scale_tare"); };
   $("wuse").onclick = function () {
-    if (scaleLive() && sc.stable) { send("weight", kind + ":" + Math.round(sc.weight_g)); closeSheet(); }
+    if (!(scaleLive() && sc.stable)) return;
+    var g = Math.round(sc.weight_g);
+    if (weighTarget) weighTarget.pick(g); else send("weight", kind + ":" + g);
+    closeSheet();
   };
-  $("whand").onclick = function () { closeSheet(); weighByHand(kind); };
+  $("whand").onclick = function () { var t = weighTarget; closeSheet(); weighByHand(kind, t); };
   $("sheet").classList.remove("hidden");
   renderWeighSheet();
 }
@@ -955,7 +976,7 @@ function renderWeighSheet() {
   $("wuse").textContent = "Use " + (grams == null ? "—" : grams) + " g";
   $("wuse").disabled = !ok;
   $("wtare").disabled = !live;
-  var saved = snap.weights_g[weighKind];
+  var saved = weighTarget ? weighTarget.saved() : snap.weights_g[weighKind];
   $("wsaved").textContent = saved == null ? "—" : saved + " g";
 }
 
@@ -1092,10 +1113,19 @@ window.onSnapshot = function (method, d) {
   }
   if (method === "exit_simulation") { if (d) go("roast.html"); return; } // the page again, with the real devices
   if (method === "export_alog") { // the next snapshot says it is saved
-    if (!d || !d.reply) { saveThenNew = false; toast("The roast could not be saved"); return; }
-    if (saveThenNew) { saveThenNew = false; send("reset"); }
+    // A failed save keeps the roast on screen, held New roast or Save: never dropped unsaved.
+    var held = holdThenNew, asked = saveThenNew;
+    holdThenNew = saveThenNew = false;
+    if (!d || !d.reply) {
+      toast("The roast could not be saved");
+      if (held || asked) { saveFailed = askedSave = true; newLabel(); if (snap) render(); } // New roast offers to discard it
+      return;
+    }
+    if (held) send("next_batch"); // back to back: its card waits on the next preheat
+    else if (asked) send("reset");
     return;
   }
+  if (method === "edit_roast") { if (!d || !d.reply) toast("The last roast could not be changed"); return; } // the next snapshot shows it
   if (method === "roast_label") { labelPrinter.print(d && d.reply); return; }
   if (method === "roast_card") { cardSharer.reply(d && d.reply); return; }
   if (method === "get_energy") { if (d && d.reply) EnergySheet.show(d.reply); return; }
@@ -1271,8 +1301,11 @@ function render() {
   $("brand").classList.toggle("hidden", recording);
   // The chosen coffee; peach when the green weight asks more than its stock (never blocking)
   var cf = d.coffee, green = d.weights_g.green, ahead = d.state === "idle" && cf && cf.decrease && green != null;
-  $("coffee").classList.toggle("hidden", !cf);
+  var askCoffee = !cf && d.state === "idle" && !sim;
+  $("coffee").classList.toggle("hidden", !cf && !askCoffee);
+  $("coffee").classList.toggle("ask", askCoffee);
   $("coffee").disabled = recording;
+  if (askCoffee) { $("coffee").classList.remove("short"); $("coffeename").textContent = "Choose the coffee ›"; $("coffeestock").textContent = ""; }
   if (cf) {
     var short = green != null ? cf.stock_g < green : cf.stock_g <= 0;
     $("coffee").classList.toggle("short", short);
@@ -1385,6 +1418,8 @@ function render() {
   var saved = !!d.exported; // kept with the roast, so it survives a restart
   var asking = stage === 6 && askedSave && needsSave(d);
   if (!asking) askedSave = false;
+  if (!(closing && needsSave(d))) saveFailed = false; // saved, or the roast is gone: New roast again
+  if (!holding) newLabel();
   $("save").classList.toggle("ask", asking);
   $("savelabel").textContent = saved ? "Saved" : asking ? "Save, then\nnew roast" : "Save roast";
   $("savesub").textContent = saved ? "Touch to share it again" : asking ? "One touch: saved, then the next roast" : "Opens in TilauScope";
@@ -1413,6 +1448,7 @@ function render() {
 
   renderLevers(stage, restored);
   renderWeights();
+  renderLastRoast(m);
   if (weighKind) renderWeighSheet();
   drawChart(d, m, stage, lost, restored, win);
 }
@@ -1858,8 +1894,11 @@ $("exitsim").onclick = function () { send("exit_simulation"); };
 $("speeds").querySelectorAll("button").forEach(function (b, i, all) {
   b.onclick = function () { send("set_speed", PHONE.matches ? all[(i + 1) % all.length].dataset.s : b.dataset.s); };
 });
-// New roast never drops an unsaved roast: a touch asks for the save; holding 5 s skips it (back to back).
-var askedSave = false, saveThenNew = false, holding = null, SKIP_HOLD_MS = 5000;
+// New roast never drops an unsaved roast: a touch asks for the save; holding 5 s saves it as it is (back to back).
+var askedSave = false, saveThenNew = false, holdThenNew = false, holding = null, SKIP_HOLD_MS = 5000;
+// The save asked by New roast failed (storage full, folder refused): the roast stays on screen, and New roast
+// becomes Discard roast, held 5 s like the save as it is, so the operator is never stuck on it.
+var saveFailed = false;
 function needsSave(d) { return !d.exported && d.sample_count > 0; }
 function renderHint() {
   var closing = !$("closing").classList.contains("hidden");
@@ -1867,23 +1906,36 @@ function renderHint() {
   $("skiphint").classList.toggle("hidden", !show);
   if (closing) document.querySelector(".track").classList.toggle("hidden", show); // in the milestones' place
   if (!show) return;
-  $("hint1").textContent = holding ? "Keep holding to skip saving" : "Save this roast before the next one";
-  $("hint2").textContent = holding ? "Let go to keep the roast" : "Hold New roast 5 s to skip saving";
+  if (saveFailed) {
+    $("hint1").textContent = holding ? "Keep holding to discard this roast" : "This roast could not be saved";
+    $("hint2").textContent = holding ? "Let go to keep it on screen" : "Hold Discard roast 5 s to drop it and start the next";
+    return;
+  }
+  $("hint1").textContent = holding ? "Keep holding to save it as it is" : "Save this roast before the next one";
+  $("hint2").textContent = holding ? "Let go to stay on this roast" : "Hold New roast 5 s to save it without weight and colour";
 }
 function endHold() {
   if (!holding) return;
   clearInterval(holding.tick); clearTimeout(holding.done); holding = null;
   $("newroast").classList.remove("hold"); $("newring").classList.add("hidden");
-  $("newlabel").textContent = "New roast"; $("newplus").setAttribute("stroke", "#CDD6F4");
+  $("newplus").setAttribute("stroke", "#CDD6F4");
+  newLabel();
   renderHint();
+}
+// Discard roast has no + : the room goes to its two-line label on a phone
+function newLabel() {
+  $("newlabel").textContent = saveFailed ? "Discard roast" : "New roast";
+  $("newplus").parentNode.style.display = saveFailed ? "none" : "";
 }
 function skipRecord() {
   endHold();
   askedSave = false;
+  if (saveFailed) { saveFailed = false; send("reset"); return; } // Discard roast: dropped unsaved, as asked
   $("skipped").style.display = "flex";
   var bar = $("skipbar").firstElementChild; bar.style.width = "0";
   requestAnimationFrame(function () { bar.style.width = "100%"; });
-  setTimeout(function () { $("skipped").style.display = "none"; send("reset"); }, 2500);
+  // Saved as it is, as the desktop's Restart batch: its weight and colour can be given during the next preheat.
+  setTimeout(function () { $("skipped").style.display = "none"; holdThenNew = true; send("save_quiet"); }, 2500); // no share sheet in the rush
 }
 $("newroast").addEventListener("pointerdown", function () {
   if (!snap || !needsSave(snap)) return;
@@ -1904,7 +1956,9 @@ $("newroast").addEventListener("pointerdown", function () {
 $("newroast").onclick = function () { if (snap && !needsSave(snap)) send("reset"); };
 $("gear").onclick = function () { go("settings.html"); };
 $("cavebtn").onclick = function () { go("beancave.html"); };
-$("coffee").onclick = function () { go(snap && snap.state === "idle" ? "roast-setup.html" : "beancave.html"); }; // Roast Setup until the start
+$("coffee").onclick = function () { // the coffee chooser with none chosen; Roast Setup until the start
+  go(!snap || snap.state !== "idle" ? "beancave.html" : snap.coffee ? "roast-setup.html" : "coffee.html");
+};
 $("save").onclick = function () { if (askedSave && snap && needsSave(snap)) saveThenNew = true; send("save"); };
 $("resumefollow").onclick = function () { send("resume_follow"); };
 $("prechip").onclick = function () { if (this.classList.contains("resume")) send("resume_preheat"); };
@@ -1949,11 +2003,21 @@ if (PHONE.matches) {
   $("statussheet").onclick = function () { $("statussheet").classList.add("hidden"); };
   $("statuscard").onclick = function (e) { e.stopPropagation(); };
 }
-$("roller").onclick = closeRoller;
-$("rollercard").onclick = function (e) { e.stopPropagation(); };
 $("sheet").onclick = closeSheet;
+// A panel over the right column (lever, weight, status, wheel) closes on a touch anywhere outside it too, the
+// curve included; that touch only closes, it does nothing else.
+var swallowClick = false;
+document.addEventListener("pointerdown", function (e) {
+  swallowClick = false;
+  var open = ["sheet", "statussheet"].filter(function (id) { return !$(id).classList.contains("hidden"); });
+  var wheel = Wheel.isOpen() && $("aside").querySelector(".wh-veil.wh-over:not(.hidden)");
+  if ((!open.length && !wheel) || $("aside").contains(e.target)) return;
+  open.forEach(function (id) { $(id).click(); });
+  if (wheel) Wheel.close();
+  swallowClick = true; e.preventDefault();
+}, true);
+document.addEventListener("click", function (e) { if (swallowClick) { swallowClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
 $("sheetcard").onclick = function (e) { e.stopPropagation(); };
-$("wheel").addEventListener("scroll", function () { if (snap) highlightWheel(); });
 window.addEventListener("resize", function () { if (snap) render(); });
 </script>
 </body>

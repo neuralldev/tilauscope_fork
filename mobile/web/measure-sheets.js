@@ -14,7 +14,7 @@
 var MeasureSheets = (function () {
   var COUNT_KEY = "tilau_colour_count", WEIGH_MIN = 1, WEIGH_MAX = 1000, COLOUR_MIN = 20, COLOUR_MAX = 130;
   var el = null, kind = null, o = null; // the open panel, "colour" or "weigh", its options
-  var series = null, basis = null, size = 3, meter = null, sc = null, byHand = false;
+  var series = null, basis = null, size = 3, meter = null, sc = null;
   try { size = Math.min(5, Math.max(1, parseInt(localStorage.getItem(COUNT_KEY), 10) || 3)); } catch (e) {}
 
   function levelOf(v) {
@@ -38,7 +38,7 @@ var MeasureSheets = (function () {
   function close() {
     if (!el) return;
     var done = o.onClose;
-    el.remove(); el = null; kind = null; o = null; series = null; byHand = false;
+    el.remove(); el = null; kind = null; o = null; series = null;
     if (done) done();
   }
 
@@ -125,26 +125,28 @@ var MeasureSheets = (function () {
     var live = o.configured && scaleLive(), g = live ? Math.round(sc.weight_g) : null, ok = live && sc.stable && g > 0;
     var h = '<div class="ms-head"><i class="dot" style="background:var(--peach)"></i><span class="t">Roasted weight</span><span class="st" style="color:' +
       (live ? "var(--green)" : "var(--muted)") + '">● ' + (live ? "Scale connected" : o.configured ? "Scale not answering" : "No scale") + "</span></div>";
-    if (live && !byHand) {
+    if (live) {
       h += '<div class="ms-big"><b class="num" style="color:' + (sc.stable ? "var(--text)" : "var(--yellow)") + '">' + g + '</b><span class="u">g</span><span style="flex:1"></span>' +
         '<span class="st" style="color:' + (sc.stable ? "var(--green)" : "var(--yellow)") + '">● ' + (sc.stable ? "Stable" : "Settling…") + "</span></div>" +
         '<div class="ms-btns"><button class="ms-btn" data-tare="1">Tare</button><button class="ms-btn use" data-use="1"' + (ok ? "" : " disabled") + ">Use " + g + " g</button></div>";
     } else {
-      h += '<div class="ms-btns"><input class="ms-in num" type="number" inputmode="numeric" min="' + WEIGH_MIN + '" max="' + WEIGH_MAX + '" placeholder="grams">' +
-        '<button class="ms-btn use" data-typed="1">Use</button></div>';
+      h += '<div class="ms-btns"><button class="ms-btn use" data-hand="1">Enter by hand</button></div>';
     }
     h += '<div class="ms-foot"><span>Saved: <b class="num">' + esc(o.saved || "—") + '</b></span><span style="flex:1"></span>' +
-      (live && !byHand ? '<button class="ms-link" data-hand="1">Enter by hand</button>' : "") + "</div>";
+      (live ? '<button class="ms-link" data-hand="1">Enter by hand</button>' : "") + "</div>";
     el.innerHTML = h;
     var b;
     if ((b = el.querySelector("[data-tare]"))) b.onclick = function () { send("scale_tare"); };
     if ((b = el.querySelector("[data-use]"))) b.onclick = function () { if (ok) use(g); };
-    if ((b = el.querySelector("[data-hand]"))) b.onclick = function () { byHand = true; renderWeigh(); };
-    if ((b = el.querySelector("[data-typed]"))) b.onclick = function () {
-      var v = Math.round(Number(el.querySelector(".ms-in").value));
-      if (v >= WEIGH_MIN && v <= WEIGH_MAX) use(v);
-      else toast("The roasted weight is between " + WEIGH_MIN + " and " + WEIGH_MAX + " g");
-    };
+    if ((b = el.querySelector("[data-hand]"))) b.onclick = byWheel;
+  }
+  // By hand on the shared wheel (wheel.js), as on the roast screen: the panel closes, the wheel keeps the value.
+  function byWheel() {
+    var keep = o.onUse, saved = parseInt(o.saved, 10), green = o.green;
+    close();
+    // not weighed yet: the green weight less 10 %, the middle of the usual loss
+    Wheel.open({ name: "Roasted weight", color: "#FAB387", min: WEIGH_MIN, max: WEIGH_MAX, step: 1, unit: "g",
+      now: saved > 0 ? saved : null, start: green > 0 ? Math.round(green * 0.9) : 200, pick: function (v) { keep(v); } });
   }
   function use(g) { var keep = o.onUse; close(); keep(g); }
 
@@ -154,8 +156,9 @@ var MeasureSheets = (function () {
   }, true);
 
   return {
-    /** {levels, configured, onSave(basis, value), onClose}: an empty series, waiting for the meter. */
-    colour: function (options) { open("colour", options); series = { readings: [], next: 0, redo: null }; basis = null; renderColour(); },
+    /** {levels, configured, basis, onSave(basis, value), onClose}: an empty series, waiting for the meter;
+     *  basis ("whole" or "ground") when the operator already chose it. */
+    colour: function (options) { open("colour", options); series = { readings: [], next: 0, redo: null }; basis = (options && options.basis) || null; renderColour(); },
     /** A new reading of the meter: false when no colour panel is open to take it. */
     reading: function (v) {
       if (kind !== "colour" || typeof v !== "number" || !(v > 0)) return false; // a state without a value is no reading
@@ -163,8 +166,8 @@ var MeasureSheets = (function () {
       return true;
     },
     meter: function (state) { meter = state; if (kind === "colour" && !typing()) renderColour(); }, // a value being typed stays
-    /** {configured, saved (text), onUse(grams), onClose}. */
-    weigh: function (options) { open("weigh", options); renderWeigh(); },
+    /** {configured, saved (text), green (grams, or none), onUse(grams), onClose}. */
+    weigh: function (options) { open("weigh", options); if (options.configured) renderWeigh(); else byWheel(); }, // no scale: straight to the wheel
     scale: function (state) {
       sc = state;
       // a value typed by hand is not wiped by the scale's next reading

@@ -21,6 +21,7 @@ from __future__ import annotations
 import html
 import logging
 import re
+import time
 from typing import TYPE_CHECKING, Any, Final
 from datetime import datetime
 from pathlib import Path
@@ -56,7 +57,7 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtGui import QColor, QFont, QKeyEvent, QFontMetrics, QIcon, QPainter, QLinearGradient, QPen
 from PyQt6.QtCore import QEvent, QRectF
-from tilaucore.roast_colour import ColourSeries, agtron_scale_for
+from tilaucore.roast_colour import ColourSeries, agtron_scale_for, from_agtron, to_agtron
 
 from artisanlib.util import fromCtoFstrict, convertWeight, weight_units, events_internal_to_external_value
 from tilauscope.tilauscope_types import (
@@ -553,6 +554,186 @@ class _ScaleFloatWindow(QDialog):
                 _logd.debug("Scale tare triggered via double-click in pre-roast setup")
             except Exception as e:
                 _log.error(f"Failed to tare scale: {e}")
+
+
+def color_system_of(qmc: Any) -> str:
+    """The colour system a canvas's readings are kept in ('' when none is named)."""
+    systems = list(getattr(qmc, "color_systems", None) or [])
+    try:
+        idx = int(getattr(qmc, "color_system_idx", 0) or 0)
+    except (TypeError, ValueError):
+        idx = 0
+    return systems[idx] if 0 <= idx < len(systems) else ""
+
+
+def _agtron_of(qmc: Any, value: Any) -> float:
+    """A canvas colour reading as the form shows it: in Agtron, rounded to a tenth."""
+    try:
+        v = float(value or 0.0)
+    except (TypeError, ValueError):
+        return 0.0
+    return round(to_agtron(v, color_system_of(qmc)), 1) if v > 0 else v
+
+
+class ScaleLink(QObject):
+    """A weight field's floating scale window and its link to scale 1.
+
+    Shared by Roast Setup, the result form, the last roast's card and BeanCave's
+    zone editor and sack wizard. The host
+    is the window's parent and keeps its own hooks: ``receive_scale_weight``
+    (a tap on the weight) and ``request_scale_connect`` (a tap with no reading,
+    which it hands to :meth:`request_connect`). ``window`` is None when no
+    scale is configured.
+
+    An Acaia left alone for the length of a roast drops its BLE link (or goes
+    to sleep). A single connect request then silently failed and the card
+    stayed on "–– g" forever: the state is reported and the request retried
+    for a while, and the card is tappable to force a retry. Along the roast
+    (Roast Setup, the last roast's card, the result form) the physical scale is
+    deliberately left connected on close: disconnecting it there is what made
+    the next window blind. BeanCave lets go of a scale its window woke.
+    """
+
+    RETRY_MS:  Final[int] = 6_000
+    RETRY_MAX: Final[int] = 10
+    SILENT_S:  Final[float] = 3.0  # a live Acaia sends several readings a second: quiet this long is a stale link
+
+    def __init__(self, host: QWidget) -> None:
+        super().__init__(host)
+        self._aw = host._aw  # type: ignore[attr-defined]
+        self.window: _ScaleFloatWindow | None = None
+        self._retries = 0
+        self._timer: QTimer | None = None
+        self._heard = time.monotonic()  # the last reading, or the window's opening
+        self._woke = False              # the scale was asleep when the window opened: this link woke it
+        try:
+            sm = self._aw.scale_manager
+            if not sm.is_scale1_configured():
+                return
+            self.window = _ScaleFloatWindow(host)  # type: ignore[arg-type]
+            sm.scale1_weight_changed_signal.connect(self._on_reading)
+            sm.scale1_weight_changed_signal.connect(self.window.update_weight)
+            sm.scale1_stable_weight_changed_signal.connect(self.window.update_weight)
+            sm.scale1_disconnected_signal.connect(self.window.scale_disconnected)
+            sm.scale1_connected_signal.connect(self._on_connected)
+            if sm.is_scale1_connected():
+                last = sm.get_scale1_last_weight()
+                if last is not None:
+                    self.window.update_weight(last)
+            else:
+                self._woke = True
+                self.request_connect(recycle=False)   # a plain connect: never drop a link another window is waiting on
+        except Exception as exc:  # noqa: BLE001
+            _log.warning("Scale not available: %s", exc)
+
+    def request_connect(self, recycle: bool = True) -> None:
+        """(Re)connect scale 1 and start the retry loop; ``recycle`` (a tap with no
+        reading) releases the link first.
+
+        A scale the manager still calls connected but that has sent nothing for
+        SILENT_S is exactly what the operator taps about, so the link is
+        recycled rather than the request refused: the BLE client refuses every
+        start() while it still believes it is running, and only a disconnect
+        clears that. Both signals are queued, so the release is processed before
+        the connect. A connected scale heard lately is left alone: its first
+        reading is on its way.
+        """
+        if self.window is None:
+            return
+        try:
+            sm = self._aw.scale_manager
+            if not sm.is_scale1_configured():
+                return
+            if sm.is_scale1_connected() and time.monotonic() - self._heard < self.SILENT_S:
+                return
+            self._retries = 0
+            self.window.scale_connecting()
+            if recycle:
+                sm.disconnect_scale1_signal.emit()
+            sm.connect_scale1_signal.emit(False)
+            self._heard = time.monotonic()   # a link asked for now is given its time to speak
+            if self._timer is None:
+                self._timer = QTimer(self)
+                self._timer.setInterval(self.RETRY_MS)
+                self._timer.timeout.connect(self._retry)
+            self._timer.start()
+        except Exception as exc:  # noqa: BLE001
+            _log.warning("Scale connect request failed: %s", exc)
+
+    @pyqtSlot()
+    def _retry(self) -> None:
+        if self.window is None:
+            self._stop_retry()
+            return
+        try:
+            sm = self._aw.scale_manager
+            if sm.is_scale1_connected():
+                self._on_connected()
+                return
+            self._retries += 1
+            if self._retries > self.RETRY_MAX:
+                self._stop_retry()
+                self.window.set_status(QApplication.translate(
+                    "tilauscope_roast_setup", "no scale — tap to retry"))
+                return
+            sm.connect_scale1_signal.emit(False)
+        except Exception as exc:  # noqa: BLE001
+            _log.warning("Scale retry failed: %s", exc)
+            self._stop_retry()
+
+    @pyqtSlot(int)
+    def _on_reading(self, _weight: int) -> None:
+        self._heard = time.monotonic()
+
+    @pyqtSlot()
+    def _on_connected(self) -> None:
+        self._heard = time.monotonic()   # just up: its first reading is on its way
+        self._stop_retry()
+        if self.window is None:
+            return
+        self.window.scale_ready()
+        try:
+            last = self._aw.scale_manager.get_scale1_last_weight()
+            if last is not None:
+                self.window.update_weight(last)
+        except Exception:  # noqa: BLE001
+            pass
+
+    def _stop_retry(self) -> None:
+        if self._timer is not None:
+            self._timer.stop()
+
+    def close(self, release: bool = False) -> None:
+        """Unwire from the scale manager, which outlives the host, and close the window.
+
+        ``release``: BeanCave lets go of a scale its window woke, as the tablet
+        does; the roast's windows keep it for the next weighing (the result form)."""
+        self._stop_retry()
+        window, self.window = self.window, None
+        if window is None:
+            return
+        sm = getattr(self._aw, 'scale_manager', None)
+        if sm is not None:
+            # one by one: a link wired only in part must still be unwired in full
+            for signal, slot in ((sm.scale1_weight_changed_signal, self._on_reading),
+                                 (sm.scale1_weight_changed_signal, window.update_weight),
+                                 (sm.scale1_stable_weight_changed_signal, window.update_weight),
+                                 (sm.scale1_disconnected_signal, window.scale_disconnected),
+                                 (sm.scale1_connected_signal, self._on_connected)):
+                try:
+                    signal.disconnect(slot)
+                except (TypeError, RuntimeError, AttributeError) as exc:
+                    _log.debug("Scale unwire: %s", exc)
+        try:
+            window.close()
+            window.deleteLater()   # parented to a host that may outlive many windows (the last roast's card)
+        except RuntimeError:
+            pass
+        if release and self._woke and sm is not None:
+            try:
+                sm.disconnect_scale1_signal.emit()
+            except (RuntimeError, AttributeError) as exc:
+                _log.debug("Scale release: %s", exc)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Floating ambient conditions window  (mirrors _ScaleFloatWindow)
@@ -2248,12 +2429,9 @@ class RoastSetupDialog(QDialog):
         self._weight_confirmed: bool = False
         self._weight_source: str = ""
 
-        # scale management
-        self._scale_window: _ScaleFloatWindow | None = None
-        # scale1_was_connected is set by _connect_scale() and read by the close
-        # path to decide whether the scale connection must be dropped.
-        self.scale1_was_connected: bool = False
-        self._connect_scale()
+        # scale management: the floating window and its link (shared, ScaleLink)
+        self._scale = ScaleLink(self)
+        self._scale_window: _ScaleFloatWindow | None = self._scale.window
 
         # moisture & density meter — its card floats under the scale's when one is configured
         self._moisture_window: MoistureFloatWindow | None = None
@@ -2311,67 +2489,16 @@ class RoastSetupDialog(QDialog):
 
     # ── Scale integration ────────────────────────────────────────────────────
 
-    def _connect_scale(self) -> None:
-        try:
-            sm = self._aw.scale_manager
-            self.scale1_was_connected = sm.is_scale1_connected()
-            if sm.is_scale1_configured():
-                self._scale_window = _ScaleFloatWindow(self)
-                sm.scale1_weight_changed_signal.connect(self._scale_window.update_weight)
-                sm.scale1_stable_weight_changed_signal.connect(self._scale_window.update_weight)
-                sm.scale1_disconnected_signal.connect(self._scale_window.scale_disconnected)
-                sm.scale1_connected_signal.connect(self._on_scale_connected)
-                if self.scale1_was_connected:
-                    # already connected: seed the float window with the last reading
-                    scale1_last_weight = sm.get_scale1_last_weight()
-                    if scale1_last_weight is not None:
-                        self._scale_window.update_weight(scale1_last_weight)
-                else:
-                    # not connected yet: request a connection
-                    self.request_scale_connect()
-        except Exception as exc:  # noqa: BLE001
-            _log.warning("Scale not available: %s", exc)
-
     def request_scale_connect(self) -> None:
-        """(Re)connect scale 1 — also the manual retry when the card is tapped."""
-        if self._scale_window is None:
-            return
-        try:
-            sm = self._aw.scale_manager
-            if not sm.is_scale1_configured() or sm.is_scale1_connected():
-                return
-            self._scale_window.scale_connecting()
-            sm.connect_scale1_signal.emit(False)
-        except Exception as exc:  # noqa: BLE001
-            _log.warning("Scale connect request failed: %s", exc)
-
-    @pyqtSlot()
-    def _on_scale_connected(self) -> None:
-        if self._scale_window is None:
-            return
-        self._scale_window.scale_ready()
-        try:
-            last = self._aw.scale_manager.get_scale1_last_weight()
-            if last is not None:
-                self._scale_window.update_weight(last)
-        except Exception:  # noqa: BLE001
-            pass
+        """The window's manual retry, when its card is tapped with no reading."""
+        self._scale.request_connect()
 
     def _disconnect_scale(self) -> None:
-        if self._scale_window is None:
-            return
-        if self._aw.scale_manager.is_scale1_configured():
-            # disconnect from scale_manager signals
-            try:
-                self._aw.scale_manager.scale1_weight_changed_signal.disconnect(self._scale_window.update_weight)
-                self._aw.scale_manager.scale1_stable_weight_changed_signal.disconnect(self._scale_window.update_weight)
-                self._aw.scale_manager.scale1_disconnected_signal.disconnect(self._scale_window.scale_disconnected)
-                self._aw.scale_manager.scale1_connected_signal.disconnect(self._on_scale_connected)
-            except Exception as e: # pylint: disable=broad-except
-                _log.error(e)
-            # the scale is deliberately left connected when the setup
-            # dialog closes: the roast that follows ends on RoastResultDialog,
-            # which needs the very same link to weigh the roasted batch.
+        # the scale is deliberately left connected when the setup dialog
+        # closes: the roast that follows ends on RoastResultDialog, which
+        # needs the very same link to weigh the roasted batch.
+        self._scale.close()
+        self._scale_window = None
 
     def _show_scale_window(self) -> None:
         """Float the scale card, the moisture card, then the room card below, right of the sheet."""
@@ -4982,6 +5109,7 @@ class RoastResultDialog(QDialog):
 
         # helper windows
         self._scale_window: _ScaleFloatWindow | None = None
+        self._scale: ScaleLink | None = None
         self._color_window: _ColorFloatWindow | None = None
         self._cleaned = False  # done() has unwired the form
 
@@ -5093,123 +5221,19 @@ class RoastResultDialog(QDialog):
             green = 0.0
         return green if green > 0 else float(self._green_weight or 0.0)
 
-    # An Acaia left alone for the length of a roast drops its BLE link
-    # (or goes to sleep). A single connect request at dialog open then silently
-    # failed and the card stayed on "–– g" forever. We now report the state and
-    # keep retrying for a while, and the card is clickable to force a retry.
-    _SCALE_RETRY_MS:      Final[int] = 6_000
-    _SCALE_RETRY_MAX:     Final[int] = 10
-
     def _connect_scale(self) -> None:
-        self._scale_was_connected = False
-        self._scale_retries = 0
-        self._scale_retry_timer: QTimer | None = None
-        try:
-            sm = self._aw.scale_manager
-            self._scale_was_connected = sm.is_scale1_connected()
-            if sm.is_scale1_configured():
-                self._scale_window = _ScaleFloatWindow(self)
-                sm.scale1_weight_changed_signal.connect(self._scale_window.update_weight)
-                sm.scale1_stable_weight_changed_signal.connect(self._scale_window.update_weight)
-                sm.scale1_disconnected_signal.connect(self._scale_window.scale_disconnected)
-                sm.scale1_connected_signal.connect(self._on_scale_connected)
-                if self._scale_was_connected:
-                    last = sm.get_scale1_last_weight()
-                    if last is not None:
-                        self._scale_window.update_weight(last)
-                else:
-                    self.request_scale_connect()
-        except Exception as exc:
-            _log.warning("RoastResultDialog: scale not available: %s", exc)
+        self._scale = ScaleLink(self)
+        self._scale_window = self._scale.window
 
     def request_scale_connect(self) -> None:
-        """Ask the scale manager to (re)connect scale 1 and start the retry loop.
-
-        Reached on opening with the scale down, and on a tap on a card that is
-        showing no reading. A scale the manager still calls connected but that
-        sends nothing is exactly what the operator is tapping about, so the link
-        is recycled rather than the request refused.
-        """
-        if self._scale_window is None:
-            return
-        try:
-            sm = self._aw.scale_manager
-            if not sm.is_scale1_configured():
-                return
-            self._scale_retries = 0
-            self._scale_window.scale_connecting()
-            # The scale's BLE client refuses every start() while it still
-            # believes it is running, and only a disconnect clears that. A link
-            # the roast left half-open therefore swallowed every reconnect for
-            # the rest of the session. Release it first: it is already down, so
-            # nothing working is being cut. Both signals are queued, so the
-            # release is processed before the connect.
-            sm.disconnect_scale1_signal.emit()
-            sm.connect_scale1_signal.emit(False)
-            if self._scale_retry_timer is None:
-                self._scale_retry_timer = QTimer(self)
-                self._scale_retry_timer.setInterval(self._SCALE_RETRY_MS)
-                self._scale_retry_timer.timeout.connect(self._retry_scale_connect)
-            self._scale_retry_timer.start()
-        except Exception as exc:  # noqa: BLE001
-            _log.warning("RoastResultDialog: scale connect request failed: %s", exc)
-
-    @pyqtSlot()
-    def _retry_scale_connect(self) -> None:
-        if self._scale_window is None:
-            self._stop_scale_retry()
-            return
-        try:
-            sm = self._aw.scale_manager
-            if sm.is_scale1_connected():
-                self._on_scale_connected()
-                return
-            self._scale_retries += 1
-            if self._scale_retries > self._SCALE_RETRY_MAX:
-                self._stop_scale_retry()
-                self._scale_window.set_status(QApplication.translate(
-                    "tilauscope_roast_setup", "no scale — tap to retry"))
-                return
-            sm.connect_scale1_signal.emit(False)
-        except Exception as exc:  # noqa: BLE001
-            _log.warning("RoastResultDialog: scale retry failed: %s", exc)
-            self._stop_scale_retry()
-
-    @pyqtSlot()
-    def _on_scale_connected(self) -> None:
-        self._stop_scale_retry()
-        if self._scale_window is None:
-            return
-        self._scale_window.scale_ready()
-        try:
-            last = self._aw.scale_manager.get_scale1_last_weight()
-            if last is not None:
-                self._scale_window.update_weight(last)
-        except Exception:  # noqa: BLE001
-            pass
-
-    def _stop_scale_retry(self) -> None:
-        if self._scale_retry_timer is not None:
-            self._scale_retry_timer.stop()
+        """The window's manual retry, when its card is tapped with no reading."""
+        if self._scale is not None:
+            self._scale.request_connect()
 
     def _disconnect_scale(self) -> None:
-        self._stop_scale_retry()
-        if self._scale_window is None:
-            return
-        try:
-            sm = self._aw.scale_manager
-            if sm.is_scale1_configured():
-                sm.scale1_weight_changed_signal.disconnect(self._scale_window.update_weight)
-                sm.scale1_stable_weight_changed_signal.disconnect(self._scale_window.update_weight)
-                sm.scale1_disconnected_signal.disconnect(self._scale_window.scale_disconnected)
-                try:
-                    sm.scale1_connected_signal.disconnect(self._on_scale_connected)
-                except Exception:  # noqa: BLE001
-                    pass
-                # the physical scale is deliberately left connected:
-                # disconnecting it here is what made the next dialog blind.
-        except Exception as exc:
-            _log.warning("RoastResultDialog: scale disconnect error: %s", exc)
+        if self._scale is not None:
+            self._scale.close()
+        self._scale_window = None
 
     @pyqtSlot(float)
     def receive_scale_weight(self, weight: float) -> None:
@@ -5698,7 +5722,7 @@ class RoastResultDialog(QDialog):
         whole_header.addWidget(wh_lbl)
         whole_header.addStretch()
         whole_col.addLayout(whole_header)
-        self._colour_whole_edit = QLineEdit(str(qmc.whole_color))
+        self._colour_whole_edit = QLineEdit(str(_agtron_of(qmc, qmc.whole_color)))
         self._colour_whole_edit.setPlaceholderText("—")
         self._colour_whole_edit.setMinimumHeight(38)
         self._colour_whole_edit.setAlignment(Qt.AlignmentFlag.AlignRight)
@@ -5727,7 +5751,7 @@ class RoastResultDialog(QDialog):
         ground_header.addWidget(gr_lbl)
         ground_header.addStretch()
         ground_col.addLayout(ground_header)
-        self._colour_ground_edit = QLineEdit(str(qmc.ground_color))
+        self._colour_ground_edit = QLineEdit(str(_agtron_of(qmc, qmc.ground_color)))
         self._colour_ground_edit.setPlaceholderText("—")
         self._colour_ground_edit.setMinimumHeight(38)
         self._colour_ground_edit.setAlignment(Qt.AlignmentFlag.AlignRight)
@@ -6229,10 +6253,12 @@ class RoastResultDialog(QDialog):
             # tuple; the form's grams go back in the profile's own unit.
             w0, _, w2 = qmc.weight
             qmc.weight        = (w0, _from_grams(roasted_w, w2), w2)
-            qmc.whole_color   = whole_color
-            qmc.ground_color  = ground_color
-            # These fields are Agtron — name the scale so the saved profile
-            # does not read back as "no colour measured".
+            # These fields are Agtron: kept in the profile's own colour system,
+            # as the last roast's card and the Roasts tab keep them (roast_edit)
+            system = color_system_of(qmc)
+            qmc.whole_color   = from_agtron(whole_color, system)
+            qmc.ground_color  = from_agtron(ground_color, system)
+            # name the scale so the saved profile does not read back as "no colour measured"
             ensure_color_system(qmc)
             qmc.roasted_defects_weight = _from_grams(defects_w, w2)
             qmc.tipping_flag   = self._tipping_chip.isChecked()

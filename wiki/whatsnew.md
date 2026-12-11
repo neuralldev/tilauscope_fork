@@ -17,6 +17,12 @@ A major release: TilauScope now stands on Artisan 5.0, with its new dashboard an
 
 * **A steadier colour reading.** The colour meter card of the roast result averages 1 to 5 readings of the same sample: each reading, the average with its roast level and the spread. Tap a reading to take it again. The average is written only on **Save**, which waits until you choose whole bean or ground (or the meter says so) — the card never guesses the sample.
 
+* **Back to back, without losing the last roast.** After **Restart batch**, the preheat page shows a **Last roast** card: enter the roast you just dropped — its roasted weight, from the scale or typed in, and its whole-bean colour — while the next one heats. The card shows the weight loss and the colour the plan aimed for, and disappears at CHARGE; anything left out can be completed later. On the Android prototype and the iPad app, holding **New roast** now keeps the roast instead of discarding it.
+
+## 📱 Android prototype and iPad app
+
+* **Choosing the coffee from the roast screen.** With no coffee chosen, the roast screen shows **Choose the coffee**: your coffees appear as cards, the last roasted first, those out of stock last and greyed. Touch one to open its Roast Setup. **Change coffee** and **No coffee** in Roast Setup change or drop the choice; **Start** still roasts by hand without a coffee.
+
 ## 🏷 Labels
 
 * **Labels come from BeanCave.** PDF and Niimbot labels are printed from BeanCave, once a green coffee or a roast is selected. The roast result form no longer prints or asks for a label on saving.

@@ -45,6 +45,7 @@ class MainActivity : Activity() {
     private val asks = ArrayDeque<Pair<Array<String>, Int>>() // permission requests waiting their turn
     private var asking = false
     private var connectRefused = false // the page is told when Android's settings allow it
+    private var quietSave = false // the roast saved as it is by a held New roast: no share sheet over the next preheat
     private var pickedCave: Pair<String, String>? = null // staged BeanCave files and the picked folder's name, until imported
     private var previewPending = false // the picker returned before the service was bound again
     private var pendingImport: String? = null // a roast folder's preview asked before the service was bound again
@@ -341,7 +342,10 @@ class MainActivity : Activity() {
                 val value = parts.getOrNull(1)?.toIntOrNull() ?: return
                 service.execute("set_lever", parts[0], value)
             }
-            "save" -> service.execute("export_alog", File(filesDir, RoastFiles.FOLDER).absolutePath)
+            "save", "save_quiet" -> {
+                quietSave = method == "save_quiet"
+                service.execute("export_alog", File(filesDir, RoastFiles.FOLDER).absolutePath)
+            }
             "share_log" -> shareLog()
             "card_share" -> shareCard(argument) // the roast card drawn by the page (roast-card.js)
             // Settings › General › About: a licence text beside the pages (assets licenses/), and the published source.
@@ -350,7 +354,7 @@ class MainActivity : Activity() {
                 if (pageLoaded) web.evaluateJavascript("window.onLicence && onLicence(${JSONObject.quote(argument)}, ${text?.let { JSONObject.quote(it) } ?: "null"})", null)
             }
             "open_source" -> try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_CODE))) } catch (error: ActivityNotFoundException) { /* no browser */ }
-            "unmark", "stop", "reset", "toggle_signal", "get_setup", "get_cave", "cave_start_empty", "get_coffees", "get_storage", "get_storage_room", "get_planning" -> service.execute(method)
+            "unmark", "stop", "reset", "next_batch", "toggle_signal", "get_setup", "get_cave", "cave_start_empty", "get_coffees", "get_storage", "get_storage_room", "get_planning" -> service.execute(method)
             // The desktop's BeanCave folder: the cave comes with the files that depend on it.
             "cave_pick" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_CAVE)
             "cave_import" -> pickedCave?.let { (stage, name) -> service.execute("cave_import", stage, name) }
@@ -711,7 +715,8 @@ class MainActivity : Activity() {
         // touch refused because the roast already records keeps it. `recording` is the last state the
         // session gave: it stays true through a lost link (interrupted), when `running` is false.
         if (method == "start" && result == null && !recording && session?.running == false) session?.release()
-        if (method == "export_alog") result?.optString("reply")?.takeIf { it.isNotEmpty() }?.let(::share)
+        if (method == "export_alog" && !quietSave) result?.optString("reply")?.takeIf { it.isNotEmpty() }?.let(::share)
+        if (method == "export_alog") quietSave = false
         if (method == "alarm_list_file") result?.optString("reply")?.takeIf { it.isNotEmpty() }?.let { path ->
             val file = File(path)
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType(RoastFiles.MIME)

@@ -74,6 +74,7 @@ from tilaucore.guidance_advice import (
 )
 from tilaucore.guidance_session import GuidanceSample, GuidanceSession
 from tilauscope.widgets.controls import SegmentedControl
+from tilauscope.last_roast_card import LastRoastCard
 
 
 if TYPE_CHECKING:
@@ -1965,6 +1966,9 @@ class _PreheatPage(QWidget):
         layout.addLayout(prog_row)
         layout.addWidget(self.chips)
         layout.addWidget(self.coach)
+        # The last roast of a back-to-back, completed while this one heats (optional).
+        self.last_roast = LastRoastCard(aw)
+        layout.addWidget(self.last_roast)
         layout.addWidget(self.quick_adjust)
         layout.addWidget(self.btn_charge)
         layout.addStretch(1)
@@ -2039,6 +2043,7 @@ class _PreheatPage(QWidget):
         # fromCtoFstrict. °C path stays bit-identical (s=1, identity temps).
         s = 1.8 if mode == 'F' else 1.0
         _room = 20.0 if mode == 'C' else fromCtoFstrict(20.0)
+        self.last_roast.sync(getattr(self.aw, "_tilau_last_roast", None))   # identity check only
 
         if pid_active:
             dist = sv - bt

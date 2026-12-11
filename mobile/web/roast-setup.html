@@ -24,7 +24,7 @@
 .room{display:flex;gap:10px}.room div{flex:1;background:var(--bg);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}.room span{font-size:12px;color:var(--muted)}.room b{font-family:ui-monospace,monospace;font-size:20px}
 .big{display:flex;align-items:stretch;gap:18px}
 .weight{flex:1;min-height:110px;border-radius:16px;background:var(--bg);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;gap:6px}
-.weight input{width:220px;background:transparent;border:0;outline:none;color:var(--text);font-family:ui-monospace,monospace;font-size:56px;font-weight:600;text-align:right;-webkit-user-select:text;user-select:text}
+.weight input{width:220px;background:transparent;border:0;outline:none;color:var(--text);font-family:ui-monospace,monospace;font-size:56px;font-weight:600;text-align:right;pointer-events:none}
 .weight span{font-size:18px;color:var(--muted)}.weight input.got{color:var(--green)}
 #scale{width:300px;flex:none}
 .check{display:flex;align-items:center;gap:12px;font-size:15px;text-align:left}
@@ -36,6 +36,7 @@
 .in{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font:inherit;font-size:16px;color:var(--text);outline:none;-webkit-user-select:text;user-select:text}
 .in:focus{border-color:var(--blue)}.in.got{border-color:var(--green)}.in.bad{border-color:var(--red)}
 .in.short{width:140px}.in.wide{flex:1;min-width:0}.u{color:var(--muted);font-size:14px}
+.eb .mini{height:32px;padding:0 10px;font-size:12px;letter-spacing:0;border-radius:10px}
 .mini{height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--accent);color:var(--accent);font-size:14px;font-weight:600}
 .bar{flex:none;display:flex;align-items:center;gap:14px;padding:0 20px 18px}.bar small{font-size:13px;color:var(--muted);max-width:70ch}
 .go{height:56px;padding:0 26px;border-radius:16px;background:var(--blue);color:var(--bg);font-size:17px;font-weight:700}.go:disabled{background:var(--overlay);color:var(--muted)}
@@ -63,12 +64,40 @@
 .pchart{flex:1;min-width:0;background:var(--surface);border:1px solid var(--overlay);border-radius:16px;position:relative;overflow:hidden}
 .pleg{position:absolute;left:14px;top:10px;display:flex;gap:14px;font-size:12px;color:var(--sub)}.pleg span{display:flex;align-items:center;gap:6px}.pleg i{width:16px;height:3px;border-radius:2px}
 .phint{padding:20px 4px;font-size:15px;color:var(--sub)}
+/* A phone held in landscape (PHONE-SPEC 5.2): same columns, tighter; the body scrolls inside itself, the header and Ready stay on screen */
+@media (max-height:520px){
+ .ehead{height:46px;padding:0 12px;gap:10px}.ehead .t small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .seg{border-radius:12px;padding:3px;gap:3px}.seg button{height:34px;padding:0 14px;font-size:14px;border-radius:9px}
+ .body{gap:10px;padding:8px 12px}
+ .colL{width:250px;gap:8px}.colM{gap:8px}
+ .card{padding:10px 12px;gap:7px;border-radius:14px}
+ .eb{flex-wrap:wrap;row-gap:6px}.eb .mini{height:30px;padding:0 8px} /* No coffee and Change coffee go under THE COFFEE when the column is narrow */
+ .nm{font-size:18px}.sb,.fam{font-size:12px}.stock b{font-size:20px}.room b{font-size:16px}.room div{padding:5px 10px}
+ .big{gap:10px}.weight{min-height:64px;border-radius:14px}.weight input{width:120px;font-size:34px}.weight span{font-size:15px}
+ #scale{width:180px}
+ .f{gap:10px;min-height:40px}.f>label{width:118px;font-size:13px}
+ .in{height:38px;padding:0 10px;font-size:15px;border-radius:10px}.in.short{width:100px}.mini{height:38px;padding:0 10px;font-size:13px;border-radius:10px}
+ .warn,.info{padding:7px 10px;font-size:12px}
+ .bar{gap:10px;padding:0 12px 8px}.bar small{font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .go{height:44px;padding:0 20px;border-radius:14px;font-size:15px;flex:none}
+ .pbody{gap:8px;padding:8px 12px;overflow-y:auto}
+ .pchoice{gap:8px;flex-wrap:nowrap}.pchoice .k{width:auto}.pchoice .opts{flex-wrap:nowrap;overflow-x:auto;min-width:0} /* each choice on one line that slides */
+ .chip{height:32px;padding:0 10px;font-size:13px;border-radius:10px;flex:none}
+ .pcols{gap:10px;flex:none;height:max(220px,calc(100% - 90px))} /* the roadmap and the curve keep a usable height; the tab scrolls under them */
+ .prm{width:290px;gap:8px}
+ .rmrow{grid-template-columns:10px 84px 1fr 44px;gap:2px 6px;padding:0 10px;min-height:40px}
+ .rmrow .n{font-size:11px;letter-spacing:.06em}.rmrow .t{font-size:17px}.rmrow .w{font-size:12px}
+ .rmrow .l{grid-column:2/-1;font-size:12px;padding-bottom:6px} /* the settings on their own line under the milestone */
+ .rmrow .nm{padding:5px 0}
+ .rmfoot{padding:6px 10px;font-size:12px}.pnote,.pref{font-size:12px}
+}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:14px;background:var(--overlay);font-size:15px;display:none;z-index:40}
 </style>
 </head>
-<body>
+<body class="fits">
 <script src="common.js"></script>
 <script src="device-cards.js"></script>
+<script src="wheel.js"></script>
 <div id="app">
  <div class="ehead"><button class="eback" id="back" aria-label="Back to the roast"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="t"><b id="title">ROAST SETUP</b><small>What goes with this roast, and its plan</small></span><span style="flex:1"></span><div class="seg" id="tabs"><button data-t="setup" class="on">Setup</button><button data-t="plan">Plan</button></div><span style="flex:1"></span></div>
  <div class="pbody hidden" id="plan"></div>
@@ -81,7 +110,7 @@
   </div>
   <div class="colM">
    <div class="card"><div class="eb">GREEN WEIGHT</div>
-    <div class="big"><label class="weight"><input id="green" inputmode="numeric" placeholder="—"><span>g</span></label><div id="scale"></div></div>
+    <div class="big"><label class="weight" id="greenzone"><input id="green" readonly inputmode="none" tabindex="-1" placeholder="—"><span>g</span></label><div id="scale"></div></div>
     <div id="stockbox"></div></div>
    <div class="card"><div class="eb">BEFORE THE ROAST</div>
     <div class="f"><label>Density</label><input class="in short" id="density" inputmode="decimal" placeholder="—"><span class="u">g/l</span><button class="mini" id="measure">⚖ Measure</button></div>
@@ -112,7 +141,7 @@ window.onSnapshot = function (method, d) {
     if (!d || !d.reply) return;
     cave = d.reply;
     coffee = cave.coffees.filter(function (c) { return c.uuid === cave.chosen; })[0];
-    if (!coffee || !cave.setup) { go("beancave.html"); return; }
+    if (!coffee || !cave.setup) { go("coffee.html"); return; }
     fill(); splashDone(); render();
     return;
   }
@@ -143,6 +172,7 @@ window.onSnapshot = function (method, d) {
     else toast("The plan could not be built");
     return;
   }
+  if (method === "choose_coffee") { if (d) go("roast.html"); else toast("The coffee is chosen between roasts"); return; }
   if (method === "set_roast_setup") { if (d) go("roast.html"); else toast("Roast Setup could not be applied"); return; }
   if (!d || d.reply) return;
   snap = d;
@@ -216,7 +246,7 @@ function renderPlan() {
       return '<button class="chip' + (l === plan.level ? " on" : "") + '" data-level="' + esc(l) + '">' + esc(l) + "</button>"; }).join("") + "</div></div>" +
     '<div class="pchoice"><span class="k">What is this coffee for?</span><div class="opts">' + plan.destinations.map(function (d) {
       return '<button class="chip' + (d === plan.destination ? " on" : "") + '" data-use="' + d + '">' + esc(USES[d] || d) + "</button>"; }).join("") + "</div></div>";
-  var hint = { no_coffee: "Choose a coffee in the BeanCave first.", no_machine: "Choose your machine in Settings › General to see the plan.",
+  var hint = { no_coffee: "Choose the coffee first.", no_machine: "Choose your machine in Settings › General to see the plan.",
     no_level: "Choose a roast level above to see the roadmap.", no_weight: "Weigh the batch to compute the plan, before starting the roast." }[plan.state];
   if (hint) html += '<div class="phint">' + esc(hint) + "</div>";
   else {
@@ -274,7 +304,7 @@ function renderPreheat() {
 }
 
 function renderLeft() {
-  $("left").innerHTML = '<div class="card"><div class="eb">THE COFFEE</div><span class="nm">' + esc(coffee.name) + '</span><span class="sb">' +
+  $("left").innerHTML = '<div class="card"><div class="eb">THE COFFEE<span class="st"><button class="mini" id="nocoffee">No coffee</button><button class="mini" id="change">Change coffee</button></span></div><span class="nm">' + esc(coffee.name) + '</span><span class="sb">' +
     esc([coffee.country, coffee.process, coffee.varieties, coffee.sca > 0 ? "SCA " + coffee.sca.toFixed(1) : ""].filter(Boolean).join(" · ")) + "</span>" +
     '<div class="stock"><b class="num">' + Math.round(coffee.stock_g) + ' g</b><span>in stock</span></div><div class="fam">🌱 Bean family <b>' + esc(coffee.family) + "</b></div></div>" +
     '<div class="card"><div class="eb">ROOM · PROBE' + (room && room.temperature_c != null ? '<span class="st">' + DeviceCards.dot("var(--green)") + "live</span>"
@@ -282,6 +312,8 @@ function renderLeft() {
     (devices.probe ? '<div class="room num"><div><span>Temperature</span><b>' + (room && room.temperature_c != null ? shownT(room.temperature_c).toFixed(1) + " " + deg() : "—") +
       "</b></div><div><span>Humidity</span><b>" + (room && room.humidity_pct != null ? Math.round(room.humidity_pct) + " %" : "—") + '</b></div></div><span class="sb">Kept with the roast at Charge.</span>'
       : '<span class="sb">No room probe in Settings › Devices.</span>') + "</div>";
+  $("change").onclick = function () { go("coffee.html"); };
+  $("nocoffee").onclick = function () { send("choose_coffee", ""); }; // the next roast names no coffee
 }
 
 function renderStock() {
@@ -300,7 +332,7 @@ function renderStock() {
 
 function renderDevices() {
   DeviceCards.scale($("scale"), sc, { configured: !!devices.scale, use: "Use as green weight",
-    missing: "No scale in Settings › Devices. Type the weight, or pair the scale there.", typing: "You can type the weight meanwhile." },
+    missing: "No scale in Settings › Devices. Touch the weight to set it, or pair the scale there.", typing: "You can set the weight by hand meanwhile." },
     function (grams) { $("green").value = grams; $("green").classList.add("got"); renderStock(); });
   if (measuring && devices.moisture) DeviceCards.moisture($("mmcard"), meter, function (v) {
     function put(id, d) { return function (x) { $(id).value = x.toFixed(d); $(id).classList.add("got"); $(id).classList.remove("bad"); }; }
@@ -347,9 +379,18 @@ function ready() {
     preheat: { on: preheat.on, input: preheat.input, target: target, typed: preheat.typed } }));
 }
 
-$("green").oninput = function () {
-  $("green").classList.remove("got"); renderStock();
-  clearTimeout(planTimer); planTimer = setTimeout(function () { askPlan(); }, 500); // the plan's charge feeds the preheat target
+// By hand on the shared wheel (wheel.js): whole grams over the declared roaster's batch range
+// (roasters.json, as the plan clamps it), 50 to 1000 with none declared.
+$("greenzone").onclick = function (e) {
+  e.preventDefault();
+  var now = parseInt($("green").value, 10), range = cave.batch || [50, 1000];
+  Wheel.open({ name: "Green coffee", color: "#A6E3A1", min: range[0], max: range[1], step: 1,
+    now: now > 0 ? Math.min(range[1], Math.max(range[0], now)) : Math.min(range[1], Math.max(range[0], 250)), unit: "g",
+    pick: function (v) {
+      $("green").value = v;
+      $("green").classList.remove("got"); renderStock();
+      clearTimeout(planTimer); planTimer = setTimeout(function () { askPlan(); }, 500); // the plan's charge feeds the preheat target
+    } });
 };
 document.querySelectorAll("#tabs button").forEach(function (b) { b.onclick = function () { showTab(b.dataset.t); }; });
 $("moisture").oninput = function () { render(); };
@@ -376,6 +417,15 @@ $("ready").onclick = ready;
 document.querySelectorAll("#phon button").forEach(function (b) { b.onclick = function () { preheat.on = b.dataset.on === "1"; renderPreheat(); }; });
 document.querySelectorAll("#phinput button").forEach(function (b) { b.onclick = function () { preheat.input = b.dataset.in; renderPreheat(); }; });
 $("phtarget").oninput = function () { preheat.typed = true; renderPreheat(); };
+// The short-range measures on the wheel, as on the coffee editor; "—" leaves it empty. The preheat
+// target and the density, long ranges, stay typed.
+Wheel.field($("moisture"), function () {
+  return { name: "Moisture", unit: "%", min: cave.limits.last_humidity[0], max: cave.limits.last_humidity[1], step: 0.1, start: 11 };
+});
+Wheel.field($("greens_temp"), function () {
+  return UNIT === "F" ? { name: "Bean temperature", unit: "°F", min: 32, max: 104, step: 1, start: 68 }
+    : { name: "Bean temperature", unit: "°C", min: 0, max: 40, step: 0.5, start: 20 };
+});
 $("back").onclick = function () { go("roast.html"); };
 document.querySelectorAll("input").forEach(function (el) {
   el.onfocus = function () { setTimeout(function () { el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 350); };

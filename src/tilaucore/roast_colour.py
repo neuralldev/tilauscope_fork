@@ -169,6 +169,23 @@ def set_whole_to_ground_offset(offset: float) -> None:
     _whole_to_ground_offset = float(offset or 0.0)
 
 
+def from_agtron(agtron: float, system: str) -> float:
+    """An Agtron value in `system`'s own scale: the inverse of to_agtron."""
+    if agtron <= 0:
+        return 0.0
+    s = (system or "").strip().lower()
+    if s == "tonino":
+        return (agtron + 16.6) / 0.777
+    if s == "colorette":
+        return agtron / 0.656
+    return agtron
+
+
+def whole_from_ground(ground: float) -> float:
+    """A ground-basis Agtron as the whole beans of the selected roaster read it."""
+    return ground - _whole_to_ground_offset
+
+
 def roast_agtron(ground: float, whole: float, system: str) -> "tuple[float, str]":
     """SINGLE SOURCE OF TRUTH for a roast's colour: (Agtron, basis).
 

@@ -137,13 +137,15 @@ Android 640×330).
 
 ### 5.2 Roast Setup
 
-Three columns kept if they fit at 640 px; the body scrolls inside itself as on the tablet,
-header and Start stay on screen. Nothing left out.
+Columns kept, tighter; the body scrolls inside itself as on the tablet, header and Ready to
+roast stay on screen. Plan tab: each choice (roast level, use) on one line that slides; the
+roadmap and the planned curve keep a usable height (at least 220 px) and the tab scrolls under
+them; each milestone's settings on their own line under it. Nothing left out.
 
 ### 5.3 First-run wizard and check screens
 
-Wizard: same grids, shorter cards (picto + name, the description line goes); the grid
-scrolls inside its zone, the step buttons stay on screen.
+Wizard: same grids, shorter cards (the machine cards carry no description line); the body
+scrolls inside its zone, the stepper and the step buttons stay on screen.
 Check screens: `.ck-left` 380 → 260 px, the lede shortened to its first sentence on the phone,
 the "ask" row (Yes / No) fixed at the bottom. **Left out** (D6): description lines of the wizard cards.
 
@@ -153,10 +155,17 @@ the "ask" row (Yes / No) fixed at the bottom. **Left out** (D6): description lin
   tab's tooltip and in the page title.
 - List and sheet keep side by side, list narrower (≈ 260 px); the coffee sheet goes from 2
   columns to 1, scrolling inside the sheet as its columns do on the tablet.
-- Roasts tab: same; tiles in 2 columns; curve as in 5.1.
+- Roasts tab: same; the detail scrolls inside itself, tiles in 2 columns, its actions (Taste, replay, follow, card, share) stay at its foot.
 - Edit, flavour dial, measure sheets (scale, density, aw): kept whole; their bodies scroll
-  inside themselves as on the tablet, their buttons stay on screen.
-- Planning, Library, Storage: kept whole; their lists scroll inside their zone.
+  inside themselves as on the tablet, their buttons stay on screen. The editor's rows are lower,
+  its labels and its devices column narrower; the flavour dial's family column narrower.
+- Roast full screen: the curve takes the screen's height, its tiles below it, scrolled to.
+- Planning, Library, Storage: kept whole; their lists scroll inside their zone. Planning's roast
+  sheet keeps its four parts side by side, smaller (ring 112 px, one tile per line); on the
+  narrowest phones (≤ 700 px wide) a destination is told by its pictogram, as in the legend.
+- Values set by hand (tablet and phone, same rule): the shared wheel (wheel.js) for a short range
+  and the weights; a long range (colour, altitude, density, SCA score, preheat target, stock,
+  price) stays typed (Tilau 2026-12-09). An unweighed roasted weight opens on the green less 10 %.
 
 **Left out** (D6): tab names in the header.
 
@@ -181,11 +190,12 @@ every bridge call and every file.
 |---|---|---|
 | P0 | **Visual mockup** (artifact) at real phone size: roast screen before start + recording, Roast Setup, BeanCave, Settings. ✅ Roast screen choices validated 2026-12-08 (header, capsules, end of roast) | Validation by Tilau, before any code |
 | P1 | Native (4.1) incl. bundle id rename, D2 media query, safe areas, words "tablet" (D5). **Coded 2026-12-08**, to validate: iOS safe areas need no CSS (the web view is pinned to the safe area, `TilauApp`); Android pads the camera cutout | Tablet unchanged (screenshots before/after) |
-| P2 | Roast screen (5.1) | Simulation at phone size: Replay of a real roast, AUTO, end of roast |
-| P3 | Roast Setup, wizard, checks (5.2, 5.3) | |
-| P4 | BeanCave (5.4) | |
-| P5 | Settings, alarm editor (5.5) | |
-| P6 | Tilau's tests **in the simulators** (§7) | Precise steps, screen by screen |
+| P2 | Roast screen (5.1). **Validated by Tilau 2026-12-08** | Simulation at phone size: Replay of a real roast, AUTO, end of roast |
+| P3b | Choosing the coffee from the roast screen (mockup 2026-12-10): cards screen, Change coffee / No coffee in Roast Setup. **Validated 2026-12-11** | |
+| P3 | Roast Setup, wizard, checks (5.2, 5.3). **Coded 2026-12-08**, to validate; the check screens of Settings (extractor, water, moisture, printer) get the shared compaction, their ledes in P5 | |
+| P4 | BeanCave (5.4). **Coded 2026-12-10**: tabs, editors, flavour dial, full-screen roast, delete card and Planning sheet checked at 870×336 and 640×312; the hand-entry wheel rule; to validate | |
+| P5 | Settings, alarm editor (5.5). **Coded 2026-12-11**: nav whole (Back and title on one line), rows with two buttons or figures put their name above them, alarm chips wrap to a second line, action tiles 5 a row, check cards put their button under the text; checked at 640×312 and 870×336. **Validated 2026-12-11** | |
+| P6 | Tilau's tests **in the simulators** (§7). **Validated 2026-12-11** (P3, P4 and the wheel with it); iOS checked by captures on iPhone SE and iPhone 17: iOS text autosizing turned off, roast actions on two lines, Planning legend slides with Today kept | Precise steps, screen by screen |
 
 ## 7. Validation
 

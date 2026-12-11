@@ -238,10 +238,26 @@ A roast that is already over can be followed the same way from its review: **Nex
 top of the review, prepares the same coffee, with its charge weight, density, moisture and green
 bean temperature, and that roast as the background curve, without heating or recording anything. See [After the roast](after-the-roast.md#the-roast-review).
 
-!!! note
-    A batch relaunched this way is saved without its result form, so its finishing details —
-    weights, colour, notes — are simply filled in later, from *Repair ALogs*. Nothing is lost.
-    See [the cooling page.](after-the-roast.md#repairing-incomplete-roast-files).
+A batch relaunched this way is saved without its result form. While the next batch preheats,
+the preheat page of the assistant shows a **Last roast** card for it: its roasted weight and its
+whole-bean colour (Agtron) can be entered there, typed in and confirmed with Enter, or taken with
+**From scale** and **From meter** when a scale or a colour meter is set up. Each value is written
+into that roast's file as soon as it is entered. The weight shows the weight loss and whether it is low, in range or high for the
+planned roast level; the colour shows its roast level and the colour the plan aimed for. Ground
+colour is not asked here.
+
+Entering them is optional. The card disappears at [CHARGE](glossary.md#charge), with no reminder
+(it comes back if CHARGE is undone, and goes if the preheat is stopped before it),
+and whatever is left out can be filled in later from the Roasts tab (see
+[Finishing a roast later](after-the-roast.md#finishing-a-roast-later)). Nothing is lost.
+
+<!-- CAPTURE 7.19 [scene:window_preheat_last_roast] — the assistant's preheat page after Restart batch: the Last roast card under the coach line, weight and colour entered -->
+
+![The assistant's preheat page after Restart batch, the Last roast card under the coach line.](assets/the-guided-roast-7.19.png)
+
+<!-- CAPTURE 7.18 [scene:last_roast] — the Last roast card of the preheat page after Restart batch: roasted weight entered with its weight loss "in range", whole-bean colour entered with its level and "planned N" -->
+
+![The Last roast card during the next preheat: the roasted weight with its weight loss in range, and the whole-bean colour with its level and the planned colour.](assets/the-guided-roast-7.18.png)
 
 ![the cooling page](assets/the-guided-roast-7.13.png)
 

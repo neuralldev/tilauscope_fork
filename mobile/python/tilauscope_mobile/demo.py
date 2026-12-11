@@ -26,11 +26,13 @@ from tilaucore.beans import GreenBean, RoastTasting
 from tilaucore.currency import CURRENCIES
 from tilaucore import tasting_log
 from tilaucore.flavour_wheel import FLAVOR_WHEEL_DATA
-from tilaucore.roast_colour import get_agtron_color, roast_agtron
+from tilaucore.roast_colour import get_agtron_color, roast_agtron, whole_from_ground
 from tilaucore.roast_memory import last_roast
 from tilaucore.roast_plan_view import english
 from tilaucore.stock_from_roasts import recount_roasts
 from tilaucore.roast_colour import AGTRON_SCALES
+from tilaucore.roast_analysis import roast_weight_loss_band
+from tilaucore.units import weight_loss_pct
 from tilaucore.roast_label import label_data, lines_30mm
 
 from . import alog, catalogue, coffee_share, config as configuration, cracks, machine, mqtt, planning, storage
@@ -263,6 +265,11 @@ class Demo:
         self._planner: TabletPlan | None = None # kept while its history holds: its caches are the costly part
         self._planner_key: tuple | None = None
         self._plan_choice = {"plan_level": "", "roast_destination": "omni"} # before the first setup is saved
+        # The roast saved before this one without its roasted weight or whole colour: its card, on the next
+        # preheat, completes it if the operator wants (back to back); none once the beans are charged.
+        self._last_roast: dict | None = None
+        self._exported_card: dict | None = None # the coffee and plan of the roast last exported, as they were then
+        self._last_roast_at_charge: dict | None = None # the card, while its Charge can still be undone
         self._apply_levers()
         if journal_path and Path(journal_path).exists():
             try:
@@ -289,6 +296,7 @@ class Demo:
             self.journal = None
         if self.journal_path:
             Path(self.journal_path).unlink(missing_ok=True) # the finished roast is not restored again
+        self._last_roast = self._last_roast_at_charge = None
         self.now = 0.0
         self.interrupted = False
         self.signal = True
@@ -298,6 +306,74 @@ class Demo:
             self.session.set_weight("green", self.setup["green"])
         self._warm_preheat()
         return self.snapshot()
+
+    def next_batch(self) -> str:
+        """New roast held on a finished roast, saved just before (back to back, as the desktop's Restart batch):
+        the next preheat's card completes that roast. Any other New roast shows no card, as on the desktop."""
+        last = self._roast_to_complete()
+        self.reset()
+        self._last_roast = last
+        return self.snapshot()
+
+    def _roast_to_complete(self) -> dict | None:
+        """The roast leaving the screen, saved but missing its roasted weight or whole colour; else None."""
+        s = self.session
+        card = self._exported_card
+        if s.state != "stopped" or not s.exported or self.roasts is None or self.interrupted \
+                or card is None or card["name"] != s.exported:
+            return None
+        if s.weights["roasted"] is not None and s.colours["whole"] is not None:
+            return None
+        last = {**card, "green_g": s.weights["green"], "roasted": None, "whole": None, "level_agtron": None,
+                "loss_pct": None, "loss_word": None}
+        if s.colours["whole"] is not None:
+            self._card_whole(last, float(s.colours["whole"]))
+        if s.weights["roasted"] is not None: # weighed already: shown judged, as once entered on the card
+            self._judge_roasted(last, float(s.weights["roasted"]))
+        return last
+
+    def _card_of_export(self, name: str) -> dict:
+        """The coffee, process and planned colour of the roast exported as `name`, read when it is exported: the
+        operator may choose another coffee or plan before the next batch."""
+        scale = next((x for x in AGTRON_SCALES if x.name == self._plan_settings()["plan_level"]), None)
+        bean = self._bean()
+        return {"name": name, "label": self.coffee["name"] if self.coffee else "",
+                # the plan's target, as the desktop keeps it (the level's middle, ground basis), shown on the
+                # whole-bean basis the card takes
+                "planned": round(whole_from_ground((scale.agtron_range.min_value + scale.agtron_range.max_value) / 2.0))
+                if scale else None,
+                "process": str(getattr(bean, "process", "") or "")}
+
+    def _completed(self, request: dict) -> None:
+        """A value given to the roast the preheat card completes: the card shows it, the weight judged."""
+        last = self._last_roast
+        if last is None or request.get("origin") != "tablet" or request.get("name") != last["name"]:
+            return
+        value = float(request["value"])
+        if request["field"] == "whole":
+            self._card_whole(last, value)
+        elif request["field"] == "roasted":
+            self._judge_roasted(last, value)
+
+    @staticmethod
+    def _card_whole(last: dict, value: float) -> None:
+        """The card's whole-bean colour, and the ground colour its level is named from, as the desktop names it."""
+        last["whole"] = value
+        last["level_agtron"] = roast_agtron(0.0, value, "Agtron")[0]
+
+    def _judge_roasted(self, last: dict, value: float) -> None:
+        """The card's roasted weight, its loss and the loss's word against the roast's band."""
+        last["roasted"] = round(value)
+        loss = weight_loss_pct(float(last["green_g"] or 0), value)
+        last["loss_pct"], last["loss_word"] = (round(loss, 1), None) if loss > 0 else (None, None)
+        if loss > 0:
+            try: # the weight is saved already: a band that cannot be read only leaves the loss unjudged
+                profile = ast.literal_eval(self.roasts.path("tablet", last["name"]).read_text(encoding="utf-8"))
+                low, high = roast_weight_loss_band(profile, self._roast_context(), last["process"], value)
+            except Exception as error: # noqa: BLE001
+                print(f"TilauScope last roast: weight loss not judged: {error!r}")
+                return
+            last["loss_word"] = "low" if loss < low else "high" if loss > high else "in range"
 
     def _real(self) -> bool:
         """A roaster declared in Settings, with its machine: the tablet drives it instead of the simulation."""
@@ -570,7 +646,10 @@ class Demo:
         coffees = [{**view(bean), "memory": _memory(last_roast(bean.uuid, records, tastings)), "shared": bean.uuid.lower() in shared}
                    for bean in beans]
         config = self.config or configuration.default()
+        context = self._roast_context()
         return json.dumps({"present": state["present"], "coffees": coffees,
+                           # the declared roaster's batch range (roasters.json), for the green weight's wheel
+                           "batch": [context.batch_min_g, context.batch_max_g] if context else None,
                            "chosen": self.coffee["uuid"] if self.coffee else None, "currencies": CURRENCIES,
                            "currency": config["currency"], "editable": config["cave_owner"] == "tablet",
                            "owner": config["cave_owner"], "setup": self.setup,
@@ -675,6 +754,7 @@ class Demo:
         """A saved roast's roasted weight or colour given again ({origin, name, field, value}), from the Roasts tab."""
         request = json.loads(data)
         self.roasts.edit(request["origin"], request["name"], request["field"], float(request["value"]))
+        self._completed(request)
         return self.get_roast(json.dumps({"origin": request["origin"], "name": request["name"]}))
 
     def save_tasting(self, data: str) -> str:
@@ -800,9 +880,14 @@ class Demo:
         return json.dumps(reply)
 
     def choose_coffee(self, uuid: str) -> str:
-        """The coffee the next roasts name, chosen between roasts (a roast keeps the one it started with)."""
+        """The coffee the next roasts name, chosen between roasts (a roast keeps the one it started with).
+        An empty uuid drops the choice: the next roast names no coffee."""
         if self.session.state == "recording":
             raise ValueError("The coffee is chosen between roasts")
+        if not uuid:
+            self.coffee = self.setup = None
+            self._save_choice()
+            return self.snapshot()
         bean = next((b for b in self.cave.beans() if b.uuid and b.uuid == uuid), None)
         if bean is None:
             raise ValueError("No such coffee in the BeanCave")
@@ -1021,6 +1106,7 @@ class Demo:
         target.parent.mkdir(parents=True, exist_ok=True)
         alog.write(str(target), profile)
         self.session.exported = target.name
+        self._exported_card = self._card_of_export(target.name)
         self._planner = None
         self._after_stop({"event": "exported", "name": target.name, "t": self.now})
         return str(target)
@@ -1537,6 +1623,8 @@ class Demo:
             self._door.stop()
         if milestone == "charge":
             self._end_preheat("charge") # the roast takes over; the preheat is learned from
+            # what the card did not get is left for later; kept aside while the Charge can be undone
+            self._last_roast_at_charge, self._last_roast = self._last_roast, None
         if milestone == "drop":
             self._crack_command("stop")
             self.playback = None # the followed roast ends with this one's beans out
@@ -1564,6 +1652,8 @@ class Demo:
         self.session.unmark(latest)
         if latest == "charge":
             self._tp = TurningPoint()
+            # Charge undone: the preheat goes on, and its last roast's card with it, as on the desktop
+            self._last_roast, self._last_roast_at_charge = self._last_roast_at_charge, None
         if self.journal:
             self.journal.unmark(latest, self.now)
         return self.snapshot()
@@ -1577,6 +1667,7 @@ class Demo:
         if self.pilot is not None and self.pilot.engine.state != "off":
             self.pilot.engine.set_state("off")
         self._end_preheat("recording_stop")
+        self._last_roast = None # a preheat stopped before Charge ends the card, as on the desktop
         self._crack_command("stop") # a roast stopped before its Drop
         self.playback = None
         self.session.stop(self.now)
@@ -2329,6 +2420,7 @@ class Demo:
             "settings": [list(setting) for setting in session.settings],
             "ambient_at_charge": session.ambient,
             "weights_g": dict(session.weights),
+            "last_roast": {k: v for k, v in self._last_roast.items() if k != "process"} if self._last_roast else None,
             "colours": dict(session.colours), "colour_levels": COLOUR_LEVELS,
             "exported": session.exported,
             "coffee": {"name": self.coffee["name"], "stock_g": self.coffee["stock_g"], "decrease": self.setup["decrease"]}

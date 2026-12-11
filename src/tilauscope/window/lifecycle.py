@@ -87,6 +87,11 @@ class LifecycleMixin:
     # Enter preheating stage,
     # engaged when start/stop button is pressed or Artisan STARTS
     def handle_preheat(self, show:bool = True):
+        if self.preheating and not show:
+            # a preheat ends (CHARGE by any path, or stopped before it): the last roast's card is over
+            # with it, kept aside while that CHARGE can still be undone
+            self._last_roast_at_charge = getattr(self.aw, '_tilau_last_roast', None)
+            self.aw._tilau_last_roast = None
         self.preheating = show
         # show or hide the individual phase widgets to make room for the message
         for i in range(self.phase_box.count()):
@@ -821,22 +826,30 @@ class LifecycleMixin:
         self.clear_live_events()
         self.aw.qmc.resetButtonAction()
 
-    def _save_current_roast_silently(self) -> bool:
+    def _save_current_roast_silently(self) -> str | None:
         """Sauvegarde l'alog courant sans dialogue : autosave Artisan si
         configuré, sinon écriture directe dans le répertoire alog TilauScope
         (même nomenclature generateFilename). Marque le profil « propre » pour
         que le RESET qui suit ne déclenche pas l'invite de sauvegarde.
-        False si aucune destination n'existe — la relance est alors abandonnée
-        plutôt que de risquer le roast."""
+        Renvoie le chemin réellement écrit ; None si rien n'a été écrit — la
+        relance est alors abandonnée plutôt que de risquer le roast."""
         try:
             qmc = self.aw.qmc
             if qmc.autosaveflag and qmc.autosavepath:
-                return self.aw.automaticsave(interactive=False) is not None
+                name = self.aw.automaticsave(interactive=False)
+                path = os.path.join(str(qmc.autosavepath), name) if name else ''
+                # automaticsave names the file even when its write failed: only a file that exists and became
+                # the current one was saved, else the next batch's card would edit the roast before
+                current = str(self.aw.curFile or '')
+                if path and current and Path(path).is_file() and os.path.samefile(path, current):
+                    return path
+                _log.warning("relaunch: autosave did not write %s", path)
+                return None
             from artisanlib.util import serialize
             directory = qmc.autosavepath or QSettings().value('alogDirectory', '', str)
             if not directory or not Path(str(directory)).is_dir():
                 _log.warning("relaunch: no save directory (autosavepath/alogDirectory) — aborted")
-                return False
+                return None
             prefix = qmc.autosaveprefix or (
                 (qmc.batchprefix + str(qmc.roastbatchnr)) if qmc.roastbatchnr > 0
                 else qmc.batchprefix)
@@ -844,17 +857,17 @@ class LifecycleMixin:
             path = os.path.join(str(directory), filename)
             pf = self.aw.getProfile()
             if pf is None:
-                return False
+                return None
             serialize(path, pf)
             self.aw.setCurrentFile(path, False)
             qmc.fileCleanSignal.emit()
             self.aw.sendmessage(QApplication.translate(
                 'Message', 'Profile {0} saved in: {1}').format(filename, str(directory)))
             _log.info("relaunch: silent save %s", path)
-            return True
+            return path
         except Exception as e:  # pylint: disable=broad-except
             _log.warning(f"relaunch silent save failed: {e}")
-            return False
+            return None
 
     #build end of roast message
     def build_end_of_roast(self)->str:
@@ -979,6 +992,7 @@ class LifecycleMixin:
             if self.preheating:
                 self.handle_preheat(False)
                 self.preheating = False
+                self._last_roast_at_charge = None   # stopped before CHARGE: no CHARGE to undo, no card to give back
             self.update_status_text()
             # at end of roast enable reset button to clear the screen
             self._refresh_reset_button()
@@ -987,9 +1001,10 @@ class LifecycleMixin:
                 self.aw.tilauPreheatingPid.stop(reason="recording_stop")
             self.btn_start_stop.setToolTip(QApplication.translate('Tooltip', 'Start recording'))
             # Ouvrir roast properties 800ms après la fin pour laisser Artisan terminer.
-            # Mode batch (relance back-to-back) : PAS de formulaire — la saisie
-            # poids/couleur est différée dans Repair ALogs (design validé), le
-            # roast est sauvegardé incomplet silencieusement par la relance.
+            # Mode batch (relance back-to-back) : PAS de formulaire — le roast
+            # est sauvegardé incomplet silencieusement par la relance ; poids et
+            # couleur se saisissent, si l'opérateur le veut, sur la carte « Last
+            # roast » de la préchauffe suivante.
             if (had_charge and not self.aw.simulator
                     and not getattr(self, '_relaunch_pending', False)):
                 QTimer.singleShot(800, self._open_roast_result_dialog)

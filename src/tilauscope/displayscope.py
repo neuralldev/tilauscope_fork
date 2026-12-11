@@ -27,6 +27,7 @@ from typing import Final
 from artisanlib.main import ApplicationWindow
 
 from tilauscope.beancave import BeancaveDlg
+from tilauscope.last_roast_card import last_roast_of
 from tilauscope.cave.lifecycle import live_beancave
 from tilauscope.tilauscope_types import THEME, _IS_MACOS, TilauMessageBox
 from tilauscope.header_icons import (
@@ -1009,9 +1010,9 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
     def relaunch_batch(self) -> None:
         """Relance back-to-back « mode batch » (design validé) : STOP SANS
         formulaire de résultat, sauvegarde SILENCIEUSE de l'alog courant —
-        incomplet, poids/couleur à compléter dans Repair ALogs pendant le
-        batch suivant (fenêtre non-modale) — puis RESET, ré-injection de la
-        session et START preheat."""
+        incomplet, poids/couleur facultatifs sur la carte « Last roast » de la
+        préchauffe suivante — puis RESET, ré-injection de la session et START
+        preheat."""
         if self.is_roasting:
             self._relaunch_pending = True   # court-circuite le formulaire de résultat
             self.toggle_start_stop(False, force=True)
@@ -1039,11 +1040,25 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
         greens = (qmc.density, qmc.moisture_greens, qmc.greens_temp)
         # sauvegarde silencieuse de l'alog courant (incomplet) — sans elle,
         # pas de relance : on ne reset jamais par-dessus un roast non sauvé
-        if not self._save_current_roast_silently():
+        saved = self._save_current_roast_silently()
+        if not saved:
             return
+        # The roast just saved is completed during the next preheat, on the
+        # assistant's card; whatever is not entered by CHARGE stays for later.
+        try:
+            panel = getattr(self, 'roast_assistant', None)
+            last = last_roast_of(self.aw, self.aw.getProfile() or {}, saved, getattr(panel, '_bean', None))
+        except Exception as e:  # pylint: disable=broad-except
+            _log.warning(f"relaunch: last roast not kept for completion: {e}")
+            last = None
         if not self._reset_with_session(title, beans, green_w, w_unit, greens):
-            return   # l'utilisateur a annulé l'invite résiduelle
+            return   # l'utilisateur a annulé l'invite résiduelle : pas de back-to-back, pas de carte
+        self.aw._tilau_last_roast = last
         self.toggle_start_stop(False)   # équivalent clic START (branche sur is_roasting)
+        if not getattr(self, 'preheating', False):
+            # START refused (no meter, playback cancelled, recorder declined): no preheat,
+            # so no card either, or a later unrelated preheat would write into this roast
+            self.aw._tilau_last_roast = None
 
     # ── Drag handle handlers ────────────────────────────────────────────────────
     # Le drag passe uniquement par la handle — plus de détection childAt() fragile.
