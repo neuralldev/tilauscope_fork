@@ -1,4 +1,6 @@
 ## [5.0] 2026-11-28
+build 11
+* ⚡ [feat(android)] : the Android test version can be downloaded from tilauscope.org (Download the APK), with English install instructions on its download page; each new test version replaces it there and installs over the previous one
 build 10
 * 🐛 [fix(android)] : on an Android tablet, opening the on-screen keyboard no longer reloads the page and loses the text being typed; whether a screen is laid out for a phone is decided once, when the page opens
 * 🐛 [fix(android)] : on the coffee chooser of the Android prototype and the iPad app, a search no longer marks its first match IN USE or LAST ROASTED, and a coffee with no known stock shows 0 g instead of "NaN g"

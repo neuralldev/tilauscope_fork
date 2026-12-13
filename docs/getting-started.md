@@ -251,6 +251,17 @@ appears once per version.
 
 ---
 
+## TilauScope on a tablet
+
+A test version for Android tablets (Android 8 or later, 64-bit ARM) can be downloaded from
+[tilauscope.org](https://tilauscope.org/#tablet), under **Download the APK**. Its download page,
+**How to install**, gives the steps: open the file on the tablet, allow the install, then let the
+app run in the background without restriction so that a roast is not stopped when the screen
+turns off. A later version installs over the previous one and keeps the roasts, coffees and
+settings. The iPad version is not open to everyone yet.
+
+---
+
 ## Opening TilauScope twice
 
 TilauScope runs as a single copy on a machine. Opening it again while it is already
