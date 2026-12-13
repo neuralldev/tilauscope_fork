@@ -65,32 +65,32 @@
 .pleg{position:absolute;left:14px;top:10px;display:flex;gap:14px;font-size:12px;color:var(--sub)}.pleg span{display:flex;align-items:center;gap:6px}.pleg i{width:16px;height:3px;border-radius:2px}
 .phint{padding:20px 4px;font-size:15px;color:var(--sub)}
 /* A phone held in landscape (PHONE-SPEC 5.2): same columns, tighter; the body scrolls inside itself, the header and Ready stay on screen */
-@media (max-height:520px){
- .ehead{height:46px;padding:0 12px;gap:10px}.ehead .t small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .seg{border-radius:12px;padding:3px;gap:3px}.seg button{height:34px;padding:0 14px;font-size:14px;border-radius:9px}
- .body{gap:10px;padding:8px 12px}
- .colL{width:250px;gap:8px}.colM{gap:8px}
- .card{padding:10px 12px;gap:7px;border-radius:14px}
- .eb{flex-wrap:wrap;row-gap:6px}.eb .mini{height:30px;padding:0 8px} /* No coffee and Change coffee go under THE COFFEE when the column is narrow */
- .nm{font-size:18px}.sb,.fam{font-size:12px}.stock b{font-size:20px}.room b{font-size:16px}.room div{padding:5px 10px}
- .big{gap:10px}.weight{min-height:64px;border-radius:14px}.weight input{width:120px;font-size:34px}.weight span{font-size:15px}
- #scale{width:180px}
- .f{gap:10px;min-height:40px}.f>label{width:118px;font-size:13px}
- .in{height:38px;padding:0 10px;font-size:15px;border-radius:10px}.in.short{width:100px}.mini{height:38px;padding:0 10px;font-size:13px;border-radius:10px}
- .warn,.info{padding:7px 10px;font-size:12px}
- .bar{gap:10px;padding:0 12px 8px}.bar small{font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .go{height:44px;padding:0 20px;border-radius:14px;font-size:15px;flex:none}
- .pbody{gap:8px;padding:8px 12px;overflow-y:auto}
- .pchoice{gap:8px;flex-wrap:nowrap}.pchoice .k{width:auto}.pchoice .opts{flex-wrap:nowrap;overflow-x:auto;min-width:0} /* each choice on one line that slides */
- .chip{height:32px;padding:0 10px;font-size:13px;border-radius:10px;flex:none}
- .pcols{gap:10px;flex:none;height:max(220px,calc(100% - 90px))} /* the roadmap and the curve keep a usable height; the tab scrolls under them */
- .prm{width:290px;gap:8px}
- .rmrow{grid-template-columns:10px 84px 1fr 44px;gap:2px 6px;padding:0 10px;min-height:40px}
- .rmrow .n{font-size:11px;letter-spacing:.06em}.rmrow .t{font-size:17px}.rmrow .w{font-size:12px}
- .rmrow .l{grid-column:2/-1;font-size:12px;padding-bottom:6px} /* the settings on their own line under the milestone */
- .rmrow .nm{padding:5px 0}
- .rmfoot{padding:6px 10px;font-size:12px}.pnote,.pref{font-size:12px}
-}
+
+ :where(.phone) .ehead{height:46px;padding:0 12px;gap:10px}:where(.phone) .ehead .t small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ :where(.phone) .seg{border-radius:12px;padding:3px;gap:3px}:where(.phone) .seg button{height:34px;padding:0 14px;font-size:14px;border-radius:9px}
+ :where(.phone) .body{gap:10px;padding:8px 12px}
+ :where(.phone) .colL{width:250px;gap:8px}:where(.phone) .colM{gap:8px}
+ :where(.phone) .card{padding:10px 12px;gap:7px;border-radius:14px}
+ :where(.phone) .eb{flex-wrap:wrap;row-gap:6px}:where(.phone) .eb .mini{height:30px;padding:0 8px} /* No coffee and Change coffee go under THE COFFEE when the column is narrow */
+ :where(.phone) .nm{font-size:18px}:where(.phone) .sb,:where(.phone) .fam{font-size:12px}:where(.phone) .stock b{font-size:20px}:where(.phone) .room b{font-size:16px}:where(.phone) .room div{padding:5px 10px}
+ :where(.phone) .big{gap:10px}:where(.phone) .weight{min-height:64px;border-radius:14px}:where(.phone) .weight input{width:120px;font-size:34px}:where(.phone) .weight span{font-size:15px}
+ :where(.phone) #scale{width:180px}
+ :where(.phone) .f{gap:10px;min-height:40px}:where(.phone) .f>label{width:118px;font-size:13px}
+ :where(.phone) .in{height:38px;padding:0 10px;font-size:15px;border-radius:10px}:where(.phone) .in.short{width:100px}:where(.phone) .mini{height:38px;padding:0 10px;font-size:13px;border-radius:10px}
+ :where(.phone) .warn,:where(.phone) .info{padding:7px 10px;font-size:12px}
+ :where(.phone) .bar{gap:10px;padding:0 12px 8px}:where(.phone) .bar small{font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ :where(.phone) .go{height:44px;padding:0 20px;border-radius:14px;font-size:15px;flex:none}
+ :where(.phone) .pbody{gap:8px;padding:8px 12px;overflow-y:auto}
+ :where(.phone) .pchoice{gap:8px;flex-wrap:nowrap}:where(.phone) .pchoice .k{width:auto}:where(.phone) .pchoice .opts{flex-wrap:nowrap;overflow-x:auto;min-width:0} /* each choice on one line that slides */
+ :where(.phone) .chip{height:32px;padding:0 10px;font-size:13px;border-radius:10px;flex:none}
+ :where(.phone) .pcols{gap:10px;flex:none;height:max(220px,calc(100% - 90px))} /* the roadmap and the curve keep a usable height; the tab scrolls under them */
+ :where(.phone) .prm{width:290px;gap:8px}
+ :where(.phone) .rmrow{grid-template-columns:10px 84px 1fr 44px;gap:2px 6px;padding:0 10px;min-height:40px}
+ :where(.phone) .rmrow .n{font-size:11px;letter-spacing:.06em}:where(.phone) .rmrow .t{font-size:17px}:where(.phone) .rmrow .w{font-size:12px}
+ :where(.phone) .rmrow .l{grid-column:2/-1;font-size:12px;padding-bottom:6px} /* the settings on their own line under the milestone */
+ :where(.phone) .rmrow .nm{padding:5px 0}
+ :where(.phone) .rmfoot{padding:6px 10px;font-size:12px}:where(.phone) .pnote,:where(.phone) .pref{font-size:12px}
+
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:14px;background:var(--overlay);font-size:15px;display:none;z-index:40}
 </style>
 </head>
@@ -380,12 +380,12 @@ function ready() {
 }
 
 // By hand on the shared wheel (wheel.js): whole grams over the declared roaster's batch range
-// (roasters.json, as the plan clamps it), 50 to 1000 with none declared.
+// (roasters.json, as the plan clamps it), 50 to 1000 with none declared; a weight already held outside it stays.
 $("greenzone").onclick = function (e) {
   e.preventDefault();
   var now = parseInt($("green").value, 10), range = cave.batch || [50, 1000];
   Wheel.open({ name: "Green coffee", color: "#A6E3A1", min: range[0], max: range[1], step: 1,
-    now: now > 0 ? Math.min(range[1], Math.max(range[0], now)) : Math.min(range[1], Math.max(range[0], 250)), unit: "g",
+    now: now > 0 ? now : null, start: Math.min(range[1], Math.max(range[0], 250)), unit: "g",
     pick: function (v) {
       $("green").value = v;
       $("green").classList.remove("got"); renderStock();
@@ -423,8 +423,9 @@ Wheel.field($("moisture"), function () {
   return { name: "Moisture", unit: "%", min: cave.limits.last_humidity[0], max: cave.limits.last_humidity[1], step: 0.1, start: 11 };
 });
 Wheel.field($("greens_temp"), function () {
-  return UNIT === "F" ? { name: "Bean temperature", unit: "°F", min: 32, max: 104, step: 1, start: 68 }
-    : { name: "Bean temperature", unit: "°C", min: 0, max: 40, step: 0.5, start: 20 };
+  // greens straight from the freezer included
+  return UNIT === "F" ? { name: "Bean temperature", unit: "°F", min: -4, max: 122, step: 1, start: 68 }
+    : { name: "Bean temperature", unit: "°C", min: -20, max: 50, step: 0.5, start: 20 };
 });
 $("back").onclick = function () { go("roast.html"); };
 document.querySelectorAll("input").forEach(function (el) {

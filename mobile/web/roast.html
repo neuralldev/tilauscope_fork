@@ -281,66 +281,66 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 
 /* A phone in landscape (PHONE-SPEC 5.1, mockup P0): same arrangement, compacted in height; nothing to scroll.
    The status line goes into the header (roast.html moves it), Room, Door, Alarms and Cracks into the status sheet. */
-@media (max-height:520px){
- #app>header{height:40px;gap:6px;padding:0 12px}
- #brand,#coffeestock,#phasetime{display:none}
- #coffee{max-width:170px;height:28px}
- #link{height:28px;padding:0 10px}
- #app>header .status{height:auto;gap:6px}
- #app>header .status>span[style*="flex:1"]{display:none}
- #phase{height:26px;padding:0 10px;font-size:13px}
- #devcap{height:32px;gap:7px;padding:0 4px 0 10px}#devcap b{font-size:20px}#devcap .pct{height:22px;font-size:12px;padding:0 7px}
- #clock{font-size:24px}
- #stop{height:30px;padding:0 12px;font-size:13px}
- #replay{gap:6px}#replaytrack{width:40px}
- #speeds button:not(.on){display:none}
- #exitsim{height:30px;padding:0 10px;font-size:0;gap:0}
- main{gap:10px;padding:0 0 6px 0}
- #chart{border-radius:14px}
- #modes{top:10px;padding:4px;gap:3px}#modes button{height:38px;padding:0 12px;font-size:0;gap:0}
- #guide,#banner,#recovered{left:8px;right:8px;top:8px;padding:8px 12px}#guide b{font-size:15px}
- #lostcard{width:340px}.card{padding:16px 20px}
- #endcard{padding:12px 14px;gap:9px}#endtitle{font-size:19px!important}
- .sumtop .sum .v{font-size:20px}.sumcols .sum .v{font-size:17px}.sumcols .ccell .cv{font-size:18px}
+
+ :where(.phone) #app>header{height:40px;gap:6px;padding:0 12px}
+ :where(.phone) #brand,:where(.phone) #coffeestock,:where(.phone) #phasetime{display:none}
+ :where(.phone) #coffee{max-width:170px;height:28px}
+ :where(.phone) #link{height:28px;padding:0 10px}
+ :where(.phone) #app>header .status{height:auto;gap:6px}
+ :where(.phone) #app>header .status>span[style*="flex:1"]{display:none}
+ :where(.phone) #phase{height:26px;padding:0 10px;font-size:13px}
+ :where(.phone) #devcap{height:32px;gap:7px;padding:0 4px 0 10px}:where(.phone) #devcap b{font-size:20px}:where(.phone) #devcap .pct{height:22px;font-size:12px;padding:0 7px}
+ :where(.phone) #clock{font-size:24px}
+ :where(.phone) #stop{height:30px;padding:0 12px;font-size:13px}
+ :where(.phone) #replay{gap:6px}:where(.phone) #replaytrack{width:40px}
+ :where(.phone) #speeds button:not(.on){display:none}
+ :where(.phone) #exitsim{height:30px;padding:0 10px;font-size:0;gap:0}
+ :where(.phone) main{gap:10px;padding:0 0 6px 0}
+ :where(.phone) #chart{border-radius:14px}
+ :where(.phone) #modes{top:10px;padding:4px;gap:3px}:where(.phone) #modes button{height:38px;padding:0 12px;font-size:0;gap:0}
+ :where(.phone) #guide,:where(.phone) #banner,:where(.phone) #recovered{left:8px;right:8px;top:8px;padding:8px 12px}:where(.phone) #guide b{font-size:15px}
+ :where(.phone) #lostcard{width:340px}:where(.phone) .card{padding:16px 20px}
+ :where(.phone) #endcard{padding:12px 14px;gap:9px}:where(.phone) #endtitle{font-size:19px!important}
+ :where(.phone) .sumtop .sum .v{font-size:20px}:where(.phone) .sumcols .sum .v{font-size:17px}:where(.phone) .sumcols .ccell .cv{font-size:18px}
  /* The end card on the curve alone: tighter, each note on one line, so what is left to do shows without scrolling */
- #endcard{padding:10px 12px;gap:6px;max-height:calc(100% - 12px)}#endtitle{font-size:16px!important}
- #printlabel,#cardshare{width:38px;height:38px;border-radius:19px}
- .sumgrid,.sumtop,.sumcols,.sumcol{gap:6px}
- .sumtop .sum,.sumcols .sum{padding:6px 10px}.sumtop .sum .v{font-size:18px}.sumcols .sum .v{font-size:15px}.sumcols .ccell .cv{font-size:16px}
- .sum .k{font-size:11.5px}.sumtop .sum .d,.sumcols .sum .d{font-size:10.5px;line-height:1.15} /* a note goes on two lines rather than being cut */
- aside{width:300px;gap:7px}
- #readings{padding:8px 12px}
- .reading{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:baseline}
- .rk{grid-row:1;grid-column:1;font-size:11px}
- .rn{grid-row:1;grid-column:2;min-height:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .rv{grid-row:2;grid-column:1/3}.rv b{font-size:32px}.rv span{font-size:13px}
- #mainlevers{gap:7px!important}
- .lever.panel{background:none;padding:0;position:relative}
- .lhead{position:absolute;top:3px;right:76px;height:auto;z-index:1;pointer-events:none}
- .lhead .ldot,.lhead .name,.lhead .lecho{display:none}
- .lrow{height:46px!important;gap:6px}
- .lrow .step{width:70px;border-radius:12px;font-size:18px}
- .lrow .val{border-radius:12px;background:var(--surface);gap:8px}
- .lrow .val b{font-size:24px!important}.lrow .val span{margin-top:0;font-size:13px}
- .lrow .val i{height:3px}
- .lrow .val .vname{display:inline;font-size:12px;font-weight:600;color:var(--sub)}
- .chip{height:38px;border-radius:12px;padding:0 10px;gap:6px;min-width:0}.chip>svg{display:none}.chip b{font-size:16px}
- #phasecard{padding:8px;gap:6px}
- .stp{gap:2px}
- .stp .node{width:14px;height:14px}
- .stp .name{white-space:nowrap} /* "First crack" and its time do not fit one line in a quarter of the column */
- .track .rail{top:6px}
- .stp .name,.stp .time{font-size:10.5px;min-height:0}
- .actions{height:52px;gap:8px}
- #undo{width:48px;border-radius:16px}
- .big{border-radius:18px;gap:12px;padding:0 12px}
- .big .glyph{width:36px;height:36px}.big .glyph svg{width:18px;height:18px}
- .big .t{font-size:22px}.big .s{display:none}
- #newroast{width:76px;border-radius:16px;font-size:13px}
- #save .glyph{width:36px;height:36px}#save.ask .t{font-size:18px}
- .sheetcard{padding:12px 10px 10px;gap:8px;max-height:calc(100% - 56px);overflow-y:auto}.sheetcard>*{flex:none} /* a tall panel scrolls inside itself: a dark band stays above and below to touch and close it */
- #lastroast{padding:10px 12px;gap:8px}#lastroast .lrcell{min-height:52px;padding:6px 8px;gap:2px}
-}
+ :where(.phone) #endcard{padding:10px 12px;gap:6px;max-height:calc(100% - 12px)}:where(.phone) #endtitle{font-size:16px!important}
+ :where(.phone) #printlabel,:where(.phone) #cardshare{width:38px;height:38px;border-radius:19px}
+ :where(.phone) .sumgrid,:where(.phone) .sumtop,:where(.phone) .sumcols,:where(.phone) .sumcol{gap:6px}
+ :where(.phone) .sumtop .sum,:where(.phone) .sumcols .sum{padding:6px 10px}:where(.phone) .sumtop .sum .v{font-size:18px}:where(.phone) .sumcols .sum .v{font-size:15px}:where(.phone) .sumcols .ccell .cv{font-size:16px}
+ :where(.phone) .sum .k{font-size:11.5px}:where(.phone) .sumtop .sum .d,:where(.phone) .sumcols .sum .d{font-size:10.5px;line-height:1.15} /* a note goes on two lines rather than being cut */
+ :where(.phone) aside{width:300px;gap:7px}
+ :where(.phone) #readings{padding:8px 12px}
+ :where(.phone) .reading{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:baseline}
+ :where(.phone) .rk{grid-row:1;grid-column:1;font-size:11px}
+ :where(.phone) .rn{grid-row:1;grid-column:2;min-height:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ :where(.phone) .rv{grid-row:2;grid-column:1/3}:where(.phone) .rv b{font-size:32px}:where(.phone) .rv span{font-size:13px}
+ :where(.phone) #mainlevers{gap:7px!important}
+ :where(.phone) .lever.panel{background:none;padding:0;position:relative}
+ :where(.phone) .lhead{position:absolute;top:3px;right:76px;height:auto;z-index:1;pointer-events:none}
+ :where(.phone) .lhead .ldot,:where(.phone) .lhead .name,:where(.phone) .lhead .lecho{display:none}
+ :where(.phone) .lrow{height:46px!important;gap:6px}
+ :where(.phone) .lrow .step{width:70px;border-radius:12px;font-size:18px}
+ :where(.phone) .lrow .val{border-radius:12px;background:var(--surface);gap:8px}
+ :where(.phone) .lrow .val b{font-size:24px!important}:where(.phone) .lrow .val span{margin-top:0;font-size:13px}
+ :where(.phone) .lrow .val i{height:3px}
+ :where(.phone) .lrow .val .vname{display:inline;font-size:12px;font-weight:600;color:var(--sub)}
+ :where(.phone) .chip{height:38px;border-radius:12px;padding:0 10px;gap:6px;min-width:0}:where(.phone) .chip>svg{display:none}:where(.phone) .chip b{font-size:16px}
+ :where(.phone) #phasecard{padding:8px;gap:6px}
+ :where(.phone) .stp{gap:2px}
+ :where(.phone) .stp .node{width:14px;height:14px}
+ :where(.phone) .stp .name{white-space:nowrap} /* "First crack" and its time do not fit one line in a quarter of the column */
+ :where(.phone) .track .rail{top:6px}
+ :where(.phone) .stp .name,:where(.phone) .stp .time{font-size:10.5px;min-height:0}
+ :where(.phone) .actions{height:52px;gap:8px}
+ :where(.phone) #undo{width:48px;border-radius:16px}
+ :where(.phone) .big{border-radius:18px;gap:12px;padding:0 12px}
+ :where(.phone) .big .glyph{width:36px;height:36px}:where(.phone) .big .glyph svg{width:18px;height:18px}
+ :where(.phone) .big .t{font-size:22px}:where(.phone) .big .s{display:none}
+ :where(.phone) #newroast{width:76px;border-radius:16px;font-size:13px}
+ :where(.phone) #save .glyph{width:36px;height:36px}:where(.phone) #save.ask .t{font-size:18px}
+ :where(.phone) .sheetcard{padding:12px 10px 10px;gap:8px;max-height:calc(100% - 56px);overflow-y:auto}:where(.phone) .sheetcard>*{flex:none} /* a tall panel scrolls inside itself: a dark band stays above and below to touch and close it */
+ :where(.phone) #lastroast{padding:10px 12px;gap:8px}:where(.phone) #lastroast .lrcell{min-height:52px;padding:6px 8px;gap:2px}
+
 /* The smallest phones (640×330): narrower column, lower capsules */
 @media (max-height:350px){
  #app>header{height:38px}
@@ -901,6 +901,10 @@ function renderWeights() {
 // wants: each value is written into its file at once. Gone at Charge, with no reminder (validated 2026-12-10).
 function editLastRoast(field, value) {
   var last = snap && snap.last_roast;
+  if (last && field === "roasted" && last.green_g && value >= last.green_g) { // a roast only loses weight: a slipped digit, not saved
+    toast("Roasted weight must be below the green weight (" + Math.round(last.green_g) + " g)");
+    return;
+  }
   if (last) send("edit_roast", JSON.stringify({ origin: "tablet", name: last.name, field: field, value: value }));
 }
 
@@ -932,8 +936,8 @@ function renderLastRoast(m) {
       saved: function () { return snap.last_roast ? snap.last_roast.roasted : null; } });
   };
   c.onclick = function () {
-    MeasureSheets.colour({ levels: snap.colour_levels || [], configured: !!colourDevice, basis: "whole",
-      onSave: function (basis, v) { if (basis === "whole") editLastRoast("whole", v); else toast("Whole beans only here"); } });
+    MeasureSheets.colour({ levels: snap.colour_levels || [], configured: !!colourDevice, only: "whole", // whole beans only, as the desktop's card
+      onSave: function (basis, v) { editLastRoast("whole", v); } });
   };
 }
 

@@ -1,4 +1,12 @@
 ## [5.0] 2026-11-28
+build 10
+* 🐛 [fix(android)] : on an Android tablet, opening the on-screen keyboard no longer reloads the page and loses the text being typed; whether a screen is laid out for a phone is decided once, when the page opens
+* 🐛 [fix(android)] : on the coffee chooser of the Android prototype and the iPad app, a search no longer marks its first match IN USE or LAST ROASTED, and a coffee with no known stock shows 0 g instead of "NaN g"
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, the Last roast card's colour panel no longer offers Ground, whose reading was lost: it takes whole beans, as on the desktop
+* 🐛 [fix(android)] : on the Android prototype and the iPad app, a wheel always reaches the value already held (an older crop year, a batch outside the roaster's range); bean temperature spans -20 to 50 °C, for greens taken from the freezer; the green weight's wheel no longer shows "now 250" when none is set
+* ⚡ [feat(beancave)] : green-coffee density can be entered up to 900 g/l instead of 800, on the desktop, the Android prototype and the iPad app
+* 🐛 [fix(roast)] : on a Tonino or Colorette profile, saving the result form without touching a colour keeps the meter's own reading instead of rewriting it slightly rounded
+* 🐛 [fix(assistant)] : on the Last roast card (desktop, Android prototype and iPad app), a roasted weight that is not below the green weight is refused with a message instead of being saved with no weight loss
 build 9
 * ⚡ [feat(android)] : on a phone, the roast screen of the Android prototype and the iPhone fits the height without scrolling, down to the smallest phone: phase, development and clock in the header, Room, Door, Alarms and Cracks behind one status icon, each setting's name inside its row, thinner lanes, one replay speed button that cycles, and a Roast complete card that shows whole
 * ⚡ [feat(android)] : on a phone, Roast Setup, the first setup, the device checks and BeanCave of the Android prototype and the iPhone fit the screen: tighter columns whose bodies scroll inside themselves, BeanCave tabs as icons, the coffee sheet on one column, roast actions on two lines, a Planning legend that slides while Today stays in reach

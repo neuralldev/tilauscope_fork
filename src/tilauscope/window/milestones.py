@@ -265,6 +265,12 @@ class MilestonesMixin:
                 }}
                 """))
 
+    def _clear_phase_blocks(self) -> None:
+        """Zero the DRY/MAI/DEV blocks. At CHARGE, back to back, they still hold the
+        last roast: the live loop writes only the running phase and the ones behind it."""
+        for p in self.phases.values():
+            p.update_stats(0, 1)
+
     def _handle_milestone_events(self, data, buttonState: bool):
         """Extracted helper for standard roast events to keep main func clean."""
         self.current_event = data
@@ -278,10 +284,7 @@ class MilestonesMixin:
                 # the last roast's card is over (handle_preheat keeps it aside for an undo)
                 self.handle_preheat(False)
                 self.start_roast(auto=True)
-                # back to back, the blocks still hold the last roast: the live loop
-                # writes only the running phase and the ones behind it
-                for p in self.phases.values():
-                    p.update_stats(0, 1)
+                self._clear_phase_blocks()
                 self.set_phase("DRY", 0)
                 self.mark_button_active(0)
                 self.roast_bridge.notify_phase("DRY")
@@ -290,9 +293,7 @@ class MilestonesMixin:
             else:
                 self.current_phase = None
                 self.phase_starts = {"DRY": None, "MAI": None, "DEV": None}
-                self.phases["DRY"].update_stats(0, 1)
-                self.phases["MAI"].update_stats(0, 1)
-                self.phases["DEV"].update_stats(0, 1)
+                self._clear_phase_blocks()
                 for p in self.phases.values():
                     p.set_active(False)
                 self.handle_preheat(True)

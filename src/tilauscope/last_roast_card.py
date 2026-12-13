@@ -234,7 +234,17 @@ class LastRoastCard(QFrame):
             return
         roasted = float(number)
         last = self._last
-        if last is None or self._write("roasted", roasted) is None:
+        if last is None:
+            return
+        if last.green_g and roasted >= last.green_g:
+            # a roast only loses weight: a slipped digit, not saved
+            self._weight_verdict.setText("")
+            self._status.setStyleSheet(f"color: {THEME['WARNING']}; font-size: 11px;")
+            self._status.setText(QApplication.translate(
+                "tilauscope_roast_assistant", "Roasted weight must be below the green weight ({0} g)").format(
+                f"{last.green_g:.0f}"))
+            return
+        if self._write("roasted", roasted) is None:
             return
         loss = weight_loss_pct(last.green_g, roasted)
         if loss <= 0:

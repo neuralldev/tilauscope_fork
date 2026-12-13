@@ -57,24 +57,24 @@ h1{margin:0;font-size:28px;font-weight:600;line-height:1.2}
 .pinger span+span{animation-delay:1.2s}
 .pinger b{position:absolute;left:75px;top:75px;width:70px;height:70px;border-radius:35px;background:rgba(137,180,250,.14);display:flex;align-items:center;justify-content:center}
 /* A phone held in landscape (PHONE-SPEC 5.3): the steps and the buttons stay on screen, the body scrolls inside itself */
-@media (max-height:520px){
- #page{padding:8px 16px;gap:8px}
- .steps{gap:8px}.steps .lead{font-size:13px}.step{font-size:12px;gap:6px}.step i{width:18px;height:18px;font-size:10px}.rail{width:14px}
- #body{gap:10px!important;overflow-y:auto}
- h1{font-size:19px}.lede{margin-top:2px;font-size:13px;line-height:1.4}
- .grid3,.grid2{gap:8px}
- .mcard{height:64px;padding:6px 12px;border-radius:14px}.mcard svg{width:18px;height:18px}.mcard .badge{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.mcard .model{font-size:17px}.mcard .brand2{font-size:12px}
- .chipx{height:26px;padding:0 10px;font-size:12px}
- .found{height:56px;padding:0 14px;border-radius:14px;gap:12px}.found .t{font-size:16px}.found .s{font-size:12px}
- .looking{height:44px;font-size:13px}
- .note{padding:8px 12px;font-size:12px;line-height:1.4}
- .problem{padding:10px 12px;font-size:13px}
- .drow{height:54px;padding:0 12px;gap:10px;border-radius:14px}.drow .ic{width:32px;height:32px}.drow .t{font-size:15px}.drow .s{font-size:12px}
- .foot{gap:8px}.foot .small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .btn{height:42px;padding:0 16px;border-radius:12px;font-size:14px;flex:none}.btn.primary,.btn.finish{padding:0 22px}
- .pinger{width:110px;height:110px;margin-top:10px}.pinger b{left:27px;top:27px;width:56px;height:56px;border-radius:28px}
- #conn{gap:16px!important}#conn>div:first-child{width:240px!important}
-}
+
+ :where(.phone) #page{padding:8px 16px;gap:8px}
+ :where(.phone) .steps{gap:8px}:where(.phone) .steps .lead{font-size:13px}:where(.phone) .step{font-size:12px;gap:6px}:where(.phone) .step i{width:18px;height:18px;font-size:10px}:where(.phone) .rail{width:14px}
+ :where(.phone) #body{gap:10px!important;overflow-y:auto}
+ :where(.phone) h1{font-size:19px}:where(.phone) .lede{margin-top:2px;font-size:13px;line-height:1.4}
+ :where(.phone) .grid3,:where(.phone) .grid2{gap:8px}
+ :where(.phone) .mcard{height:64px;padding:6px 12px;border-radius:14px}:where(.phone) .mcard svg{width:18px;height:18px}:where(.phone) .mcard .badge{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}:where(.phone) .mcard .model{font-size:17px}:where(.phone) .mcard .brand2{font-size:12px}
+ :where(.phone) .chipx{height:26px;padding:0 10px;font-size:12px}
+ :where(.phone) .found{height:56px;padding:0 14px;border-radius:14px;gap:12px}:where(.phone) .found .t{font-size:16px}:where(.phone) .found .s{font-size:12px}
+ :where(.phone) .looking{height:44px;font-size:13px}
+ :where(.phone) .note{padding:8px 12px;font-size:12px;line-height:1.4}
+ :where(.phone) .problem{padding:10px 12px;font-size:13px}
+ :where(.phone) .drow{height:54px;padding:0 12px;gap:10px;border-radius:14px}:where(.phone) .drow .ic{width:32px;height:32px}:where(.phone) .drow .t{font-size:15px}:where(.phone) .drow .s{font-size:12px}
+ :where(.phone) .foot{gap:8px}:where(.phone) .foot .small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ :where(.phone) .btn{height:42px;padding:0 16px;border-radius:12px;font-size:14px;flex:none}:where(.phone) .btn.primary,:where(.phone) .btn.finish{padding:0 22px}
+ :where(.phone) .pinger{width:110px;height:110px;margin-top:10px}:where(.phone) .pinger b{left:27px;top:27px;width:56px;height:56px;border-radius:28px}
+ :where(.phone) #conn{gap:16px!important}:where(.phone) #conn>div:first-child{width:240px!important}
+
 </style>
 </head>
 <body class="fits">

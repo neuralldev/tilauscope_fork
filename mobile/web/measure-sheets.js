@@ -51,9 +51,9 @@ var MeasureSheets = (function () {
   function renderColour() {
     var r = series.readings, n = r.length, full = n === size, m = mean(), next = series.redo != null ? series.redo : full ? series.next : n;
     var h = '<div class="ms-left"><div class="ms-head"><span class="t">Colour</span>' + meterLine() + "</div>" +
-      '<div class="ms-row"><div class="ms-seg">' + [["whole", "Whole beans"], ["ground", "Ground"]].map(function (b) {
+      '<div class="ms-row">' + (o.only ? "" : '<div class="ms-seg">' + [["whole", "Whole beans"], ["ground", "Ground"]].map(function (b) {
         return '<button data-basis="' + b[0] + '"' + (basis === b[0] ? ' class="on"' : "") + ">" + b[1] + "</button>";
-      }).join("") + '</div><div class="ms-seg n">' + [1, 2, 3, 4, 5].map(function (k) {
+      }).join("") + "</div>") + '<div class="ms-seg n">' + [1, 2, 3, 4, 5].map(function (k) {
         return '<button data-count="' + k + '"' + (k === size ? ' class="on"' : "") + (k < n ? " disabled" : "") + ">" + k + "</button>";
       }).join("") + "</div></div>" +
       '<div class="ms-slots" style="grid-template-columns:repeat(' + size + ',minmax(0,1fr))">';
@@ -158,7 +158,7 @@ var MeasureSheets = (function () {
   return {
     /** {levels, configured, basis, onSave(basis, value), onClose}: an empty series, waiting for the meter;
      *  basis ("whole" or "ground") when the operator already chose it. */
-    colour: function (options) { open("colour", options); series = { readings: [], next: 0, redo: null }; basis = (options && options.basis) || null; renderColour(); },
+    colour: function (options) { open("colour", options); series = { readings: [], next: 0, redo: null }; basis = (options && (options.only || options.basis)) || null; renderColour(); }, // only: a basis the caller takes alone, no choice shown
     /** A new reading of the meter: false when no colour panel is open to take it. */
     reading: function (v) {
       if (kind !== "colour" || typeof v !== "number" || !(v > 0)) return false; // a state without a value is no reading

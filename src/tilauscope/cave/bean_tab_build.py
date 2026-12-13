@@ -121,7 +121,7 @@ class BeanTabBuildMixin:
         self.density_input = TilauSpinBox()
         # Minimum MUST be 0 = "not measured": every call site tests `value() > 0.0`
         # for emptiness, and a non-zero minimum would read as a plausible real value.
-        self.density_input.setRange(0, 800)
+        self.density_input.setRange(0, 900)
         self.density_input.setDecimals(0)
         self.density_input.setSuffix("g/l")
         self.density_input.setSpecialValueText(

@@ -147,48 +147,48 @@ input.field:focus{border-color:var(--blue)}
 .lic-text{flex:1;min-height:0;overflow-y:auto;margin:0;background:var(--surface);border-radius:16px;padding:18px 20px;font-family:ui-monospace,"SF Mono",monospace;font-size:13px;line-height:1.55;color:var(--sub);white-space:pre-wrap}
 /* A phone held in landscape (PHONE-SPEC 5.5): the side nav whole (pictos, names, subtitles) and narrower, Back and the
    title on one line; the content scrolls inside itself; rows, fields and sheets lower */
-@media (max-height:520px){
- nav{width:184px;padding:6px 8px;gap:3px;display:grid;grid-template-columns:auto 1fr;align-content:start;overflow-y:auto}
- #back{height:34px;margin:0;padding:0 6px 0 2px;font-size:14px}
- nav h2{margin:0 0 0 4px;font-size:17px;align-self:center}
- .tab{grid-column:1/-1;height:40px;padding:0 8px;gap:8px;font-size:14px;border-radius:11px}.tab small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .tab span{min-width:0}
- main{padding:10px 14px;gap:10px}
- h1{font-size:19px}.lede{margin-top:2px;font-size:13px}
- .panel{border-radius:14px;padding:2px 14px}
- .row{gap:10px;min-height:52px}
- .row .k{width:140px}.row .k b{font-size:14px}.row .k small{font-size:11px}
+
+ :where(.phone) nav{width:184px;padding:6px 8px;gap:3px;display:grid;grid-template-columns:auto 1fr;align-content:start;overflow-y:auto}
+ :where(.phone) #back{height:34px;margin:0;padding:0 6px 0 2px;font-size:14px}
+ :where(.phone) nav h2{margin:0 0 0 4px;font-size:17px;align-self:center}
+ :where(.phone) .tab{grid-column:1/-1;height:40px;padding:0 8px;gap:8px;font-size:14px;border-radius:11px}:where(.phone) .tab small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ :where(.phone) .tab span{min-width:0}
+ :where(.phone) main{padding:10px 14px;gap:10px}
+ :where(.phone) h1{font-size:19px}:where(.phone) .lede{margin-top:2px;font-size:13px}
+ :where(.phone) .panel{border-radius:14px;padding:2px 14px}
+ :where(.phone) .row{gap:10px;min-height:52px}
+ :where(.phone) .row .k{width:140px}:where(.phone) .row .k b{font-size:14px}:where(.phone) .row .k small{font-size:11px}
  /* a row with two buttons or figures: its name on a line of its own, what it does under it */
- .row:has(.btn + .btn),.row:has(.facts),.row:has(.curbtn){flex-wrap:wrap;row-gap:6px;padding:8px 0}
- .row:has(.btn + .btn)>.k,.row:has(.facts)>.k,.row:has(.curbtn)>.k{width:100%}
- .btn{white-space:nowrap}
- .field{height:40px;padding:0 10px;font-size:15px;border-radius:10px;min-width:0}
- .head{gap:10px;height:32px}.head span:first-child{width:140px!important}.head span:last-child{width:136px!important} /* the Controls columns, as the rows */
- .stepper{width:136px;height:40px}.stepper button{width:40px;height:40px}.stepper b{font-size:15px}
- .note{padding:10px 12px;font-size:13px;line-height:1.4;gap:10px}
- .btn{height:40px;padding:0 12px;font-size:13px;border-radius:12px}
- .pick{height:44px;padding:0 12px;border-radius:12px}
- .seg{border-radius:12px;padding:3px;gap:3px}.seg button{height:36px;padding:0 12px;font-size:14px;border-radius:9px}
- .facts{gap:8px}.facts div{padding:6px 10px;border-radius:12px}.facts b{font-size:18px}
- .empty{padding:16px;gap:8px}.empty b{font-size:17px}.empty p{font-size:13px}
- .sheet{padding:14px 16px;gap:10px;max-height:calc(100% - 16px);overflow-y:auto;border-radius:18px}.sheet h3{font-size:18px}.sheet p{font-size:13px}
- .curbtn{height:40px;min-width:0;flex:none;white-space:nowrap}.curgrid button{height:40px;font-size:14px}
- .ib{width:40px;height:40px}
- .lrow{height:50px;padding:0 12px;gap:10px}.lrow b{font-size:15px}.chev{width:36px;height:36px}
- .rowin{height:auto;min-height:44px;flex-wrap:wrap;row-gap:4px;padding:4px 6px;gap:6px}.c{height:30px;padding:0 10px;font-size:13px} /* an alarm's chips go on a second line rather than off the side */
- .grip{padding:6px 2px}.arow .num{min-width:32px;height:28px;margin-right:0}.bell{padding:4px}
- #zsheet{left:184px;max-height:88%;padding:16px 16px 12px;gap:8px;border-radius:18px 18px 0 0}
- .zl{width:70px;font-size:13px}.seg-b{height:36px;padding:0 10px;font-size:14px}
- .step button{width:44px;height:38px}.step b{font-size:19px;min-width:70px}
- .tiles{gap:6px;grid-template-columns:repeat(5,1fr)}.tile{height:56px;gap:3px;border-radius:12px}.tile small{font-size:10.5px}
- .mq-grid{gap:8px;padding:2px 0 10px}.mq-row{min-height:44px;gap:8px}
- .chipb{height:36px;padding:0 12px;font-size:13px}
- #ckbox .ck-left{width:220px} /* a check beside the nav: the right column keeps room for its cards */
- .live{height:40px}
- .about{gap:16px}.about-side{width:240px;gap:10px}.about-id b{font-size:20px}.about-logo{width:48px;height:48px;border-radius:14px}
- .about-free{padding:12px 14px;gap:8px}.about-parts{padding-top:0}
- .sheet:has(.lic-text){height:calc(100% - 16px)}.lic-text{padding:12px 14px;font-size:12px}
-}
+ :where(.phone) .row:has(.btn + .btn),:where(.phone) .row:has(.facts),:where(.phone) .row:has(.curbtn){flex-wrap:wrap;row-gap:6px;padding:8px 0}
+ :where(.phone) .row:has(.btn + .btn)>.k,:where(.phone) .row:has(.facts)>.k,:where(.phone) .row:has(.curbtn)>.k{width:100%}
+ :where(.phone) .btn{white-space:nowrap}
+ :where(.phone) .field{height:40px;padding:0 10px;font-size:15px;border-radius:10px;min-width:0}
+ :where(.phone) .head{gap:10px;height:32px}:where(.phone) .head span:first-child{width:140px!important}:where(.phone) .head span:last-child{width:136px!important} /* the Controls columns, as the rows */
+ :where(.phone) .stepper{width:136px;height:40px}:where(.phone) .stepper button{width:40px;height:40px}:where(.phone) .stepper b{font-size:15px}
+ :where(.phone) .note{padding:10px 12px;font-size:13px;line-height:1.4;gap:10px}
+ :where(.phone) .btn{height:40px;padding:0 12px;font-size:13px;border-radius:12px}
+ :where(.phone) .pick{height:44px;padding:0 12px;border-radius:12px}
+ :where(.phone) .seg{border-radius:12px;padding:3px;gap:3px}:where(.phone) .seg button{height:36px;padding:0 12px;font-size:14px;border-radius:9px}
+ :where(.phone) .facts{gap:8px}:where(.phone) .facts div{padding:6px 10px;border-radius:12px}:where(.phone) .facts b{font-size:18px}
+ :where(.phone) .empty{padding:16px;gap:8px}:where(.phone) .empty b{font-size:17px}:where(.phone) .empty p{font-size:13px}
+ :where(.phone) .sheet{padding:14px 16px;gap:10px;max-height:calc(100% - 16px);overflow-y:auto;border-radius:18px}:where(.phone) .sheet h3{font-size:18px}:where(.phone) .sheet p{font-size:13px}
+ :where(.phone) .curbtn{height:40px;min-width:0;flex:none;white-space:nowrap}:where(.phone) .curgrid button{height:40px;font-size:14px}
+ :where(.phone) .ib{width:40px;height:40px}
+ :where(.phone) .lrow{height:50px;padding:0 12px;gap:10px}:where(.phone) .lrow b{font-size:15px}:where(.phone) .chev{width:36px;height:36px}
+ :where(.phone) .rowin{height:auto;min-height:44px;flex-wrap:wrap;row-gap:4px;padding:4px 6px;gap:6px}:where(.phone) .c{height:30px;padding:0 10px;font-size:13px} /* an alarm's chips go on a second line rather than off the side */
+ :where(.phone) .grip{padding:6px 2px}:where(.phone) .arow .num{min-width:32px;height:28px;margin-right:0}:where(.phone) .bell{padding:4px}
+ :where(.phone) #zsheet{left:184px;max-height:88%;padding:16px 16px 12px;gap:8px;border-radius:18px 18px 0 0}
+ :where(.phone) .zl{width:70px;font-size:13px}:where(.phone) .seg-b{height:36px;padding:0 10px;font-size:14px}
+ :where(.phone) .step button{width:44px;height:38px}:where(.phone) .step b{font-size:19px;min-width:70px}
+ :where(.phone) .tiles{gap:6px;grid-template-columns:repeat(5,1fr)}:where(.phone) .tile{height:56px;gap:3px;border-radius:12px}:where(.phone) .tile small{font-size:10.5px}
+ :where(.phone) .mq-grid{gap:8px;padding:2px 0 10px}:where(.phone) .mq-row{min-height:44px;gap:8px}
+ :where(.phone) .chipb{height:36px;padding:0 12px;font-size:13px}
+ :where(.phone) #ckbox .ck-left{width:220px} /* a check beside the nav: the right column keeps room for its cards */
+ :where(.phone) .live{height:40px}
+ :where(.phone) .about{gap:16px}:where(.phone) .about-side{width:240px;gap:10px}:where(.phone) .about-id b{font-size:20px}:where(.phone) .about-logo{width:48px;height:48px;border-radius:14px}
+ :where(.phone) .about-free{padding:12px 14px;gap:8px}:where(.phone) .about-parts{padding-top:0}
+ :where(.phone) .sheet:has(.lic-text){height:calc(100% - 16px)}:where(.phone) .lic-text{padding:12px 14px;font-size:12px}
+
 </style>
 </head>
 <body class="fits">

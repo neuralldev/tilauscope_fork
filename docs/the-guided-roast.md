@@ -242,7 +242,8 @@ A batch relaunched this way is saved without its result form. While the next bat
 the preheat page of the assistant shows a **Last roast** card for it: its roasted weight and its
 whole-bean colour (Agtron) can be entered there, typed in and confirmed with Enter, or taken with
 **From scale** and **From meter** when a scale or a colour meter is set up. Each value is written
-into that roast's file as soon as it is entered. The weight shows the weight loss and whether it is low, in range or high for the
+into that roast's file as soon as it is entered. A roasted weight that is not below the green
+weight is refused with a message, since a roast only loses weight. The weight shows the weight loss and whether it is low, in range or high for the
 planned roast level; the colour shows its roast level and the colour the plan aimed for. Ground
 colour is not asked here.
 

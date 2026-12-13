@@ -125,7 +125,7 @@ gone idle is asked again for about a minute and tapping the empty value asks onc
 editor closes, a scale it woke is let go; a scale already connected stays connected. The weight
 fields of **New sack** work the same way.
 
-**Density** can be measured the same way, from a fixed-volume container, with **Measure**. If no
+**Density** is entered in g/l, up to 900, and can be measured the same way, from a fixed-volume container, with **Measure**. If no
 scale is set up, the dialog says so plainly — *No scale configured* — rather than offering a
 button that does nothing.
 

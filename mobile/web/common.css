@@ -16,7 +16,7 @@ body{min-width:1000px;min-height:660px}
 /* A phone held in landscape (PHONE-SPEC D2): less than 520 px high, which a tablet never is. A page already fitted
    to a phone (`<body class="fits">`) has no floor there (D4) and compacts from 640×330 up; the others keep the
    tablet's size and scroll until their own lot is done, rather than overlap. */
-@media (max-height:520px){body.fits{min-width:0;min-height:0}}
+:where(.phone) body.fits{min-width:0;min-height:0}
 button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;padding:0;background:transparent}
 button:active{filter:brightness(1.25)}
 button:disabled{cursor:default;filter:none}
@@ -78,19 +78,19 @@ header{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 
 .ck-link{height:44px;padding:0 14px;border-radius:12px;color:var(--sub);font-size:14px;font-weight:600}
 .ck-ok{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--green)}
 /* On a phone (PHONE-SPEC 5.3): narrower left column, each column scrolls inside itself, tighter type */
-@media (max-height:520px){
- .ck{gap:14px}.ck h1{font-size:19px}.ck .lede{font-size:13px;line-height:1.4}
- .ck-left{width:260px;gap:8px;overflow-y:auto}.ck-right{gap:8px;overflow-y:auto}
- .ck small{font-size:12px;line-height:1.35}
- .ck-pill{padding:7px 12px;gap:10px;font-size:14px;border-radius:12px}
- .ck-temps{padding:6px 14px 2px;border-radius:14px}.ck-live{font-size:12px;padding-bottom:2px}
- .ck-trow{padding:3px 0;font-size:13px}.ck-trow b{font-size:18px!important}
- .ck-card{padding:10px 14px;gap:8px;border-radius:14px}.ck-card b{font-size:16px}
- .ck-head{flex-wrap:wrap;gap:8px}.ck-head>span:first-child{flex:1 1 150px} /* a narrow card: its button goes under its text */
- .ck-line{gap:10px}.ck-line b{font-size:20px}
- .ck-ask{padding-top:8px;gap:8px}.ck-ask b{font-size:14px}
- .ck-btn{height:40px;padding:0 14px;border-radius:12px;font-size:14px}.ck-link{height:36px;padding:0 10px;font-size:13px}
-}
+
+ :where(.phone) .ck{gap:14px}:where(.phone) .ck h1{font-size:19px}:where(.phone) .ck .lede{font-size:13px;line-height:1.4}
+ :where(.phone) .ck-left{width:260px;gap:8px;overflow-y:auto}:where(.phone) .ck-right{gap:8px;overflow-y:auto}
+ :where(.phone) .ck small{font-size:12px;line-height:1.35}
+ :where(.phone) .ck-pill{padding:7px 12px;gap:10px;font-size:14px;border-radius:12px}
+ :where(.phone) .ck-temps{padding:6px 14px 2px;border-radius:14px}:where(.phone) .ck-live{font-size:12px;padding-bottom:2px}
+ :where(.phone) .ck-trow{padding:3px 0;font-size:13px}:where(.phone) .ck-trow b{font-size:18px!important}
+ :where(.phone) .ck-card{padding:10px 14px;gap:8px;border-radius:14px}:where(.phone) .ck-card b{font-size:16px}
+ :where(.phone) .ck-head{flex-wrap:wrap;gap:8px}:where(.phone) .ck-head>span:first-child{flex:1 1 150px} /* a narrow card: its button goes under its text */
+ :where(.phone) .ck-line{gap:10px}:where(.phone) .ck-line b{font-size:20px}
+ :where(.phone) .ck-ask{padding-top:8px;gap:8px}:where(.phone) .ck-ask b{font-size:14px}
+ :where(.phone) .ck-btn{height:40px;padding:0 14px;border-radius:12px;font-size:14px}:where(.phone) .ck-link{height:36px;padding:0 10px;font-size:13px}
+
 /* Water activity meter check (water-check.js) */
 #ckbox>.ck{min-width:0}
 .wc-steps{margin:0;padding-left:22px;color:var(--sub);font-size:15px;line-height:1.7}
@@ -200,5 +200,5 @@ header{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 
 .wh-list button{display:block;width:100%;height:48px;scroll-snap-align:center;font-size:18px;color:var(--muted)}
 .wh-list button.near{font-size:22px;color:var(--sub)}
 .wh-list button.sel{font-size:30px;font-weight:700;color:var(--text)}
-@media (max-height:520px){.wh-veil:not(.wh-over){--wh-h:192px}.wh-veil .wh-card{padding:10px 12px;gap:6px}
- .wh-veil.wh-over{--wh-h:168px}} /* over a phone panel: a band stays above and below, to touch and close it */
+:where(.phone) .wh-veil:not(.wh-over){--wh-h:192px}:where(.phone) .wh-veil .wh-card{padding:10px 12px;gap:6px}
+ :where(.phone) .wh-veil.wh-over{--wh-h:168px} /* over a phone panel: a band stays above and below, to touch and close it */

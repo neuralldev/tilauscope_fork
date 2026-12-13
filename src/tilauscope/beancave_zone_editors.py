@@ -436,7 +436,7 @@ class ZoneEditorDialog(QDialog):
         self._form.addRow(self._req(QApplication.translate("tilauscope_common", "Varieties:")), self.varieties_combo)
 
         self.density_spin = QDoubleSpinBox()
-        self.density_spin.setRange(0.0, 800.0)
+        self.density_spin.setRange(0.0, 900.0)
         self.density_spin.setDecimals(0)
         self.density_spin.setSuffix(" g/l")
         self.density_spin.setValue(getattr(b, 'density', 0.0) or 0.0)

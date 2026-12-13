@@ -796,7 +796,7 @@ class NewSackWizard(QDialog):
         mf.setHorizontalSpacing(14)
         mf.setVerticalSpacing(10)
         self.nc_density_spin = QDoubleSpinBox()
-        self.nc_density_spin.setRange(0.0, 800.0)
+        self.nc_density_spin.setRange(0.0, 900.0)
         self.nc_density_spin.setDecimals(0)
         self.nc_density_spin.setSuffix(" g/L")
         self.nc_humidity_spin = QDoubleSpinBox()
@@ -1157,7 +1157,7 @@ class NewSackWizard(QDialog):
         for combo in (self.category_combo, self.process_combo, self.species_combo, self.varieties_combo):
             combo.setMinimumWidth(340)
         self.density_spin = QDoubleSpinBox()
-        self.density_spin.setRange(0.0, 800.0)
+        self.density_spin.setRange(0.0, 900.0)
         self.density_spin.setDecimals(0)
         self.density_spin.setSuffix(" g/L")
         self.humidity_spin = QDoubleSpinBox()

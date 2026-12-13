@@ -34,16 +34,16 @@
 .go{height:48px;padding:0 22px;border-radius:14px;background:var(--accent);color:var(--bg);font-size:15px;font-weight:700}
 .link{height:40px;padding:0 12px;font-size:14px;color:var(--blue)}
 /* A phone held in landscape (PHONE-SPEC): one row of cards that slides sideways */
-@media (max-height:520px){
- .ehead{height:46px;padding:0 12px;gap:10px}.ehead b{font-size:16px}
- #search{width:150px;height:36px;font-size:14px}
- #none{height:36px;padding:0 10px;font-size:13px}
- #cards{display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;gap:10px;padding:10px 12px}
- .cf{width:236px;flex:none;min-height:0;padding:12px 14px;gap:6px}.cf.now{padding:11px 13px}
- .cf .nm{font-size:17px}.cf .st b{font-size:20px}
- .none{padding:20px 4px}
- .empty>div{padding:16px;gap:8px}
-}
+
+ :where(.phone) .ehead{height:46px;padding:0 12px;gap:10px}:where(.phone) .ehead b{font-size:16px}
+ :where(.phone) #search{width:150px;height:36px;font-size:14px}
+ :where(.phone) #none{height:36px;padding:0 10px;font-size:13px}
+ :where(.phone) #cards{display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;gap:10px;padding:10px 12px}
+ :where(.phone) .cf{width:236px;flex:none;min-height:0;padding:12px 14px;gap:6px}:where(.phone) .cf.now{padding:11px 13px}
+ :where(.phone) .cf .nm{font-size:17px}:where(.phone) .cf .st b{font-size:20px}
+ :where(.phone) .none{padding:20px 4px}
+ :where(.phone) .empty>div{padding:16px;gap:8px}
+
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:14px;background:var(--overlay);font-size:15px;display:none;z-index:40}
 </style>
 </head>
@@ -62,7 +62,7 @@
 var cave = null, asked = false, dropping = false; // dropping: the choice is being dropped, the roast screen next
 
 function toast(text) { var t = $("toast"); t.textContent = text; t.style.display = "block"; setTimeout(function () { t.style.display = "none"; }, 3500); }
-function kgs(g) { return g >= 1000 ? (g / 1000).toFixed(1) + " kg" : Math.round(Math.max(0, g)) + " g"; }
+function kgs(g) { return g >= 1000 ? (g / 1000).toFixed(1) + " kg" : Math.round(Math.max(0, g || 0)) + " g"; }
 function plain(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 function lastAt(c) { return c.memory && c.memory.epoch ? c.memory.epoch : 0; }
 
@@ -90,7 +90,8 @@ function ordered() {
     return lastAt(b) - lastAt(a) || plain(a.name).localeCompare(plain(b.name));
   });
   var q = plain($("search").value).trim();
-  return q ? list.filter(function (c) { return plain([c.name, c.country, c.process, c.varieties, c.supplier, c.farm].join(" ")).indexOf(q) >= 0; }) : list;
+  // the coffee in use or last roasted is the head of the whole list, never the first of a search's matches
+  return { top: list[0], shown: q ? list.filter(function (c) { return plain([c.name, c.country, c.process, c.varieties, c.supplier, c.farm].join(" ")).indexOf(q) >= 0; }) : list };
 }
 
 function card(c, first) {
@@ -114,8 +115,9 @@ function render() {
   $("search").classList.toggle("hidden", none);
   $("none").classList.toggle("hidden", !cave.chosen); // a coffee chosen: the next roast can name none
   if (none) return;
-  var list = ordered();
-  $("cards").innerHTML = list.length ? list.map(function (c, i) { return card(c, i === 0); }).join("") : '<div class="none">No coffee matches</div>';
+  var list = ordered(), top = list.top;
+  list = list.shown;
+  $("cards").innerHTML = list.length ? list.map(function (c) { return card(c, c === top); }).join("") : '<div class="none">No coffee matches</div>';
   $("cards").querySelectorAll(".cf").forEach(function (b) { b.onclick = function () { send("choose_coffee", b.dataset.u); }; });
 }
 

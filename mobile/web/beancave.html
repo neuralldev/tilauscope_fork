@@ -298,68 +298,68 @@
 .st-sensor>b{font-size:16px;font-weight:700}
 /* A phone held in landscape (PHONE-SPEC 5.4): tabs as icons, a narrower list, the coffee sheet in one column
    that scrolls inside itself; Roast this coffee stays on screen */
-@media (max-height:520px){
+
  /* coffee editor (PHONE-SPEC 5.4): lower rows, a narrower devices column, the pickers inside the screen */
- .ehead{height:46px;padding:0 12px;gap:10px}.ehead .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.btn.save{height:38px;padding:0 14px}
- .ce-body{padding:8px 14px 14px}.ce-form{grid-template-columns:minmax(0,1fr) 230px;column-gap:12px;row-gap:6px}
- .ce-f{min-height:40px;gap:10px}.ce-f>label{width:104px;font-size:13px}
- .ce-in{height:38px;font-size:14px;padding:0 10px;border-radius:10px}.ce-in.short{width:96px}.ce-in.memo{height:84px;padding:8px 10px}
- .ce-mini{height:38px;padding:0 10px;font-size:13px}.ce-seg button{height:32px;padding:0 10px;font-size:13px;white-space:nowrap}
- .ce-devs{gap:8px}.ce-dev{padding:10px 12px;gap:6px;border-radius:14px}.ce-read{font-size:28px}.ce-use{height:40px}.ce-mm b{font-size:20px}.ce-hint{font-size:12px}
- .fd-side{width:200px;padding:10px 0 10px 12px;gap:8px}.fd-tab{height:40px;padding:0 10px;font-size:13px;border-radius:12px}
- .ce-pick{width:min(620px,calc(100% - 24px));max-height:calc(100% - 16px);padding:12px 14px;gap:8px}.ce-pick h3{font-size:17px}.ce-opt{min-height:40px;font-size:14px}
- header{height:44px;padding:0 12px;gap:8px}
- #back{height:36px;font-size:14px}.gl{width:36px;height:36px}
- .tabs button{height:32px;padding:0 12px;display:inline-flex;align-items:center}
- .cave{gap:10px;padding:0 12px 8px}
- .master{width:250px;gap:8px}
- #search{height:38px;font-size:14px}
- .seg button{height:32px;padding:0 10px;font-size:13px}.add{height:36px;padding:0 10px;font-size:13px}
- .it{padding:7px 10px;gap:10px}.it.sel{padding:6px 9px}.it .n b{font-size:14px}.it .s{font-size:13px}
- .sheet{gap:8px}
- .cols{flex-direction:column;overflow-y:auto}.col{flex:none;overflow:visible;gap:8px}
- .zone{padding:9px 12px;gap:6px;border-radius:14px}.nm{font-size:18px}
- .go{height:44px;padding:0 18px;border-radius:14px;font-size:15px;flex:none}
- .bar{gap:10px}.bar small{font-size:12px;min-width:0;line-height:1.2} /* the hint goes on two lines rather than being cut */
- .seg button,.add{white-space:nowrap}
- .master>div:has(#seg){flex-wrap:wrap;row-gap:6px} /* + New coffee goes under the filter when the list is too narrow for both */
+ :where(.phone) .ehead{height:46px;padding:0 12px;gap:10px}:where(.phone) .ehead .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:where(.phone) .btn.save{height:38px;padding:0 14px}
+ :where(.phone) .ce-body{padding:8px 14px 14px}:where(.phone) .ce-form{grid-template-columns:minmax(0,1fr) 230px;column-gap:12px;row-gap:6px}
+ :where(.phone) .ce-f{min-height:40px;gap:10px}:where(.phone) .ce-f>label{width:104px;font-size:13px}
+ :where(.phone) .ce-in{height:38px;font-size:14px;padding:0 10px;border-radius:10px}:where(.phone) .ce-in.short{width:96px}:where(.phone) .ce-in.memo{height:84px;padding:8px 10px}
+ :where(.phone) .ce-mini{height:38px;padding:0 10px;font-size:13px}:where(.phone) .ce-seg button{height:32px;padding:0 10px;font-size:13px;white-space:nowrap}
+ :where(.phone) .ce-devs{gap:8px}:where(.phone) .ce-dev{padding:10px 12px;gap:6px;border-radius:14px}:where(.phone) .ce-read{font-size:28px}:where(.phone) .ce-use{height:40px}:where(.phone) .ce-mm b{font-size:20px}:where(.phone) .ce-hint{font-size:12px}
+ :where(.phone) .fd-side{width:200px;padding:10px 0 10px 12px;gap:8px}:where(.phone) .fd-tab{height:40px;padding:0 10px;font-size:13px;border-radius:12px}
+ :where(.phone) .ce-pick{width:min(620px,calc(100% - 24px));max-height:calc(100% - 16px);padding:12px 14px;gap:8px}:where(.phone) .ce-pick h3{font-size:17px}:where(.phone) .ce-opt{min-height:40px;font-size:14px}
+ :where(.phone) header{height:44px;padding:0 12px;gap:8px}
+ :where(.phone) #back{height:36px;font-size:14px}:where(.phone) .gl{width:36px;height:36px}
+ :where(.phone) .tabs button{height:32px;padding:0 12px;display:inline-flex;align-items:center}
+ :where(.phone) .cave{gap:10px;padding:0 12px 8px}
+ :where(.phone) .master{width:250px;gap:8px}
+ :where(.phone) #search{height:38px;font-size:14px}
+ :where(.phone) .seg button{height:32px;padding:0 10px;font-size:13px}:where(.phone) .add{height:36px;padding:0 10px;font-size:13px}
+ :where(.phone) .it{padding:7px 10px;gap:10px}:where(.phone) .it.sel{padding:6px 9px}:where(.phone) .it .n b{font-size:14px}:where(.phone) .it .s{font-size:13px}
+ :where(.phone) .sheet{gap:8px}
+ :where(.phone) .cols{flex-direction:column;overflow-y:auto}:where(.phone) .col{flex:none;overflow:visible;gap:8px}
+ :where(.phone) .zone{padding:9px 12px;gap:6px;border-radius:14px}:where(.phone) .nm{font-size:18px}
+ :where(.phone) .go{height:44px;padding:0 18px;border-radius:14px;font-size:15px;flex:none}
+ :where(.phone) .bar{gap:10px}:where(.phone) .bar small{font-size:12px;min-width:0;line-height:1.2} /* the hint goes on two lines rather than being cut */
+ :where(.phone) .seg button,:where(.phone) .add{white-space:nowrap}
+ :where(.phone) .master>div:has(#seg){flex-wrap:wrap;row-gap:6px} /* + New coffee goes under the filter when the list is too narrow for both */
  /* Roasts: narrower list; the detail scrolls inside itself, its tiles in 2 columns, its actions stay at its foot */
- #roastsview{gap:10px;padding:0 12px 8px}.rl{width:250px}
- #rsearch{height:38px;font-size:14px}#rsorts button{height:32px;padding:0 7px;font-size:11.5px;white-space:nowrap}
- .rr{min-height:46px;padding:6px 10px;gap:10px}.rt .l1{font-size:14px}.rt .l2{font-size:12px}
- #rdetail{padding:10px 12px;gap:8px;overflow-y:auto}#rdetail h3{font-size:17px}.when{font-size:13px}
- #rdetail .mini{flex:none;height:150px}
+ :where(.phone) #roastsview{gap:10px;padding:0 12px 8px}:where(.phone) .rl{width:250px}
+ :where(.phone) #rsearch{height:38px;font-size:14px}:where(.phone) #rsorts button{height:32px;padding:0 7px;font-size:11.5px;white-space:nowrap}
+ :where(.phone) .rr{min-height:46px;padding:6px 10px;gap:10px}:where(.phone) .rt .l1{font-size:14px}:where(.phone) .rt .l2{font-size:12px}
+ :where(.phone) #rdetail{padding:10px 12px;gap:8px;overflow-y:auto}:where(.phone) #rdetail h3{font-size:17px}:where(.phone) .when{font-size:13px}
+ :where(.phone) #rdetail .mini{flex:none;height:150px}
  /* the roast full screen: the curve fills the screen, its tiles below it */
- .rvbody{overflow-y:auto;padding:0 12px 12px;gap:8px}#rview .mini.big{flex:none;height:calc(100% - 4px)}
- #rview header .brand{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rview header .sb{white-space:nowrap}
- .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tile{padding:7px 10px}.tile .val{font-size:16px}
- .acts{position:sticky;bottom:-10px;background:var(--surface);padding:6px 0 0;flex-wrap:wrap;row-gap:6px}.acts .btn{height:40px;white-space:nowrap} /* the actions on two lines rather than off the side */
- .rsim,.rfollow,.rcard,.rshare,.rprint{width:40px;height:40px}
+ :where(.phone) .rvbody{overflow-y:auto;padding:0 12px 12px;gap:8px}:where(.phone) #rview .mini.big{flex:none;height:calc(100% - 4px)}
+ :where(.phone) #rview header .brand{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:where(.phone) #rview header .sb{white-space:nowrap}
+ :where(.phone) .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}:where(.phone) .tile{padding:7px 10px}:where(.phone) .tile .val{font-size:16px}
+ :where(.phone) .acts{position:sticky;bottom:-10px;background:var(--surface);padding:6px 0 0;flex-wrap:wrap;row-gap:6px}:where(.phone) .acts .btn{height:40px;white-space:nowrap} /* the actions on two lines rather than off the side */
+ :where(.phone) .rsim,:where(.phone) .rfollow,:where(.phone) .rcard,:where(.phone) .rshare,:where(.phone) .rprint{width:40px;height:40px}
  /* Planning: the legend slides on one line; the sheet keeps to the screen */
- #planview{gap:6px;padding:0 12px 8px}
- .pl-bar{gap:10px;min-height:36px;flex:none}.pl-bar>*{flex:none}
- .pl-bar>.pl-legend{flex:1 1 auto;min-width:0;overflow-x:auto} /* the legend slides; ⓘ and Today stay in reach */
- .pl-legend{gap:10px;font-size:12px;white-space:nowrap}.pl-info{width:34px;height:34px}.pl-today{height:34px;padding:0 10px;font-size:13px}
- .pl-sheet{height:min(262px,85%);padding:8px 16px 12px}
- .pl-sb{gap:12px}.pl-id{width:168px;gap:8px}.pl-who{gap:8px}.pl-who b{font-size:14px}.pl-who small{font-size:12px}.pl-bean{width:40px;height:40px;border-radius:12px}.pl-bean svg{width:26px;height:26px}
- .pl-chips{gap:4px}.pl-chips span{height:26px;padding:0 8px;font-size:12px}
- .pl-ring{width:112px;height:112px}.pl-ring svg{width:100%;height:100%}.pl-ring small{font-size:10px}.pl-ring b{font-size:30px}.pl-ring.two b{font-size:24px}.pl-ring em{font-size:12px}
- .pl-mid{gap:6px}.pl-tiles{grid-template-columns:minmax(0,1fr);gap:4px}
- .pl-t{flex-direction:row;align-items:center;gap:6px;padding:4px 8px;border-radius:10px}.pl-t b{font-size:14px;margin-left:auto;order:2;white-space:nowrap}.pl-t small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
- .pl-ti{width:24px;height:24px;border-radius:8px}.pl-ti svg{width:16px;height:16px}.pl-fz{height:28px;padding:0 10px;font-size:12px}
- .pl-acts{width:92px;gap:6px}.pl-acts button{height:40px;border-radius:12px;font-size:13px;gap:4px}
+ :where(.phone) #planview{gap:6px;padding:0 12px 8px}
+ :where(.phone) .pl-bar{gap:10px;min-height:36px;flex:none}:where(.phone) .pl-bar>*{flex:none}
+ :where(.phone) .pl-bar>.pl-legend{flex:1 1 auto;min-width:0;overflow-x:auto} /* the legend slides; ⓘ and Today stay in reach */
+ :where(.phone) .pl-legend{gap:10px;font-size:12px;white-space:nowrap}:where(.phone) .pl-info{width:34px;height:34px}:where(.phone) .pl-today{height:34px;padding:0 10px;font-size:13px}
+ :where(.phone) .pl-sheet{height:min(262px,85%);padding:8px 16px 12px}
+ :where(.phone) .pl-sb{gap:12px}:where(.phone) .pl-id{width:168px;gap:8px}:where(.phone) .pl-who{gap:8px}:where(.phone) .pl-who b{font-size:14px}:where(.phone) .pl-who small{font-size:12px}:where(.phone) .pl-bean{width:40px;height:40px;border-radius:12px}:where(.phone) .pl-bean svg{width:26px;height:26px}
+ :where(.phone) .pl-chips{gap:4px}:where(.phone) .pl-chips span{height:26px;padding:0 8px;font-size:12px}
+ :where(.phone) .pl-ring{width:112px;height:112px}:where(.phone) .pl-ring svg{width:100%;height:100%}:where(.phone) .pl-ring small{font-size:10px}:where(.phone) .pl-ring b{font-size:30px}:where(.phone) .pl-ring.two b{font-size:24px}:where(.phone) .pl-ring em{font-size:12px}
+ :where(.phone) .pl-mid{gap:6px}:where(.phone) .pl-tiles{grid-template-columns:minmax(0,1fr);gap:4px}
+ :where(.phone) .pl-t{flex-direction:row;align-items:center;gap:6px;padding:4px 8px;border-radius:10px}:where(.phone) .pl-t b{font-size:14px;margin-left:auto;order:2;white-space:nowrap}:where(.phone) .pl-t small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ :where(.phone) .pl-ti{width:24px;height:24px;border-radius:8px}:where(.phone) .pl-ti svg{width:16px;height:16px}:where(.phone) .pl-fz{height:28px;padding:0 10px;font-size:12px}
+ :where(.phone) .pl-acts{width:92px;gap:6px}:where(.phone) .pl-acts button{height:40px;border-radius:12px;font-size:13px;gap:4px}
  /* Library: narrower list */
- #libview{padding:0 12px 8px}.lb-main{width:250px;gap:8px}.lb-chip{height:36px;padding:0 10px;font-size:13px}
+ :where(.phone) #libview{padding:0 12px 8px}:where(.phone) .lb-main{width:250px;gap:8px}:where(.phone) .lb-chip{height:36px;padding:0 10px;font-size:13px}
  /* Storage: narrower list; the detail in one column that scrolls inside itself */
- #storeview{gap:10px;padding:0 12px 8px}.st-list{width:230px}
- .st-room{height:34px;padding:0 10px;font-size:13px;white-space:nowrap}
- .st-title span{font-size:18px}.st-title small{font-size:12px}
- .st-cols{flex-direction:column;overflow-y:auto}.st-col{flex:none;overflow:visible}
- .st-aw b{font-size:36px}.st-word{font-size:17px}.st-do{font-size:14px}
- .st-chip{height:36px;padding:0 10px;font-size:13px}.st-hist{min-height:200px}
-}
+ :where(.phone) #storeview{gap:10px;padding:0 12px 8px}:where(.phone) .st-list{width:230px}
+ :where(.phone) .st-room{height:34px;padding:0 10px;font-size:13px;white-space:nowrap}
+ :where(.phone) .st-title span{font-size:18px}:where(.phone) .st-title small{font-size:12px}
+ :where(.phone) .st-cols{flex-direction:column;overflow-y:auto}:where(.phone) .st-col{flex:none;overflow:visible}
+ :where(.phone) .st-aw b{font-size:36px}:where(.phone) .st-word{font-size:17px}:where(.phone) .st-do{font-size:14px}
+ :where(.phone) .st-chip{height:36px;padding:0 10px;font-size:13px}:where(.phone) .st-hist{min-height:200px}
+
 /* The narrowest phones: a destination is told by its pictogram (as in the legend above), its words keep the room */
-@media (max-height:520px) and (max-width:700px){.pl-th em{display:none}}
+@media (max-width:700px){:where(.phone) .pl-th em{display:none}}
 </style>
 </head>
 <body class="fits">

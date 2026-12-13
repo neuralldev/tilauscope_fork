@@ -55,8 +55,12 @@ var Wheel = (function () {
     band.style.borderColor = o.color;
     band.style.background = o.color + "1f";
     values = o.clear ? [null] : [];
-    var n = Math.round((o.max - o.min) / o.step);
-    for (var i = 0; i <= n; i++) values.push(+(o.min + i * o.step).toFixed(d));
+    // a value held outside the usual range (an old crop, a batch the roaster does not declare) stays on the wheel:
+    // the range widens to reach it, whole steps from the usual end
+    var min = o.now != null && o.now < o.min ? o.min - Math.ceil((o.min - o.now) / o.step) * o.step : o.min;
+    var max = o.now != null && o.now > o.max ? o.max + Math.ceil((o.now - o.max) / o.step) * o.step : o.max;
+    var n = Math.round((max - min) / o.step);
+    for (var i = 0; i <= n; i++) values.push(+(min + i * o.step).toFixed(d));
     list.innerHTML = '<div class="wh-pad"></div>' + values.map(function (v, k) {
       return '<button class="num" data-i="' + k + '" data-v="' + (v == null ? "" : v.toFixed(d)) + '">' + (v == null ? "—" : v.toFixed(d)) + "</button>";
     }).join("") + '<div class="wh-pad"></div>';
@@ -66,7 +70,7 @@ var Wheel = (function () {
     veil.classList.remove("hidden");
     // on the value held, else on a likely one (start), else on the first
     var from = o.now != null ? o.now : o.start;
-    list.scrollTop = from == null ? 0 : (Math.round((Math.max(o.min, Math.min(o.max, from)) - o.min) / o.step) + (o.clear ? 1 : 0)) * ITEM;
+    list.scrollTop = from == null ? 0 : (Math.round((Math.max(min, Math.min(max, from)) - min) / o.step) + (o.clear ? 1 : 0)) * ITEM;
     highlight();
   }
 

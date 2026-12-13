@@ -1,6 +1,6 @@
 __version__ = '5.0'
 __revision__ = ''
-__build__ = '9'
+__build__ = '10'
 __artisan_os__ = 'macOS'
 
 ## TILAU ##

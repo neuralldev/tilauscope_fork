@@ -30,7 +30,7 @@ NUMBERS: dict[str, tuple[float, float, int]] = {
     'bean1_ratio': (0.0, 100.0, 0),
     'bean2_ratio': (0.0, 100.0, 0),
     'bean3_ratio': (0.0, 100.0, 0),
-    'density': (0.0, 800.0, 0),
+    'density': (0.0, 900.0, 0),  # greens above 800 g/l exist (Tilau, 2026-12-13)
     'last_humidity': (0.0, 15.0, 1),
     'water_activity': (0.0, 2.0, 2),
     'sca': (0.0, 100.0, 1),

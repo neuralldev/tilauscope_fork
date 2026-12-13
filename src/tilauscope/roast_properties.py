@@ -5723,6 +5723,7 @@ class RoastResultDialog(QDialog):
         whole_header.addStretch()
         whole_col.addLayout(whole_header)
         self._colour_whole_edit = QLineEdit(str(_agtron_of(qmc, qmc.whole_color)))
+        self._colour_whole_shown = self._colour_whole_edit.text()
         self._colour_whole_edit.setPlaceholderText("—")
         self._colour_whole_edit.setMinimumHeight(38)
         self._colour_whole_edit.setAlignment(Qt.AlignmentFlag.AlignRight)
@@ -5752,6 +5753,7 @@ class RoastResultDialog(QDialog):
         ground_header.addStretch()
         ground_col.addLayout(ground_header)
         self._colour_ground_edit = QLineEdit(str(_agtron_of(qmc, qmc.ground_color)))
+        self._colour_ground_shown = self._colour_ground_edit.text()
         self._colour_ground_edit.setPlaceholderText("—")
         self._colour_ground_edit.setMinimumHeight(38)
         self._colour_ground_edit.setAlignment(Qt.AlignmentFlag.AlignRight)
@@ -6255,9 +6257,13 @@ class RoastResultDialog(QDialog):
             qmc.weight        = (w0, _from_grams(roasted_w, w2), w2)
             # These fields are Agtron: kept in the profile's own colour system,
             # as the last roast's card and the Roasts tab keep them (roast_edit)
+            # A colour left as shown keeps the meter's own reading: the Agtron shown is
+            # rounded, and its conversion back would move a Tonino value a little.
             system = color_system_of(qmc)
-            qmc.whole_color   = from_agtron(whole_color, system)
-            qmc.ground_color  = from_agtron(ground_color, system)
+            if self._colour_whole_edit.text() != getattr(self, '_colour_whole_shown', None):
+                qmc.whole_color   = from_agtron(whole_color, system)
+            if self._colour_ground_edit.text() != getattr(self, '_colour_ground_shown', None):
+                qmc.ground_color  = from_agtron(ground_color, system)
             # name the scale so the saved profile does not read back as "no colour measured"
             ensure_color_system(qmc)
             qmc.roasted_defects_weight = _from_grams(defects_w, w2)
