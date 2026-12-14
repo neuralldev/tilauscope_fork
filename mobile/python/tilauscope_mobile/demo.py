@@ -33,7 +33,7 @@ from tilaucore.stock_from_roasts import recount_roasts
 from tilaucore.roast_colour import AGTRON_SCALES
 from tilaucore.roast_analysis import roast_weight_loss_band
 from tilaucore.units import weight_loss_pct
-from tilaucore.roast_label import label_data, lines_30mm
+from tilaucore import label_30mm
 
 from . import alog, catalogue, coffee_share, config as configuration, cracks, machine, mqtt, planning, storage
 from .automation import AutoMarks
@@ -589,7 +589,8 @@ class Demo:
                            # What the roast link runs when it is let go hot: cool first, then stop.
                            "end_roast": machine.end_roast(machine_key) if machine_key else [],
                            "has_et": machine.has_et(machine_key), # no environment probe: no ET shown or offered
-                           "simulation": self.replay is not None}) # no device is connected while replaying
+                           "simulation": self.replay is not None, # no device is connected while replaying
+                           "label_samples": self.label_samples()}) # Settings › Devices: the roast label's templates
 
     def save_setup(self, data: str) -> str:
         """Applied between roasts only, never during one."""
@@ -1127,7 +1128,9 @@ class Demo:
         return profile
 
     def roast_label(self, data: str = "") -> str:
-        """The lines of the desktop's 30 mm label: of a listed roast ({origin, name}), else of the roast just over.
+        """The desktop's 30 mm label in the chosen template, laid out by the core (tilaucore.label_30mm):
+        of a listed roast ({origin, name}), else of the roast just over. No QR: the record's address is
+        the computer's.
 
         ValueError when Dry end, First crack or Drop is not marked, as on the desktop.
         """
@@ -1135,8 +1138,15 @@ class Demo:
         bean = self._bean_of(profile)
         if bean is None:
             raise ValueError("The roast's coffee is not in the BeanCave")
-        roast_data, _qr, _phases = label_data(bean, profile, lambda: "")  # no QR on 30 mm
-        return json.dumps(lines_30mm(roast_data))
+        tasting = tasting_log.load(self.cave.directory).entries.get(str(profile.get("roastUUID") or ""))
+        return json.dumps(label_30mm.layout((self.config or {}).get("roast_label") or "", bean, profile,
+                                            tasting.tasted_notes if tasting else None))
+
+    @staticmethod
+    def label_samples() -> list:
+        """The five templates on a made-up coffee, for Settings › Devices."""
+        return [{"template": t, "name": label_30mm.TEMPLATE_NAMES[t][1], "hint": label_30mm.TEMPLATE_HINTS[t][1],
+                 "label": label_30mm.sample(t, qr=False)} for t in label_30mm.TEMPLATES]
 
     def roast_card(self, data: str = "") -> str:
         """What the desktop's roast card shows (roasts.card_data), of a listed roast ({origin, name}), else of the

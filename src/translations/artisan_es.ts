@@ -27698,7 +27698,7 @@ Si la aplicación acaba de iniciarse, la indexación puede estar en marcha — i
     </message>
     <message>
         <location filename="../tilauscope/cave/printing.py" line="131" />
-        <source>Plese, select a roast session first.</source>
+        <source>Please select a roast session first.</source>
         <translation>Por favor, seleccione una sesión de tueste primero.</translation>
     </message>
     <message>

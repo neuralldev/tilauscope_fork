@@ -220,6 +220,10 @@ class BLE:
         ## must be cancelled before the loop is joined during application exit.
         self._pending_futures: set[Future] = set()
         self._pending_futures_lock = threading.Lock()
+        ## TILAU ## The shared loop is created on first use from several threads (TilauBLEScanner,
+        ## each ClientBLE's own loop): unguarded, two loops were born at once and the scan lock,
+        ## bound to the one that lost, refused every later scan ("bound to a different event loop").
+        self._loop_thread_lock = threading.Lock()
 
     def __del__(self) -> None:
         self.close()
@@ -227,9 +231,13 @@ class BLE:
     # close() needs to be called on terminating the app to get rid of the singular thread/asyncloop running the bleak scan and connect
     def close(self) -> None:
         self.terminate_scan()
-        if hasattr(self, '_asyncLoopThread') and self._asyncLoopThread is not None:
-            loop_thread = self._asyncLoopThread
-            self._asyncLoopThread = None
+        ## TILAU ## taken under the lock that creates it (absent on an object __init__ never finished)
+        guard = getattr(self, '_loop_thread_lock', None)
+        if guard is None:
+            return
+        with guard:
+            loop_thread, self._asyncLoopThread = self._asyncLoopThread, None
+        if loop_thread is not None:
             if not loop_thread.stop(timeout=5.0):
                 _log.warning('BLE shared async loop did not stop cleanly')
             else:
@@ -249,11 +257,16 @@ class BLE:
         for fut in pending:
             fut.cancel()
 
+    ## TILAU ## the one way to the shared loop, created once whatever thread asks first
+    def loop_thread(self) -> AsyncLoopThread:
+        with self._loop_thread_lock:
+            if self._asyncLoopThread is None:
+                self._asyncLoopThread = AsyncLoopThread()
+            return self._asyncLoopThread
+
     def _submit_operation(self, coroutine) -> Future:  # noqa: ANN001
         """Submit and track one operation on the shared BLE event loop."""
-        if self._asyncLoopThread is None:
-            self._asyncLoopThread = AsyncLoopThread()
-        fut = asyncio.run_coroutine_threadsafe(coroutine, self._asyncLoopThread.loop)
+        fut = asyncio.run_coroutine_threadsafe(coroutine, self.loop_thread().loop)
         with self._pending_futures_lock:
             self._pending_futures.add(fut)
 
@@ -407,9 +420,6 @@ class BLE:
             connect_timeout: float = 10,
             ) -> 'tuple[BleakClient | None, str | None, str | None]':
         """Point d'entrée synchrone — même pattern que scan_and_connect."""
-        if self._asyncLoopThread is None:
-            self._asyncLoopThread = AsyncLoopThread()
-        assert self._asyncLoopThread is not None
         fut = self._submit_operation(
             self._connect_known(known_device, service_uuid, disconnected_callback, connect_timeout))
         try:
@@ -485,9 +495,7 @@ class BLE:
             connect_timeout:float=6,
             address:str|None = None # if given, connect only to the device with this ble address
             ) -> tuple[BleakClient|None, str|None, str|None]:
-        if hasattr(self, '_asyncLoopThread') and self._asyncLoopThread is None:
-            self._asyncLoopThread = AsyncLoopThread()
-        assert self._asyncLoopThread is not None
+        ## TILAU ## the loop is created by _submit_operation, under its lock
         fut = self._submit_operation(
                 self._scan_and_connect(
                     device_descriptions,

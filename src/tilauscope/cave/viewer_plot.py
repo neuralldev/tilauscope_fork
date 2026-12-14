@@ -199,6 +199,7 @@ class ViewerPlotMixin:
             data_to_write['timeindex'] = self._pending_timeindex
             # the figures read from the milestones follow them
             data_to_write['computed'] = recompute_milestone_fields(source, self._pending_timeindex)
+            data_to_write.pop('hash', None)   # the content changes: Artisan's hash of it no longer matches
             # Through the temporary file, never over the profile itself: this
             # rewrites a whole roast to change one number, and a write cut
             # short — a full disk, an unplugged drive, a crash — would leave a

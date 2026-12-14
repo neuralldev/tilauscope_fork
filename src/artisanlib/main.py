@@ -16224,7 +16224,10 @@ class ApplicationWindow(QMainWindow):
                         #            QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.Cancel)
                         #if reply == QMessageBox.StandardButton.Yes:
                         return profile
-                    raise InvalidProfileHash
+                    ## TILAU ## quiet loads (a background curve) accept it too: TilauScope itself
+                    ## rewrites roasts (result card, Repair ALogs, sharing), and files written before
+                    ## those writers dropped the hash still carry a stale one
+                    return profile
 
         return profile
 

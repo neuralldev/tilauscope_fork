@@ -189,6 +189,7 @@ def apply_import(package: core.Package, *, beans: list[GreenBean], preview: Impo
         if not target.exists():
             # whole or not at all: a roast cut short would exist, and never be written again
             from tilauscope.cave.common import _atomic_write_text  # noqa: PLC0415
+            roast.pop("hash", None)   # disarmed and marked: Artisan's hash of the content no longer matches
             _atomic_write_text(target, repr(roast), "utf-8")
 
     held = tasting_log.load(cave_directory).entries

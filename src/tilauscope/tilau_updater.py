@@ -111,7 +111,11 @@ def _parse_version(v: str):
             return pkg_version.parse(v)
         except Exception:
             pass
-    # Manual fallback: compare tuples of ints, trailing zeros dropped (4.3 == 4.3.0)
+    return _version_tuple(v)
+
+
+def _version_tuple(v: str) -> tuple[int, ...]:
+    """Manual fallback: compare tuples of ints, trailing zeros dropped (4.3 == 4.3.0)."""
     parts = [int(p) for p in re.findall(r"\d+", v)]
     while len(parts) > 1 and parts[-1] == 0:
         parts.pop()
@@ -121,6 +125,10 @@ def _parse_version(v: str):
 def _is_newer(remote_v: str, remote_b: int, local_v: str, local_b: int) -> bool:
     rv = _parse_version(remote_v)
     lv = _parse_version(local_v)
+    if type(rv) is not type(lv):
+        # one string only reads as a standard version: a Version beside a tuple cannot be
+        # compared ("'>' not supported", log 2026-11-28), so both are read as tuples
+        rv, lv = _version_tuple(remote_v), _version_tuple(local_v)
     if rv > lv:
         return True
     if rv == lv and remote_b > local_b:

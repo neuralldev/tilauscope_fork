@@ -502,7 +502,7 @@ tabs:
 | Tab | What it sets |
 |---|---|
 | **DEVICES** | The scale, the colour meter, the AquaGauge, the ambient probe and the label printer. |
-| **LIBRARY** | The library and roasts folders, the currency, the roaster and the label size. |
+| **LIBRARY** | The library and roasts folders, the currency, the roaster, the label size and the [30 mm roast label's template](labels-and-qr.md#the-30-mm-roast-label). |
 | **INTEGRATIONS** | The MQTT broker and the AI provider. |
 
 BeanCave connects its devices when it starts: after you save another device, it offers to

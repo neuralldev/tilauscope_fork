@@ -203,6 +203,9 @@ def write_alog(data: dict, path: Path) -> None:
     ## rewrites the whole roast, and a write cut short would leave a truncated
     ## file where the roast used to be.
     from tilauscope.cave.common import _atomic_write_text  # noqa: PLC0415
+    # The content changes, so Artisan's hash of it would no longer match: the signed
+    # app would refuse the roast as a background curve (InvalidProfileHash).
+    data.pop('hash', None)
     _atomic_write_text(path, repr(data), 'utf-8')
     ## Single write funnel for every repair — including the rename path, where
     ## the scan prunes the old entry and indexes the new one. Without this the

@@ -27598,7 +27598,7 @@ If the application just started, indexing may still be running — try again in 
     </message>
     <message>
         <location filename="../tilauscope/cave/printing.py" line="131" />
-        <source>Plese, select a roast session first.</source>
+        <source>Please select a roast session first.</source>
         <translation type="unfinished" />
     </message>
     <message>

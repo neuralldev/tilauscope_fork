@@ -27685,7 +27685,7 @@ Se l'applicazione è appena iniziata, l'indicizzazione potrebbe ancora essere in
     </message>
     <message>
         <location filename="../tilauscope/cave/printing.py" line="131" />
-        <source>Plese, select a roast session first.</source>
+        <source>Please select a roast session first.</source>
         <translation>Per favore, selezioni prima una sessione di tostatura.</translation>
     </message>
     <message>

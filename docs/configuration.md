@@ -367,16 +367,22 @@ nothing has been granted, and there is nothing to forget.
 
 ---
 
-## 🖨 PRINTING — label size
+## 🖨 PRINTING — labels
 
 **Label size** picks the physical size the [green bean and roasted bean labels](labels-and-qr.md)
 are generated at: **10 × 15 cm** (a standard pochette) or **7 × 9 cm** (a compact one). The PDF
 is built at exactly that size, so the printer should be set to print at 100% — no "fit to page" —
 for it to come out at the size chosen here.
 
-<!-- CAPTURE 4.12 [scene:config_printing] — the PRINTING tab, Label size dropdown open showing both choices. -->
+**Roasted bean label — Niimbot 50 × 30 mm** shows the five templates of the small Niimbot roast
+label, each drawn as it prints on a sample coffee: **Essential**, **Rest**, **Flavours**,
+**Gift** and **Roaster**. Click one to choose it (a violet frame marks it); its tooltip says what
+it is for. The choice applies from the next label printed. What each template shows is in
+[The 30 mm roast label](labels-and-qr.md#the-30-mm-roast-label).
 
-![The PRINTING tab and its Label size choice.](assets/configuration-4.12.png)
+<!-- CAPTURE 4.12 [scene:config_printing] — the PRINTING tab: the Label size dropdown, and under it the five roasted bean label templates with Essential framed in violet. -->
+
+![The PRINTING tab: its Label size choice and the five roasted bean label templates.](assets/configuration-4.12.png)
 
 ---
 

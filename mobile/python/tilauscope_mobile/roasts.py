@@ -192,7 +192,8 @@ class Roasts:
         if target.parent != folder or target.exists(): # the name is built from a package: it must stay in the folder
             return False
         temporary = target.with_suffix(".tmp")
-        temporary.write_text(repr(profile), encoding="utf-8")
+        # a roast brought in is changed on its way (disarmed, marked shared): Artisan's hash no longer matches
+        temporary.write_text(repr({k: v for k, v in profile.items() if k != "hash"}), encoding="utf-8")
         os.replace(temporary, target)
         return True
 

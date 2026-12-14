@@ -115,8 +115,12 @@ class MainActivity : Activity() {
         /** {"platform", "version", "build"} for Settings › General › About (about.js). */
         @JavascriptInterface
         fun about(): String = packageManager.getPackageInfo(packageName, 0).let {
-            JSONObject().put("platform", "android").put("version", it.versionName ?: "").put("build", it.longVersionCode.toString()).toString()
+            JSONObject().put("platform", "android").put("version", it.versionName ?: "").put("build", AppLog.build(it).toString()).toString()
         }
+
+        /** {"name", "code"} of a newer test build on the download page, or "" (UPDATE-SPEC §4). */
+        @JavascriptInterface
+        fun update(): String = UpdateCheck.update?.toString() ?: ""
 
         /** ISO code of the system currency, the desktop's default price currency. */
         @JavascriptInterface
@@ -198,6 +202,10 @@ class MainActivity : Activity() {
             }
         }
         setContentView(root)
+        // A newer test build on the download page: the page that is open hears of it (UPDATE-SPEC §3, §4).
+        UpdateCheck.start(AppLog.build(packageManager.getPackageInfo(packageName, 0))) { found ->
+            runOnUiThread { if (pageLoaded && !isDestroyed) web.evaluateJavascript("window.onUpdate && onUpdate($found)", null) }
+        }
         if (savedInstanceState == null) acceptCoffee(intent) // opened from another app; a recreated screen has its page already
     }
 
@@ -353,6 +361,7 @@ class MainActivity : Activity() {
                 val text = try { assets.open("licenses/$argument").bufferedReader().use { it.readText() } } catch (error: IOException) { null }
                 if (pageLoaded) web.evaluateJavascript("window.onLicence && onLicence(${JSONObject.quote(argument)}, ${text?.let { JSONObject.quote(it) } ?: "null"})", null)
             }
+            "open_update" -> try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(UpdateCheck.APK_URL))) } catch (error: ActivityNotFoundException) { /* no browser */ }
             "open_source" -> try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_CODE))) } catch (error: ActivityNotFoundException) { /* no browser */ }
             "unmark", "stop", "reset", "next_batch", "toggle_signal", "get_setup", "get_cave", "cave_start_empty", "get_coffees", "get_storage", "get_storage_room", "get_planning" -> service.execute(method)
             // The desktop's BeanCave folder: the cave comes with the files that depend on it.

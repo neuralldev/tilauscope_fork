@@ -37,16 +37,21 @@ var CHEVRON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true
 
 function versionText(app) { return app.version ? "Version " + app.version + (app.build ? " (" + app.build + ")" : "") : ""; }
 
-// The last row of General: it opens the About page in place.
+// A newer test build, as "1.0.0 (28)", or "" (android/UPDATE-SPEC.md §5); read as the page opens.
+function updateText() { var u = appUpdate(); return u ? u.name + " (" + u.code + ")" : ""; }
+
+// The last row of General: it opens the About page in place; a mauve dot and the build when a newer one is there.
 function aboutRow() {
-  var shown = versionText(aboutApp());
+  var shown = versionText(aboutApp()), newer = updateText();
   return '<button class="row" id="about" style="width:100%;text-align:left">' + ABOUT_ICON +
-    '<span class="k" style="flex:1;width:auto"><b>About TilauScope</b><small>' + (shown ? esc(shown) + " · " : "") + "free software · the parts it is built with</small></span>" + CHEVRON + "</button>";
+    (newer ? '<i style="flex:none;width:9px;height:9px;border-radius:5px;background:var(--accent)"></i>' : "") +
+    '<span class="k" style="flex:1;width:auto"><b>About TilauScope</b><small>' + (shown ? esc(shown) + " · " : "") +
+    (newer ? '<span style="color:var(--accent)">' + esc(newer) + " available</span> · " : "") + "free software · the parts it is built with</small></span>" + CHEVRON + "</button>";
 }
 
 function renderAbout() {
   var app = aboutApp();
-  var parts = BUILT_WITH.filter(function (p) { return app.platform in p.v; });
+  var parts = BUILT_WITH.filter(function (p) { return app.platform in p.v; }), newer = updateText();
   $("main").innerHTML = '<div class="about">' +
     '<div class="about-side"><button id="about-back" class="about-back">‹ General</button>' +
     '<div class="about-id"><div class="about-logo"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-28 12 12)" fill="#94B87A"/>' +
@@ -54,7 +59,8 @@ function renderAbout() {
     "<div><b>TilauScope</b><small>" + esc(versionText(app)) + "</small></div></div>" +
     '<div class="panel about-free"><b>Free software</b><p>You may use, study, share and change TilauScope under the GNU Affero General Public License, version 3 or later. It comes with no warranty.</p>' +
     '<div class="about-btns"><button class="btn" id="about-own" style="color:var(--blue);border-color:transparent;background:rgba(137,180,250,.14)">Read the licence</button>' +
-    '<button class="btn" id="about-source">Source code ↗</button></div></div>' +
+    '<button class="btn" id="about-source">Source code ↗</button>' +
+    (newer ? '<button class="btn" id="about-update" style="color:var(--bg);border-color:transparent;background:var(--accent)">Download ' + esc(newer) + "</button>" : "") + "</div></div>" +
     '<p class="about-note">© 2026 Tilau · Roast files use the format of Artisan Roaster Scope, so roasts move between this app and the desktop.</p></div>' +
     '<div class="about-parts"><b>Built with</b><p>Each part keeps its own licence. Tap one to read it.</p><div class="panel">' +
     parts.map(function (p, i) {
@@ -65,6 +71,7 @@ function renderAbout() {
   $("about-back").onclick = function () { aboutOpen = false; render(); };
   $("about-own").onclick = function () { openLicence("TilauScope", "GNU Affero General Public License 3.0", "", OWN_LICENCE); };
   $("about-source").onclick = function () { send("open_source"); };
+  if (newer) $("about-update").onclick = function () { send("open_update"); };
   $("main").querySelectorAll("[data-part]").forEach(function (b) {
     var p = parts[+b.dataset.part];
     b.onclick = function () { openLicence(p.name + (p.v[app.platform] ? " " + p.v[app.platform] : ""), p.licence, p.role, p.file); };

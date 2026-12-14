@@ -24,7 +24,7 @@
 .room{display:flex;gap:10px}.room div{flex:1;background:var(--bg);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}.room span{font-size:12px;color:var(--muted)}.room b{font-family:ui-monospace,monospace;font-size:20px}
 .big{display:flex;align-items:stretch;gap:18px}
 .weight{flex:1;min-height:110px;border-radius:16px;background:var(--bg);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;gap:6px}
-.weight input{width:220px;background:transparent;border:0;outline:none;color:var(--text);font-family:ui-monospace,monospace;font-size:56px;font-weight:600;text-align:right;pointer-events:none}
+.weight input{width:220px;background:transparent;border:0;outline:none;color:var(--text);font-family:ui-monospace,monospace;font-size:56px;font-weight:600;text-align:right;-moz-appearance:textfield}.weight input::-webkit-inner-spin-button{-webkit-appearance:none}.weight input.bad{color:var(--red)}
 .weight span{font-size:18px;color:var(--muted)}.weight input.got{color:var(--green)}
 #scale{width:300px;flex:none}
 .check{display:flex;align-items:center;gap:12px;font-size:15px;text-align:left}
@@ -110,7 +110,7 @@
   </div>
   <div class="colM">
    <div class="card"><div class="eb">GREEN WEIGHT</div>
-    <div class="big"><label class="weight" id="greenzone"><input id="green" readonly inputmode="none" tabindex="-1" placeholder="—"><span>g</span></label><div id="scale"></div></div>
+    <div class="big"><label class="weight" id="greenzone"><input id="green" type="number" inputmode="numeric" placeholder="—"><span>g</span></label><div id="scale"></div></div>
     <div id="stockbox"></div></div>
    <div class="card"><div class="eb">BEFORE THE ROAST</div>
     <div class="f"><label>Density</label><input class="in short" id="density" inputmode="decimal" placeholder="—"><span class="u">g/l</span><button class="mini" id="measure">⚖ Measure</button></div>
@@ -379,18 +379,18 @@ function ready() {
     preheat: { on: preheat.on, input: preheat.input, target: target, typed: preheat.typed } }));
 }
 
-// By hand on the shared wheel (wheel.js): whole grams over the declared roaster's batch range
-// (roasters.json, as the plan clamps it), 50 to 1000 with none declared; a weight already held outside it stays.
-$("greenzone").onclick = function (e) {
-  e.preventDefault();
-  var now = parseInt($("green").value, 10), range = cave.batch || [50, 1000];
-  Wheel.open({ name: "Green coffee", color: "#A6E3A1", min: range[0], max: range[1], step: 1,
-    now: now > 0 ? now : null, start: Math.min(range[1], Math.max(range[0], 250)), unit: "g",
-    pick: function (v) {
-      $("green").value = v;
-      $("green").classList.remove("got"); renderStock();
-      clearTimeout(planTimer); planTimer = setTimeout(function () { askPlan(); }, 500); // the plan's charge feeds the preheat target
-    } });
+// Typed by hand on the number pad, in whole grams over the declared roaster's batch range (roasters.json, as the
+// plan clamps it), 50 to 1000 with none declared: a weight outside it is said, and kept as typed.
+$("green").oninput = function () {
+  $("green").classList.remove("got", "bad"); renderStock();
+  clearTimeout(planTimer); planTimer = setTimeout(function () { askPlan(); }, 500); // the plan's charge feeds the preheat target
+};
+$("green").onchange = function () {
+  var range = cave.batch || [50, 1000], typed = $("green").value.trim();
+  if (typed !== "" && typedGrams(typed, range[0], range[1]) == null) {
+    $("green").classList.add("bad");
+    toast("This roaster takes " + range[0] + " to " + range[1] + " g");
+  }
 };
 document.querySelectorAll("#tabs button").forEach(function (b) { b.onclick = function () { showTab(b.dataset.t); }; });
 $("moisture").oninput = function () { render(); };

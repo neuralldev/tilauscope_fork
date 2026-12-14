@@ -5,6 +5,7 @@
 package org.tilauscope.android.prototype
 
 import android.content.Context
+import android.content.pm.PackageInfo
 import android.os.Build
 import android.util.Log
 import java.io.File
@@ -40,7 +41,13 @@ object AppLog {
     }
 
     fun version(context: Context): String = context.packageManager.getPackageInfo(context.packageName, 0)
-        .let { "${it.versionName}-${it.longVersionCode}" }
+        .let { "${it.versionName}-${build(it)}" }
+
+    /** The build number. `longVersionCode` exists from Android 9 only: called on Android 8 it closed the app
+     *  at its opening (Android Lint NewApi, review 2026-12-13). */
+    fun build(info: PackageInfo): Long =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode
+        else @Suppress("DEPRECATION") info.versionCode.toLong()
 
     fun i(tag: String, message: String) { Log.i(tag, message); write("I", tag, message, null) }
     fun w(tag: String, message: String, error: Throwable? = null) { Log.w(tag, message, error); write("W", tag, message, error) }

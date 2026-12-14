@@ -181,7 +181,6 @@ header{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 
 .ms-btn.use{flex:1;border:0;background:var(--green);color:var(--bg);font-weight:700}.ms-btn:disabled{opacity:.4}
 .ms-in{flex:1;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:22px;padding:0 14px;-webkit-user-select:text;user-select:text}
 .ms-foot{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.ms-foot b{color:var(--text)}
-.ms-link{height:40px;padding:0 10px;color:var(--sub);font-size:14px;font-weight:600;background:transparent}
 .ms-type{display:flex;gap:10px}.ms-type .ms-in{font-size:18px}.ms-type .ms-btn{flex:none}
 /* Value wheel (wheel.js): over the page, or over a host panel (.wh-over) */
 .wh-veil{--wh-h:240px;position:fixed;inset:0;z-index:50;background:rgba(17,17,27,.8);display:flex;align-items:center;justify-content:center}

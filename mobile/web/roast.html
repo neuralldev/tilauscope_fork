@@ -37,7 +37,10 @@ main{flex:1;min-height:0;display:flex;gap:16px;padding:0 16px 16px}
 .lbl{position:absolute;font-size:11px;color:var(--muted)}
 .plbl{position:absolute;white-space:nowrap;font-size:10px;color:var(--muted);letter-spacing:.4px}
 .pchip{position:absolute;white-space:nowrap;font-size:12px;color:var(--text);background:var(--overlay);border-radius:10px;padding:2px 10px}
-.mlbl{position:absolute;white-space:nowrap;font-size:11px;font-weight:600;color:var(--sub);letter-spacing:.4px}
+.mlbl{position:absolute;white-space:nowrap;display:flex;align-items:baseline;gap:6px;height:22px;box-sizing:border-box;padding:2px 7px;
+ border:1.5px solid;border-radius:7px;background:var(--bg);font-size:12px;color:var(--sub)}
+.mlbl b{color:var(--text);letter-spacing:.4px}
+:where(.phone) .mlbl{height:18px;padding:1px 5px;gap:4px;font-size:10px;border-radius:6px}
 #dot{position:absolute;width:12px;height:12px;border-radius:6px;background:var(--blue);border:3px solid var(--surface);display:none}
 .scrim{position:absolute;inset:0;background:rgba(17,17,27,.72);display:none;align-items:center;justify-content:center}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px 32px}
@@ -275,6 +278,17 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 /* The lever's name inside its capsule: on a phone only */
 .vname{display:none}
 #statusbtn{position:relative;width:36px;height:36px;border-radius:18px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--sub)}
+/* A newer test build (android/UPDATE-SPEC.md §5): the chip between roasts, its sheet under it */
+#updchip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--accent);
+ background:rgba(203,166,247,.12);color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap;flex:none}
+#updsheet{position:fixed;inset:0;z-index:30;background:rgba(17,17,27,.45)}
+#updcard{position:absolute;width:340px;max-width:calc(100% - 16px);padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);
+ box-shadow:0 20px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:12px}
+#updcard b{font-size:18px;font-weight:600}
+#updcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+#updcard dt{color:var(--muted)}#updcard dd{margin:0}#updavail{color:var(--accent);font-weight:600}
+#upddl{height:48px;border-radius:14px;background:var(--accent);color:var(--bg);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+#updcard small{color:var(--sub);font-size:13px;line-height:1.4}
 #statusdot{position:absolute;right:1px;top:1px;width:9px;height:9px;border-radius:5px;border:2px solid var(--bg)}
 #statuscard>*{display:flex;height:46px;border-radius:14px;font-size:15px}
 #statuscard>.hidden{display:none}
@@ -286,6 +300,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  :where(.phone) #brand,:where(.phone) #coffeestock,:where(.phone) #phasetime{display:none}
  :where(.phone) #coffee{max-width:170px;height:28px}
  :where(.phone) #link{height:28px;padding:0 10px}
+ :where(.phone) #updchip{height:28px;padding:0 8px}:where(.phone) #updchip span{display:none}
  :where(.phone) #app>header .status{height:auto;gap:6px}
  :where(.phone) #app>header .status>span[style*="flex:1"]{display:none}
  :where(.phone) #phase{height:26px;padding:0 10px;font-size:13px}
@@ -378,6 +393,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  <header>
   <span class="brand" id="brand">TilauScope</span>
   <button id="link" aria-label="Sensor link"><span class="dot" id="linkdot"></span><svg id="linkbt" class="hidden" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17" fill="none" stroke="#F38BA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="#F38BA8" stroke-width="2.2" stroke-linecap="round"/></svg><svg id="linklate" class="hidden" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FAB387" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="#FAB387" stroke-width="2.2" stroke-linecap="round"/></svg><span id="linktext">Starting…</span></button>
+  <button id="updchip" class="hidden" aria-label="New version"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg><span>New version</span></button>
   <span id="room" class="hidden" aria-label="Room conditions"><span class="dot" id="roomdot"></span><span style="color:var(--sub);font-weight:400">Room</span><span class="num" id="roomtext">—</span><span id="door" class="hidden" aria-label="Drop door"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect id="doorframe" x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path id="doorleaf" fill="currentColor"/></svg><span id="doortext">Door</span></span></span>
   <button id="alarmchip" class="hidden" aria-label="Alarms"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="alarmtext"></span></button>
   <span id="crackchip" class="hidden" aria-label="Crack counter"><i></i><span id="cracktext"></span></span>
@@ -403,8 +419,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
    <svg id="svg" aria-hidden="true">
     <path id="grid" fill="none" stroke="#313244" stroke-width="1"/>
     <path id="pretarget" fill="none" stroke-width="1.5" stroke-dasharray="7 6" opacity=".85"/>
-    <path id="markp" fill="none" stroke="#6C7086" stroke-width="1.2" stroke-dasharray="4 5"/>
-    <path id="tpp" fill="none" stroke="#A6ADC8" stroke-width="1.2" stroke-dasharray="1.5 4"/>
+    <g id="markg"></g>
     <path id="planmarks" fill="none" stroke="#6C7086" stroke-opacity=".7" stroke-width="1" stroke-dasharray="2 6"/>
     <path id="planror" fill="none" stroke="#457ED9" stroke-opacity=".6" stroke-width="1.8" stroke-dasharray="7 6"/>
     <path id="planbt" fill="none" stroke="#89B4FA" stroke-opacity=".55" stroke-width="2.2" stroke-dasharray="7 6"/>
@@ -414,7 +429,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
     <path id="etp" fill="none" stroke="#FAB387" stroke-width="1.8" stroke-linejoin="round" opacity=".85"/>
     <g id="lanesg"></g>
     <path id="btp" fill="none" stroke="#89B4FA" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle id="tpdot" r="0" fill="#A6ADC8" stroke="#1E1E2E" stroke-width="2"/>
+    <g id="markdots"></g>
     <path id="endp" fill="none" stroke="#F38BA8" stroke-width="2" stroke-dasharray="2 6"/>
     <path id="fcp" fill="none" stroke="#F9E2AF" stroke-width="1.6" stroke-dasharray="6 5"/>
     <path id="fcaim" fill="none" stroke="#F9E2AF" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="2 4"/>
@@ -545,6 +560,14 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
   </aside>
  </main>
 </div>
+<div class="hidden" id="updsheet">
+ <div id="updcard">
+  <b>New test version</b>
+  <dl><dt>Available</dt><dd class="num" id="updavail"></dd><dt>On this tablet</dt><dd class="num" id="updhere"></dd></dl>
+  <button id="upddl"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>Download</button>
+  <small>Open the downloaded file to install it. Your roasts, coffees and settings stay.</small>
+ </div>
+</div>
 <script>
 "use strict";
 
@@ -614,6 +637,9 @@ function applyColours(c) {
   leverKeys = ""; // rebuilt in the theme colours
 }
 var MAIN = ["burner", "air"], RARE = ["drum", "extractor"], LANE_ORDER = ["burner", "air", "drum", "extractor"];
+// The milestones' colours, as on the roast card (roast-card.js); their label rows in the chart's top margin
+var MILESTONE_COLOURS = { tp: "#A6ADC8", dry_end: "#89DCEB", first_crack: "#F9E2AF", drop: "#F38BA8" };
+var MILESTONE_ROWS = { tablet: { top: [8, 36], h: 22, char: 6.1, pad: 24 }, phone: { top: [6, 27], h: 18, char: 5.1, pad: 18 } };
 
 var snap = null, samples = [], toastTimer = null;
 var plan = null; // the plan chosen in Roast Setup, drawn behind the roast; null without a level
@@ -781,7 +807,7 @@ function openRoller(key) {
     pick: function (v) { if (real) send("extractor_speed", String(v)); else setLever(key, v); } });
 }
 
-// The shared wheel (wheel.js), over the right panel: lever values and weights by hand.
+// The shared wheel (wheel.js), over the right panel: lever values by hand.
 function openWheel(o) {
   o.host = $("aside");
   o.onClose = function () { rollerKey = null; };
@@ -932,7 +958,7 @@ function renderLastRoast(m) {
   c.children[0].textContent = last.whole == null ? "— Agtron" : last.whole.toFixed(1) + " Agtron";
   c.children[1].textContent = colourNote;
   w.onclick = function () {
-    openWeigh("roasted", { green: last.green_g, pick: function (v) { editLastRoast("roasted", v); },
+    openWeigh("roasted", { pick: function (v) { editLastRoast("roasted", v); },
       saved: function () { return snap.last_roast ? snap.last_roast.roasted : null; } });
   };
   c.onclick = function () {
@@ -941,11 +967,28 @@ function renderLastRoast(m) {
   };
 }
 
+// By hand: typed in the panel on the number pad; Use or the pad's Enter keeps it.
 function weighByHand(kind, target) {
-  var now = target ? target.saved() : snap.weights_g[kind], green = target ? target.green : snap.weights_g.green;
-  openWheel({ key: null, name: WEIGH[kind][0], color: WEIGH[kind][1], min: WEIGH_MIN, max: WEIGH_MAX, step: 1,
-    now: now, start: kind === "roasted" && green != null ? Math.round(green * 0.9) : 250, // not weighed yet: green less 10 %, the middle of the usual loss
-    unit: "g", pick: target ? target.pick : function (v) { send("weight", kind + ":" + v); } });
+  var now = target ? target.saved() : snap.weights_g[kind];
+  var pick = target ? target.pick : function (v) { send("weight", kind + ":" + v); };
+  sheetKey = null; sheetRow = null; weighKind = null; weighTarget = null; // no scale reading redraws this panel
+  $("sheetdot").style.background = WEIGH[kind][1];
+  $("sheetname").textContent = WEIGH[kind][0];
+  $("sheetnote").textContent = "";
+  $("sheetlever").innerHTML = '<div class="ms-type"><input class="ms-in num" id="wtyped" type="number" inputmode="numeric" min="' + WEIGH_MIN +
+    '" max="' + WEIGH_MAX + '" placeholder="Weight in g" value="' + (now != null ? now : "") + '"><button class="ms-btn use" id="wtypeduse">Use</button></div>';
+  var input = $("wtyped");
+  var use = function () {
+    var g = typedGrams(input.value, WEIGH_MIN, WEIGH_MAX);
+    if (g == null) { toast("A weight is between " + WEIGH_MIN + " and " + WEIGH_MAX + " g"); return; }
+    closeSheet();
+    pick(g);
+  };
+  $("wtypeduse").onclick = use;
+  input.onkeydown = function (e) { if (e.key === "Enter") use(); };
+  $("sheet").classList.remove("hidden");
+  input.focus();
+  input.select();
 }
 
 function openWeigh(kind, target) {
@@ -1155,7 +1198,7 @@ window.onSnapshot = function (method, d) {
   splashDone();
 };
 
-// The roast label: its lines from the core, drawn and printed by label.js. No sheet: the icon says it all.
+// The roast label: laid out by the core, drawn and printed by label.js. No sheet: the icon says it all.
 var labelPrinter = Label.printer(function () { renderLabel(); }, function (text) { toast(text); });
 
 function renderLabel() {
@@ -1302,6 +1345,9 @@ function render() {
   // While recording the page never changes: what leads away is not shown, and the name gives its room to the roast
   $("gear").classList.toggle("hidden", recording); $("gear").disabled = recording;
   $("cavebtn").classList.toggle("hidden", recording); $("cavebtn").disabled = recording;
+  // A newer test build: between roasts only, never from CHARGE until the roast is saved (UPDATE-SPEC §5)
+  $("updchip").classList.toggle("hidden", !update || recording);
+  if (recording) $("updsheet").classList.add("hidden");
   $("brand").classList.toggle("hidden", recording);
   // The chosen coffee; peach when the green weight asks more than its stock (never blocking)
   var cf = d.coffee, green = d.weights_g.green, ahead = d.state === "idle" && cf && cf.decrease && green != null;
@@ -1530,11 +1576,19 @@ function renderSummary(m) {
 
 function drawChart(d, m, stage, lost, restored, win) {
   var box = $("chart"), W = box.clientWidth, H = box.clientHeight;
-  var laneKeys = LANE_ORDER.filter(function (k) { return d.levers[k]; });
+  // Burner and air share one lane, their lines over each other (operator 2026-12-13); drum and extractor keep their own.
+  var laneGroups = [];
+  LANE_ORDER.forEach(function (k) {
+    if (!d.levers[k]) return;
+    var last = laneGroups[laneGroups.length - 1];
+    if (last && MAIN.indexOf(k) >= 0 && MAIN.indexOf(last[0]) >= 0) last.push(k); else laneGroups.push([k]);
+  });
   // On a phone the lanes are thinner and the margins smaller: the curve keeps its share of a low screen.
-  var phone = PHONE.matches, LANE_H = phone ? 12 : 28, LANE_GAP = phone ? 3 : 4, LANE_TOP = phone ? 10 : 18;
-  var zone = laneKeys.length ? laneKeys.length * (LANE_H + LANE_GAP) - LANE_GAP + LANE_TOP : 0;
-  var L = phone ? 34 : 44, R = phone ? 30 : 40, T = phone ? 30 : 36, B = phone ? 20 : 32, pw = W - L - R, ph = H - T - B - zone, bottom = H - B;
+  var phone = PHONE.matches, LANE_H = phone ? 12 : 28, SHARED_H = phone ? 18 : 44, LANE_GAP = phone ? 3 : 4, LANE_TOP = phone ? 10 : 18;
+  var laneH = function (g) { return g.length > 1 ? SHARED_H : LANE_H; };
+  var zone = laneGroups.length ? laneGroups.reduce(function (h, g) { return h + laneH(g) + LANE_GAP; }, 0) - LANE_GAP + LANE_TOP : 0;
+  // The top margin holds the milestones' labels on two rows (MILESTONE_ROWS), clear of the curve.
+  var L = phone ? 34 : 44, R = phone ? 30 : 40, T = phone ? 50 : 66, B = phone ? 20 : 32, pw = W - L - R, ph = H - T - B - zone, bottom = H - B;
   var charge = m.charge;
   // Until Charge the climb is drawn from the start, preheat by hand or TilauPID (its target then dashed across);
   // from Charge on, the roast from Charge (and its plan).
@@ -1631,74 +1685,94 @@ function drawChart(d, m, stage, lost, restored, win) {
   $("fcdot").setAttribute("r", fOn ? 6 : 0);
   if (fOn) {
     $("fcdot").setAttribute("cx", X(fx).toFixed(1)); $("fcdot").setAttribute("cy", Y(f.target_c).toFixed(1));
-    labels += '<span class="fchip num" style="left:' + Math.max(L, Math.min(X(fx) - 70, W - R - 175)) + "px;top:" + Math.max(T + 34, Y(f.target_c) - 46) + 'px">' +
+    // beside its line and ring, on the side the roast has not reached (its left only at the end of the axis): on no curve
+    var chipW = 175, chipLeft = X(fx) + 14 + chipW <= W - R ? X(fx) + 14 : X(fx) - 14 - chipW;
+    labels += '<span class="fchip num" style="left:' + Math.max(L, chipLeft) + "px;top:" + Math.max(T + 34, Y(f.target_c) - 15) + 'px">' +
       (f.milestone === "dry_end" ? "DRY END" : "FIRST CRACK") + " <b>" + fmt(Math.max(0, f.at_s - d.last_sample_s)) + "</b></span>";
   }
 
-  // Close milestones (first crack to drop is about a minute) stack on a second row. The turning point, found
-  // from the readings rather than marked, is dotted with a dot on the BT, as on the desktop.
-  var names = { tp: "TP", dry_end: "DRY END", first_crack: "FIRST CRACK", drop: "DROP" }, markp = "", tpp = "", rowEnd = [-1e9, -1e9];
+  // Each milestone in its colour (the roast card's): its label framed above the plot, its line from the label down,
+  // its ring on the BT. Close milestones (first crack to drop is about a minute) take the second row; the Drop's label
+  // starts on its line, where nothing is drawn after it. The turning point, found from the readings, keeps its dotted line.
+  var names = { tp: "TP", dry_end: "DRY END", first_crack: "FIRST CRACK", drop: "DROP" }, markg = "", dots = "", rowEnd = [-1e9, -1e9];
+  var rows = phone ? MILESTONE_ROWS.phone : MILESTONE_ROWS.tablet;
   var at = { tp: d.tp ? d.tp.s : null, dry_end: m.dry_end, first_crack: m.first_crack, drop: m.drop };
   Object.keys(names).forEach(function (k) {
     if (at[k] == null || charge == null) return;
     var c = k === "tp" ? d.tp.c : sampleAt(at[k])[1]; // the bean temperature at the milestone, as the desktop's chip
-    var x = X(at[k] - charge), text = names[k] + (c != null ? " " + Math.round(shownT(c)) + " " + deg() : "") + (phone && k !== "tp" ? "" : " · " + fmt(at[k] - charge)); // a phone has the time under the milestone, in the phase card (the TP is not there)
-    var w = text.length * 7.2, left = Math.min(W - R - w, Math.max(phone ? 44 : 4, x - w / 2)); // the phone's narrow margin: clear of the axis unit
+    var figures = (c != null ? Math.round(shownT(c)) + " " + deg() : "") + (phone && k !== "tp" ? "" : (c != null ? " · " : "") + fmt(at[k] - charge)); // a phone has the time under the milestone, in the phase card (the TP is not there)
+    var x = X(at[k] - charge), w = (names[k].length + figures.length) * rows.char + rows.pad;
+    var left = Math.min(W - R - w, Math.max(L, k === "drop" ? x : x - w / 2));
     var row = left >= rowEnd[0] + 10 ? 0 : 1;
     if (row && left < rowEnd[1] + 10) left = Math.min(W - R - w, rowEnd[1] + 10); // the second row full too: after its last label
     rowEnd[row] = left + w;
-    if (k === "tp") tpp = "M" + x.toFixed(1) + " " + T + " V" + bottom;
-    else markp += "M" + x.toFixed(1) + " " + T + " V" + bottom + " ";
-    labels += '<span class="mlbl" style="left:' + left + "px;top:" + (row ? 20 : 4) + 'px">' + text + "</span>";
+    var col = MILESTONE_COLOURS[k], from = rows.top[row] + rows.h;
+    markg += '<path d="M' + x.toFixed(1) + " " + from + " V" + bottom + '" fill="none" stroke="' + col + '" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="' +
+      (k === "tp" ? "1.5 4" : "4 5") + '"/>';
+    if (c != null && c >= LO) dots += '<circle cx="' + x.toFixed(1) + '" cy="' + Y(c).toFixed(1) + '" r="' + (k === "tp" ? 5 : 6) + '" fill="#1E1E2E" stroke="' + col + '" stroke-width="2.5"/>';
+    labels += '<span class="mlbl" style="left:' + left + "px;top:" + rows.top[row] + "px;border-color:" + col + '"><b>' + names[k] + '</b><span class="num">' + esc(figures) + "</span></span>";
   });
-  $("markp").setAttribute("d", markp);
-  $("tpp").setAttribute("d", tpp);
-  var tpOn = tpp && d.tp.c >= LO;
-  $("tpdot").setAttribute("r", tpOn ? 5 : 0);
-  if (tpOn) { $("tpdot").setAttribute("cx", X(d.tp.s - charge).toFixed(1)); $("tpdot").setAttribute("cy", Y(d.tp.c).toFixed(1)); }
+  $("markg").innerHTML = markg;
+  $("markdots").innerHTML = dots;
   $("endp").setAttribute("d", restored && charge != null ? "M" + X(end).toFixed(1) + " " + T + " V" + bottom : "");
 
-  // Settings lanes, as on the desktop: a filled staircase per lever, the new
+  // Settings lanes, as on the desktop: a staircase line per lever (burner and air in one lane), the new
   // level beside each step and the level now held at the end of the trace.
-  var lanes = "", tEnd = origin != null ? end : span;
-  laneKeys.forEach(function (key, i) {
-    var top = T + ph + LANE_TOP + i * (LANE_H + LANE_GAP), lv = LEVERS[key];
-    var ly = function (v) { return top + LANE_H - 2 - v / 100 * (LANE_H - 4); };
-    lanes += '<rect x="' + L + '" y="' + top + '" width="' + pw + '" height="' + LANE_H + '" rx="4" fill="rgba(49,50,68,.35)"/>';
-    if (!phone) labels += '<span class="lbl" style="left:' + (L + 6) + "px;top:" + (top + 1) + "px;font-size:9px;font-weight:700;letter-spacing:.6px;color:" + lv.color + ';opacity:.8">' + esc(d.levers[key].name.toUpperCase()) + "</span>";
-    var planned = planOn && behind.steps[key];
-    if (planned && planned.length && behind.marks.drop != null) { // the plan's steps, dashed under the live ones
-      var pl = "";
-      planned.forEach(function (st, k) { var x = X(Math.max(0, st[0]) * 60).toFixed(1); pl += (k ? " H" + x + " V" : "M" + x + " ") + ly(st[1]).toFixed(1); });
-      lanes += '<path d="' + pl + " H" + X(behind.marks.drop * 60).toFixed(1) + '" fill="none" stroke="' + lv.color + '" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  var lanes = "", tEnd = origin != null ? end : span, top = T + ph + LANE_TOP;
+  laneGroups.forEach(function (group) {
+    var LH = laneH(group), chipYs = [], names = [];
+    lanes += '<rect x="' + L + '" y="' + top + '" width="' + pw + '" height="' + LH + '" rx="4" fill="rgba(49,50,68,.35)"/>';
+    group.forEach(function (key, j) {
+      var lv = LEVERS[key], under = j > 0; // in a shared lane the second lever writes its levels under its line
+      var ly = function (v) { return top + LH - 2 - v / 100 * (LH - 4); };
+      names.push([d.levers[key].name, lv.color]);
+      var planned = planOn && behind.steps[key];
+      if (planned && planned.length && behind.marks.drop != null) { // the plan's steps, dashed under the live ones
+        var pl = "";
+        planned.forEach(function (st, k) { var x = X(Math.max(0, st[0]) * 60).toFixed(1); pl += (k ? " H" + x + " V" : "M" + x + " ") + ly(st[1]).toFixed(1); });
+        lanes += '<path d="' + pl + " H" + X(behind.marks.drop * 60).toFixed(1) + '" fill="none" stroke="' + lv.color + '" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 4"/>';
+      }
+      var pts = [], held = null, byAlarm = d.alarm_settings || [];
+      if (origin == null) held = d.levers[key].value;      // before the roast: the level held now
+      (d.settings || []).forEach(function (st, k) {
+        if (st[1] !== key || origin == null) return;
+        var t = st[0] - origin;
+        if (t <= 0) held = st[2]; else pts.push([t, st[2], byAlarm.indexOf(k) >= 0]);
+      });
+      if (held == null && !pts.length) return;
+      if (held == null) held = pts[0][1];
+      var line = "M" + X(0).toFixed(1) + " " + ly(held).toFixed(1), level = held;
+      pts.forEach(function (pt) { line += " H" + X(pt[0]).toFixed(1) + " V" + ly(pt[1]).toFixed(1); level = pt[1]; });
+      var endX = X(Math.min(tEnd, span));
+      line += " H" + endX.toFixed(1);
+      lanes += '<path d="' + line + '" fill="none" stroke="' + lv.color + '" stroke-width="2.2"/>';
+      pts.forEach(function (pt) { // a step an alarm made: a yellow dot, the gesture was not the operator's hand
+        if (pt[2]) lanes += '<circle cx="' + X(pt[0]).toFixed(1) + '" cy="' + ly(pt[1]).toFixed(1) + '" r="3.6" fill="#F9E2AF" stroke="#11111B" stroke-width="1.5"/>';
+      });
+      var chipX = Math.min(L + pw - 28, endX + 4), chipH = phone ? 12 : 16, chipY = phone ? top : top + 6;
+      if (group.length > 1) { // a shared lane: the level on its line, clear of the other lever's
+        chipY = Math.max(top, Math.min(top + LH - chipH, ly(level) - chipH / 2));
+        if (chipYs.length && Math.abs(chipY - chipYs[0]) < chipH) chipY = chipYs[0] + (chipY >= chipYs[0] ? chipH : -chipH);
+      }
+      chipYs.push(chipY);
+      labels += '<span class="lbl num" style="left:' + chipX + "px;top:" + chipY + "px;padding:0 4px;border-radius:3px;background:#11111B;font-weight:700;" +
+        (phone ? "font-size:9px;line-height:12px;" : "") + "color:" + lv.color + '">' + level + "</span>";
+      if (!phone) pts.forEach(function (pt, k) { // a thin lane on a phone has no room for each step's level: the one held now stays
+        var x = X(pt[0]) + 3, next = k + 1 < pts.length ? X(pts[k + 1][0]) : chipX;
+        if (x + 24 > next) return;
+        var y = ly(pt[1]), yy = under ? (y + 2 > top + LH - 15 ? y - 15 : y + 2) : y - 15 < top ? Math.min(y + 2, top + LH - 15) : y - 15;
+        labels += '<span class="lbl num" style="left:' + x + "px;top:" + yy + "px;padding:0 3px;border-radius:3px;background:#11111B;font-size:10px;font-weight:700;color:" + lv.color + '">' + pt[1] + "</span>";
+      });
+    });
+    // The lane's names in the axis margin on its left, one under the other: never on a line
+    if (!phone) {
+      var NAME_H = 11, nameY = top + LH / 2 - names.length * NAME_H / 2;
+      names.forEach(function (n, i) {
+        labels += '<span class="lbl" style="left:0;width:' + (L - 4) + "px;text-align:right;top:" + (nameY + i * NAME_H) + "px;font-size:9px;line-height:" + NAME_H +
+          "px;font-weight:700;color:" + n[1] + ';opacity:.85">' + esc(n[0]) + "</span>";
+      });
     }
-    var pts = [], held = null, byAlarm = d.alarm_settings || [];
-    if (origin == null) held = d.levers[key].value;      // before the roast: the level held now
-    (d.settings || []).forEach(function (st, k) {
-      if (st[1] !== key || origin == null) return;
-      var t = st[0] - origin;
-      if (t <= 0) held = st[2]; else pts.push([t, st[2], byAlarm.indexOf(k) >= 0]);
-    });
-    if (held == null && !pts.length) return;
-    if (held == null) held = pts[0][1];
-    var line = "M" + X(0).toFixed(1) + " " + ly(held).toFixed(1), level = held;
-    pts.forEach(function (pt) { line += " H" + X(pt[0]).toFixed(1) + " V" + ly(pt[1]).toFixed(1); level = pt[1]; });
-    var endX = X(Math.min(tEnd, span));
-    line += " H" + endX.toFixed(1);
-    lanes += '<path d="' + line + " V" + (top + LANE_H - 2) + " H" + X(0).toFixed(1) + ' Z" fill="' + lv.color + '2e"/>' +
-      '<path d="' + line + '" fill="none" stroke="' + lv.color + '" stroke-width="1.8"/>';
-    pts.forEach(function (pt) { // a step an alarm made: a yellow dot, the gesture was not the operator's hand
-      if (pt[2]) lanes += '<circle cx="' + X(pt[0]).toFixed(1) + '" cy="' + ly(pt[1]).toFixed(1) + '" r="3.6" fill="#F9E2AF" stroke="#11111B" stroke-width="1.5"/>';
-    });
-    var chipX = Math.min(L + pw - 28, endX + 4);
-    labels += '<span class="lbl num" style="left:' + chipX + "px;top:" + (phone ? top : top + 6) + "px;padding:0 4px;border-radius:3px;background:#11111B;font-weight:700;" +
-      (phone ? "font-size:9px;line-height:12px;" : "") + "color:" + lv.color + '">' + level + "</span>";
-    if (!phone) pts.forEach(function (pt, k) { // a thin lane on a phone has no room for each step's level: the one held now stays
-      var x = X(pt[0]) + 3, next = k + 1 < pts.length ? X(pts[k + 1][0]) : chipX;
-      if (x + 24 > next) return;
-      var y = ly(pt[1]), yy = y - 15 < top ? Math.min(y + 2, top + LANE_H - 15) : y - 15;
-      labels += '<span class="lbl num" style="left:' + x + "px;top:" + yy + "px;padding:0 3px;border-radius:3px;background:#11111B;font-size:10px;font-weight:700;color:" + lv.color + '">' + pt[1] + "</span>";
-    });
+    top += LH + LANE_GAP;
   });
   $("lanesg").innerHTML = lanes;
   $("labels").innerHTML = labels;
@@ -2008,14 +2082,30 @@ if (PHONE.matches) {
   $("statuscard").onclick = function (e) { e.stopPropagation(); };
 }
 $("sheet").onclick = closeSheet;
+// The update chip (android/UPDATE-SPEC.md §5): its sheet opens under it; Download opens the APK's page in the browser.
+var update = appUpdate();
+window.onUpdate = function (u) { update = u; if (snap) render(); };
+$("updchip").onclick = function () {
+  var here = {};
+  try { here = JSON.parse(TilauBridge.about()); } catch (e) { /* outside the app */ }
+  $("updavail").textContent = update.name + " (" + update.code + ")";
+  $("updhere").textContent = here.version ? here.version + " (" + here.build + ")" : "—";
+  var r = $("updchip").getBoundingClientRect(), card = $("updcard");
+  $("updsheet").classList.remove("hidden");
+  card.style.top = (r.bottom + 8) + "px";
+  card.style.left = Math.max(8, Math.min(r.left, innerWidth - card.offsetWidth - 8)) + "px";
+};
+$("updsheet").onclick = function () { $("updsheet").classList.add("hidden"); };
+$("updcard").onclick = function (e) { e.stopPropagation(); };
+$("upddl").onclick = function () { send("open_update"); $("updsheet").classList.add("hidden"); };
 // A panel over the right column (lever, weight, status, wheel) closes on a touch anywhere outside it too, the
 // curve included; that touch only closes, it does nothing else.
 var swallowClick = false;
 document.addEventListener("pointerdown", function (e) {
   swallowClick = false;
-  var open = ["sheet", "statussheet"].filter(function (id) { return !$(id).classList.contains("hidden"); });
+  var open = ["sheet", "statussheet", "updsheet"].filter(function (id) { return !$(id).classList.contains("hidden"); });
   var wheel = Wheel.isOpen() && $("aside").querySelector(".wh-veil.wh-over:not(.hidden)");
-  if ((!open.length && !wheel) || $("aside").contains(e.target)) return;
+  if ((!open.length && !wheel) || $("aside").contains(e.target) || $("updcard").contains(e.target)) return;
   open.forEach(function (id) { $(id).click(); });
   if (wheel) Wheel.close();
   swallowClick = true; e.preventDefault();

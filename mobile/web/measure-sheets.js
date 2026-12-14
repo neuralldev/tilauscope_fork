@@ -129,24 +129,24 @@ var MeasureSheets = (function () {
       h += '<div class="ms-big"><b class="num" style="color:' + (sc.stable ? "var(--text)" : "var(--yellow)") + '">' + g + '</b><span class="u">g</span><span style="flex:1"></span>' +
         '<span class="st" style="color:' + (sc.stable ? "var(--green)" : "var(--yellow)") + '">● ' + (sc.stable ? "Stable" : "Settling…") + "</span></div>" +
         '<div class="ms-btns"><button class="ms-btn" data-tare="1">Tare</button><button class="ms-btn use" data-use="1"' + (ok ? "" : " disabled") + ">Use " + g + " g</button></div>";
-    } else {
-      h += '<div class="ms-btns"><button class="ms-btn use" data-hand="1">Enter by hand</button></div>';
     }
-    h += '<div class="ms-foot"><span>Saved: <b class="num">' + esc(o.saved || "—") + '</b></span><span style="flex:1"></span>' +
-      (live ? '<button class="ms-link" data-hand="1">Enter by hand</button>' : "") + "</div>";
+    // By hand, typed on the number pad, scale or not
+    h += '<div class="ms-type"><input class="ms-in num" type="number" inputmode="numeric" min="' + WEIGH_MIN + '" max="' + WEIGH_MAX +
+      '" placeholder="Type the weight in g"><button class="ms-btn' + (live ? "" : " use") + '" data-typed="1">Use</button></div>';
+    h += '<div class="ms-foot"><span>Saved: <b class="num">' + esc(o.saved || "—") + "</b></span></div>";
+    var typed = typing() ? el.querySelector(".ms-in").value : null; // a weight being typed stays through a scale reading
     el.innerHTML = h;
-    var b;
+    var b, input = el.querySelector(".ms-in");
+    if (typed !== null) { input.value = typed; input.focus(); }
     if ((b = el.querySelector("[data-tare]"))) b.onclick = function () { send("scale_tare"); };
     if ((b = el.querySelector("[data-use]"))) b.onclick = function () { if (ok) use(g); };
-    if ((b = el.querySelector("[data-hand]"))) b.onclick = byWheel;
-  }
-  // By hand on the shared wheel (wheel.js), as on the roast screen: the panel closes, the wheel keeps the value.
-  function byWheel() {
-    var keep = o.onUse, saved = parseInt(o.saved, 10), green = o.green;
-    close();
-    // not weighed yet: the green weight less 10 %, the middle of the usual loss
-    Wheel.open({ name: "Roasted weight", color: "#FAB387", min: WEIGH_MIN, max: WEIGH_MAX, step: 1, unit: "g",
-      now: saved > 0 ? saved : null, start: green > 0 ? Math.round(green * 0.9) : 200, pick: function (v) { keep(v); } });
+    var byHand = function () {
+      var v = typedGrams(input.value, WEIGH_MIN, WEIGH_MAX);
+      if (v == null) toast("A weight is between " + WEIGH_MIN + " and " + WEIGH_MAX + " g");
+      else use(v);
+    };
+    el.querySelector("[data-typed]").onclick = byHand;
+    input.onkeydown = function (e) { if (e.key === "Enter") byHand(); };
   }
   function use(g) { var keep = o.onUse; close(); keep(g); }
 
@@ -166,8 +166,12 @@ var MeasureSheets = (function () {
       return true;
     },
     meter: function (state) { meter = state; if (kind === "colour" && !typing()) renderColour(); }, // a value being typed stays
-    /** {configured, saved (text), green (grams, or none), onUse(grams), onClose}. */
-    weigh: function (options) { open("weigh", options); if (options.configured) renderWeigh(); else byWheel(); }, // no scale: straight to the wheel
+    /** {configured, saved (text), onUse(grams), onClose}. */
+    weigh: function (options) {
+      open("weigh", options);
+      renderWeigh();
+      if (!options.configured) el.querySelector(".ms-in").focus(); // no scale: straight to the number pad
+    },
     scale: function (state) {
       sc = state;
       // a value typed by hand is not wiped by the scale's next reading

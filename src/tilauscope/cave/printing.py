@@ -128,7 +128,7 @@ class PrintingMixin:
         if full_path is None:
             self._show_message(self,
                                 QApplication.translate("tilauscope_beancave","Load in TilauScope"),
-                                QApplication.translate("tilauscope_beancave","Plese, select a roast session first."), QMessageBox.Icon.Warning)
+                                QApplication.translate("tilauscope_beancave","Please select a roast session first."), QMessageBox.Icon.Warning)
             return
         alog_filename = full_path.name
 
@@ -583,8 +583,11 @@ class PrintingMixin:
             raise ValueError(QApplication.translate("tilauscope_beancave", "unsupported paper size")
                              + f" {paper_width}x{paper_height}")
         # ── Construction de l'image déléguée à NiimbotLabelBuilder ──────────
+        from tilaucore import tasting_log
         from tilauscope.label_printer import NiimbotLabelBuilder
-        return NiimbotLabelBuilder().build(bean, data, paper_height)
+        tasting = tasting_log.load(getattr(self, 'beancave_directory', None)).entries.get(str(data.get('roastUUID') or ''))
+        return NiimbotLabelBuilder().build(bean, data, paper_height,
+                                           tasted_notes=tasting.tasted_notes if tasting else None)
 
     def preview_roast_label(self, img, parent) -> int:
         """The label as it will print, over `parent` (BeanCave, or the result form): the copies asked for,

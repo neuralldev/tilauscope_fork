@@ -27183,7 +27183,7 @@ Si l'application est lancée depuis peu, l'indexation en arrière plan du réper
         </message>
         <message>
             <location filename="../tilauscope/cave/printing.py" line="131" />
-            <source>Plese, select a roast session first.</source>
+            <source>Please select a roast session first.</source>
             <translation>Sélectionnez s'il vous plait une torréfaction en premier lieu.</translation>
         </message>
         <message>

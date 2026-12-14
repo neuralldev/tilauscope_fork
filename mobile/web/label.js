@@ -2,15 +2,14 @@
 // Copyright (c) 2026 Tilau
 // This file is part of TilauScope.
 
-// The B21S labels drawn on the tablet. The roast label follows the desktop's 30 mm
-// layout line for line (NiimbotLabelBuilder._build_30mm in src/tilauscope/label_printer.py),
-// with its texts from the core (tilaucore.roast_label), DejaVu Sans, and Pillow's own measures
-// (label-metrics.js): lines break and shorten where the desktop's do. Every label is then
-// kept black or white: the preview is what prints. Needs label-metrics.js.
+// The B21S labels drawn on the tablet. The roast label is laid out by the core
+// (tilaucore.label_30mm, the template chosen in Settings › Devices) as a list of shapes on the
+// 384 × 240 dot label; the desktop paints the same list with Pillow. Text is DejaVu Sans with each
+// character placed on Pillow's own advance (label-metrics.js), so it lands where the desktop prints it.
+// Every label is then kept black or white: the preview is what prints. Needs label-metrics.js.
 "use strict";
 var Label = (function () {
-  var W = 384, H = 240, PAD = 10; // 30 mm at 203 dpi; the print head is 384 dots wide
-  var VALUE = 24, SUBTITLE = 16, GRAPH = 12, VALUE_SIZES = [20, 18, 16, 14, 12, 10]; // the desktop's Pillow sizes
+  var W = 384, H = 240; // 30 mm at 203 dpi; the print head is 384 dots wide
   var fonts = null, probe = document.createElement("canvas").getContext("2d");
 
   /** The desktop's label fonts (copied into the app at build time), loaded once. */
@@ -23,96 +22,44 @@ var Label = (function () {
     return fonts;
   }
 
-  function font(size, bold) {
-    var key = (bold ? "b" : "") + size;
+  // A face of the core's layout: "b24" is bold 24 px, "14" regular 14 px.
+  function font(key) {
+    var bold = key.charAt(0) === "b", size = bold ? key.slice(1) : key;
     return { css: (bold ? "700 " : "") + size + "px LabelSans", ascent: LABEL_METRICS.ascent[key], glyphs: LABEL_METRICS.glyphs[key] };
   }
-  // [advance, ink right, ink bottom] of a character; one Pillow was not asked about is measured here.
-  function glyph(ch, f) {
-    if (f.glyphs[ch]) return f.glyphs[ch];
+  // The pen's advance of a character; one Pillow was not asked about is measured here.
+  function advance(ch, f) {
+    if (f.glyphs[ch]) return f.glyphs[ch][0];
     probe.font = f.css;
-    var m = probe.measureText(ch), advance = Math.round(m.width);
-    return [advance, advance, f.ascent + Math.max(0, Math.round(m.actualBoundingBoxDescent))];
-  }
-  // textbbox()[2]: the pen's end or the furthest ink, whichever is further right.
-  function width(text, f) {
-    var pen = 0, right = 0;
-    for (var ch of text) { var m = glyph(ch, f); right = Math.max(right, pen + m[1]); pen += m[0]; }
-    return Math.max(pen, right);
-  }
-  // textbbox()[3]: from the line's top to the lowest ink.
-  function bottom(text, f) {
-    var low = 0;
-    for (var ch of text) low = Math.max(low, glyph(ch, f)[2]);
-    return low;
+    return Math.round(probe.measureText(ch).width);
   }
   // Each character where Pillow puts it: at the pen, on the baseline one ascent below the top.
-  function draw(g, text, x, y, f) {
+  function text(g, s, x, y, f) {
     g.font = f.css;
-    for (var ch of text) { g.fillText(ch, x, y + f.ascent); x += glyph(ch, f)[0]; }
+    for (var ch of s) { g.fillText(ch, x, y + f.ascent); x += advance(ch, f); }
   }
 
-  function adaptingLine(g, label, value, x, y, maxWidth, labelFont) {
-    var labelText = label ? label + ": " : "", labelWidth = width(labelText, labelFont), maxValue = maxWidth - labelWidth;
-    var best = font(VALUE_SIZES[VALUE_SIZES.length - 1]);
-    for (var i = 0; i < VALUE_SIZES.length; i++) {
-      var f = font(VALUE_SIZES[i]);
-      if (width(value, f) <= maxValue) { best = f; break; }
-    }
-    if (width(value, best) > maxValue) {
-      while (value && width(value + "…", best) > maxValue) value = value.slice(0, -1);
-      value += "…";
-    }
-    draw(g, labelText, x, y, labelFont);
-    draw(g, value, x + labelWidth, y, best);
-    return bottom("Ag", labelFont) + 2;
-  }
-
-  function wrapped(g, text, x, y, maxWidth, maxY, f) {
-    var line = "", lineHeight = bottom("Ag", f) + 1;
-    text.split(" ").forEach(function (word) {
-      if (y < 0) return; // stopped: the label is full
-      var next = (line + " " + word).trim();
-      if (width(next, f) <= maxWidth) { line = next; return; }
-      if (line) {
-        if (y + lineHeight > maxY) { y = -1; return; }
-        draw(g, line, x, y, f);
-        y += lineHeight;
-      }
-      line = word;
-    });
-    if (y >= 0 && line && y + lineHeight <= maxY) draw(g, line, x, y, f);
-  }
-
-  /** The 30 mm roast label from the core's lines (origin_farm, bean, details, date, notes_header, notes). */
-  function roast30(lines) {
+  /** The 30 mm roast label from the core's layout ({w, h, ops}); a QR (desktop only) is left out. */
+  function roast30(layout) {
     var c = document.createElement("canvas"), g = c.getContext("2d");
-    c.width = W; c.height = H;
-    g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
-    g.fillStyle = "#000"; g.textBaseline = "alphabetic";
-    var textWidth = W - 2 * PAD, y = PAD, value = font(VALUE), subtitle = font(SUBTITLE, true), graph = font(GRAPH);
-
-    var originFarm = lines.origin_farm;
-    while (width(originFarm, value) > textWidth && originFarm.length > 3) originFarm = originFarm.slice(0, -1);
-    if (originFarm !== lines.origin_farm) originFarm = originFarm.trimEnd() + "…";
-    draw(g, originFarm, PAD, y, value);
-    y += bottom(originFarm, value) + 1;
-
-    var bean = lines.bean;
-    while (width(bean, subtitle) > textWidth && bean.length > 6) bean = bean.slice(0, -1);
-    draw(g, bean, PAD, y, subtitle);
-    y += bottom(bean, subtitle) + 2;
-
-    for (var i = 0; i < lines.details.length; i++) {
-      if (y + bottom("Ag", subtitle) > H - PAD * 4) break;
-      y += adaptingLine(g, lines.details[i][0], lines.details[i][1], PAD, y, textWidth, subtitle);
-    }
-    y += 2;
-    draw(g, lines.date, PAD, y, subtitle);
-    y += bottom(lines.date, subtitle) + 2;
-    draw(g, lines.notes_header, PAD, y, graph);
-    y += bottom(lines.notes_header, graph) + 1;
-    wrapped(g, lines.notes, PAD, y, textWidth, H - PAD, graph);
+    c.width = layout.w; c.height = layout.h;
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.textBaseline = "alphabetic";
+    layout.ops.forEach(function (op) {
+      var ink = op.ink ? "#fff" : "#000";
+      g.fillStyle = ink; g.strokeStyle = ink;
+      if (op.op === "text") text(g, op.text, op.x, op.y, font(op.font));
+      else if (op.op === "rect") g.fillRect(op.x, op.y, op.w, op.h);
+      else if (op.op === "ellipse") {
+        g.lineWidth = op.line; g.beginPath();
+        g.ellipse(op.x + op.w / 2, op.y + op.h / 2, (op.w - op.line) / 2, (op.h - op.line) / 2, 0, 0, 2 * Math.PI);
+        g.stroke();
+      } else if (op.op === "line") {
+        g.lineWidth = op.line; g.lineJoin = "round"; g.beginPath();
+        op.points.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+        g.stroke();
+      }
+    });
     return c;
   }
 
@@ -161,12 +108,12 @@ var Label = (function () {
       set("working");
       return true;
     };
-    /** The core's lines for the label asked for (null when it could not make them). */
-    ctl.print = function (lines) {
-      if (!lines) { set(null); toast("No label for this roast: it needs its coffee in the BeanCave and Dry end, First crack and Drop marked"); return; }
+    /** The core's layout of the label asked for (null when it could not make it). */
+    ctl.print = function (layout) {
+      if (!layout) { set(null); toast("No label for this roast: it needs its coffee in the BeanCave and Dry end, First crack and Drop marked"); return; }
       ready().then(function () {
         if (!found()) { set(null); toast(NOT_FOUND); return; }
-        send("printer_print", base64(oneBit(roast30(lines)).rows));
+        send("printer_print", base64(oneBit(roast30(layout)).rows));
       }, function () { set(null); toast("The label could not be drawn"); });
     };
     /** The icon: grey until the printer is found, then its state. */

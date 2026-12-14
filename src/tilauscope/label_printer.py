@@ -21,7 +21,7 @@ from PyQt6.QtGui import (QPainter, QFont, QPageLayout, QPageSize, QPixmap, QPain
                           QPainterPathStroker, QPen, QBrush, QColor, QFontDatabase,
                           QFontMetrics)
 from PyQt6.QtPrintSupport import QPrinter
-from PyQt6.QtCore import QRect, QRectF, Qt, QMarginsF, QDate, QPointF, QSizeF
+from PyQt6.QtCore import QRect, QRectF, Qt, QMarginsF, QDate, QPointF, QSettings, QSizeF
 from PyQt6.QtWidgets import QApplication
 
 from pathlib import Path
@@ -34,7 +34,8 @@ from artisanlib.atypes import ProfileData
 from tilauscope.tilauscope_types import GreenBean, _IS_WINDOWS, _IS_MACOS, _IS_LINUX
 from tilauscope import text_shaping
 from tilaucore.roast_colour import roast_agtron
-from tilaucore.roast_label import label_data, lines_30mm
+from tilaucore import label_30mm
+from tilaucore.roast_label import label_data
 
 _log: Final[logging.Logger] = logging.getLogger(__name__)
 _logd: Final[logging.Logger] = logging.getLogger("tilau")
@@ -1023,7 +1024,6 @@ class NiimbotLabelBuilder:
     def __init__(self) -> None:
         self._font_label    = text_shaping.pil_font(20)
         self._font_header   = text_shaping.pil_font(24, bold=True)
-        self._font_subtitle = text_shaping.pil_font(16, bold=True)
         self._font_value    = text_shaping.pil_font(24)
         self._font_notes    = text_shaping.pil_font(20)
         self._font_graph    = text_shaping.pil_font(12)
@@ -1038,6 +1038,7 @@ class NiimbotLabelBuilder:
         bean: GreenBean,
         alog_data: dict,
         paper_height: int,
+        tasted_notes: list[str] | None = None,
     ) -> Image.Image:
         """Retourne un PIL.Image mode '1' prêt à imprimer.
 
@@ -1046,6 +1047,7 @@ class NiimbotLabelBuilder:
         bean:         GreenBean associé à la torréfaction.
         alog_data:    dict retourné par ``BeancaveDlg.get_alog_data()``.
         paper_height: hauteur en mm du papier Niimbot (30 ou 80).
+        tasted_notes: notes trouvées en tasse (journal de dégustation), pour le 30 mm.
 
         Raises
         ------
@@ -1058,15 +1060,16 @@ class NiimbotLabelBuilder:
             )
 
         W, H, PAD, ROTATE_90 = _LAYOUT[paper_height]
-        roast_data, qr_data, phases = self._extract_data(bean, alog_data)
-
-        img  = Image.new("1", (W, H), 1)
-        draw = text_shaping.shaping_draw(img)
-
         if paper_height == 80:
+            roast_data, qr_data, phases = self._extract_data(bean, alog_data)
+            img  = Image.new("1", (W, H), 1)
+            draw = text_shaping.shaping_draw(img)
             self._build_80mm(draw, img, W, H, PAD, roast_data, qr_data, phases)
         else:
-            self._build_30mm(draw, img, W, H, PAD, roast_data, qr_data)
+            template = QSettings().value(ROAST_LABEL_TEMPLATE_KEY, label_30mm.DEFAULT_TEMPLATE, type=str)
+            qr_url = label_data(bean, alog_data, qr_base_url)[1]
+            img = paint_30mm(label_30mm.layout(template, bean, alog_data, tasted_notes, qr_url,
+                                               lambda text: QApplication.translate(*text)))
 
         # Garantir que l'image ne dépasse jamais HEIGHT_PX —
         # un pixel de trop suffit à faire éjecter une étiquette vierge.
@@ -1271,66 +1274,6 @@ class NiimbotLabelBuilder:
             draw.text((x_pos, label_y), label_txt,
                       font=self._font_graph, fill=0)
 
-    # ── Layout 30 mm ─────────────────────────────────────────────────────────
-
-    def _build_30mm(
-        self,
-        draw: ImageDraw.ImageDraw,
-        img: Image.Image,
-        W: int, H: int, PAD: int,
-        roast_data: dict[str, str],
-        qr_url:     str,
-    ) -> None:
-        # QR supprimé sur ce format — trop petit pour être utile.
-        # Texte pleine largeur (W - 2*PAD).
-        TEXT_W = W - 2 * PAD
-        current_y = PAD
-        texts = lines_30mm(roast_data, lambda text: QApplication.translate(*text))
-
-        # Ligne 1 : Origin + Farm  — police valeur, pleine largeur
-        origin_farm = texts["origin_farm"]
-        # Troncature pixel-exacte
-        while draw.textbbox((0, 0), origin_farm, font=self._font_value)[2] > TEXT_W and len(origin_farm) > 3:
-            origin_farm = origin_farm[:-1]
-        if origin_farm != texts["origin_farm"]:
-            origin_farm = origin_farm.rstrip() + "…"
-        draw.text((PAD, current_y), origin_farm, font=self._font_value, fill=0)
-        current_y += draw.textbbox((0, 0), origin_farm, font=self._font_value)[3] + 1
-
-        # Ligne 2 : Bean — police subtitle
-        bean_txt = texts["bean"]
-        while draw.textbbox((0, 0), bean_txt, font=self._font_subtitle)[2] > TEXT_W and len(bean_txt) > 6:
-            bean_txt = bean_txt[:-1]
-        draw.text((PAD, current_y), bean_txt, font=self._font_subtitle, fill=0)
-        current_y += draw.textbbox((0, 0), bean_txt, font=self._font_subtitle)[3] + 2
-
-        # Lignes détails — police subtitle, pleine largeur, troncature adaptative
-        for lbl, val in texts["details"]:
-            if current_y + draw.textbbox((0, 0), "Ag", font=self._font_subtitle)[3] > H - PAD * 4:
-                break
-            current_y += self._draw_adapting_text_line(
-                draw, lbl, val,
-                PAD, current_y, TEXT_W,
-                self._font_subtitle, self._font_sizes_value,
-            )
-
-        current_y += 2
-        # Ligne date
-        date_txt = texts["date"]
-        draw.text((PAD, current_y), date_txt, font=self._font_subtitle, fill=0)
-        current_y += draw.textbbox((0, 0), date_txt, font=self._font_subtitle)[3] + 2
-
-        # Tasting notes — police graph, wrapping pixel-exact
-        notes_hdr = texts["notes_header"]
-        draw.text((PAD, current_y), notes_hdr, font=self._font_graph, fill=0)
-        current_y += draw.textbbox((0, 0), notes_hdr, font=self._font_graph)[3] + 1
-
-        self._draw_wrapped_text(
-            draw, texts["notes"],
-            PAD, current_y, TEXT_W, H - PAD,
-            self._font_graph,
-        )
-
     # ── Helpers privés ────────────────────────────────────────────────────────
 
     @staticmethod
@@ -1435,6 +1378,50 @@ class NiimbotLabelBuilder:
             img.paste(qr_img, (qr_x, qr_y))
         except Exception as exc:
             _logd.warning(f"NiimbotLabelBuilder: échec génération QR code: {exc}")
+
+
+# ---------------------------------------------------------------------------
+# 30 mm roast label: the core lays it out (tilaucore.label_30mm), Pillow paints it.
+# ---------------------------------------------------------------------------
+ROAST_LABEL_TEMPLATE_KEY = "tilauscope/roast_label_template"
+
+
+def paint_30mm(layout: dict) -> Image.Image:
+    """The 1-bit image of a label laid out by tilaucore.label_30mm (ink 0 = black, 1 = white)."""
+    img = Image.new("1", (layout["w"], layout["h"]), 1)
+    draw = text_shaping.shaping_draw(img)
+    for op in layout["ops"]:
+        kind, ink = op["op"], op.get("ink", 0)
+        if kind == "text":
+            font = op["font"]
+            draw.text((op["x"], op["y"]), op["text"], fill=ink,
+                      font=text_shaping.pil_font(int(font.lstrip("b")), bold=font.startswith("b")))
+        elif kind == "rect":
+            if op["w"] > 0 and op["h"] > 0:
+                draw.rectangle((op["x"], op["y"], op["x"] + op["w"] - 1, op["y"] + op["h"] - 1), fill=ink)
+        elif kind == "ellipse":
+            draw.ellipse((op["x"], op["y"], op["x"] + op["w"] - 1, op["y"] + op["h"] - 1), outline=ink, width=op["line"])
+        elif kind == "line":
+            draw.line([tuple(p) for p in op["points"]], fill=ink, width=op["line"], joint="curve")
+        elif kind == "qr":
+            _paste_qr_30mm(img, op["data"], op["x"], op["y"], op["size"])
+    return img
+
+
+def _paste_qr_30mm(img: Image.Image, payload: str, x: int, y: int, size: int) -> None:
+    """The QR at the largest whole number of dots per module that fits `size`, centred in it."""
+    try:
+        qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=1, border=0)
+        qr.add_data(payload)
+        qr.make(fit=True)
+        modules = qr.modules_count
+        dots = max(1, size // modules)
+        qr_img = qr.make_image(fill_color="black", back_color="white").convert("1")
+        qr_img = qr_img.resize((modules * dots, modules * dots), Image.Resampling.NEAREST)
+        offset = (size - modules * dots) // 2
+        img.paste(qr_img, (x + offset, y + offset))
+    except Exception as exc:
+        _logd.warning(f"30 mm label: QR code not drawn: {exc}")
 
 # ---------------------------------------------------------------------------
 # Sack ID label (design v4 §3-§4) — 50×30 mm Niimbot bitmap.

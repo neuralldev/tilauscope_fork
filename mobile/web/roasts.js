@@ -180,7 +180,7 @@ var RoastsTab = (function () {
     if (tile.dataset.m === "weigh") {
       var scale = devices.scale;
       if (scale) wake("scale", "scale_connect", JSON.stringify({ address: scale.address, name: scale.name }));
-      MeasureSheets.weigh({ configured: !!scale, saved: tile.querySelector(".val").textContent, green: d.green_g,
+      MeasureSheets.weigh({ configured: !!scale, saved: tile.querySelector(".val").textContent,
         onUse: function (g) { edit(d, "roasted", g); },
         onClose: function () { letGo("scale"); } }); // as the desktop: the scale it woke is let go
     } else {
@@ -411,7 +411,7 @@ var RoastsTab = (function () {
     setDevices: function (d) {
       devices = { scale: d.scale && d.scale.enabled ? d.scale : null, colour: d.colour && d.colour.enabled ? d.colour : null };
     },
-    label: function (lines) { labelPrinter.print(lines); },
+    label: function (layout) { labelPrinter.print(layout); },
     card: function (card) { cardSharer.reply(card); },
     rows: function (list) { rows = list; renderList(); },
     roast: function (d) { if (d && d.origin + "/" + d.name === selected) showDetail(d); else if (!d) $("rdetail").innerHTML = '<div class="none">This roast could not be read.</div>'; }

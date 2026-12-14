@@ -2,24 +2,14 @@
 # Copyright (c) 2026 Tilau
 # This file is part of TilauScope.
 
-"""What the Niimbot roast label says, the same on the desktop and the tablet.
-
-Each app draws it (Pillow on the desktop, a canvas on the tablet); the values and
-the lines come from here. Texts are marked for translation (QT_TRANSLATE_NOOP):
-the desktop passes its translate, the tablet prints them in English.
+"""What the Niimbot roast labels say, the same on the desktop and the tablet: the roast's
+values and phases. The 30 mm label is laid out from them by tilaucore.label_30mm.
 """
 
 from collections.abc import Callable
 
-from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
 from tilaucore.beans import GreenBean
 from tilaucore.roast_colour import agtron_text, roast_agtron
-
-Text = tuple[str, str]
-
-
-def _english(text: Text) -> str:
-    return text[1]
 
 
 def _fmt_seconds(s: int) -> str:
@@ -120,21 +110,3 @@ def label_data(bean: GreenBean, data: dict, qr_base_url: Callable[[], str]
     qr_url = f"{qr_base_url()}/roast/{roast_uuid}" if roast_uuid else ""
 
     return roast_data, qr_url, phases
-
-
-def lines_30mm(roast_data: dict[str, str], translate: Callable[[Text], str] = _english) -> dict:
-    """The texts of the 30 mm label, top to bottom; a detail the coffee has no value for has no line."""
-    details = [(translate(label), value) for label, value in (
-        (QT_TRANSLATE_NOOP("tilauscope_common", "Process"),   roast_data["Process"]),
-        (QT_TRANSLATE_NOOP("tilauscope_common", "Altitude"),  roast_data["Altitude"]),
-        (QT_TRANSLATE_NOOP("Label", "Density"),   roast_data["Density"]),
-        (QT_TRANSLATE_NOOP("tilauscope_common", "SCA score"), roast_data["SCA Score"]),
-    ) if value not in ("", "-", "0.0")]
-    return {
-        "origin_farm": f"{roast_data['Origin']} {roast_data['Farm']}",
-        "bean": translate(QT_TRANSLATE_NOOP("Label", "Beans")) + f": {roast_data['Bean']}",
-        "details": details,
-        "date": translate(QT_TRANSLATE_NOOP("tilauscope_label", "Roasted on")) + f": {roast_data['Date']}",
-        "notes_header": translate(QT_TRANSLATE_NOOP("tilauscope_common", "Tasting notes")) + ": ",
-        "notes": roast_data["Tasting Notes"],
-    }

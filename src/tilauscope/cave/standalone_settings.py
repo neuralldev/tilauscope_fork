@@ -39,7 +39,8 @@ _TAKEN_OVER: Final[tuple[str, ...]] = (
     *(f'Device/{key}' for key in _DEVICES.values()),
     'Device/tilaumqttbridge', 'Device/tilauai',
     *(f'Scales/{key}' for key in _SCALE),
-    'mqtt/sensors', 'tilauscope/label_size_mm', 'tilauscope/currency', 'tilauscope/color_meter_model',
+    'mqtt/sensors', 'tilauscope/label_size_mm', 'tilauscope/roast_label_template', 'tilauscope/currency',
+    'tilauscope/color_meter_model',
 )
 
 

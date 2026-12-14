@@ -55,10 +55,31 @@ no share is recorded.
 ## Printing on the Niimbot
 
 Roast labels can also print directly to a paired Niimbot thermal printer, in two sizes: a
-full spec sheet on an 80 mm roll, or a condensed card on a 30 mm roll (small enough that the
-QR is dropped — there is no room to make it useful at that size). On the 30 mm card, a detail
-the coffee has no value for (process, altitude, density, SCA score) is left out rather than
-printed empty. Sack labels and labels for a bought coffee always use the 30 mm roll.
+full spec sheet on an 80 mm roll, or a 50 × 30 mm label on a 30 mm roll, in the template
+chosen in [Devices › Printing](configuration.md#-printing--labels). Sack labels and labels for a
+bought coffee always use the 30 mm roll.
+
+### The 30 mm roast label
+
+Each template says one thing in large type. All five share the same frame: the country (and
+farm) over the coffee's name in bold, and a black band at the foot with a bean, the
+[roast level](glossary.md#roast-level) as a gauge and its name, and the roast date.
+
+| Template | What it shows |
+|---|---|
+| **Essential** (the default) | The coffee's name in large type, its process and altitude, and a QR to the roast's record. |
+| **Rest** | The day the coffee is ready to brew, in large type, then a bar from the roast to the end of its best window, with its best day and the day it stays good until. |
+| **Flavours** | Three tasting notes in large type. |
+| **Gift** | The name, country, farm and altitude, and the notes, centred, with no figures: to give a bag away. |
+| **Roaster** | The country and the green coffee's density, then the colour, total time, development time and weight loss in four boxes, the drying and Maillard phases as a bar, and a QR. |
+
+The notes are the first three found in the cup when the roast was
+[tasted](after-the-roast.md#tasting), else the coffee's own notes. The dates of **Rest** come
+from the same rest window as the [Planning](brew.md#when-a-coffee-is-ready) calendar: they depend on the roast's
+colour, and a coffee roasted for espresso is ready 3 days later than one roasted for filter.
+A roast without a colour reading prints no gauge and no level name; **Rest** then counts as for a
+medium roast. A detail the coffee has no value for is left out rather than printed empty, and a
+name too long for its line is set smaller, then cut with "…".
 
 **🖨 Print label** is offered once the printer is ready and a single roast is selected. It
 opens a preview with a copies count, then prints in the background. The label

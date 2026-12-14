@@ -27684,7 +27684,7 @@ Wenn die Anwendung gerade gestartet wurde, wird die Indizierung möglicherweise 
     </message>
     <message>
         <location filename="../tilauscope/cave/printing.py" line="131" />
-        <source>Plese, select a roast session first.</source>
+        <source>Please select a roast session first.</source>
         <translation>Bitte wählen Sie zuerst eine Röstung aus.</translation>
     </message>
     <message>

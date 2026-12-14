@@ -1,4 +1,15 @@
 ## [5.0] 2026-11-28
+build 12
+* ⚡ [feat(labels)] : the 30 mm Niimbot roast label comes in five templates chosen in Devices › Printing on the desktop and Settings › Devices on the Android prototype and the iPad app — Essential (name, details, QR; the default), Rest (the day it is ready to brew, +3 days for espresso, its best day and how long it stays good), Flavours (three notes in large type), Gift (centred, no figures) and Roaster (colour, time, development, loss, phases, density, QR); all share a black band with the roast level and the roast date, and the notes found in the cup come before the coffee's own; the QR prints on the desktop only
+* 🐛 [fix(android)] : on an Android 8.0 or 8.1 tablet, the Android test version opens instead of closing at once
+* 🐛 [fix(roast)] : a roast completed or corrected after it was saved (Last roast card, Repair ALogs, a shared roast, milestones moved in BeanCave) loads again as the background curve in the released app, instead of being refused as a modified profile
+* 🐛 [fix(ble)] : at startup, opening BeanCave while a scale or the Lebrew connects no longer leaves every Bluetooth scan failing for the next minute
+* 🐛 [fix(updater)] : the update check no longer fails when the published version and the installed one are written differently
+* 🐛 [fix(android)] : in the Roasts tab of the Android prototype and the iPad app, a roasted weight that is not below the green weight is refused with a message instead of being saved with no weight loss, as on the Last roast card
+* 🐛 [fix(roast)] : with a Skywalker V1 on the Android prototype and the iPad app, End roast while the beans are still hot now cools them (burner off, cooling on, air at 75 %, drum turning) and stops the roaster only once the beans are below 50 °C; in AUTO, on the desktop too, Drop starts that cooling
+* ⚡ [feat(android)] : on the roast screen of the Android prototype and the iPad app, the burner and the air share one lane under the curve, drawn as lines with no filled area; each lane's name sits in the axis margin on its left
+* ⚡ [feat(android)] : on the roast screen of the Android prototype and the iPad app, the milestone labels have room above the curve on two rows, each framed in its milestone's colour, with its line and a ring on the bean curve; the Drop's label starts on its line, and the next milestone's countdown sits beside its line instead of over the curves
+* ⚡ [feat(android)] : on the Android prototype and the iPad app, the green and roasted weights are typed on the number pad instead of set on a wheel; a green weight outside the roaster's batch range is pointed out
 build 11
 * ⚡ [feat(android)] : the Android test version can be downloaded from tilauscope.org (Download the APK), with English install instructions on its download page; each new test version replaces it there and installs over the previous one
 build 10

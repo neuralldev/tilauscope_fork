@@ -21,6 +21,11 @@ window.matchMedia("(max-height: 520px)").addEventListener("change", function () 
 // A page not yet fitted to a phone (no `<body class="fits">`) keeps the tablet's 1000 px floor: shrunk to the phone's
 // width, nothing goes off the side; its height scrolls. Until its own lot (PHONE-SPEC §6).
 if (PHONE.matches && !document.body.classList.contains("fits")) document.documentElement.style.zoom = Math.min(1, innerWidth / 1000);
+// {name, code} of a newer test build on the download page (android/UPDATE-SPEC.md §4), or null: the iPad's bridge has
+// no `update`. A page that shows it also defines window.onUpdate, called once when the check ends after it opened.
+function appUpdate() {
+  try { var u = window.TilauBridge && TilauBridge.update ? TilauBridge.update() : ""; return u ? JSON.parse(u) : null; } catch (e) { return null; }
+}
 // Text for HTML, attribute values included: imported file names and coffee records may hold quotes.
 function esc(t) {
   return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -55,6 +60,12 @@ function deg() { return UNIT === "F" ? "°F" : "°C"; }
 function shownT(c) { return UNIT === "F" ? c * 1.8 + 32 : c; } // a temperature
 function shownD(c) { return UNIT === "F" ? c * 1.8 : c; } // a rate of rise or a difference
 function typedT(v) { return UNIT === "F" ? (v - 32) / 1.8 : v; } // a temperature typed, back to °C
+// A weight typed by hand (weights are typed, never on the wheel: operator 2026-12-13), in whole grams; null when
+// the field is empty or the weight is outside [min, max]. A decimal comma counts as a point.
+function typedGrams(text, min, max) {
+  var s = String(text).trim().replace(",", "."), g = Math.round(Number(s));
+  return s !== "" && isFinite(g) && g >= min && g <= max ? g : null;
+}
 
 // The system currency: purchase prices are in it until one is chosen, as on the desktop.
 var systemCurrency = function () { return (window.TilauBridge && TilauBridge.currency && TilauBridge.currency()) || "EUR"; };

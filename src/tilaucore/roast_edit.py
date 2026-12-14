@@ -30,6 +30,8 @@ def edited_profile(profile: dict, field: str, value: float) -> dict:
     if field not in EDITABLE or not value > 0:
         raise ValueError("Nothing to change")
     p = dict(profile)
+    p.pop("hash", None) # the content changes: Artisan's hash of it no longer matches, and the signed app
+    # would refuse the roast as a background curve
     if field == "roasted":
         w = list(p.get("weight") or [])
         w += [0.0, 0.0, "g"][len(w):]
@@ -40,6 +42,8 @@ def edited_profile(profile: dict, field: str, value: float) -> dict:
         w[1] = round(convert_weight(float(value), 0, unit), 4)
         p["weight"] = w
         green = _to_grams(w, 0)
+        if green > 0 and float(value) >= green: # a roast only loses weight: a slipped digit, not saved
+            raise ValueError(f"Roasted weight must be below the green weight ({green:.0f} g)")
         c = dict(p["computed"]) if isinstance(p.get("computed"), dict) else {}
         c["weightout"] = round(float(value), 1) # Artisan keeps computed weights in grams
         loss = weight_loss_pct(green, float(value))
@@ -48,7 +52,7 @@ def edited_profile(profile: dict, field: str, value: float) -> dict:
             yielded = float(value) - (float(defects) if isinstance(defects, (int, float)) else 0.0)
             c["weight_loss"] = round(loss, 2)
             c["total_yield"], c["total_loss"] = round(yielded, 1), round(weight_loss_pct(green, yielded), 2)
-        else: # green unknown or roasted above green: no loss to tell, none left from before
+        else: # green unknown: no loss to tell, none left from before
             for key in ("weight_loss", "total_loss", "total_yield"):
                 c.pop(key, None)
         p["computed"] = c

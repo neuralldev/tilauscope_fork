@@ -49,16 +49,16 @@ def _niimbot_id(text: str) -> str | None:
     return candidate if _BLE_ID_PATTERN.match(candidate) else None
 _logd: Final[logging.Logger] = logging.getLogger("tilau")
 
-from PyQt6.QtCore    import Qt, pyqtSlot, QSettings, QStandardPaths
+from PyQt6.QtCore    import Qt, pyqtSlot, QSettings, QSize, QStandardPaths
 from PyQt6.QtWidgets import (
     QApplication, QWidget, QCheckBox, QVBoxLayout, QHBoxLayout,
     QLabel, QLineEdit, QFormLayout, QPushButton, QSpinBox, QTabWidget,
     QComboBox, QGridLayout, QDialog, QGroupBox,
     QTableWidget, QTableWidgetItem, QMessageBox, QHeaderView, QDoubleSpinBox,
     QFrame, QSizeGrip, QListView, QSizePolicy, QStyledItemDelegate,
-    QFileDialog, QStackedWidget,
+    QFileDialog, QStackedWidget, QButtonGroup, QToolButton,
 )
-from PyQt6.QtGui import QCursor, QPalette, QColor
+from PyQt6.QtGui import QCursor, QPalette, QColor, QIcon, QPixmap
 from PyQt6 import sip
 
 from tilauscope import auto_marks
@@ -1501,6 +1501,51 @@ class TilauscopeConfigDlg(QDialog):
         self.labelSizeCombo.setCurrentIndex(idx if idx >= 0 else 0)
         lg.addRow(QApplication.translate("tilauscope_devices", "Label size:"), self.labelSizeCombo)
         layout.addWidget(label_group)
+        self._add_roast_label_template(layout)
+
+    def _add_roast_label_template(self, layout: QVBoxLayout) -> None:
+        """The roasted bean's 50 × 30 mm Niimbot label: one of five templates, each shown as it prints."""
+        import io
+        from tilaucore import label_30mm
+        from tilauscope.label_printer import ROAST_LABEL_TEMPLATE_KEY, paint_30mm
+
+        group = QGroupBox(QApplication.translate("tilauscope_devices", "Roasted bean label — Niimbot 50 × 30 mm"))
+        row = QHBoxLayout(group)
+        row.setSpacing(10)
+        self.roastLabelTemplateGroup = QButtonGroup(group)
+        self.roastLabelTemplateGroup.setExclusive(True)
+        current = label_30mm.template_of(
+            QSettings().value(ROAST_LABEL_TEMPLATE_KEY, label_30mm.DEFAULT_TEMPLATE, type=str))
+
+        def tr(text: tuple[str, str]) -> str:
+            return QApplication.translate(*text)
+
+        for template in label_30mm.TEMPLATES:
+            button = QToolButton()
+            button.setCheckable(True)
+            button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
+            button.setText(tr(label_30mm.TEMPLATE_NAMES[template]))
+            button.setToolTip(tr(label_30mm.TEMPLATE_HINTS[template]))
+            button.setProperty("template", template)
+            try:
+                png = io.BytesIO()   # a copy: an ImageQt view outlives the Pillow buffer it reads
+                paint_30mm(label_30mm.sample(template, tr)).save(png, "PNG")
+                pixmap = QPixmap()
+                pixmap.loadFromData(png.getvalue(), "PNG")
+                button.setIcon(QIcon(pixmap))
+                button.setIconSize(QSize(160, 100))
+            except Exception as exc:  # noqa: BLE001 — a thumbnail that cannot be drawn leaves the name alone
+                _log.warning("Roast label thumbnail %s not drawn: %s", template, exc)
+            button.setStyleSheet(
+                f"QToolButton {{ background: {THEME['BORDER']}; color: {THEME['TEXT']}; border: 3px solid transparent;"
+                f" border-radius: 10px; padding: 8px; font-weight: 600; }}"
+                f"QToolButton:hover {{ background: {THEME['SURFACE1']}; }}"
+                f"QToolButton:checked {{ border-color: {THEME['MAUVE']}; }}")
+            button.setChecked(template == current)
+            self.roastLabelTemplateGroup.addButton(button)
+            row.addWidget(button)
+        row.addStretch()
+        layout.addWidget(group)
 
     # ─────────────────────────────────────────────────────────────────────────
     # FC detection labels
@@ -3172,6 +3217,10 @@ class TilauscopeConfigDlg(QDialog):
 
         # label size — takes effect on the next print, no restart needed
         QSettings().setValue("tilauscope/label_size_mm", self.labelSizeCombo.currentData())
+        _template_button = self.roastLabelTemplateGroup.checkedButton()
+        if _template_button is not None:
+            from tilauscope.label_printer import ROAST_LABEL_TEMPLATE_KEY
+            QSettings().setValue(ROAST_LABEL_TEMPLATE_KEY, _template_button.property("template"))
         QSettings().setValue("tilauscope/currency", self.currencyCombo.currentData())
 
         # AI config saved immediately in _open_ai_provider_picker

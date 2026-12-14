@@ -177,13 +177,9 @@ class TilauBLEScanner(QObject):
         if self._stop_event.is_set():
             return []
 
-        # S'assurer que la loop de ble est démarrée
-        if ble._asyncLoopThread is None:
-            ble._asyncLoopThread = __import__(
-                'artisanlib.async_comm', fromlist=['AsyncLoopThread']
-            ).AsyncLoopThread()
-
-        loop = ble._asyncLoopThread.loop
+        # The ble loop, created under its lock: created here unguarded, a ClientBLE connecting at the
+        # same moment made a second loop and the scan lock refused every later scan.
+        loop = ble.loop_thread().loop
 
         async def _scan_with_lock() -> dict:
             # Utiliser le même lock que scan_and_connect pour éviter

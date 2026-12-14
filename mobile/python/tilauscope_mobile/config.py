@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import tempfile
 
+from tilaucore.label_30mm import DEFAULT_TEMPLATE, TEMPLATES
 from tilaucore.roast_colour import AGTRON_SCALES
 from tilaucore.roast_plan import ROAST_DESTINATION_KEYS
 
@@ -40,6 +41,7 @@ def default() -> dict:
             "crack_detection": False, # TilauAmbient calibrates, then counts the cracks, every roast (decision 11)
             "det_curve": False, # the ET's RoR on the curve and beside the ET (Tilau, 2026-11-22)
             "mqtt": None, # the broker and its sensors (MQTT-SPEC), None for none
+            "roast_label": DEFAULT_TEMPLATE, # the 30 mm roast label's template (tilaucore.label_30mm)
             "storage_sensor": None} # the humidity sensor of the storage room, {topic, field} (CAVE-SPEC §9), None for none
 
 
@@ -112,6 +114,10 @@ def validate(data: dict) -> dict:
     clean["crack_detection"] = bool(data.get("crack_detection", False))
     clean["det_curve"] = bool(data.get("det_curve", False))
     clean["mqtt"] = None if data.get("mqtt") is None else mqtt.validate(data["mqtt"])
+    label = data.get("roast_label") or DEFAULT_TEMPLATE
+    if label not in TEMPLATES:
+        raise ValueError("Unknown roast label")
+    clean["roast_label"] = label
     clean["storage_sensor"] = _storage_sensor(data.get("storage_sensor"))
     return clean
 
