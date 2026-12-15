@@ -40,9 +40,9 @@ from artisanlib.util import fromCtoFstrict, fromFtoCstrict, weight_units, conver
 
 from tilauscope.tilauscope_types import (GreenBean, AGTRON_SCALES, AgtronScale, THEME,
     get_ror_color_by_phase, get_ror_ideal_band,
-    format_batch_label, weight_loss_target_from_plan)
+    format_batch_label)
 from tilauscope.theme_qss import style_combo_popup, tint, tooltip_qss
-from tilaucore.roast_colour import in_agtron_scale, roast_agtron
+from tilaucore.roast_colour import ColourModel, fit_colour_model, in_agtron_scale, roast_agtron
 from tilauscope.roasters import RoasterContext, machine_value, roast_context_for
 from tilauscope.probe_visibility import et_available_for
 from tilauscope.graph.common import DRY_END_WINDOW_C, FIRST_CRACK_WINDOW_C, NOW_WINDOW_C, delta_scale, preheat_arrived
@@ -394,18 +394,17 @@ def _plan_ror(plan: dict | None, key: str, default: float = 0.0) -> float:
         return default
 
 
-def _planned_weight_loss(plan: dict | None, default: float = 14.0) -> float:
-    """Weight loss the plan promises (%), for the Agtron model.
+def _predicted_agtron(model: "ColourModel | None", bt_c: float, dtr: "float | None") -> "float | None":
+    """Colour the roast would have if dropped now, on the ground basis the targets use.
 
-    The bean is not weighed yet mid-roast, so the plan's own target is the best
-    estimate available — and a fixed 14 % was worth up to ~5 Agtron points of
-    bias on a dry lot with a short development (c_wl is -3.6 per point).
-    Falls back to `default` when the plan predates these keys.
+    None without a learned model or a development. The model learns the
+    whole-bean colour; roast_agtron() moves it to the ground basis exactly as
+    it does a whole-bean reading.
     """
-    if not plan:
-        return default
-    target = weight_loss_target_from_plan(plan)
-    return target.target if target else default
+    if model is None or dtr is None:
+        return None
+    whole = max(20.0, min(130.0, model.predict_whole(bt_c, dtr)))
+    return roast_agtron(0.0, whole, "Agtron")[0]
 
 
 def _parse_plan_duration(plan: dict | None, key: str) -> float | None:
@@ -3021,9 +3020,7 @@ class _DevelopmentPage(_GuidedPage, QWidget):
                 drop_temp: float, plan: dict|None,
                 agtron_target: AgtronScale|None,
                 mode: str = 'C',
-                c0: float = 328.67, c_bt: float = -1.55,
-                c_dtr: float = -0.06, c_wl: float = -3.61,
-                weight_loss_pct: float = 14.0,
+                colour_model: "ColourModel | None" = None,
                 crash_detector: "_RoRCrashDetector | None" = None) -> None:
         trend = _ror_trend(ror_hist, 1.8 if mode == 'F' else 1.0)
 
@@ -3082,13 +3079,8 @@ class _DevelopmentPage(_GuidedPage, QWidget):
                 ror_s, ror_sub = _S_OK, self._tr_ror_dev_normal
 
         # ── Agtron model (drives DROP button + read-out) ────────────────────────
-        # Les coefficients (c0/c_bt/…) sont calibrés sur des BT en °C : en mode
-        # °F, convertir la BT avant le modèle (sinon ~1,55 pt d'erreur par °F).
-        agtron_pred = None
-        if dtr is not None:
-            _bt_c = fromFtoCstrict(bt) if mode == 'F' else bt
-            agtron_pred = c0 + c_bt * _bt_c + c_dtr * dtr + c_wl * weight_loss_pct
-            agtron_pred = max(20.0, min(130.0, agtron_pred))
+        # Le modèle est appris sur des BT en °C : en mode °F, convertir la BT avant.
+        agtron_pred = _predicted_agtron(colour_model, fromFtoCstrict(bt) if mode == 'F' else bt, dtr)
 
         # Colour read-out uses the model prediction (0–130) only: the Omniflux
         # sensor's raw colour (~465) is not on the Agtron scale, so it cannot be
@@ -5154,13 +5146,9 @@ class RoastAssistantPanel(QWidget):
             "Hold the burner — a wet lot ({0} %) turns high, then resists; cutting now leaves it short mid-roast")
         self.aw._tilau_guidance_decision = self._guidance_session.arbiter.decision()
 
-        # Coefficients couleur (lus depuis QSettings — mêmes defaults que beancave)
-        from PyQt6.QtCore import QSettings
-        settings = QSettings()
-        self._c0    = float(settings.value("RoastColor/C0_Interception",  328.67))
-        self._c_bt  = float(settings.value("RoastColor/C_BT",             -1.55))
-        self._c_dtr = float(settings.value("RoastColor/C_DTR",            -0.06))
-        self._c_wl  = float(settings.value("RoastColor/C_WL",             -3.61))
+        # Couleur prédite au drop : modèle appris au démarrage de chaque session
+        # (fit_colour_model), None tant que le corpus mesuré est trop court.
+        self._colour_model: ColourModel | None = None
 
         # ── Flags fenêtre flottante ────────────────────────────────────────────
         self.setWindowFlags(
@@ -5343,6 +5331,25 @@ class RoastAssistantPanel(QWidget):
                 "First crack is done — set your drop. "
                 "Every 10 s from here darkens the cup."),
         }
+
+    def _learn_colour_model(self, bean: GreenBean) -> "ColourModel | None":
+        """The colour model of this roaster's measured roasts, with this bean's offset.
+
+        Read once per session from the snapshot the roast index already holds for
+        the roast folder: no lock, no disk, never a change of the index's folder.
+        None when the index holds too few roasts measured whole.
+        """
+        try:
+            from tilauscope.alogmanager import AlogIndex  # noqa: PLC0415
+            records = AlogIndex.instance().records()
+            model = fit_colour_model(records.values(), getattr(bean, "uuid", "") or "")
+        except Exception:  # noqa: BLE001 — no prediction beats a failed session start
+            _logd.exception("RoastAssistant: colour model not learned")
+            return None
+        if model is not None:
+            _logd.info("RoastAssistant: colour model n=%d, bean offset %+.1f Agtron",
+                       model.n, model.bean_offset)
+        return model
 
     def _speak_crack_phase(self, coach: "_CoachLine") -> None:
         """Fold the crack phase into the coach line, without shouting over it.
@@ -5612,6 +5619,7 @@ class RoastAssistantPanel(QWidget):
 
         self._bean   = bean
         self._agtron = agtron
+        self._colour_model = self._learn_colour_model(bean)
         self._plan   = None
         self._plan_initial = None         # plan vivant : reset session
         self._replans_applied = []
@@ -7134,9 +7142,7 @@ class RoastAssistantPanel(QWidget):
                 drop_temp=drop_temp, plan=self._plan,
                 agtron_target=self._agtron,
                 mode=mode,
-                c0=self._c0, c_bt=self._c_bt,
-                c_dtr=self._c_dtr, c_wl=self._c_wl,
-                weight_loss_pct=_planned_weight_loss(self._plan),
+                colour_model=self._colour_model,
                 crash_detector=_phase_safety_detector,
             )
             self._speak_crack_phase(self._page_dev.coach)
@@ -7144,8 +7150,8 @@ class RoastAssistantPanel(QWidget):
         elif self._current_phase == self._PHASE_DROP:
             # Couleur prédite pour le résumé (même modèle que DevPage), FIGÉE
             # aux valeurs du DROP : pendant le refroidissement, t_now avance
-            # (le DTR gonflerait) et la BT chute (le terme c_bt × BT ferait
-            # dériver la prédiction de ~1,5 pt Agtron par °C perdu). Le résumé
+            # (le DTR gonflerait) et la BT chute (le terme BT ferait dériver
+            # la prédiction à chaque °C perdu). Le résumé
             # doit décrire le roast, pas le refroidissement.
             _agtron_pred_cooling: float | None = None
             try:
@@ -7156,14 +7162,9 @@ class RoastAssistantPanel(QWidget):
                 else:  # DROP pas encore marqué (arrivée anticipée sur la page)
                     _bt_ref = bt
                     _t_ref  = ctx["t_now_sec"]
-                dtr = _dtr_realtime(_t_ref, 0.0, ctx["t_fcs_sec"])
-                if dtr is not None:
-                    # Coefficients calibrés en °C — convertir la BT en mode °F
-                    _bt_ref_c = fromFtoCstrict(_bt_ref) if mode == 'F' else _bt_ref
-                    _agtron_pred_cooling = max(20.0, min(130.0,
-                        self._c0 + self._c_bt * _bt_ref_c + self._c_dtr * dtr
-                        + self._c_wl * _planned_weight_loss(self._plan)
-                    ))
+                _agtron_pred_cooling = _predicted_agtron(
+                    self._colour_model, fromFtoCstrict(_bt_ref) if mode == 'F' else _bt_ref,
+                    _dtr_realtime(_t_ref, 0.0, ctx["t_fcs_sec"]))
             except Exception:
                 pass
             self._page_drop.refresh(

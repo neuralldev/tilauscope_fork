@@ -181,11 +181,13 @@ target**, **DTR OFF TARGET**, **DTR DRIFTING**. The
 [DTR](glossary.md#dtr--development-time-ratio) the roast is heading for is visible while there
 is still time to influence it.
 
-!!! info "Hardware — colour reader"
-    With a colour sensor fitted, colour is followed live against the target — *color in target
-    range*, *too light*, *too dark*, and *in target range → envisage DROP*. It is one more input
-    to the drop decision, not a replacement for it. See
-    [Hardware and peripherals](hardware.md#omniflux--colour-and-crack-sensor).
+**The expected colour** — *~Ag 71* on the line under the development figure — is the colour
+the roast would have if dropped now, on the ground scale of the target. TilauScope learns it from
+your own roasts measured whole: the drop temperature, the development ratio, and how this coffee
+coloured in its earlier roasts. When it falls inside the target range, the DROP button reads
+*color in range* and the coach line *in target range → envisage DROP*. It is one more input to
+the drop decision, not a replacement for it. It appears once 15 roasts carry a whole-bean colour;
+weight loss plays no part in it, since two roasts with the same loss can end at different colours.
 
 ![the plan lead/lag and RoR band indicators coach](assets/the-guided-roast-7.10.png)
 ![the plan lead/lag and RoR band indicators expert view](assets/the-guided-roast-7.11.png)

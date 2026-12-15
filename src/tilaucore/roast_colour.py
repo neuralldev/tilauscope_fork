@@ -309,3 +309,110 @@ class ColourSeries:
         if len(self.readings) < 2:
             return None
         return (max(self.readings) - min(self.readings)) / 2
+
+
+## Live colour prediction at the drop, learned from the roaster's own roasts
+## measured whole (bench 2026-12-15, 112 roasts, 29 beans): the whole-bean
+## Agtron follows the drop BT and the DTR, plus an offset of the bean itself
+## learned from its earlier roasts. Mean error 3.2 Agtron left out roast by
+## roast (2.8 trained on earlier roasts only), against 4.7 for the corpus
+## mean. Weight loss adds nothing once BT and DTR are known (Hoos: same loss,
+## different colour), so it is not an input.
+COLOUR_MODEL_MIN_ROASTS: int = 15
+# The bean's offset counts as one more roast at zero: a single earlier roast
+# moves the prediction by half its residual, not all of it.
+_BEAN_OFFSET_SHRINK: float = 1.0
+
+
+@dataclass(frozen=True)
+class ColourModel:
+    """Whole-bean Agtron = intercept + per_bt_c × drop BT (°C) + per_dtr_pct × DTR (%) + bean_offset."""
+
+    intercept:   float
+    per_bt_c:    float
+    per_dtr_pct: float
+    bean_offset: float = 0.0
+    n:           int = 0
+
+    def predict_whole(self, drop_bt_c: float, dtr_pct: float) -> float:
+        return (self.intercept + self.per_bt_c * drop_bt_c
+                + self.per_dtr_pct * dtr_pct + self.bean_offset)
+
+
+def _colour_sample(meta) -> "tuple[float, float, float] | None":
+    """(drop BT °C, DTR %, whole Agtron) of an indexed roast, or None when it cannot teach.
+
+    Simulated, excluded and shared roasts stay out, as they do of the plan's history.
+    """
+    if (getattr(meta, "simulated", False) or getattr(meta, "exclude_learning", False)
+            or getattr(meta, "shared", False)):
+        return None
+    whole = to_agtron(float(getattr(meta, "whole_color", 0.0) or 0.0),
+                      str(getattr(meta, "color_system", "") or DEFAULT_COLOR_SYSTEM))
+    computed = getattr(meta, "computed", None) or {}
+    try:
+        bt = float(computed.get("DROP_BT") or 0.0)
+        t_fc = float(computed.get("FCs_time") or 0.0)
+        t_drop = float(computed.get("DROP_time") or 0.0)
+    except (TypeError, ValueError):
+        return None
+    if getattr(meta, "mode", "C") == "F":
+        bt = (bt - 32.0) / 1.8
+    if not (20.0 < whole < 130.0 and bt > 150.0 and 0.0 < t_fc < t_drop):
+        return None
+    return bt, 100.0 * (t_drop - t_fc) / t_drop, whole
+
+
+def _solve3(a: "list[list[float]]", b: "list[float]") -> "list[float] | None":
+    """3×3 linear system by Gaussian elimination; None when singular."""
+    m = [row[:] + [rhs] for row, rhs in zip(a, b)]
+    for col in range(3):
+        pivot = max(range(col, 3), key=lambda r: abs(m[r][col]))
+        if abs(m[pivot][col]) < 1e-9:
+            return None
+        m[col], m[pivot] = m[pivot], m[col]
+        for r in range(3):
+            if r != col:
+                k = m[r][col] / m[col][col]
+                m[r] = [x - k * y for x, y in zip(m[r], m[col])]
+    return [m[i][3] / m[i][i] for i in range(3)]
+
+
+def fit_colour_model(records, bean_uuid: str = "") -> "ColourModel | None":
+    """The colour model learned from indexed roasts (AlogMetadata), with `bean_uuid`'s offset.
+
+    None below COLOUR_MODEL_MIN_ROASTS roasts measured whole: without them
+    there is nothing to predict from. The bean's roasts are matched like the
+    plan's history: by the uuid the index parsed, or the uuid inside the bean field.
+    Every roaster of the folder is pooled on purpose: the roaster name saved in a
+    roast is not reliable (one Skywalker reads under four names in a real corpus).
+    """
+    samples: "list[tuple[float, float, float]]" = []
+    same_bean: "list[int]" = []
+    needle = (bean_uuid or "").lower()
+    for meta in records:
+        sample = _colour_sample(meta)
+        if sample is None:
+            continue
+        if needle and (str(getattr(meta, "uuid", "")).lower() == needle
+                       or needle in str(getattr(meta, "bean_field", "")).lower()):
+            same_bean.append(len(samples))
+        samples.append(sample)
+    if len(samples) < COLOUR_MODEL_MIN_ROASTS:
+        return None
+    # Least squares through the normal equations: X'X β = X'y, X = [1, bt, dtr].
+    xtx = [[0.0] * 3 for _ in range(3)]
+    xty = [0.0] * 3
+    for bt, dtr, whole in samples:
+        x = (1.0, bt, dtr)
+        for i in range(3):
+            xty[i] += x[i] * whole
+            for j in range(3):
+                xtx[i][j] += x[i] * x[j]
+    beta = _solve3(xtx, xty)
+    if beta is None:
+        return None
+    model = ColourModel(beta[0], beta[1], beta[2], n=len(samples))
+    residuals = [samples[i][2] - model.predict_whole(samples[i][0], samples[i][1]) for i in same_bean]
+    offset = sum(residuals) / (len(residuals) + _BEAN_OFFSET_SHRINK) if residuals else 0.0
+    return ColourModel(beta[0], beta[1], beta[2], bean_offset=offset, n=len(samples))

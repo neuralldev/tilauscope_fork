@@ -13,6 +13,10 @@ A major release: TilauScope now stands on Artisan 5.0, with its new dashboard an
 
 * **Skywalker V1 and Cubean.** Both roasters connect through their SkyCommand box, over Bluetooth or USB. The first-time setup asks which box you built and shows whether it is found nearby or plugged in. The drum starts with monitoring, the cooling starts at DROP and stops at COOL END, and OFF switches the box off.
 
+## ☕ During the roast
+
+* **An expected colour you can trust.** In development, the assistant shows the colour the roast would have if dropped now (*~Ag 71*), and the roast summary keeps it. It is now learned from your own roasts measured whole: the drop temperature, the development, and how this coffee coloured before. It appears once 15 roasts carry a whole-bean colour.
+
 ## ☕ After the roast
 
 * **A steadier colour reading.** The colour meter card of the roast result averages 1 to 5 readings of the same sample: each reading, the average with its roast level and the spread. Tap a reading to take it again. The average is written only on **Save**, which waits until you choose whole bean or ground (or the meter says so) — the card never guesses the sample.
