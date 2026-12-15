@@ -148,6 +148,13 @@
                     "link": "bluetooth",
                     "preset": "Skywalker/skywalkerv2-ble.aset",
                     "ble_prefix": "TD5325A"
+                },
+                {
+                    "link": "bluetooth",
+                    "preset": "Skywalker/skywalkerv2-ble.aset",
+                    "ble_prefix": "BLE_Host_Delta",
+                    "label": "BLE Host Bluetooth",
+                    "hint": "ESP32 box with the BLE_Host_Delta firmware, plugged into the roaster. No cable to this computer."
                 }
             ],
             "bean_temperature_offset_c": [

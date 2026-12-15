@@ -45,12 +45,16 @@ except ImportError as exc:  # pragma: no cover
 
 _logd: Final[logging.Logger] = logging.getLogger("tilau")
 
-# Name prefix advertised by the Skywalker V2 BLE bridge (model number string).
-SKYWALKER_PREFIX = "TD5325A"
+# Names advertised by a Skywalker V2 BLE link: the stock bridge (model number
+# string) and matelbear's BLE_Host_Delta ESP32-S3 box (community firmware).
+SKYWALKER_PREFIX: Final[tuple[str, ...]] = ("TD5325A", "BLE_Host_Delta")
 
 # ── Protocol constants ──────────────────────────────────────────────────────
 FF01_NOTIFY = "0000ff01-0000-1000-8000-00805f9b34fb"   # TC4 telemetry (RX)
 FF02_WRITE  = "0000ff02-0000-1000-8000-00805f9b34fb"   # TC4 commands  (TX)
+# The BLE_Host_Delta box carries the same TC4 commands over the Nordic UART service.
+NUS_NOTIFY = "6e400003-b5a3-f393-e0a9-e50e24dcca9e"   # TC4 telemetry (RX)
+NUS_WRITE  = "6e400002-b5a3-f393-e0a9-e50e24dcca9e"   # TC4 commands  (TX)
 
 _CMD_TERM  = "\n"          # TC4 commands are LF-terminated
 _LINE_TERM = b"\r\n"       # telemetry lines are CRLF-terminated
@@ -160,6 +164,8 @@ class TilauTC4BLE(QObject):
         self._lock = threading.Lock()
         self._latest: Optional[tuple[float, float, float]] = None
         self._mtu = 20
+        self._notify_uuid = FF01_NOTIFY            # chosen at connect from the box's services
+        self._write_uuid = FF02_WRITE
         self._poll_task: Optional[asyncio.Future] = None
         self._connected = False
         self._burner_echo: Optional[int] = None   # last OT1 duty read from field 3
@@ -335,10 +341,11 @@ class TilauTC4BLE(QObject):
             )
             await self._client.connect()
             self._mtu = max(20, getattr(self._client, "mtu_size", 23) - 3)
+            self._pick_characteristics()
             # Subscribe before init so the OT1 echo is available for verification.
             gen = self._invalidate_rx()
             await self._client.start_notify(
-                FF01_NOTIFY, lambda ch, data, gen=gen: self._on_notify(ch, data, gen)
+                self._notify_uuid, lambda ch, data, gen=gen: self._on_notify(ch, data, gen)
             )
             # Init the TC4 channel map (this may reset outputs to a default state).
             await self._write(_CHAN_INIT + _CMD_TERM)
@@ -557,7 +564,7 @@ class TilauTC4BLE(QObject):
                 self._poll_task = None
             if self._client is not None:
                 try:
-                    await self._client.stop_notify(FF01_NOTIFY)
+                    await self._client.stop_notify(self._notify_uuid)
                 except Exception:  # noqa: BLE001
                     pass
         except Exception as e:  # noqa: BLE001
@@ -569,6 +576,15 @@ class TilauTC4BLE(QObject):
             except Exception:  # noqa: BLE001
                 _logd.exception("TilauTC4BLE: disconnect at close failed")
             self.stateChanged.emit("disconnected")
+
+    def _pick_characteristics(self) -> None:
+        """Use the Nordic UART characteristics when the box offers them (the
+        BLE_Host_Delta firmware), the stock bridge's FF01/FF02 otherwise."""
+        services = getattr(self._client, "services", None)
+        nus = services is not None and services.get_characteristic(NUS_NOTIFY) is not None
+        self._notify_uuid, self._write_uuid = (
+            (NUS_NOTIFY, NUS_WRITE) if nus else (FF01_NOTIFY, FF02_WRITE))
+        _logd.info("TilauTC4BLE: %s characteristics", "Nordic UART" if nus else "FF01/FF02")
 
     async def _poll(self, epoch: int) -> None:     # bound to its connection generation
        # Nothing streams unsolicited: the controller answers one CSV line per READ.
@@ -585,7 +601,7 @@ class TilauTC4BLE(QObject):
         data = text.encode()
         for off in range(0, len(data), self._mtu):
             await self._client.write_gatt_char(
-                FF02_WRITE, data[off:off + self._mtu], response=False
+                self._write_uuid, data[off:off + self._mtu], response=False
             )
         _logd.debug("TX %r", text)
 

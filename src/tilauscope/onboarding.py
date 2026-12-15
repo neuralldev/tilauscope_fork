@@ -89,6 +89,8 @@ _SETUP_TEXTS: Final[tuple[str, ...]] = (
     QT_TRANSLATE_NOOP("tilauscope_onboarding", "Arduino or ESP32 box, or the Bluetooth bridge, plugged into this computer by USB."),
     QT_TRANSLATE_NOOP("tilauscope_onboarding", "Cubean Bluetooth"),
     QT_TRANSLATE_NOOP("tilauscope_onboarding", "Cubean USB"),
+    QT_TRANSLATE_NOOP("tilauscope_onboarding", "BLE Host Bluetooth"),
+    QT_TRANSLATE_NOOP("tilauscope_onboarding", "ESP32 box with the BLE_Host_Delta firmware, plugged into the roaster. No cable to this computer."),
 )
 # Stroked 24-unit icons of the box cards, by link kind.
 _SVG_LINK: Final[dict[str, str]] = {
@@ -156,6 +158,20 @@ def _ble_signature_match(bd, ad, prefix: str, service_uuid: str | None) -> bool:
     return False
 
 
+def _ble_advert_summary(bd, ad) -> str:
+    """One log line describing an advertisement: what the scanner heard, for
+    support when a roaster is not recognised (a new name prefix, another
+    service). The address keeps only its last two bytes: the log is shared."""
+    addr = str(getattr(bd, "address", "") or "")
+    manuf = getattr(ad, "manufacturer_data", None) or {}
+    return (
+        f"addr=…{addr[-5:]} name={getattr(bd, 'name', None)!r} "
+        f"local_name={getattr(ad, 'local_name', None)!r} rssi={getattr(ad, 'rssi', None)} "
+        f"services={list(getattr(ad, 'service_uuids', None) or [])} "
+        f"manufacturer_ids={sorted(manuf)}"
+    )
+
+
 # ═══════════════════════════════════════════════════════════════════════════
 class OnboardingWizard(QDialog):
     """The 6-step first-run configuration dialog."""
@@ -202,6 +218,7 @@ class OnboardingWizard(QDialog):
         self._beancave_dir: str = _s.value("beancaveDirectory", self._alog_dir, str) or ""
 
         self._scanner_hooked = False
+        self._ble_logged: set[tuple] = set()  # advertisements already written to the log
         self._detect_timer = QTimer(self)
         self._detect_timer.timeout.connect(self._refresh_detection)
 
@@ -1337,10 +1354,12 @@ class OnboardingWizard(QDialog):
             return
         scanner = getattr(self._beancave, "_ble_scanner", None)
         if scanner is None or not hasattr(scanner, "devices_found"):
+            _log.info("first-run BLE scan unavailable: no scanner")
             return
         try:
             scanner.devices_found.connect(self._on_devices_found)
             self._scanner_hooked = True
+            _log.info("first-run BLE scan listening")
         except Exception as e:  # pylint: disable=broad-except
             _log.exception("scanner hook failed: %s", e)
 
@@ -1364,6 +1383,11 @@ class OnboardingWizard(QDialog):
             from tilauscope import colormeters, moisturemeters
             for bd, ad in devices:
                 name = getattr(bd, "name", None)
+                # each device once, again if its name shows up later
+                key = (getattr(bd, "address", None), name, getattr(ad, "local_name", None))
+                if key not in self._ble_logged:
+                    self._ble_logged.add(key)
+                    _log.info("first-run BLE heard: %s", _ble_advert_summary(bd, ad))
                 # 1. our own peripherals → flip their dedicated row to "detected"
                 matched_own = False
                 if colormeters.model_for_advertisement(

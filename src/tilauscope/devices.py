@@ -1685,7 +1685,7 @@ class TilauscopeConfigDlg(QDialog):
         prefixes = {
             "ambient":   "TLSCAM",
             "airwave":   "AirWave ",
-            "skywalker": "TD5325A",
+            "skywalker": ("TD5325A", "BLE_Host_Delta"),
             "c1":        "RoastSee C1",
             "aquagauge": "RoastSee AquaGauge",
             "moisture":  ("CoffMeter M1",),
@@ -1738,7 +1738,7 @@ class TilauscopeConfigDlg(QDialog):
     def _no_device_text(self) -> str:
         return QApplication.translate("tilauscope_devices", "— no device —")
 
-    def _sensor_cell(self, label: str, prefix: str, combo: QComboBox,
+    def _sensor_cell(self, label: str, prefix: "str | tuple[str, ...]", combo: QComboBox,
                      name_attr: str, list_attr: str) -> QWidget:
         """Build the right-hand cell (status pill + 🗑 button) for one sensor
         row, register the group for background detection, and seed the combo
