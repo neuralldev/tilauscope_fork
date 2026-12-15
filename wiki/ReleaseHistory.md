@@ -1,4 +1,5 @@
 ## [5.0] 2026-11-28
+build 14
 build 13
 build 12
 * ⚡ [feat(labels)] : the 30 mm Niimbot roast label comes in five templates chosen in Devices › Printing on the desktop and Settings › Devices on the Android prototype and the iPad app — Essential (name, details, QR; the default), Rest (the day it is ready to brew, +3 days for espresso, its best day and how long it stays good), Flavours (three notes in large type), Gift (centred, no figures) and Roaster (colour, time, development, loss, phases, density, QR); all share a black band with the roast level and the roast date, and the notes found in the cup come before the coffee's own; the QR prints on the desktop only
