@@ -213,6 +213,7 @@ class ArtisanSetup:
     read_only: bool = False         # measurement only, the roaster takes no command
     label: str | None = None        # wizard card title naming the add-on box (English, translated by the wizard)
     hint: str | None = None         # wizard card line under the label
+    built_in: bool = False          # the roaster's own module: no box to plug in
 
 @dataclass(slots=True)
 class OpticalSensor:

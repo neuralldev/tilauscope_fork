@@ -142,12 +142,17 @@
             "artisan_setups": [
                 {
                     "link": "usb",
-                    "preset": "Skywalker/skywalkerv2-usb.aset"
+                    "preset": "Skywalker/skywalkerv2-usb.aset",
+                    "label": "TC4 USB / serial",
+                    "hint": "Arduino or ESP32 box, Bluetooth bridge, or a classic Bluetooth COM port on this computer."
                 },
                 {
                     "link": "bluetooth",
                     "preset": "Skywalker/skywalkerv2-ble.aset",
-                    "ble_prefix": "TD5325A"
+                    "ble_prefix": "TD5325A",
+                    "built_in": true,
+                    "label": "Skywalker Bluetooth",
+                    "hint": "The roaster's own Bluetooth module. No cable to this computer."
                 },
                 {
                     "link": "bluetooth",

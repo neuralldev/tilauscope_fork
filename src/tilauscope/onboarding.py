@@ -36,6 +36,7 @@ from PyQt6.QtWidgets import (
     QPushButton,
     QRadioButton,
     QScrollArea,
+    QSizePolicy,
     QStackedWidget,
     QVBoxLayout,
     QWidget,
@@ -89,6 +90,10 @@ _SETUP_TEXTS: Final[tuple[str, ...]] = (
     QT_TRANSLATE_NOOP("tilauscope_onboarding", "Arduino or ESP32 box, or the Bluetooth bridge, plugged into this computer by USB."),
     QT_TRANSLATE_NOOP("tilauscope_onboarding", "Cubean Bluetooth"),
     QT_TRANSLATE_NOOP("tilauscope_onboarding", "Cubean USB"),
+    QT_TRANSLATE_NOOP("tilauscope_onboarding", "Skywalker Bluetooth"),
+    QT_TRANSLATE_NOOP("tilauscope_onboarding", "The roaster's own Bluetooth module. No cable to this computer."),
+    QT_TRANSLATE_NOOP("tilauscope_onboarding", "TC4 USB / serial"),
+    QT_TRANSLATE_NOOP("tilauscope_onboarding", "Arduino or ESP32 box, Bluetooth bridge, or a classic Bluetooth COM port on this computer."),
     QT_TRANSLATE_NOOP("tilauscope_onboarding", "BLE Host Bluetooth"),
     QT_TRANSLATE_NOOP("tilauscope_onboarding", "ESP32 box with the BLE_Host_Delta firmware, plugged into the roaster. No cable to this computer."),
 )
@@ -158,6 +163,18 @@ def _ble_signature_match(bd, ad, prefix: str, service_uuid: str | None) -> bool:
     return False
 
 
+_APPLE_COMPANY_ID: Final[int] = 76   # iPhones, watches, Macs: named after their owner
+
+
+def _ble_advert_worth_logging(bd, ad) -> bool:
+    """A roaster's box names itself or offers a service; an Apple device often
+    carries its owner's name, and the log ends up in a public bug report."""
+    if _APPLE_COMPANY_ID in (getattr(ad, "manufacturer_data", None) or {}):
+        return False
+    return bool(getattr(bd, "name", None) or getattr(ad, "local_name", None)
+                or getattr(ad, "service_uuids", None))
+
+
 def _ble_advert_summary(bd, ad) -> str:
     """One log line describing an advertisement: what the scanner heard, for
     support when a roaster is not recognised (a new name prefix, another
@@ -213,11 +230,15 @@ class OnboardingWizard(QDialog):
         self._port: str | None = None
         self._host: str = ""
         self._ble_seen: set[str] = set()     # BLE name prefixes heard nearby
+        self._ble_boxes: dict[str, set[str]] = {}   # roaster prefix → addresses of the boxes heard
         _s = QSettings()
         self._alog_dir: str = _s.value("alogDirectory", "", str) or ""
         self._beancave_dir: str = _s.value("beancaveDirectory", self._alog_dir, str) or ""
 
         self._scanner_hooked = False
+        self._scanner = None       # the stream listened to: BeanCave's, else our own
+        self._own_scanner = None   # started here when BeanCave is closed (menu replay)
+        self.finished.connect(lambda _result: self._unhook_scanner())  # any way out, the × included
         self._ble_logged: set[tuple] = set()  # advertisements already written to the log
         self._detect_timer = QTimer(self)
         self._detect_timer.timeout.connect(self._refresh_detection)
@@ -542,9 +563,10 @@ class OnboardingWizard(QDialog):
         hl.addLayout(box, 1)
         setups = list(roaster.artisan_setups) if roaster is not None else []
         if setups:
-            for setup in setups:
-                hl.addWidget(self._pill(QApplication.translate("tilauscope_onboarding", _LINK_LABELS.get(setup.link, setup.link)),
-                                        "ACCENT" if setup.link == "probes" else "SUCCESS"), 0, Qt.AlignmentFlag.AlignVCenter)
+            # one pill per kind of link: two Bluetooth boxes still read "Bluetooth" once
+            for link in dict.fromkeys(s.link for s in setups):
+                hl.addWidget(self._pill(QApplication.translate("tilauscope_onboarding", _LINK_LABELS.get(link, link)),
+                                        "ACCENT" if link == "probes" else "SUCCESS"), 0, Qt.AlignmentFlag.AlignVCenter)
         else:
             hl.addWidget(self._pill(QApplication.translate("tilauscope_onboarding","Manual setup"), None),
                          0, Qt.AlignmentFlag.AlignVCenter)
@@ -725,7 +747,9 @@ class OnboardingWizard(QDialog):
         card.setCheckable(True)
         card.setChecked(selected)
         card.setCursor(Qt.CursorShape.PointingHandCursor)
-        card.setFixedHeight(124)
+        # grows with its hint: three cards side by side wrap it over several lines
+        card.setMinimumHeight(124)
+        card.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
         card.setStyleSheet(
             f"QPushButton {{ background:{_T['SURFACE']}; border:2px solid {_T['OVERLAY']};"
             f" border-radius:14px; text-align:left; }}"
@@ -837,7 +861,7 @@ class OnboardingWizard(QDialog):
             self._conn_body.addWidget(self._hint("SUCCESS", "✓", "<b>{}</b><br>{}".format(
                 QApplication.translate("tilauscope_onboarding","{0} found nearby").format(box or model),
                 QApplication.translate("tilauscope_onboarding","TilauScope will read and drive it over Bluetooth. No cable needed."))))
-        elif box:
+        elif box and not setup.built_in:
             self._conn_body.addWidget(self._hint("ACCENT", "⌕", "<b>{}</b><br>{}".format(
                 QApplication.translate("tilauscope_onboarding","Searching nearby…"),
                 QApplication.translate("tilauscope_onboarding",
@@ -1349,30 +1373,48 @@ class OnboardingWizard(QDialog):
 
     # ── live scan detection (first-run path) ──────────────────────────────
     def _hook_scanner(self) -> None:
-        """Subscribe to the central BLE scanner's stream (once)."""
+        """Subscribe to BeanCave's BLE scanner stream (once); replayed from the
+        menu with BeanCave closed, start a scanner of our own as Devices does."""
         if self._scanner_hooked:
             return
         scanner = getattr(self._beancave, "_ble_scanner", None)
+        if scanner is None:
+            try:
+                from artisanlib.ble_port import bluetooth_enabled
+                if bluetooth_enabled():
+                    from tilauscope.tilau_ble_scanner import TilauBLEScanner
+                    scanner = TilauBLEScanner(self)
+                    scanner.start()
+                    self._own_scanner = scanner
+            except Exception as e:  # pylint: disable=broad-except
+                _log.exception("first-run BLE scanner start failed: %s", e)
+                scanner = None
         if scanner is None or not hasattr(scanner, "devices_found"):
             _log.info("first-run BLE scan unavailable: no scanner")
             return
         try:
             scanner.devices_found.connect(self._on_devices_found)
+            self._scanner = scanner
             self._scanner_hooked = True
-            _log.info("first-run BLE scan listening")
+            _log.info("first-run BLE scan listening (%s scanner)",
+                      "own" if self._own_scanner is not None else "BeanCave")
         except Exception as e:  # pylint: disable=broad-except
             _log.exception("scanner hook failed: %s", e)
 
     def _unhook_scanner(self) -> None:
-        if not self._scanner_hooked:
-            return
-        scanner = getattr(self._beancave, "_ble_scanner", None)
-        try:
-            if scanner is not None:
-                scanner.devices_found.disconnect(self._on_devices_found)
-        except Exception:  # pylint: disable=broad-except
-            pass
+        if self._scanner_hooked and self._scanner is not None:
+            try:
+                self._scanner.devices_found.disconnect(self._on_devices_found)
+            except Exception:  # pylint: disable=broad-except
+                pass
         self._scanner_hooked = False
+        self._scanner = None
+        if self._own_scanner is not None:
+            try:
+                self._own_scanner.stop()
+            except Exception:  # pylint: disable=broad-except
+                pass
+            self._own_scanner = None
 
     def _on_devices_found(self, devices: list) -> None:
         """Slot on TilauBLEScanner.devices_found — match advertised names to rows."""
@@ -1385,7 +1427,7 @@ class OnboardingWizard(QDialog):
                 name = getattr(bd, "name", None)
                 # each device once, again if its name shows up later
                 key = (getattr(bd, "address", None), name, getattr(ad, "local_name", None))
-                if key not in self._ble_logged:
+                if key not in self._ble_logged and _ble_advert_worth_logging(bd, ad):
                     self._ble_logged.add(key)
                     _log.info("first-run BLE heard: %s", _ble_advert_summary(bd, ad))
                 # 1. our own peripherals → flip their dedicated row to "detected"
@@ -1403,6 +1445,9 @@ class OnboardingWizard(QDialog):
                 if name:
                     for prefix in roaster_prefixes:
                         if name.startswith(prefix):
+                            addr = getattr(bd, "address", None)
+                            if addr:
+                                self._ble_boxes.setdefault(prefix, set()).add(addr)
                             self._roaster_heard(prefix)
                             matched_own = True
                     for _attrs, status, prefix in self._periph:
@@ -1464,6 +1509,27 @@ class OnboardingWizard(QDialog):
         self._known_ble_layout.addWidget(row)
 
     # ── apply ─────────────────────────────────────────────────────────────
+    def _assign_heard_box(self, setup) -> None:
+        """Pair the Skywalker V2 link with its box when the operator chose that
+        Bluetooth link and exactly one such box was heard (Devices' auto-select
+        rule); several boxes leave the choice to Devices. The V1 and Cubean
+        links find their box by name and need no address."""
+        try:
+            if setup is None or setup.link != "bluetooth" or not setup.ble_prefix:
+                return
+            from tilauscope.tc4ble import SKYWALKER_PREFIX
+            if setup.ble_prefix not in SKYWALKER_PREFIX:
+                return
+            boxes = self._ble_boxes.get(setup.ble_prefix, set())
+            if len(boxes) != 1:
+                _log.info("first-run roaster box not paired: %d heard for %s", len(boxes), setup.ble_prefix)
+                return
+            (address,) = boxes
+            self._aw.bleSkywalkerDeviceName = address
+            _log.info("first-run roaster box paired: %s …%s", setup.ble_prefix, address[-5:])
+        except Exception as e:  # pylint: disable=broad-except
+            _log.exception("roaster box pairing failed: %s", e)
+
     def _apply_and_finish(self) -> None:
         self._detect_timer.stop()
         self._unhook_scanner()
@@ -1504,6 +1570,7 @@ class OnboardingWizard(QDialog):
                 sync_roaster_to_qmc(aw, self._roaster)
         except Exception as e:  # pylint: disable=broad-except
             _log.exception("machine setup failed: %s", e)
+        self._assign_heard_box(setup)
 
         # 3. theme (visual sections only → safe with theme=True)
         theme = _theme_path()
