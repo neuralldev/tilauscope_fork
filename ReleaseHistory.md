@@ -1,4 +1,10 @@
 ## [5.0] 2026-11-28
+build 20
+* ⚡ [feat(diagnostics)] : the exported logs follow each roaster link (Skywalker V2 Bluetooth, the Skywalker V1 and Cubean box, a USB or Bluetooth serial port) from the connection to its first reading and to the reason it dropped, name the port and the system's reason when a serial port does not open, and say when no link was tried (Bluetooth off, no box paired); a device address keeps only its last two bytes
+* 🐛 [fix(diagnostics)] : an error repeated at every reading is written once every 30 s with a count, instead of pushing the start of the session out of the logs; the logs keep four files of 2 MB
+* 🐛 [fix(diagnostics)] : the exported logs also hide the Bluetooth address written inside a Windows classic Bluetooth port's name
+* 🐛 [fix(onboarding)] : on a small laptop screen the first-time setup fits the screen: its page scrolls, and Back, Next and Finish stay in view
+* 🐛 [fix(skywalker)] : the Skywalker V2 Bluetooth link also reads a box that ends its readings without a carriage return
 build 19
 build 18
 build 17

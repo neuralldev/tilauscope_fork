@@ -129,6 +129,11 @@ _NETWORK_RULES: Final[tuple[Rule, ...]] = (
     ('mac',
      re.compile(r"(?i)(?<![0-9a-f])(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}(?![0-9a-f])"),
      '[REDACTED_MAC]'),
+    # Windows writes a Bluetooth address without separators in the hardware id
+    # of a classic Bluetooth COM port (BTHENUM\…&0&001A7DDA7113_C00000000).
+    ('mac',
+     re.compile(r"(?i)(?<=&)[0-9a-f]{12}(?=_C[0-9a-f]{8}(?![0-9a-f]))|(?<=BLUETOOTHDEVICE_)[0-9a-f]{12}(?![0-9a-f])"),
+     '[REDACTED_MAC]'),
     ('uuid',
      re.compile(
          r"(?i)(?<![0-9a-f])[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-"

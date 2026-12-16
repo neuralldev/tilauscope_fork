@@ -49,6 +49,12 @@ single archive and asks you where to save it, then offers to open the issue trac
 can attach it. The archive is what makes a problem reproducible; a report without it
 usually cannot be acted on.
 
+For a roaster that will not connect, the archive already says what happened: which link
+was used (Bluetooth or a USB or Bluetooth serial port), whether a connection was tried and,
+if not, why (Bluetooth off, no box paired), the first reading received, and why the link
+dropped. A serial port that cannot be opened is named, with the reason the system gives. A
+device's address keeps only its last two bytes (for example …6E:7A), enough to tell two boxes apart.
+
 ![the TilauScope menu, fully open](assets/getting-started-1.1.2.png)
 
 !!! note
@@ -130,6 +136,8 @@ database and your roast logs are stored.
 address, sliders, milestone buttons, capacity, first batch, theme, folders — and what is kept as it is:
 your alarms, sounds, batch counter and paired devices. **Nothing is written until Finish.**
 The wizard can be left at any point with **Skip for now**, so roasting can begin immediately.
+On a small laptop screen the wizard stays inside the screen: its page scrolls, and **Back**,
+**Next** and **Finish** stay in view.
 
 !!! warning
     Finishing the wizard replaces the roaster's sliders, milestone commands and command

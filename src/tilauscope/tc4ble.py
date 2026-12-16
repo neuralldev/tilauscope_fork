@@ -43,9 +43,13 @@ try:
 except ImportError as exc:  # pragma: no cover
     raise ImportError("bleak is required for tilau_tc4ble") from exc
 
-# Child of "tilau" (the TilauScope Debug stream): logging.json also sends it to
-# artisan.log, so an exported log carries the link's trace (TX/RX in debug).
-_logd: Final[logging.Logger] = logging.getLogger("tilau.tc4ble")
+from tilaucore.linklog import LinkLog
+
+# Child of "tilau" (the TilauScope Debug stream): logging.json also sends the
+# tilau.link loggers to artisan.log, so an exported log carries the link's
+# lifecycle (and its TX/RX with debug logging on).
+_link_name: Final[str] = "tc4ble"
+_logd: Final[logging.Logger] = logging.getLogger(f"tilau.link.{_link_name}")
 
 # Names advertised by a Skywalker V2 BLE link: the stock bridge (model number
 # string) and matelbear's BLE_Host_Delta ESP32-S3 box (community firmware).
@@ -154,6 +158,7 @@ class TilauTC4BLE(QObject):
                  is_live: Optional[Callable[[], bool]] = None) -> None:
         super().__init__(parent)
         self._address = address
+        self._link = LinkLog(_link_name)            # lifecycle lines in artisan.log
         self._poll_s = poll_s
         # Predicate telling whether a roast is live (Artisan
         # flagon/flagstart). The recovery protocol only runs if it was live AT
@@ -338,12 +343,18 @@ class TilauTC4BLE(QObject):
         self._connect_task = asyncio.current_task()   # track so close() can cancel a pending connect
         try:
             self._closing = False
+            started = time.monotonic()
+            self._link.connecting(self._address)
             self._client = BleakClient(
                 self._address, disconnected_callback=self._on_disconnect
             )
             await self._client.connect()
             self._mtu = max(20, getattr(self._client, "mtu_size", 23) - 3)
             self._pick_characteristics()
+            # The radio link is up: what the box answers from here is logged,
+            # the burner check below included.
+            self._link.connected(self._address, time.monotonic() - started,
+                                 chars="NUS" if self._notify_uuid == NUS_NOTIFY else "FF01")
             # Subscribe before init so the OT1 echo is available for verification.
             gen = self._invalidate_rx()
             await self._client.start_notify(
@@ -355,7 +366,7 @@ class TilauTC4BLE(QObject):
             # 100%). A single OT1,0 is unreliable (it races CHAN), so assert and
             # VERIFY against the field-3 echo, retrying, before going live.
             if not await self._verified_burner_off():
-                _logd.error("TilauTC4BLE: burner OFF unconfirmed — fail-safe disconnect")
+                self._link.lost("burner_off_unconfirmed", logging.ERROR)   # rx=0: the box never answered
                 self.safetyAlert.emit("burner_off_unconfirmed")
                 # Not an intentional close: a reconnect driver must keep trying.
                 await self._abandon_half_open_link()
@@ -371,12 +382,11 @@ class TilauTC4BLE(QObject):
             epoch = self._epoch
             self._poll_task = asyncio.ensure_future(self._poll(epoch))
             self._watchdog_task = asyncio.ensure_future(self._rx_watchdog(epoch))
-            _logd.info("TilauTC4BLE connected: %s", self._address)
             self.stateChanged.emit("connected")
             self._recovering = False               # link is back
             await self._restore_if_pending()
         except Exception as e:  # noqa: BLE001
-            _logd.exception(e)
+            self._link.failed(e)   # one traceback, then one line per attempt: a long outage must not flood the log
             if not self._connected:
                 await self._abandon_half_open_link()
             self.stateChanged.emit("error")
@@ -491,7 +501,7 @@ class TilauTC4BLE(QObject):
             return
         self._recovering = True
         self._restore_pending = bool(self._is_live())
-        _logd.warning("TilauTC4BLE: unexpected link loss (%s): %s", reason, self._address)
+        self._link.lost(reason)
         self.safetyAlert.emit("link_lost")
         self.stateChanged.emit("disconnected")
         if self._reconnect_task is None or self._reconnect_task.done():
@@ -537,6 +547,7 @@ class TilauTC4BLE(QObject):
     async def _disconnect(self) -> None:
         try:
             self._closing = True
+            self._link.closed()
             # Abort an in-flight connect before tearing down: a pending
             # connect destroyed by loop stop leaves a half-open CoreBluetooth link
             # on macOS that blocks every subsequent reconnection.
@@ -632,7 +643,9 @@ class TilauTC4BLE(QObject):
         while _LINE_TERM in self._buf:
             line, _, rest = self._buf.partition(_LINE_TERM)
             self._buf = bytearray(rest)
-            self._parse(bytes(line).rstrip(b"\r"))
+            frame = bytes(line).rstrip(b"\r")
+            self._link.rx(frame)
+            self._parse(frame)
 
     def _parse(self, line: bytes) -> None:
         try:

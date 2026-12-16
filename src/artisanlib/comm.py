@@ -3183,10 +3183,12 @@ class serialport:
                     self.trpInitialized = 0
                 else:
                     libtime.sleep(.1) # avoid possible hickups on startup
+                _log.info('LINK serial opened port=%s baud=%s', self.comport, self.baudrate)  ## TILAU ## in the exported log
                 if self.aw.seriallogflag:
                     settings = self.comport + ',' + str(self.baudrate) + ',' + str(self.bytesize)+ ',' + self.parity + ',' + str(self.stopbits) + ',' + str(self.timeout)
                     self.aw.addserial('serial port opened: ' + settings)
-        except Exception: # pylint: disable=broad-except
+        except Exception as e: # pylint: disable=broad-except ## TILAU ## the port and the system's reason go to the log
+            _log.error('LINK serial open_failed port=%s baud=%s err=%s: %s', self.comport, self.baudrate, type(e).__name__, e)  ## TILAU ##
             self.SP.close()
             error = QApplication.translate('Error Message','Serial Exception:') + ' ' + QApplication.translate('Error Message','Unable to open serial port')
             self.aw.qmc.adderror(error)
@@ -7984,7 +7986,9 @@ class extraserialport:
             #open port
             if self.SP is not None and not self.SP.is_open:
                 self.SP.open()
-        except Exception:  # pylint: disable=broad-except
+                _log.info('LINK serial opened port=%s baud=%s (extra device)', self.comport, self.baudrate)  ## TILAU ##
+        except Exception as e:  # pylint: disable=broad-except ## TILAU ## the port and the system's reason go to the log
+            _log.error('LINK serial open_failed port=%s baud=%s err=%s: %s (extra device)', self.comport, self.baudrate, type(e).__name__, e)  ## TILAU ##
             if self.SP is not None:
                 self.SP.close()
             error = QApplication.translate('Error Message','Serial Exception:')

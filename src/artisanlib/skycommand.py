@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable  # pylint: disable=unused-import
 
 _log: Final[logging.Logger] = logging.getLogger(__name__)
+_LINK: Final[str] = 'skycommand'   ## TILAU ## lifecycle lines in the exported log (tilaucore.linklog)
 
 
 class SkyCommand(ClientBLE):
@@ -79,6 +80,8 @@ class SkyCommand(ClientBLE):
         # have changed its outputs while the link was down (the V1's stops after 10 s)
         self._echo_handler = echo_handler
         self._echo_pending:bool = False
+        from tilaucore.linklog import LinkLog  ## TILAU ##
+        self._link = LinkLog(_LINK)  ## TILAU ##
 
         # latest telemetry (Celsius / %), guarded by _lock as the sampling thread reads it
         self._lock = threading.Lock()
@@ -131,7 +134,9 @@ class SkyCommand(ClientBLE):
         while self.LINE_TERM in self._buf:
             line, _, rest = self._buf.partition(self.LINE_TERM)
             self._buf = bytearray(rest)
-            self._parse(bytes(line).rstrip(b'\r'))
+            frame = bytes(line).rstrip(b'\r')
+            self._link.rx(frame)  ## TILAU ##
+            self._parse(frame)
 
     # received telemetry is a CSV line: "ambient,et,bt[,burner,airflow]"
     # avoid to erase current value if there is a parsing error, use previous value instead
@@ -200,6 +205,8 @@ class SkyCommand(ClientBLE):
         # 10 s without a command, with the drum stopped; a reconnection mid-roast restarts it too
         with self._lock:
             self._echo_pending = True
+        client = self._ble_client  ## TILAU ##
+        self._link.connected(getattr(client, 'address', None), name=self._connected_device_name)  ## TILAU ##
         self.send_command(self.CHAN_INIT)
         self.send_command(self.DRUM_ON)
         # asserting the burner OFF here is not needed on the V1: the box boots with the heat at 0
@@ -218,6 +225,7 @@ class SkyCommand(ClientBLE):
         super().stop()
 
     def on_disconnect(self) -> None:
+        self._link.lost('disconnected', logging.INFO)  ## TILAU ## also an intended stop
         with self._lock:
             self._buf = bytearray()
             self._bt = self._et = self._ambient = -1

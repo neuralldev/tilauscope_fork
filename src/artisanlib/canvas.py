@@ -13186,6 +13186,11 @@ class tgraphcanvas(QObject):
         from artisanlib.ble_port import bluetooth_available
         # Take roaster control only when the Skywalker V2 is the selected device
         # (connecting asserts the verified burner safe-off and locks the panel).
+        if self.device == self.tilau_devices["skywalker"]["id"] and self.aw.bleSkywalkerDevice is None:   ## TILAU ## say why no link is tried
+            if not bluetooth_available():
+                logging.getLogger('tilau.link.tc4ble').warning('LINK tc4ble skipped why=bluetooth_off')
+            elif not self.aw.bleSkywalkerDeviceName or self.aw.bleSkywalkerDeviceName == 'none':
+                logging.getLogger('tilau.link.tc4ble').warning('LINK tc4ble skipped why=no_box_paired')
         if bluetooth_available() and self.device == self.tilau_devices["skywalker"]["id"]:
             if self.aw.bleSkywalkerDeviceName and self.aw.bleSkywalkerDeviceName != 'none' and self.aw.bleSkywalkerDevice is None:    
                 from tilauscope.tc4ble import TilauTC4BLE

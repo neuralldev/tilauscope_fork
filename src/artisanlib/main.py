@@ -686,6 +686,8 @@ try:
         except Exception: # pylint: disable=broad-except
             pass
         logging.config.dictConfig(conf)
+        from tilaucore.linklog import install_repeat_filter  ## TILAU ## a traceback per sample must not rotate the whole log away
+        install_repeat_filter()  ## TILAU ##
         logging.info(f"Logging initialized from JSON. Target: {conf['handlers']['file']['filename']}")
 except Exception as e: # pylint: disable=broad-except
     print(f"CRITICAL: logging.json not found at {getResourcePath()}")

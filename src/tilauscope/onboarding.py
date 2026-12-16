@@ -123,6 +123,7 @@ _MILESTONES: Final[tuple[str, ...]] = (
 _THEME_REL: Final[tuple[str, ...]] = ("Themes", "TilauScope", "Catppuccin.athm")
 
 
+from tilaucore.linklog import short_id
 from tilauscope import machine_setup
 from tilauscope.beancave_catalogue import svg_pixmap
 from tilauscope.theme_qss import apply_tilau_theme, tint
@@ -183,10 +184,9 @@ def _ble_advert_summary(bd, ad) -> str:
     """One log line describing an advertisement: what the scanner heard, for
     support when a roaster is not recognised (a new name prefix, another
     service). The address keeps only its last two bytes: the log is shared."""
-    addr = str(getattr(bd, "address", "") or "")
     manuf = getattr(ad, "manufacturer_data", None) or {}
     return (
-        f"addr=…{addr[-5:]} name={getattr(bd, 'name', None)!r} "
+        f"addr={short_id(getattr(bd, 'address', None))} name={getattr(bd, 'name', None)!r} "
         f"local_name={getattr(ad, 'local_name', None)!r} rssi={getattr(ad, 'rssi', None)} "
         f"services={list(getattr(ad, 'service_uuids', None) or [])} "
         f"manufacturer_ids={sorted(manuf)}"
@@ -1544,7 +1544,7 @@ class OnboardingWizard(QDialog):
                 return
             (address,) = boxes
             self._aw.bleSkywalkerDeviceName = address
-            _log.info("first-run roaster box paired: %s …%s", setup.ble_prefix, address[-5:])
+            _log.info("first-run roaster box paired: %s %s", setup.ble_prefix, short_id(address))
         except Exception as e:  # pylint: disable=broad-except
             _log.exception("roaster box pairing failed: %s", e)
 

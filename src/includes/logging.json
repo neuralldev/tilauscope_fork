@@ -20,8 +20,8 @@
       "class": "logging.handlers.RotatingFileHandler",
       "level": "INFO",
       "delay": true,
-      "maxBytes": 800000,
-      "backupCount": 2,
+      "maxBytes": 2000000,
+      "backupCount": 3,
       "encoding": "utf-8",
       "formatter": "advanced"
     },
@@ -62,8 +62,7 @@
       ],
       "propagate": false
     },
-    "tilau.tc4ble": {
-      "level": "DEBUG",
+    "tilau.link": {
       "handlers": [
         "file"
       ],
