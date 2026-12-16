@@ -61,6 +61,13 @@
         "udp_tcp"
       ],
       "propagate": false
+    },
+    "tilau.tc4ble": {
+      "level": "DEBUG",
+      "handlers": [
+        "file"
+      ],
+      "propagate": true
     }
   },
   "root": {

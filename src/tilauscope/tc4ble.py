@@ -43,7 +43,9 @@ try:
 except ImportError as exc:  # pragma: no cover
     raise ImportError("bleak is required for tilau_tc4ble") from exc
 
-_logd: Final[logging.Logger] = logging.getLogger("tilau")
+# Child of "tilau" (the TilauScope Debug stream): logging.json also sends it to
+# artisan.log, so an exported log carries the link's trace (TX/RX in debug).
+_logd: Final[logging.Logger] = logging.getLogger("tilau.tc4ble")
 
 # Names advertised by a Skywalker V2 BLE link: the stock bridge (model number
 # string) and matelbear's BLE_Host_Delta ESP32-S3 box (community firmware).
@@ -57,7 +59,7 @@ NUS_NOTIFY = "6e400003-b5a3-f393-e0a9-e50e24dcca9e"   # TC4 telemetry (RX)
 NUS_WRITE  = "6e400002-b5a3-f393-e0a9-e50e24dcca9e"   # TC4 commands  (TX)
 
 _CMD_TERM  = "\n"          # TC4 commands are LF-terminated
-_LINE_TERM = b"\r\n"       # telemetry lines are CRLF-terminated
+_LINE_TERM = b"\n"         # telemetry lines end in LF (CRLF on the stock bridge; the CR is stripped)
 _CHAN_INIT = "CHAN;1200"   # logical->physical channel map (Artisan default)
 _READ_CMD  = "READ"        # one CSV line per poll
 _POLL_S    = 1.0           # poll cadence; keep <= qmc sample interval / 2
@@ -625,12 +627,12 @@ class TilauTC4BLE(QObject):
         if gen is not None and gen != self._link_gen:
             _logd.debug("TilauTC4BLE: dropping notify from generation %s", gen)
             return
-        # Accumulate then split on CRLF; the bridge may fragment or coalesce frames.
+        # Accumulate then split on LF; the bridge may fragment or coalesce frames.
         self._buf.extend(data)
         while _LINE_TERM in self._buf:
             line, _, rest = self._buf.partition(_LINE_TERM)
             self._buf = bytearray(rest)
-            self._parse(bytes(line))
+            self._parse(bytes(line).rstrip(b"\r"))
 
     def _parse(self, line: bytes) -> None:
         try:

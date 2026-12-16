@@ -53,6 +53,10 @@ _log: Final[logging.Logger] = logging.getLogger(__name__)
 # ── Persistence ────────────────────────────────────────────────────────────
 _DONE_KEY: Final[str] = "tilauscope/onboarding_done"
 
+# ── Window ─────────────────────────────────────────────────────────────────
+_BODY_HEIGHT: Final[int] = 420       # pages area
+_MIN_BODY_HEIGHT: Final[int] = 200   # pages area kept on a very short screen; the page scrolls in it
+
 # ── Catppuccin Mocha palette (matches whats_new / displayscope) ────────────
 # Derived from the shared THEME table; local names kept so the ~60 references need no churn.
 _T: Final[dict] = {
@@ -339,8 +343,22 @@ class OnboardingWizard(QDialog):
         self._stack.addWidget(self._page_hardware())
         self._stack.addWidget(self._page_dirs())
         self._stack.addWidget(self._page_finish())
-        self._stack.setMinimumHeight(420)
-        return self._stack
+        self._stack.setMinimumHeight(_BODY_HEIGHT)
+        # The pages scroll when the screen is too short for the whole window
+        # (laptop at 125-150 % scaling); the scroll area sizes them itself, see
+        # _set_body_height.
+        self._body_scroll = QScrollArea()
+        self._body_scroll.setWidgetResizable(False)
+        self._body_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._body_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._body_scroll.setStyleSheet(
+            f"QScrollArea {{ border:none; background:transparent; }}"
+            f"QScrollBar:vertical {{ background:transparent; width:8px; }}"
+            f"QScrollBar::handle:vertical {{ background:{_T['OVER1']}; border-radius:4px; }}"
+        )
+        self._body_scroll.viewport().setAutoFillBackground(False)
+        self._body_scroll.setWidget(self._stack)
+        return self._body_scroll
 
     def _build_footer(self) -> QWidget:
         foot = QFrame()
@@ -1638,6 +1656,47 @@ class OnboardingWizard(QDialog):
         self._host = ""
         self._setup_index = self._default_setup_index()
         self._refresh_facts()
+
+    # ── fit the screen ────────────────────────────────────────────────────
+    def showEvent(self, event) -> None:  # type: ignore[override]
+        super().showEvent(event)
+        try:
+            self._fit_to_screen()
+        except Exception as e:  # pylint: disable=broad-except
+            _log.exception("onboarding fit to screen failed: %s", e)
+
+    def _fit_to_screen(self) -> None:
+        """Keep the whole window, title bar and footer buttons included, on the
+        screen's free area: the pages scroll when the screen is too short."""
+        screen = self.screen() or QApplication.primaryScreen()
+        if screen is None:
+            return
+        avail = screen.availableGeometry()
+        body = self._stack.minimumHeight()
+        self._set_body_height(body)
+        excess = self.sizeHint().height() - avail.height()
+        if excess > 0:
+            self._set_body_height(max(_MIN_BODY_HEIGHT, body - excess))
+        self.resize(self.sizeHint())
+        x = min(max(self.x(), avail.left()), avail.right() + 1 - self.width())
+        y = min(max(self.y(), avail.top()), avail.bottom() + 1 - self.height())
+        self.move(max(x, avail.left()), max(y, avail.top()))
+
+    def _set_body_height(self, height: int) -> None:
+        # The pages keep their own height and the card's width, as without the
+        # scroll area; only a window too short for them shows the scroll bar,
+        # and the pages give it its width.
+        scrolls = height < _BODY_HEIGHT
+        bar = self._body_scroll.verticalScrollBar().sizeHint().width() if scrolls else 0
+        self._body_scroll.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded if scrolls else Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._stack.setFixedSize(self._body_scroll.parentWidget().minimumWidth() - bar, _BODY_HEIGHT)
+        # The card's layout, then the window's, recompute now: the window's
+        # minimum height follows at once instead of at the next event loop pass.
+        self._body_scroll.setFixedHeight(height)
+        for layout in (self._body_scroll.parentWidget().layout(), self.layout()):
+            layout.invalidate()
+            layout.activate()
 
     # ── frameless drag ────────────────────────────────────────────────────
     def mousePressEvent(self, event) -> None:  # type: ignore[override]

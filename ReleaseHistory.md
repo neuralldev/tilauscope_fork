@@ -1,4 +1,5 @@
 ## [5.0] 2026-11-28
+build 19
 build 18
 build 17
 * ⚡ [feat(roast assistant)] : the colour the assistant expects at the drop (the ~Ag figure in development, the DROP button hint and the Agtron tile of the roast summary) is now learned from your own roasts measured whole, from the drop temperature, the development ratio and how this coffee coloured before; it read about 20 (far too dark) on every roast until now, and stays hidden until 15 roasts carry a whole-bean colour
