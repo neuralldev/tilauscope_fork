@@ -36,6 +36,10 @@ from typing import override
 
 _log: Final[logging.Logger] = logging.getLogger(__name__)
 
+#: Full screen: the event bar sits this far above the bottom of the screen,
+#: and the window keeps its height plus this gap above and below it free.
+FULL_SCREEN_PANEL_GAP: Final[int] = 8
+
 
 class ChromeMixin:
     """Frameless-window behaviour: dragging, resizing, focus and teardown.
@@ -253,8 +257,56 @@ class ChromeMixin:
         except Exception as e:  # pylint: disable=broad-except
             _log.error('restore Artisan message label: %s', e)
 
+    def toggle_full_screen(self) -> None:
+        """Window <-> full screen (Tilau, 2026-12-18): button on the curve, menu,
+        F11 / Ctrl+Cmd+F; Esc only leaves. The layout follows in changeEvent."""
+        if self.isFullScreen():
+            if self._maximized_before_full_screen:
+                self.showMaximized()
+            else:
+                self.showNormal()
+        else:
+            self._maximized_before_full_screen = self.isMaximized()
+            self.showFullScreen()
+
+    def _sync_full_screen(self) -> None:
+        """Lay the window out for the state it is in, however it got there
+        (on macOS the system menu and Mission Control can change it too).
+
+        The event bar is a window of its own, docked under this one: full
+        screen puts it on the bottom of the screen, over a band this window
+        keeps free, so it covers none of the lanes.
+        """
+        full = self.isFullScreen()
+        panel = self.event_panel
+        band = 0
+        if full and panel is not None:
+            panel.installEventFilter(self)   # its show/hide resizes the band
+            if panel.isVisible():
+                band = panel.height() + 2 * FULL_SCREEN_PANEL_GAP
+        self._main_layout.setContentsMargins(0, 0, 0, band)
+        self.curve.set_full_screen(full)
+        if full:
+            self.align_panels()
+
+    @override
+    def changeEvent(self, a0: QEvent | None) -> None:
+        super().changeEvent(a0)
+        if a0 is None or a0.type() != QEvent.Type.WindowStateChange:
+            return
+        try:   # an exception out of a Qt virtual ends the application
+            self._sync_full_screen()
+        except Exception as e:  # pylint: disable=broad-except
+            _log.exception('full screen layout: %s', e)
+
     @override
     def eventFilter(self, obj, event):
+        if (obj is getattr(self, "event_panel", None) and self.isFullScreen()
+                and event.type() in (QEvent.Type.Show, QEvent.Type.Hide)):
+            try:
+                self._sync_full_screen()
+            except Exception as e:  # pylint: disable=broad-except
+                _log.exception('full screen layout: %s', e)
         # ── Wheel sur PhaseWidget → ajuster la consigne de phase ─────────
         if (event.type() == QEvent.Type.Wheel
                 and hasattr(obj, '_phase_key')):
@@ -312,6 +364,10 @@ class ChromeMixin:
         shift_modifier = modifiers == Qt.KeyboardModifier.ShiftModifier # SHIFT
         no_modifier = modifiers == Qt.KeyboardModifier.NoModifier
 
+        # Esc only leaves full screen; F11 / Ctrl+Cmd+F is a QShortcut.
+        if key == Qt.Key.Key_Escape and no_modifier and self.isFullScreen():
+            self.toggle_full_screen()
+            return
         # No PID shortcut here: P is withheld from Artisan below (TilauPID drives the
         # preheat); Artisan's other PID keys still reach its own cascade.
         if key == Qt.Key.Key_B and shift_modifier:
@@ -371,9 +427,10 @@ class ChromeMixin:
                 return
         # Artisan's shortcuts that work around TilauScope are not passed on (Tilau, 2026-12-06):
         # Space and Enter, with any modifier, turn monitoring off, start or stop recording and
-        # mark events by keyboard moves; P switches Artisan's PID mode under TilauPID.
+        # mark events by keyboard moves; P switches Artisan's PID mode under TilauPID;
+        # F puts Artisan's own hidden window in full screen (this one has F11).
         if (key in (Qt.Key.Key_Space, Qt.Key.Key_Return, Qt.Key.Key_Enter)
-                or (key == Qt.Key.Key_P and no_modifier)):
+                or (key in (Qt.Key.Key_P, Qt.Key.Key_F) and no_modifier)):
             return
         # Pass other keys to the standard handler (important for ESC, etc.)
         self.aw.keyPressEvent(a0)
@@ -387,6 +444,8 @@ class ChromeMixin:
         event.accept()
 
     def _handle_drag_move(self, event):
+        if self.isFullScreen():   # a full-screen window is not moved
+            return
         if not (event.buttons() & Qt.MouseButton.LeftButton):
             return
         if not hasattr(self, "_drag_origin") or self._drag_origin is None:
@@ -423,6 +482,8 @@ class ChromeMixin:
 
     def mouseMoveEvent(self, event):
         if not hasattr(self, "_drag_origin") or self._drag_origin is None:
+            return
+        if self.isFullScreen():
             return
         if not (event.buttons() & Qt.MouseButton.LeftButton):
             self._drag_origin = None
@@ -461,3 +522,5 @@ class ChromeMixin:
                 self.event_panel.setFixedWidth(self.width())
                 self.event_panel.update_panel_height()
                 self.event_panel.move(self.x(), self.y() + self.height())
+                if self.isFullScreen():
+                    self.align_panels()

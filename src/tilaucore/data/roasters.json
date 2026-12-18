@@ -1,7 +1,7 @@
 {
     "defaults": {
         "_comment": "Values a roaster below may declare for itself; one that does not uses these. Measured on the Skywalker V2.",
-        "ambient_dry_min_per_10k": 0.19,
+        "ambient_dry_min_per_10k": 0.32,
         "ambient_dry_reference_g": 400.0,
         "charge_neutral_c": 185.0,
         "charge_process_offset_c": {

@@ -1,4 +1,7 @@
 ## [5.0] 2026-11-28
+build 22
+build 21
+* ⚡ [feat(window)] : the roasting window switches to full screen and back with the ⛶ button beside the roast title, the ≡ menu, F11 on Windows or Ctrl+Cmd+F on macOS; Escape leaves it; the event buttons sit along the bottom of the screen without covering the lanes, and the window comes back to its earlier size
 build 20
 * ⚡ [feat(diagnostics)] : the exported logs follow each roaster link (Skywalker V2 Bluetooth, the Skywalker V1 and Cubean box, a USB or Bluetooth serial port) from the connection to its first reading and to the reason it dropped, name the port and the system's reason when a serial port does not open, and say when no link was tried (Bluetooth off, no box paired); a device address keeps only its last two bytes
 * 🐛 [fix(diagnostics)] : an error repeated at every reading is written once every 30 s with a count, instead of pushing the start of the session out of the logs; the logs keep four files of 2 MB

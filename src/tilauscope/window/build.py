@@ -27,7 +27,7 @@ import logging
 from typing import Final
 
 from PyQt6.QtCore import QPoint, QSettings, QSize, QTimer, Qt
-from PyQt6.QtGui import QFont, QFontMetrics
+from PyQt6.QtGui import QFont, QFontMetrics, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
     QApplication,
     QFrame,
@@ -305,6 +305,9 @@ class BuildMixin:
         self._drag_origin:QPoint | None = None  # drag handle origin
         self._drag_self_origin:QPoint = QPoint() # TilauScope pos at drag start
         self._dragging:bool = False              # inhibe _safe_raise pendant drag
+
+        # full screen: maximised before it, so leaving it gives that back
+        self._maximized_before_full_screen: bool = False
 
         # track if we are preheating
         self.preheating = False
@@ -1160,6 +1163,10 @@ class BuildMixin:
         self.extra_panel = ExtraCountersPanel(self.artisan_conf, self.theme, self)
         self.extra_panel.reset_counters()
         self.extra_panel.hide() # Caché par défaut
+
+        # Window <-> full screen: F11 on Windows, Ctrl+Cmd+F on macOS.
+        self._full_screen_shortcut = QShortcut(QKeySequence(QKeySequence.StandardKey.FullScreen), self)
+        self._full_screen_shortcut.activated.connect(self.toggle_full_screen)
 
         # Position it horizontally centered relative to main window
         QTimer.singleShot(100, self.align_panels)

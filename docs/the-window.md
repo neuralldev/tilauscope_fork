@@ -203,6 +203,8 @@ glyph shows the move that is coming, and hovering it says it in words:
   cleared;
 - **⤒** a background curve alone — it is brought to the foreground.
 
+Right after it sits the **⛶** full-screen control, always shown (see [Window behaviour](#window-behaviour)).
+
 A roast just finished and not saved yet is not a file: with a background curve loaded, the control
 brings that curve forward, after asking whether to save the roast. The control is unavailable
 while monitoring or recording, since it rewrites the roast being recorded, and it is not shown at
@@ -210,7 +212,7 @@ all when neither a roast opened from a file nor a background curve is loaded —
 move, there is nothing for it to do.
 
 <!-- CAPTURE 2.8f [scene:curve_swap] — the roast title area on the curve showing the swap glyph beside the title,
-both in its normal clickable state and greyed out while recording. -->
+followed by the ⛶ full-screen control, both in its normal clickable state and greyed out while recording. -->
 
 ![The roast title with the swap control beside it: clickable on a roast opened from a file (top), greyed out while recording (bottom).](assets/the-window-2.8f.png)
 
@@ -635,6 +637,13 @@ The window is frameless, with its own title bar, and can be resized from its cor
 assistant can be docked in place of the control panel or floated as a separate window, and the
 control zone keeps a fixed height so that switching control forms, or docking the assistant,
 never resizes the window underneath your hands.
+
+**Full screen.** The **⛶** control beside the roast title, the last entry of the **≡** menu,
+**F11** on Windows or **Ctrl+Cmd+F** on macOS switch the window to full screen and back; **Escape**
+only leaves it. In full screen the curve and the controls fill the screen, and the floating event
+panel sits along its bottom edge: the window leaves room for it, so it never covers the lanes
+under the curve. The window cannot be dragged while it fills the screen. Leaving full screen gives
+the window back the size it had before, maximised if it was. The app always reopens in a window.
 
 ---
 

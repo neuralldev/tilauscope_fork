@@ -16,7 +16,7 @@
 from PyQt6.QtWidgets import (QApplication, QWidget, QSizePolicy, QMenu,
                              QPushButton, QLayout)
 from PyQt6.QtCore import Qt, QTimer, QSize, pyqtSlot, QSettings
-from PyQt6.QtGui import QColor, QPalette, QCursor, QPixmap, QIcon, QImage
+from PyQt6.QtGui import QColor, QPalette, QCursor, QPixmap, QIcon, QImage, QKeySequence
 from PyQt6.QtCore import pyqtSignal
 
 # get settings
@@ -42,7 +42,7 @@ from tilauscope.header_icons import (
     SVG_DOCK, make_letter_pill_style,
 )
 from tilauscope.window.build import BuildMixin
-from tilauscope.window.chrome import ChromeMixin
+from tilauscope.window.chrome import FULL_SCREEN_PANEL_GAP, ChromeMixin
 from tilauscope.window.live import LiveMixin
 from tilauscope.window.sliders import SlidersMixin
 from tilauscope.window.milestones import MilestonesMixin
@@ -341,6 +341,11 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
 
     def align_panels(self):
         if self.event_panel is None:   # a failed rebuild leaves no bar to place
+            return
+        if self.isFullScreen():
+            # On the screen's bottom edge, over the band _sync_full_screen keeps free.
+            self.event_panel.move(self.x(), self.y() + self.height()
+                                  - self.event_panel.height() - FULL_SCREEN_PANEL_GAP)
             return
         # Position the panel 10px below the main window
         self.event_panel.move(self.x(), self.y() + self.height() + 10)
@@ -900,6 +905,14 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
                 if not action.icon().isNull():
                     top.setIcon(get_inverted_icon(action.icon()))
                 clone_into(top, menu_artisan)
+        # Window <-> full screen, after Artisan's menus (Tilau, 2026-12-18).
+        self.root_menu.addSeparator()
+        full_label = (QApplication.translate("tilauscope_window", "Back to window")
+                      if self.isFullScreen()
+                      else QApplication.translate("tilauscope_window", "Full screen"))
+        keys = QKeySequence(QKeySequence.StandardKey.FullScreen).toString(
+            QKeySequence.SequenceFormat.NativeText)
+        self.root_menu.addAction(f"{full_label}\t{keys}").triggered.connect(self.toggle_full_screen)
         self.root_menu.exec(QCursor.pos())
 
 

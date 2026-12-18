@@ -31,7 +31,7 @@ from dataclasses import dataclass
 from collections.abc import Sequence
 from typing import Any, Final
 
-from PyQt6.QtCore import QEvent, QPointF, QSettings, QRectF, Qt, pyqtSignal
+from PyQt6.QtCore import QEvent, QPointF, QSettings, QRectF, QSize, Qt, pyqtSignal
 from PyQt6.QtGui import QAction, QColor, QFont, QFontMetricsF, QPainter, QPen, QPixmap, QPolygonF
 from PyQt6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QMenu, QPushButton, QToolButton,
                              QToolTip, QWidget, QWidgetAction)
@@ -62,6 +62,7 @@ from tilauscope.graph.common import (
     temp_axis_c as _temp_axis_c,
 )
 from tilauscope.graph.preheat import reading as preheat_reading
+from tilauscope.header_icons import SVG_EXIT_FULL_SCREEN, SVG_FULL_SCREEN, make_icon
 from tilauscope.probe_visibility import et_available_for
 from tilauscope import ror
 from tilauscope.theme_qss import tint, tooltip_qss
@@ -687,6 +688,17 @@ class RoastCurveWidget(QWidget):
         """)
         self._switch_btn.clicked.connect(self._on_switch_clicked)
 
+        # Window <-> full screen (Tilau, 2026-12-18). Right after the swap
+        # button, or in its place while that one is hidden: always shown, it is
+        # also the one way back to the window with the mouse.
+        self._full_btn = QToolButton(self)
+        self._full_btn.setFixedSize(22, 22)
+        self._full_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._full_btn.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self._full_btn.setStyleSheet(self._switch_btn.styleSheet())
+        self._full_btn.clicked.connect(self._on_full_screen_clicked)
+        self.set_full_screen(False)
+
         # The acoustic counter, read as a phase. It sits in the middle of this
         # same strip: the two ends are taken, the middle is empty on every
         # roast, and a readout there covers none of the trace it comments on.
@@ -1038,6 +1050,7 @@ class RoastCurveWidget(QWidget):
             left += int(_TOGGLE_CLEARANCE)
         if self._switch_btn.isVisible():
             left = max(left, self._switch_btn.x() + self._switch_btn.width() + 8)
+        left = max(left, self._full_btn.x() + self._full_btn.width() + 8)
         right = int(r.right())
         for btn in (self._pid_btn, self._speed_btn, self._view_btn):
             if btn.isVisible():
@@ -1064,6 +1077,28 @@ class RoastCurveWidget(QWidget):
             left += _TOGGLE_CLEARANCE
         self._switch_btn.move(int(left),
                               max(0, int(r.top()) - self._switch_btn.height() - 5))
+        self._place_full_screen_button()
+
+    def _place_full_screen_button(self) -> None:
+        # Follows the swap button: just after it, or on its spot while it is hidden.
+        x = self._switch_btn.x()
+        if not self._switch_btn.isHidden():
+            x += self._switch_btn.width() + 6
+        self._full_btn.move(x, self._switch_btn.y())
+
+    def set_full_screen(self, full: bool) -> None:
+        """Show the way out while the window fills the screen, the way in otherwise."""
+        self._full_btn.setIcon(make_icon(SVG_EXIT_FULL_SCREEN if full else SVG_FULL_SCREEN,
+                                         THEME['SUBTEXT'], QSize(14, 14)))
+        self._full_btn.setIconSize(QSize(14, 14))
+        self._full_btn.setToolTip(
+            QApplication.translate('tilauscope_graph', 'Back to window')
+            if full else QApplication.translate('tilauscope_graph', 'Full screen'))
+
+    def _on_full_screen_clicked(self) -> None:
+        scope = getattr(self._aw, 'tilauscope_main', None)
+        if scope is not None:
+            scope.toggle_full_screen()
 
     def _on_switch_clicked(self) -> None:
         # A disabled Qt button cannot emit clicked, but keep the same lock here
@@ -1613,13 +1648,14 @@ class RoastCurveWidget(QWidget):
         limit = float(self._view_btn.x())
         if self._crack_bar.isVisible():
             limit = min(limit, float(self._crack_bar.x()))
-        avail_width = max(40.0, limit - left - 10.0)
+        avail_width = max(40.0, limit - left - 10.0 - (self._full_btn.width() + 6))
         painter.drawText(
             QRectF(left, 2.0, avail_width, r.top() - 4.0),
             int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), text)
         text_width = min(QFontMetricsF(f).horizontalAdvance(text), avail_width)
         self._switch_btn.move(int(left + text_width + 6),
                               max(0, int(r.top()) - self._switch_btn.height() - 5))
+        self._place_full_screen_button()
 
     def _draw_forecast(self, painter: QPainter) -> None:
         """Where the bean is due to reach the target of the phase it is in.

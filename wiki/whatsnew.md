@@ -15,6 +15,7 @@ A major release: TilauScope now stands on Artisan 5.0, with its new dashboard an
 
 ## ☕ During the roast
 
+* **Full screen.** The **⛶** button beside the roast title (or **F11** on Windows, **Ctrl+Cmd+F** on macOS) gives the whole screen to the curve and the controls; the event buttons stay along the bottom. **Esc** or the same button brings the window back.
 * **An expected colour you can trust.** In development, the assistant shows the colour the roast would have if dropped now (*~Ag 71*), and the roast summary keeps it. It is now learned from your own roasts measured whole: the drop temperature, the development, and how this coffee coloured before. It appears once 15 roasts carry a whole-bean colour.
 
 ## ☕ After the roast
