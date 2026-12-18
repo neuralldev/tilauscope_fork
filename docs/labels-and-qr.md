@@ -94,6 +94,10 @@ few seconds, and a printer that stops answering — switched off, or gone to sle
 **Print label** icon, and its words are in the icon's tooltip. Every print button stays unavailable until the
 printer answers again.
 
+When TilauScope is still looking for another Bluetooth device that is switched off — an
+AirWave turned off after the roast, for example — the printer takes a little longer to show as
+ready, usually under half a minute.
+
 ### While a label is printing
 
 Every print in TilauScope — a roast label, a recipe card, a batch of sack ids — reports the

@@ -399,22 +399,43 @@ class NiimbotBLE(ClientBLE):
         """Appelé par ClientBLE._connect() à la place de ble.scan_and_connect().
         Si _known_device est défini, bypass le scan et connecte directement.
         """
-        from artisanlib.ble_port import ble
         if self._known_device is not None:
             bd = self._known_device
             self._known_device = None
-            return ble.connect_known(
-                bd,
-                NiimbotUUID.NIIMBOT_SERVICE0_UUID,
-                disconnected_callback,
-                connect_timeout,
-            )
+            return self._connect_known_queued(bd, disconnected_callback, connect_timeout)
         # Pas de known_device — scan standard
         from artisanlib.ble_port import ble
         return ble.scan_and_connect(
             device_descriptions, blacklist, case_sensitive,
             disconnected_callback, scan_timeout, connect_timeout, address
         )
+
+    @staticmethod
+    def _connect_known_queued(
+            bd: 'BLEDevice',
+            disconnected_callback: 'Callable',
+            connect_timeout: float,
+    ) -> 'tuple[BleakClient | None, str | None, str | None]':
+        """ble.connect_known() gives up after connect_timeout + 2 s, the wait for
+        the Bluetooth lock included: behind an AirWave switched off and retrying
+        (10 s a try), the connect timed out, returned None (the caller's unpack
+        then ended the link loop for good) and its late connection was lost.
+        Here the wait covers the queue, and a connect that overruns is cancelled."""
+        from concurrent.futures import CancelledError as FutureCancelledError  # noqa: PLC0415
+        from artisanlib.ble_port import ble  # noqa: PLC0415
+        from tilauscope.tilau_ble_scanner import LOCK_WAIT_MAX  # noqa: PLC0415
+        fut = ble._submit_operation(ble._connect_known(  # pylint: disable=protected-access
+            bd, NiimbotUUID.NIIMBOT_SERVICE0_UUID, disconnected_callback, connect_timeout))
+        try:
+            return fut.result(timeout=LOCK_WAIT_MAX + connect_timeout + 2)
+        except FutureCancelledError:
+            pass
+        except TimeoutError:
+            fut.cancel()
+            _log.warning("NiimbotBLE: connect timed out, Bluetooth busy")
+        except Exception as e:  # pylint: disable=broad-except
+            _log.error("NiimbotBLE: connect failed — %s", e)
+        return None, None, None
 
     def stop_scan(self) -> None:
         """Compatibilité — TilauBLEScanner gère l'arrêt du scan central."""

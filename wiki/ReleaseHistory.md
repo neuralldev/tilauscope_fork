@@ -1,4 +1,6 @@
 ## [5.0] 2026-11-28
+build 23
+* 🐛 [fix(labels)] : after a roast, BeanCave finds the Niimbot printer again and connects to it while TilauScope is still looking for a Bluetooth device that is switched off, such as an AirWave; until now the printer never showed as ready
 build 22
 build 21
 * ⚡ [feat(window)] : the roasting window switches to full screen and back with the ⛶ button beside the roast title, the ≡ menu, F11 on Windows or Ctrl+Cmd+F on macOS; Escape leaves it; the event buttons sit along the bottom of the screen without covering the lanes, and the window comes back to its earlier size

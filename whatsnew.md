@@ -32,6 +32,7 @@ A major release: TilauScope now stands on Artisan 5.0, with its new dashboard an
 
 * **Five roast labels to choose from.** The small 50 × 30 mm Niimbot label for a roasted coffee comes in five templates, each shown as it prints in **Devices › Printing** (and in **Settings › Devices** on the Android prototype and the iPad app): **Essential**, the coffee's name in large type with a QR; **Rest**, the day it is ready to brew, its best day and how long it stays good; **Flavours**, its three notes in large type; **Gift**, to give a bag away; **Roaster**, the roast's figures. All carry the same black band with the roast level and the roast date, in type large enough to read.
 * **Labels come from BeanCave.** PDF and Niimbot labels are printed from BeanCave, once a green coffee or a roast is selected. The roast result form no longer prints or asks for a label on saving.
+* **The printer is found again after the roast.** BeanCave now connects to the Niimbot even while TilauScope is still looking for a Bluetooth device that is switched off, such as an AirWave turned off after the roast. Until now the printer never showed as ready.
 
 # TilauScope 4.3
 

@@ -40,6 +40,10 @@ _log: Final[logging.Logger] = logging.getLogger(__name__)
 
 SCAN_DURATION : Final[float] = 3.0   # durée du discover BLE (incompressible macOS)
 SCAN_PAUSE    : Final[float] = 5.0   # pause entre cycles → cycle total = 8s
+# Wait for the shared scan/connect lock. A roaster or an AirWave that is switched
+# off retries its connection forever, each try holding the lock 10 s: the scan
+# queues behind them instead of giving up, or it never sees the label printer.
+LOCK_WAIT_MAX : Final[float] = 60.0
 
 
 class TilauBLEScanner(QObject):
@@ -180,6 +184,7 @@ class TilauBLEScanner(QObject):
         # The ble loop, created under its lock: created here unguarded, a ClientBLE connecting at the
         # same moment made a second loop and the scan lock refused every later scan.
         loop = ble.loop_thread().loop
+        acquired = threading.Event()
 
         async def _scan_with_lock() -> dict:
             # Utiliser le même lock que scan_and_connect pour éviter
@@ -188,11 +193,13 @@ class TilauBLEScanner(QObject):
             if ble._scan_and_connect_lock is None:
                 ble._scan_and_connect_lock = asyncio.Lock()
             async with ble._scan_and_connect_lock:
+                acquired.set()
                 return await BleakScanner.discover(
                     timeout=SCAN_DURATION, return_adv=True
                 )
 
         fut = asyncio.run_coroutine_threadsafe(_scan_with_lock(), loop)
+        fut.add_done_callback(lambda _f: acquired.set())  # a cancelled or failed scan ends the wait for the lock
         self._current_fut = fut  # exposé à stop() pour annulation immédiate
         # Deuxième moitié du garde ci-dessus : si stop() est tombé entre le test
         # et la soumission, il a lu l'ancien future — on annule nous-mêmes.
@@ -201,7 +208,10 @@ class TilauBLEScanner(QObject):
             return []
         try:
             # Bloquant dans le thread TilauBLEScanner — pas dans la loop ble.
-            # Timeout = scan + attente lock (max connect_timeout = 10s) + marge.
+            if not acquired.wait(timeout=LOCK_WAIT_MAX):
+                fut.cancel()
+                _log.warning("TilauBLEScanner: Bluetooth busy for %.0f s, scan skipped", LOCK_WAIT_MAX)
+                return []
             raw: dict = fut.result(timeout=SCAN_DURATION + 15.0)
             return list(raw.values())
         except BleakBluetoothNotAvailableError:
