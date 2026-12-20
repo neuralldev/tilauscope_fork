@@ -1989,9 +1989,11 @@ class BrewAdvisorDlg(QDialog):
         self._print_pill = None   # host A — pastille de progression d'impression
         if not self._can_print_label():
             self.btn_print.setEnabled(False)
+            from tilauscope.niimprint import niimbot_display_name  # noqa: PLC0415
             self.btn_print.setToolTip(QApplication.translate(
                 "tilauscope_brew",
-                "Connect the Niimbot B21S in BeanCave to print a 50×30 recipe label."))
+                "Connect the {0} in BeanCave to print a 50×30 recipe label.").format(
+                    niimbot_display_name(self._niimbot())))
 
         btn_close = QPushButton(QApplication.translate("Button", "Close"))
         btn_close.clicked.connect(self.accept)

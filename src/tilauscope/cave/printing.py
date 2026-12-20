@@ -43,12 +43,19 @@ from PyQt6.QtWidgets import (QApplication, QVBoxLayout, QHBoxLayout, QLabel, QPu
 from tilauscope.niimprint import Niimprint_PaperType
 from tilauscope.tilauscope_types import (show_styled_message,
                                          THEME, print_progress_pill)
-from tilauscope.niimprint import NiimbotHeartbeat, NiimbotRFIDinfo
+from tilauscope.niimprint import (NiimbotHeartbeat, NiimbotRFIDinfo,
+                                  niimbot_display_name, niimbot_model)
 from tilauscope.cave.common import (
     _log, _logd, _safe_filename)
 from tilauscope.cave.widgets import (
     QRCodeDialog)
 from tilauscope.cave.workers import NiimbotWorker, _CallableWorker
+
+
+def _print_title(printer) -> str:
+    """Title of the print messages, named after the linked printer."""
+    return QApplication.translate("tilauscope_beancave", "{0} Print").format(
+        niimbot_display_name(printer))
 
 
 class PrintingMixin:
@@ -240,6 +247,7 @@ class PrintingMixin:
             self.np.initialize()
             time.sleep(0.1)  # Laisser l'imprimante traiter le paquet initial
             hb = self.np.get_heartbeat()  # Pour s'assurer que la connexion est active
+            self.np.read_model()          # B1 or B21S: picks the print flow and the name shown
             deviceID = self.np.get_serial_number()
             firmwareVersion = self.np.get_software_version()
             rfid = self.np.get_rfid()
@@ -395,7 +403,7 @@ class PrintingMixin:
         """Texte + couleur du bandeau quand l'imprimante est prête à imprimer.
 
         Source unique partagée par le connect et le poll 5 s : garantit que le
-        compteur d'étiquettes (« B21S 50×30mm · N labels left ») s'affiche dès
+        compteur d'étiquettes (« B1 50×30mm · N labels left ») s'affiche dès
         la connexion et ne soit plus écrasé par un format court « B21S: 50x30 »."""
         remaining = self.np.remaining_labels  if self.np else 0
         total     = self.np.total_labels if self.np else 0
@@ -403,7 +411,8 @@ class PrintingMixin:
         h = self.np.paper_height if self.np else 0
         labels_word = QApplication.translate("tilauscope_beancave", "labels left")
         count_txt   = f"{remaining}/{total}" if total > 0 else f"{remaining}"
-        text  = f"B21S {w}×{h}mm · {count_txt} {labels_word}"
+        model = niimbot_model(self.np) or "Niimbot"
+        text  = f"{model} {w}×{h}mm · {count_txt} {labels_word}"
         color = THEME["WARNING"] if total > 0 and remaining / total < 0.1 else THEME["SUCCESS"]
         return text, color
 
@@ -554,12 +563,12 @@ class PrintingMixin:
                 self.niimbot_thread.start()
         except ValueError as e:
             self._show_message(self,
-                QApplication.translate("tilauscope_beancave", "Niimbot B21S Print"),
+                _print_title(self.np),
                 str(e),
                 QMessageBox.Icon.Warning)
         except Exception as e:
             self._show_message(self,
-                QApplication.translate("tilauscope_beancave", "Niimbot B21S Print"),
+                _print_title(self.np),
                 QApplication.translate("Error Message", "Error") + f" : {e}",
                 QMessageBox.Icon.Critical)
             _logd.error(f"Label printing error: {e}")
@@ -604,7 +613,8 @@ class PrintingMixin:
         # ── Dialog frameless + card THEME ────────────────────────────────
         preview_dialog = QDialog(parent)
         preview_dialog.setWindowTitle(
-            QApplication.translate("tilauscope_beancave", "Preview for Niimbot B21S")
+            QApplication.translate("tilauscope_beancave", "Preview for {0}").format(
+                niimbot_display_name(self.np))
         )
         preview_dialog.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         preview_dialog.setWindowFlags(
@@ -632,7 +642,8 @@ class PrintingMixin:
 
         # Titre
         title_lbl = QLabel(
-            QApplication.translate("tilauscope_beancave", "Preview for Niimbot B21S")
+            QApplication.translate("tilauscope_beancave", "Preview for {0}").format(
+                niimbot_display_name(self.np))
         )
         title_lbl.setStyleSheet(f"""
             color        : {THEME['ACCENT']};
@@ -800,7 +811,7 @@ class PrintingMixin:
         if (self.np is not None and self.np.total_labels > 0
                 and float(self.np.remaining_labels) <= float(self.np.total_labels) * 0.1):
             self._show_message(self,
-                QApplication.translate("tilauscope_beancave", "Niimbot B21S Print"),
+                _print_title(self.np),
                 f"{self.np.remaining_labels} " + QApplication.translate("tilauscope_beancave",
                     "label(s) remaining on the roll, consider changing the roll."))
 
@@ -817,7 +828,7 @@ class PrintingMixin:
             pill.fail("🖨  " + QApplication.translate(
                 "tilauscope_common", "Printing stopped — see the message"))
         show_styled_message(self,
-                            QApplication.translate("tilauscope_beancave","Niimbot B21S Print"),
+                            _print_title(self.np),
                             QApplication.translate(
                                 "tilauscope_common",
                                 "The label did not print: {0}\n\nCheck the printer is on and the roll "
@@ -834,7 +845,7 @@ class PrintingMixin:
         if pill is not None:
             pill.fail("🖨  " + unconfirmed_pill_text())
         show_styled_message(self,
-                            QApplication.translate("tilauscope_beancave","Niimbot B21S Print"),
+                            _print_title(self.np),
                             unconfirmed_message(), QMessageBox.Icon.Warning)
 
     def print_niimbot_image_async(self, img, on_finished, on_error, on_unconfirmed=None) -> None:

@@ -1031,11 +1031,17 @@ class TilauscopeConfigDlg(QDialog):
         sg.addWidget(scale_cell, 0, 2)
         layout.addWidget(scale_group)
 
-        # ── Printer — Niimbot B21S ─────────────────────────────────────────
+        # ── Printer — Niimbot B21S / B1 ────────────────────────────────────
         layout.addWidget(_section_label(
             QApplication.translate("tilauscope_devices", "Label Printer")
         ))
-        niimbot_group = QGroupBox("Niimbot B21S  (BLE)")
+        # Named after the last printer linked; "Niimbot" until one was.
+        try:
+            from tilauscope.niimprint import niimbot_display_name
+            niimbot_name = niimbot_display_name()
+        except Exception:  # pylint: disable=broad-except
+            niimbot_name = "Niimbot"
+        niimbot_group = QGroupBox(f"{niimbot_name}  (BLE)")
         niimbot_group.setContentsMargins(12, 18, 12, 12)
         ng = QGridLayout(niimbot_group)
         ng.setVerticalSpacing(10)
@@ -1044,7 +1050,7 @@ class TilauscopeConfigDlg(QDialog):
         self.niimbotComboBox = QComboBox()
         self.niimbotComboBox.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         niimbot_cell = self._sensor_cell(
-            "B21S", self._prefixes["niimbot"], self.niimbotComboBox,
+            niimbot_name, self._prefixes["niimbot"], self.niimbotComboBox,
             "bleNiimbotDeviceName", "bleNiimbotDeviceslist",
         )
 
@@ -1689,7 +1695,7 @@ class TilauscopeConfigDlg(QDialog):
             "c1":        "RoastSee C1",
             "aquagauge": "RoastSee AquaGauge",
             "moisture":  ("CoffMeter M1",),
-            "niimbot":   "B21",
+            "niimbot":   ("B21", "B1-"),
             "scale":     ("ACAIAS-P", "ACAIA", "LUNAR-", "PROCHBT", "PEARLS", "PEARL-",
                           "CINCO", "PYXIS", "UMBRA", "COSMO-10", "COSMO-100"),
         }

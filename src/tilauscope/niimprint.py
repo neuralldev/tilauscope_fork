@@ -10,7 +10,7 @@
 # Public License along with this program. If not, see
 # <https://www.gnu.org/licenses/>.
 
-# Niimbot BLE label printer protocol (B21S / D110M V4). Packet framing derived
+# Niimbot BLE label printer protocol (B21S / D110M V4, B1). Packet framing derived
 # from https://github.com/AndBondStyle/niimprint and https://printers.niim.blue.
 
 # AUTHOR
@@ -37,14 +37,20 @@ if TYPE_CHECKING:
     from bleak import BleakClient  # pylint: disable=unused-import
 
 #pylint: disable-next = E, W, R, C
-from PyQt6.QtCore import pyqtSignal, pyqtSlot # @Reimport @UnresolvedImport @UnusedImport
+from PyQt6.QtCore import QSettings, pyqtSignal, pyqtSlot # @Reimport @UnresolvedImport @UnusedImport
 from PyQt6.QtWidgets import QApplication
 
 _log: Final[logging.Logger] = logging.getLogger(__name__)
 _logd: Final[logging.Logger] = logging.getLogger("tilau")
 
 NIIMBOT_INITIAL_PACKET = "C10101C1"
-NIIMBOT_PREFIX= "B21" # all devices start with this name
+# Advertised names: B21 / B21S ("B21…"), B1 ("B1-…").
+NIIMBOT_PREFIX: Final[tuple[str, ...]] = ("B21", "B1-")
+# Model ids the printer answers to info 8 (niimbluelib printer_models.ts).
+NIIMBOT_B1_ID: Final[int] = 4096
+_NIIMBOT_MODELS: Final[dict[int, str]] = {768: "B21", 777: "B21S", NIIMBOT_B1_ID: "B1"}
+# Last model seen, kept for screens shown while the printer is off.
+NIIMBOT_MODEL_KEY: Final[str] = "niimbotModel"
 MAX_BLE_CHUNK_SIZE = 220
 NIIMBOT_HEARTBEAT_S: Final[float] = 5.0          # keep-alive period while the printer is linked
 # Two heartbeats in a row with nothing back from the printer, plus a margin.
@@ -194,6 +200,19 @@ class NiimbotPrintOutcome(Enum):
     def __bool__(self) -> bool:
         raise TypeError("compare a NiimbotPrintOutcome with `is`, not as a boolean")
 
+def niimbot_model(printer: NiimbotBLE | None = None) -> str:
+    """Model of the label printer ("B1", "B21S"…): the linked printer's, else the
+    last one linked, else "" when none ever was."""
+    name = getattr(printer, "model_name", "")
+    if name:
+        return name
+    return str(QSettings().value(NIIMBOT_MODEL_KEY, "", type=str))
+
+def niimbot_display_name(printer: NiimbotBLE | None = None) -> str:
+    """Printer name for display: "Niimbot B1", "Niimbot B21S", or "Niimbot"."""
+    model = niimbot_model(printer)
+    return f"Niimbot {model}" if model else "Niimbot"
+
 def unconfirmed_pill_text() -> str:
     """Short status of a label the printer never confirmed, for the progress pill."""
     return QApplication.translate("tilauscope_label", "Not confirmed — check the label")
@@ -279,6 +298,9 @@ class NiimbotBLE(ClientBLE):
         self._resume_event = threading.Event()
         self._connecting = False   # verrou léger anti-double connexion
         self._known_device: 'BLEDevice | None' = None  # fourni par TilauBLEScanner
+        self.ble_name: str = ""     # advertised name of the linked printer
+        self.model_id: int = 0      # info 8 answer; 0 until read_model()
+        self.model_name: str = ""   # "B1", "B21S"…; "" until read_model()
         self.aw = None  # référence ApplicationWindow pour auto-save UUID
         # Verrou exclusif : empêche le polling heartbeat de s'intercaler
         # pendant une séquence d'impression (_transceive non-rentrant).
@@ -366,6 +388,7 @@ class NiimbotBLE(ClientBLE):
         self._connecting = True
         self.device_uuid = bd.address  # mis à jour à chaque connexion (UUID peut changer si BT reset)
         self._known_device = bd
+        self.ble_name = bd.name or ""
         _logd.debug(f"NiimbotBLE: connect_direct to {bd.name} {bd.address}")
 
         self.add_device_description(NiimbotUUID.NIIMBOT_SERVICE0_UUID, "")
@@ -575,6 +598,24 @@ class NiimbotBLE(ClientBLE):
             _logd.error(f"get_info key={key} no data")
             return ""
 
+    def read_model(self) -> str:
+        """Asks the printer its model id, which picks the print flow, and keeps
+        the model name for display. Unknown id: the advertised name's prefix."""
+        raw = self.get_info(Niimprint_InfoEnum.DEVICETYPE)
+        try:
+            self.model_id = int(raw)
+        except (ValueError, TypeError):
+            self.model_id = 0
+        self.model_name = (_NIIMBOT_MODELS.get(self.model_id)
+                           or self.ble_name.split("-")[0].strip())
+        _logd.info(f"Niimbot model id={self.model_id} name={self.model_name!r} ble={self.ble_name!r}")
+        if self.model_name:
+            try:
+                QSettings().setValue(NIIMBOT_MODEL_KEY, self.model_name)
+            except Exception:  # pylint: disable=broad-except
+                pass
+        return self.model_name
+
     def get_serial_number(self):
         return self.get_info(Niimprint_InfoEnum.DEVICESERIAL)
 
@@ -718,6 +759,22 @@ class NiimbotBLE(ClientBLE):
     # must be sent at the end of the page data; returns the answer (type -1: none)
     def end_page_print(self) -> NiimbotPacket:
         return self._transceive(Niimprint_RequestCodeEnum.END_PAGE_PRINT, b"\x01")
+
+    # ── B1 print flow (niimbluelib B1PrintTask) ──────────────────────────────
+    # printStart 7 bytes, then per page: pageStart, setPageSize 6 bytes, rows, pageEnd.
+
+    def print_start_7b(self, total_pages: int = 1, color: int = 0) -> NiimbotPacket:
+        # PrintStart 0x01: totalPages(u16 BE), 0,0,0,0, color(1)
+        data = struct.pack(">H", total_pages) + bytes([0, 0, 0, 0, color])
+        return self._transceive(Niimprint_RequestCodeEnum.START_PRINT, data)
+
+    def start_page_print(self) -> NiimbotPacket:
+        return self._transceive(Niimprint_RequestCodeEnum.START_PAGE_PRINT, b"\x01")
+
+    def set_page_size_6b(self, rows: int, cols: int, copies: int = 1) -> NiimbotPacket:
+        # SetPageSize 0x13: rows(u16) cols(u16) copies(u16)
+        return self._transceive(Niimprint_RequestCodeEnum.SET_DIMENSION,
+                                struct.pack(">HHH", rows, cols, copies))
 
     # ── D110M V4 print flow (firmware B21S récent) ───────────────────────────
     # Découvert via niimblue : le firmware mis à jour parle le protocole
@@ -929,18 +986,30 @@ class NiimbotBLE(ClientBLE):
             return self._abort(cover_open, "cover open")
         # ── Flux D110M V4 : setDensity, setLabelType, printStart, printStatus,
         # setPageSize, lignes image (0x84/0x85), pageEnd, printEnd.
+        # B1: setDensity, setLabelType, printStart (7 bytes), pageStart,
+        # setPageSize (6 bytes), rows, pageEnd, printEnd.
         # An unanswered setup step stops the print: nothing has reached the head yet.
+        b1 = self.model_id == NIIMBOT_B1_ID
+        flow = "B1" if b1 else "D110M V4"
+        if b1 and labelsize in (Niimprint_PaperType.UNKNOWN, Niimprint_PaperType.CONTINUOUS):
+            labelsize = Niimprint_PaperType.WITH_GAPS   # the B1 has no continuous roll
         if not self._answered("setDensity", self.set_label_density(density)):
             return self._abort(no_answer, "setDensity")
         if not self._answered("setLabelType", self.set_label_type(labelsize)):
             return self._abort(no_answer, "setLabelType")
         # From printStart on, a job may be open on the printer: close it before giving up.
         # Copies are one job: the label goes out once with the count, as niimbluelib sends it.
-        ready = self._answered("printStart", self.print_start_9b(copies))
-        if ready:
-            self.print_status_oneway()
-            ready = self._answered(
-                "setPageSize", self.set_page_size_13b(image.height, image.width, copies))
+        if b1:
+            ready = (self._answered("printStart", self.print_start_7b(copies))
+                     and self._answered("pageStart", self.start_page_print())
+                     and self._answered(
+                         "setPageSize", self.set_page_size_6b(image.height, image.width, copies)))
+        else:
+            ready = self._answered("printStart", self.print_start_9b(copies))
+            if ready:
+                self.print_status_oneway()
+                ready = self._answered(
+                    "setPageSize", self.set_page_size_13b(image.height, image.width, copies))
         if not ready:
             self.end_print()
             return self._abort(no_answer, "page setup")
@@ -968,10 +1037,11 @@ class NiimbotBLE(ClientBLE):
         self._answered("printEnd", self.end_print())
         self.labels_confirmed = confirmed or 0
         outcome = NiimbotPrintOutcome.UNCONFIRMED if confirmed is None else NiimbotPrintOutcome.PRINTED
-        _logd.debug(f"End of print sequence sent (D110M V4): {outcome.value}, "
+        _logd.debug(f"End of print sequence sent ({flow}): {outcome.value}, "
                     f"{self.labels_confirmed}/{copies} labels.")
         # Vide la trace TX/RX horodatée dans ~/Downloads/tilau_print_trace.txt.
-        self._dump_trace(f"img={image.width}x{image.height} density={density} copies={copies} "
+        self._dump_trace(f"model={self.model_name or '?'} flow={flow} "
+                         f"img={image.width}x{image.height} density={density} copies={copies} "
                          f"confirmed={self.labels_confirmed} packets={total_packets} "
                          f"outcome={outcome.value}")
         return outcome

@@ -1,4 +1,5 @@
 ## [5.0] 2026-11-28
+build 25
 build 24
 * 🐛 [fix(roast setup)] : on a small laptop screen, Roast Setup stays inside the screen: its tabs scroll, and Cancel and Start Roast stay in view
 * 🐛 [fix(roast result)] : on a small laptop screen, the end-of-roast form opens inside the screen with Save roast in view, instead of running off its right edge

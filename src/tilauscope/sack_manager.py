@@ -998,8 +998,9 @@ class SackLabelsDialog(QDialog):
         self.batch_print_btn.setEnabled(ready)
         self.reprint_btn.setEnabled(ready)
         if ready:
+            from tilauscope.niimprint import niimbot_display_name  # noqa: PLC0415
             self.printer_hint.setText("🖨  " + QApplication.translate(
-                "tilauscope_sacks", "Niimbot ready"))
+                "tilauscope_sacks", "{0} ready").format(niimbot_display_name(np_)))
             self.printer_hint.setStyleSheet(
                 f"color: {THEME['SUCCESS']}; background: rgba(166,227,161,18);"
                 f" border: 1px solid rgba(166,227,161,60); border-radius: 5px;"
