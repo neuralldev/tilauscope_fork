@@ -22,6 +22,8 @@
 # MAINTAINER
 # Marko Luther, 2026
 #
+# AUTHOR
+# Marko Luther, 2023
 
 __lazy_modules__ = { 'plus', 'plus.queue', 'plus.blend', 'plus.stock' }
 
@@ -332,8 +334,6 @@ class volumeCalculatorDlg(ArtisanDialog):
 
         self.parent_dialog.scaleWeightUpdated.connect(self.update_scale_weight)
 
-        if self.aw.largeScaleLCDs_dialog is not None:
-            self.aw.largeScaleLCDs_dialog.updateWeightUnit('g')
 
     @pyqtSlot()
     def scale_disconnected(self) -> None:
@@ -343,7 +343,6 @@ class volumeCalculatorDlg(ArtisanDialog):
     def updateWeightLCD(self, txt_value:str, txt_unit:str = '') -> None:
         if self.aw.scale_manager.is_scale1_configured():
             self.scaleWeight.setText('' if txt_value == '' else txt_value+txt_unit.lower())
-            self.aw.qmc.updateLargeScaleLCDs(txt_value)
 
     @pyqtSlot(int)
     def scale_weight_changed(self, w:int) -> None:
@@ -479,9 +478,6 @@ class volumeCalculatorDlg(ArtisanDialog):
     @override
     def closeEvent(self, a0:'QCloseEvent|None' = None) -> None:
         del a0
-        if self.aw.largeScaleLCDs_dialog is not None:
-            self.aw.largeScaleLCDs_dialog.updateWeightUnit()
-        self.aw.qmc.updateLargeScaleLCDs('')
 
         try:
             self.parent_dialog.volumedialog = None
@@ -546,8 +542,8 @@ class editGraphDlg(ArtisanResizeablDialog):
 
         self.org_title = self.aw.qmc.title
         self.org_title_show_always = self.aw.qmc.title_show_always
-
         self.org_weight = self.aw.qmc.weight
+        self.org_end_weight_est = self.aw.qmc.end_weight_est
         self.org_volume = self.aw.qmc.volume
 
         self.org_roasted_defects_mode = self.aw.qmc.roasted_defects_mode
@@ -949,7 +945,7 @@ class editGraphDlg(ArtisanResizeablDialog):
         self.weightoutdefectsedit.setToolTip(QApplication.translate('Tooltip', 'weight of defects sorted from roasted coffee or weight of roasted coffee after defects have been removed'))
         if self.aw.qmc.roasted_defects_mode or defectsw != '0':
             self.weightoutdefectsedit.setText(defectsw)
-        self.weightoutdefectsedit.setPlaceholderText(self.weightoutedit.text())
+        self.weightoutdefectsedit.setPlaceholderText(self.weightoutedit_text())
         self.weightoutdefectsedit.setValidator(self.aw.createCLocaleDoubleValidator(0., 9999999., 4, self.weightoutdefectsedit))  # the max limit has to be high enough otherwise the connected signals are not send!
         self.weightoutdefectsedit.setMinimumWidth(70)
         self.weightoutdefectsedit.setMaximumWidth(70)
@@ -1432,7 +1428,7 @@ class editGraphDlg(ArtisanResizeablDialog):
             self.plus_amount_replace_selected:float|None = None # holds the max amount of the selected coffee/blend incl. replacements if known
             plusCoffeeslabel = QLabel('<b>' + QApplication.translate('Label', 'Stock') + '</b>')
             plusCoffeeslabel.setToolTip(QApplication.translate('Tooltip','Select beans from your inventory'))
-            self.plusStoreslabel = QLabel('<b>' + QApplication.translate('Label', 'Store') + '</b>')
+            self.plusStoreslabel = QLabel('<b>' + QApplication.translate('Label', 'Space') + '</b>')
             self.plusStoreslabel.setToolTip(QApplication.translate('Tooltip','Select a storage location'))
             self.plusBlendslabel = QLabel('<b>' + QApplication.translate('Label', 'Blend') + '</b>')
             self.plusBlendslabel.setToolTip(QApplication.translate('Tooltip','Select a blend from your inventory'))
@@ -1555,6 +1551,8 @@ class editGraphDlg(ArtisanResizeablDialog):
 
         # we connect to scale1 if configured
         if self.aw.scale_manager.is_scale1_configured():
+
+            propGrid.addWidget(self.scale1TareButton,0,7)
 
             propGrid.addWidget(self.tareComboBox,1,6,1,2) # rowSpan=1, columnSpan=3
             propGrid.addLayout(inButtonLayout,1,8)
@@ -1805,6 +1803,15 @@ class editGraphDlg(ArtisanResizeablDialog):
         # some tabs are not rendered at all on Windows using Qt v6.5.1 (https://bugreports.qt.io/projects/QTBUG/issues/QTBUG-114204?filter=allissues)
         QTimer.singleShot(50, self.setActiveTab)
 
+    # returns self.weightoutedit.text() if not the empty string
+    # otherwise weightoutedit.placeholderText()
+    def weightoutedit_text(self) -> str:
+        return self.weightoutedit.text() or self.weightoutedit.placeholderText()
+
+    @pyqtSlot(bool)
+    def tareScale1(self, _:bool = False) -> None:
+        self.aw.scale_manager.tare_scale1_signal.emit()
+
     def updateWeightOutDefectsLabel(self) -> None:
         self.defectslabel.setText(f"<b>{QApplication.translate('Label', 'Defects')}</b>" if self.aw.qmc.roasted_defects_mode else
                 f"<b>{QApplication.translate('Label', 'Yield')}</b>")
@@ -1819,8 +1826,8 @@ class editGraphDlg(ArtisanResizeablDialog):
         if self.weightoutdefectsedit.text() != '':
             defects = float(comma2dot(self.weightoutdefectsedit.text()))
         weightout:float = 0
-        if self.weightoutedit.text() != '':
-            weightout = float(comma2dot(self.weightoutedit.text()))
+        if self.weightoutedit_text() != '':
+            weightout = float(comma2dot(self.weightoutedit_text()))
         defects = min(weightout, max(defects, 0))
         dw = 0 if defects == 0 else weightout - defects
         dw_txt = f'{float2floatWeightVolume(dw):g}'
@@ -1884,9 +1891,6 @@ class editGraphDlg(ArtisanResizeablDialog):
             self.scaleWeight.setText(txt_value+txt_unit.lower())
             total_txt, unit = self.updateScaleWeightAccumulated(total)
             self.scaleWeightAccumulated.setText(total_txt + unit.lower())
-            if self.aw.largeScaleLCDs_dialog is not None:
-                self.aw.largeScaleLCDs_dialog.updateWeightUnitTotal(unit)
-            self.aw.qmc.updateLargeScaleLCDs(txt_value, total_txt)
 
     @pyqtSlot(bool)
     def SetupSetDefaults(self, _:bool = False) -> None:
@@ -1950,7 +1954,6 @@ class editGraphDlg(ArtisanResizeablDialog):
     def resetScaleSet(self) -> None:
         self.scale_set = None
         self.scaleWeightAccumulated.setText('')
-        self.aw.qmc.updateLargeScaleLCDs(None, '')
 
     # takes total accumulated weight and renders it as text; returns the empty string if the total weight is not given
     def updateScaleWeightAccumulated(self,weight:float|None = None) -> tuple[str,str]:
@@ -2733,8 +2736,6 @@ class editGraphDlg(ArtisanResizeablDialog):
         # restore
         self.restoreAllEnergySettings()
 
-        self.aw.qmc.updateLargeScaleLCDs('')
-
         self.aw.qmc.beans = self.org_beans
         self.aw.qmc.density = self.org_density
         self.aw.qmc.density_roasted = self.org_density_roasted
@@ -2743,6 +2744,7 @@ class editGraphDlg(ArtisanResizeablDialog):
         self.aw.qmc.moisture_greens = self.org_moisture_greens
 
         self.aw.qmc.weight = self.org_weight
+        self.aw.qmc.end_weight_est = self.org_end_weight_est
         self.aw.qmc.volume = self.org_volume
 
         self.aw.qmc.roasted_defects_mode = self.org_roasted_defects_mode
@@ -2904,10 +2906,19 @@ class editGraphDlg(ArtisanResizeablDialog):
                 if wi != 0.0:
                     converted = convertWeight(wi,o,i)
                     txt = f'{float2floatWeightVolume(converted):g}'
-                    if le == self.weightoutedit:
-                        self.weightouteditSetText(txt)
-                    else:
-                        le.setText(txt)
+                    le.setText(txt)
+        # convert also the weight out estimate (hold in the placeholder) if any
+        le = self.weightoutedit
+        if le.placeholderText() and le.placeholderText() != '':
+            wi = float(comma2dot(le.placeholderText()))
+            if wi != 0.0:
+                converted = convertWeight(wi,o,i)
+                txt = f'{float2floatWeightVolume(converted):g}'
+                le.setPlaceholderText(txt)
+        # inform external displays to update
+        self.aw.weight_unit_changed()
+        self.update_scale_weight()
+
         self.calculated_density()
 #PLUS
         self.populatePlusCoffeeBlendCombos() # update the plus stock popups to display the correct unit
@@ -2915,12 +2926,6 @@ class editGraphDlg(ArtisanResizeablDialog):
             # weight unit changed, we update the selected blend in plus mode
             if self.plus_blends_combo.currentIndex() > 0:
                 self.blendSelectionChanged(self.plus_blends_combo.currentIndex())
-        except Exception: # pylint: disable=broad-except
-            pass # self.plus_blends_combo might not be allocated
-        try:
-            if self.aw.largeScaleLCDs_dialog is not None:
-                self.aw.largeScaleLCDs_dialog.reLayout()
-            self.update_scale_weight()
         except Exception: # pylint: disable=broad-except
             pass # self.plus_blends_combo might not be allocated
         try:
@@ -4450,7 +4455,7 @@ class editGraphDlg(ArtisanResizeablDialog):
         except Exception: # pylint: disable=broad-except
             pass
         try:
-            weightout = float(comma2dot(self.weightoutedit.text()))
+            weightout = float(comma2dot(self.weightoutedit_text()))
         except Exception: # pylint: disable=broad-except
             pass
         k = 1.
@@ -5084,7 +5089,7 @@ class editGraphDlg(ArtisanResizeablDialog):
     def checkWeightOut(self) -> None:
         try:
             wi = float(self.weightinedit.text())
-            wo = float(self.weightoutedit.text())
+            wo = float(self.weightoutedit_text())
             self.markWidget(self.weightoutedit,wi != 0 and wo != 0 and wo > wi)
         except Exception: # pylint: disable=broad-except
             # weightinedit or weightoutedit could be the empty string
@@ -5122,29 +5127,35 @@ class editGraphDlg(ArtisanResizeablDialog):
         weight_in:float = 0
         weight_out:float = 0
         try:
-            weight_out_text = comma2dot(self.weightoutedit.text().strip())
-            if weight_out_text != '':
-                weight_out = float(weight_out_text)
-        except Exception: # pylint: disable=broad-except
-            pass
-        try:
             weight_in_text = comma2dot(self.weightinedit.text().strip())
             if weight_in_text != '':
                 weight_in = float(weight_in_text)
         except Exception: # pylint: disable=broad-except
             pass
-        if weight_units.index(self.aw.qmc.weight[2]) == 1 and weight_out > weight_in > 0:
-            # if in kg and weight_out > weight_in, we interpret weight_out in g
-            self.weightouteditSetText(f'{float2floatWeightVolume(convertWeight(weight_out,0,1)):g}')
+
+        if self.weightoutedit.text() == '0' and self.weightoutedit.placeholderText() != '':
+            self.aw.qmc.end_weight_est = 1
+            self.weightoutedit.clear()
         else:
-            self.weightouteditSetText(comma2dot(self.weightoutedit.text().strip()))
+            try:
+                weight_out_text = comma2dot(self.weightoutedit_text().strip())
+                if weight_out_text != '':
+                    weight_out = float(weight_out_text)
+            except Exception: # pylint: disable=broad-except
+                pass
+            if weight_units.index(self.aw.qmc.weight[2]) == 1 and weight_out > weight_in > 0:
+                # if in kg and weight_out > weight_in, we interpret weight_out in g
+                self.weightouteditSetText(f'{float2floatWeightVolume(convertWeight(weight_out,0,1)):g}')
+            else:
+                self.weightouteditSetText(comma2dot(self.weightoutedit_text().strip()))
+
         self.percent()
         self.defect_percent()
-        if ((self.bean_density_out_edit.text() in {'0',''} and self.volumeoutedit.text() not in {'0',''} and self.weightoutedit.text().strip() not in {'0',''}) or
-                (self.volumeoutedit.text() in {'0',''} and self.weightoutedit.text().strip() not in {'0',''})):
+        if ((self.bean_density_out_edit.text() in {'0',''} and self.volumeoutedit.text() not in {'0',''} and self.weightoutedit_text().strip() not in {'0',''}) or
+                (self.volumeoutedit.text() in {'0',''} and self.weightoutedit_text().strip() not in {'0',''})):
             self.calculated_density()
         self.density_out_editing_finished() # recalc volume_out
-        if self.weightoutedit.text() != '' and float(self.weightoutedit.text()) != 0:
+        if self.weightoutedit_text() != '' and float(self.weightoutedit_text()) != 0:
             self.density_out_editing_finished() # recalc volume_out
         # mark weightoutedit if higher than weightinedit
         self.checkWeightOut()
@@ -5155,7 +5166,7 @@ class editGraphDlg(ArtisanResizeablDialog):
         weight_out:float = 0
         defects:float = 0
         try:
-            weight_out_text = comma2dot(self.weightoutedit.text().strip())
+            weight_out_text = comma2dot(self.weightoutedit_text().strip())
             if weight_out_text != '':
                 weight_out = float(weight_out_text)
         except Exception: # pylint: disable=broad-except
@@ -5283,8 +5294,8 @@ class editGraphDlg(ArtisanResizeablDialog):
     def percent(self) -> None:
         percent = 0.
         try:
-            if self.weightoutedit.text() != '' and float(comma2dot(self.weightoutedit.text())) != 0.0:
-                percent = self.aw.weight_loss(float(comma2dot(self.weightinedit.text())),float(comma2dot(self.weightoutedit.text())))
+            if self.weightoutedit_text() != '' and float(comma2dot(self.weightoutedit_text())) != 0.0:
+                percent = self.aw.weight_loss(float(comma2dot(self.weightinedit.text())),float(comma2dot(self.weightoutedit_text())))
         except Exception: # pylint: disable=broad-except
             pass
         if percent > 0:
@@ -5298,7 +5309,7 @@ class editGraphDlg(ArtisanResizeablDialog):
         percentstring = ''
         try:
             defects:float = (float(comma2dot(self.weightoutdefectsedit.text())) if self.weightoutdefectsedit.text() != '' else 0)
-            weight_out:float = (float(comma2dot(self.weightoutedit.text())) if self.weightoutedit.text() != '' else 0)
+            weight_out:float = (float(comma2dot(self.weightoutedit_text())) if self.weightoutedit_text() != '' else 0)
             if 0 <= defects <= weight_out:
                 if self.aw.qmc.roasted_defects_mode:
                     percent = self.aw.weight_loss(weight_out,weight_out-defects)
@@ -5342,9 +5353,9 @@ class editGraphDlg(ArtisanResizeablDialog):
                     weight_idx = weight_units_lower.index(self.unitsComboBox.currentText())
                     weightin = convertWeight(weightin,weight_idx,0)
                     din = weightin / volumein
-            if self.volumeoutedit.text() != ''  and self.weightoutedit.text() != '':
+            if self.volumeoutedit.text() != ''  and self.weightoutedit_text() != '':
                 volumeout = float(comma2dot(self.volumeoutedit.text()))
-                weightout = float(comma2dot(self.weightoutedit.text()))
+                weightout = float(comma2dot(self.weightoutedit_text()))
                 if volumeout != 0.0 and weightout != 0.0:
                     vol_idx = volume_units.index(self.volumeUnitsComboBox.currentText())
                     volumeout = convertVolume(volumeout,vol_idx,0)
@@ -5451,9 +5462,9 @@ class editGraphDlg(ArtisanResizeablDialog):
         if self.bean_density_out_edit.text() != '':
             density_out = float(self.bean_density_out_edit.text())
             if density_out != 0:
-                if self.weightoutedit.text() != '': # and self.volumeoutedit.text().strip() in {'0',''}:
+                if self.weightoutedit_text() != '': # and self.volumeoutedit.text().strip() in {'0',''}:
                     # if density-out and weight-out is given, we re-calc volume-out:
-                    weight_out = float(comma2dot(self.weightoutedit.text()))
+                    weight_out = float(comma2dot(self.weightoutedit_text()))
                     if weight_out != 0:
                         weight_out = convertWeight(weight_out,self.unitsComboBox.currentIndex(),weight_units.index('g'))
                         volume_out = weight_out / density_out # in g/l
@@ -5511,15 +5522,15 @@ class editGraphDlg(ArtisanResizeablDialog):
             # convert volume in to l and calculate volume in
             volume_out = convertVolume(volume_out,self.volumeUnitsComboBox.currentIndex(),volume_units.index('l'))
             if volume_out != 0:
-                if self.weightoutedit.text() != '' and self.bean_density_out_edit.text().strip() in {'0',''}:
+                if self.weightoutedit_text() != '' and self.bean_density_out_edit.text().strip() in {'0',''}:
                     # if volume-out and weight-out is given, we re-calc density-out:
-                    weight_out = float(comma2dot(self.weightoutedit.text()))
+                    weight_out = float(comma2dot(self.weightoutedit_text()))
                     if weight_out != 0:
                         weight_out = convertWeight(weight_out,self.unitsComboBox.currentIndex(),weight_units.index('g'))
                         density_out = weight_out / volume_out # in g/l
                         self.bean_density_out_edit.setText(f'{float2float(density_out):g}')
                         self.volume_percent()
-                if self.bean_density_out_edit.text() != '' and self.weightoutedit.text().strip() in {'0',''}:
+                if self.bean_density_out_edit.text() != '' and self.weightoutedit_text().strip() in {'0',''}:
                     # if volume-out and density-out is given, we re-calc weight-out:
                     density_out = float(comma2dot(self.bean_density_out_edit.text()))
                     if density_out != 0:
@@ -5659,8 +5670,6 @@ class editGraphDlg(ArtisanResizeablDialog):
     def close_OK(self) -> None:
         redraw:bool = False # if set to True a redraw happens at the end of this function
 
-        self.aw.qmc.updateLargeScaleLCDs('')
-
         #check for graph
         if len(self.aw.qmc.timex):
             #prevents accidentally deleting a modified profile.
@@ -5717,7 +5726,7 @@ class editGraphDlg(ArtisanResizeablDialog):
         else:
             self.aw.qmc.last_batchsize = convertWeight(w0,weight_units.index(w2),0) # remember last used batch size (in g)
         try:
-            w1 = float(comma2dot(self.weightoutedit.text()))
+            w1 = float(comma2dot(self.weightoutedit_text()))
         except Exception: # pylint: disable=broad-except
             w1 = 0
         w2 = self.unitsComboBox.currentText()
@@ -5748,6 +5757,8 @@ class editGraphDlg(ArtisanResizeablDialog):
         w1 = min(w0,w1)
         self.aw.qmc.roasted_defects_weight = min(self.aw.qmc.roasted_defects_weight,w0)
         self.aw.qmc.weight = (w0,w1,w2)
+        if self.org_weight[1] != w1:
+            self.aw.qmc.end_weight_est = 0 # reset weight estimate indicator as out weight was set/updated (even if just the weight unit was updated!)
 
 
         #update volume

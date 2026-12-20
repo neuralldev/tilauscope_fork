@@ -389,6 +389,7 @@ class LifecycleMixin:
                 THEME["SUBTEXT"]
             )
             self.print_label_action.setEnabled(False)
+            self._update_blend_label_action()
             return
 
         # Créer NiimbotBLE et brancher ses signaux.

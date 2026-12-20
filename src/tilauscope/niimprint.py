@@ -616,6 +616,15 @@ class NiimbotBLE(ClientBLE):
                 pass
         return self.model_name
 
+    def remaining_from_rfid(self, rfid: NiimbotRFIDinfo) -> int:
+        """Labels left on the roll. The B21S tag counts the labels left, the B1
+        tag the labels used: there they are taken off the total."""
+        if rfid.used_len is None:
+            return 0
+        if self.model_id == NIIMBOT_B1_ID and rfid.total_len is not None:
+            return max(0, rfid.total_len - rfid.used_len)
+        return rfid.used_len
+
     def get_serial_number(self):
         return self.get_info(Niimprint_InfoEnum.DEVICESERIAL)
 

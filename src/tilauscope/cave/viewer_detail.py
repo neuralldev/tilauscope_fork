@@ -500,17 +500,25 @@ class PrinterPaletteButton(PaletteIconButton):
     words in the tooltip. Keeps the `update_status(text, colour)` the printing
     code already calls."""
 
-    def __init__(self, action: QAction, svg_d: str) -> None:
+    def __init__(self, action: QAction, svg_d: str, hint: str | None = None) -> None:
         self._dot = QColor(THEME['CRITICAL'])
         self._status = QApplication.translate("tilauscope_beancave", "Printer: Disconnected")
-        super().__init__(action, svg_d,
+        self._followers: list[PrinterPaletteButton] = []
+        super().__init__(action, svg_d, hint if hint is not None else
                          QApplication.translate("tilauscope_beancave", "This roast's label, on the label printer"))
+
+    def follow_me(self, other: PrinterPaletteButton) -> None:
+        """Another printer icon that shows the same printer state as this one."""
+        self._followers.append(other)
+        other.update_status(self._status, self._dot.name())
 
     def update_status(self, text: str, color_hex: str) -> None:
         self._status = text
         self._dot = QColor(color_hex)
         self._follow_action()
         self.update()
+        for other in self._followers:
+            other.update_status(text, color_hex)
 
     def _follow_action(self) -> None:
         super()._follow_action()

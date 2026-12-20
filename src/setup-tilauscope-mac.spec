@@ -89,6 +89,7 @@ DATA_FILES = [
     # Data of the shared domain library (tilaucore/data_files.py finds them beside it).
     ('tilaucore/data/beancave_beans.json', 'tilaucore/data'),
     ('tilaucore/data/roasters.json', 'tilaucore/data'),
+    ('tilaucore/data/label_metrics.json', 'tilaucore/data'),
     # Bundled fonts loaded at runtime via QFontDatabase.addApplicationFont
     # (resolved against os.path.dirname(__file__) → the 'tilauscope' folder).
     ('tilauscope/JetBrainsMono-Bold.ttf', 'tilauscope'),

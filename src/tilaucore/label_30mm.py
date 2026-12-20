@@ -414,6 +414,72 @@ def layout(template: str, bean: GreenBean, data: dict, tasted_notes: list[str] |
     return {"w": W, "h": H, "template": template, "ops": ops}
 
 
+# ── A blend of two or three roasts ──────────────────────────────────────────
+
+_BLEND_READY = QT_TRANSLATE_NOOP("tilauscope_label", "ready {0}")
+BLEND_MIN, BLEND_MAX = 2, 3
+
+
+def blend_layout(parts: list[tuple[GreenBean, dict, int, list[str]]],
+                 translate: Callable[[Text], str] = _english) -> dict:
+    """The label of roasts mixed after roasting: one row per roast — its coffee, its share
+    of the blend and, under it, its country and tasting notes — and the black band with the
+    day the blend is ready to brew and the date of its youngest roast.
+
+    parts: (bean, roast data, share in %, notes tasted in the cup) for each roast, 2 or 3 of
+    them, in the order printed. Without tasted notes, the coffee's own notes are used,
+    else the cupping notes of the roast.
+    With 3 roasts there is room for one line only: the notes, else the country.
+    The blend is ready when its last roast is: the latest of their ready days.
+    """
+    if not BLEND_MIN <= len(parts) <= BLEND_MAX:
+        raise ValueError(f"a blend label takes {BLEND_MIN} to {BLEND_MAX} roasts, not {len(parts)}")
+    n = len(parts)
+    body_w = W - 2 * PAD
+    row_h = (BODY_BOTTOM - TOP) // n
+    name_fonts = ("b24", "b22", "b20", "b18") if n == 2 else ("b20", "b18", "b16")
+    share_font = "b24" if n == 2 else "b20"
+    detail_fonts = ("16", "14") if n == 2 else ("14", "13")
+
+    ops: list[Op] = []
+    roast_days: list[date] = []
+    ready_days: list[date] = []
+    for i, (bean, data, share, tasted) in enumerate(parts):
+        agtron, _basis = _agtron(data)
+        roast_day = _roast_date(data)
+        if roast_day is not None:
+            roast_days.append(roast_day)
+            window = rest_window(agtron, -1, _destination(data, bean) == "espresso")
+            ready_days.append(roast_day + timedelta(days=window.ready_day))
+
+        share_txt = f"{int(share)} %"
+        share_w = width(share_txt, share_font)
+        name_w = body_w - share_w - 10
+        name, name_font = fit(bean.name or "", name_fonts, name_w)
+        notes = ", ".join(_notes(tasted or [], bean))
+        if not notes:   # last resort: the cupping notes written in the roast itself
+            cupping = str(data.get("cuppingnotes") or "").replace("\n", ",")
+            notes = ", ".join(_notes([n for n in cupping.split(",") if n.strip()], bean))
+        country = (bean.country or "").strip()
+        wanted = [t for t in (country, notes) if t] if n == 2 else [notes or country]
+        details = [fit(t, detail_fonts, body_w) for t in wanted if t]
+
+        block_h = line_height(name_font) + sum(2 + line_height(f) for _t, f in details)
+        top = TOP + i * row_h + max(0, (row_h - block_h) // 2)
+        ops.append(_text(PAD, top - cap_top(name_font) // 2, name_font, name))
+        ops.append(_text(W - PAD - share_w, top - cap_top(share_font) // 2, share_font, share_txt))
+        y = top + line_height(name_font)
+        for txt, font in details:
+            ops.append(_text(PAD, y + 2, font, txt))
+            y += 2 + line_height(font)
+        if i < n - 1:
+            ops.append(_rect(PAD, TOP + (i + 1) * row_h - 1, body_w, 2))
+
+    ready = translate(_BLEND_READY).format(_dm(max(ready_days))) if ready_days else ""
+    ops += _band(ready, 0, max(roast_days) if roast_days else None)
+    return {"w": W, "h": H, "template": "blend", "ops": ops}
+
+
 # ── A sample, for the settings' thumbnails ──────────────────────────────────
 
 SAMPLE_DAY = date(2026, 12, 14)   # fixed: a thumbnail, and a doc capture of it, are the same every day
@@ -427,3 +493,11 @@ def sample(template: str, translate: Callable[[Text], str] = _english, qr: bool 
             "computed": {"DRY_time": 240, "FCs_time": 515, "DROP_time": 580, "totaltime": 580,
                          "weight_loss": 13.4, "weightin": 250, "weightout": 216.5}}
     return layout(template, bean, data, [], "http://tilauscope.local:8123/roast/sample" if qr else "", translate)
+
+
+def blend_sample(translate: Callable[[Text], str] = _english) -> dict:
+    """The blend label on two made-up roasts, as the settings show it."""
+    data = {"roastisodate": SAMPLE_DAY.isoformat(), "ground_color": 75, "color_system": "Agtron"}
+    first = GreenBean(name="Hambela Natural", country="Ethiopia", flavour_notes="blueberry, jasmine, cocoa")
+    second = GreenBean(name="Huila Castillo", country="Colombia", flavour_notes="chocolate, caramel, hazelnut")
+    return blend_layout([(first, data, 60, []), (second, data, 40, [])], translate)

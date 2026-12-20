@@ -1510,7 +1510,8 @@ class TilauscopeConfigDlg(QDialog):
         self._add_roast_label_template(layout)
 
     def _add_roast_label_template(self, layout: QVBoxLayout) -> None:
-        """The roasted bean's 50 × 30 mm Niimbot label: one of five templates, each shown as it prints."""
+        """The roasted bean's 50 × 30 mm Niimbot label: one of five templates, each shown as it prints,
+        and apart the blend label, which is not a choice."""
         import io
         from tilaucore import label_30mm
         from tilauscope.label_printer import ROAST_LABEL_TEMPLATE_KEY, paint_30mm
@@ -1550,6 +1551,31 @@ class TilauscopeConfigDlg(QDialog):
             button.setChecked(template == current)
             self.roastLabelTemplateGroup.addButton(button)
             row.addWidget(button)
+        # The blend label is not a choice: it prints from the Roasts tab when 2 or 3 roasts
+        # are selected. Shown apart, after a rule, so it is known to exist.
+        rule = QFrame()
+        rule.setFixedWidth(1)
+        rule.setStyleSheet(f"background: {THEME['SURFACE2']};")
+        row.addWidget(rule)
+        blend = QToolButton()
+        blend.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
+        blend.setText(QApplication.translate("tilauscope_devices", "Blend"))
+        blend.setToolTip(QApplication.translate(
+            "tilauscope_devices",
+            "2 or 3 roasts mixed after roasting: select them in the Roasts tab, then the blend icon"))
+        try:
+            png = io.BytesIO()
+            paint_30mm(label_30mm.blend_sample(tr)).save(png, "PNG")
+            pixmap = QPixmap()
+            pixmap.loadFromData(png.getvalue(), "PNG")
+            blend.setIcon(QIcon(pixmap))
+            blend.setIconSize(QSize(160, 100))
+        except Exception as exc:  # noqa: BLE001 — a thumbnail that cannot be drawn leaves the name alone
+            _log.warning("Blend label thumbnail not drawn: %s", exc)
+        blend.setStyleSheet(
+            f"QToolButton {{ background: {THEME['BORDER']}; color: {THEME['TEXT']}; border: 3px solid transparent;"
+            f" border-radius: 10px; padding: 8px; font-weight: 600; }}")
+        row.addWidget(blend)
         row.addStretch()
         layout.addWidget(group)
 

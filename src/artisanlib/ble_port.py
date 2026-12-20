@@ -226,7 +226,11 @@ class BLE:
         self._loop_thread_lock = threading.Lock()
 
     def __del__(self) -> None:
-        self.close()
+        ## TILAU ## reached at interpreter exit, module globals (_log) may already be gone
+        try:
+            self.close()
+        except Exception:  # pylint: disable=broad-except
+            pass
 
     # close() needs to be called on terminating the app to get rid of the singular thread/asyncloop running the bleak scan and connect
     def close(self) -> None:
@@ -652,68 +656,71 @@ class ClientBLE(QObject):
         ## TILAU ## one disconnect event per session: asyncio binds an Event to the
         ## first loop that waits on it, and each start() runs on a new loop.
         self._disconnected_event = asyncio.Event()
-        while self._running:
-            # scan and connect
-            # NOTE: re-connecting a bleak client by address on reconnect can lead to instabilities thus we re-scan always
-            service_uuid:str|None
-            self._connected = False # set to True once the connected client offers the requested service
-            self._connected_service_uuid = None
-            self._connected_device_name = None
-            # Hook : si la sous-classe définit scan_and_connect_override(),
-            # on l'utilise — permet de bypasser le scan (ex. NiimbotBLE).
-            _scan_fn = getattr(self, "scan_and_connect_override", None)
-            if _scan_fn is not None:
-                ## TILAU ## forward the upstream tuple (descriptions, manufacturer_keys) — consistent with the else branch
-                self._ble_client, service_uuid, device_name = _scan_fn(
-                    (self._device_descriptions, self._device_manufacturer_keys), blacklist, case_sensitive,
-                    self.disconnected_callback, scan_timeout, connect_timeout, address)
-            else:    
-                self._ble_client, service_uuid, device_name = ble.scan_and_connect(
-                                    (self._device_descriptions, self._device_manufacturer_keys),
-                                    blacklist,
-                                    case_sensitive,
-                                    self.disconnected_callback,
-                                    scan_timeout,
-                                    connect_timeout,
-                                    address)
-            if service_uuid is not None and self._ble_client is not None and self._ble_client.is_connected:
-                # validate correct service
+        try: ## TILAU ## upstream 74ccfde33: a failure here is logged instead of silently ending the reconnect loop
+            while self._running:
+                # scan and connect
+                # NOTE: re-connecting a bleak client by address on reconnect can lead to instabilities thus we re-scan always
+                service_uuid:str|None
+                self._connected = False # set to True once the connected client offers the requested service
+                self._connected_service_uuid = None
+                self._connected_device_name = None
+                # Hook : si la sous-classe définit scan_and_connect_override(),
+                # on l'utilise — permet de bypasser le scan (ex. NiimbotBLE).
+                _scan_fn = getattr(self, "scan_and_connect_override", None)
+                if _scan_fn is not None:
+                    ## TILAU ## forward the upstream tuple (descriptions, manufacturer_keys) — consistent with the else branch
+                    self._ble_client, service_uuid, device_name = _scan_fn(
+                        (self._device_descriptions, self._device_manufacturer_keys), blacklist, case_sensitive,
+                        self.disconnected_callback, scan_timeout, connect_timeout, address)
+                else:    
+                    self._ble_client, service_uuid, device_name = ble.scan_and_connect(
+                                        (self._device_descriptions, self._device_manufacturer_keys),
+                                        blacklist,
+                                        case_sensitive,
+                                        self.disconnected_callback,
+                                        scan_timeout,
+                                        connect_timeout,
+                                        address)
+                if service_uuid is not None and self._ble_client is not None and self._ble_client.is_connected:
+                    # validate correct service
+                    try:
+                        for service in self._ble_client.services:
+                            if service.uuid.casefold() == service_uuid.casefold():
+                                # client offers the service that was requests
+                                self._connected_service_uuid = service_uuid
+                                self._connected_device_name = device_name
+                                break
+                    except Exception as e: # pylint: disable=broad-except
+                        _log.error(e)
+                    if self._connected_service_uuid is None:
+                        # the client does not offer our service thus we put its
+                        # address on the blacklist to be ignored on next discover
+                        # and disconnect
+                        ##blacklist.add(self._ble_client.address) # we don't blacklist as the searched for service might just not yet be discovered
+                        self._disconnect()
+                        self._ble_client = None
+                        self._connected_device_name = None
+                    else:
+                        # successfully connected
+                        self._connected = True
+                if self._ble_client is not None:
+                    # start notifications
+                    self.start_notifications()
+                    if self._connected:
+                        # NOTE: on_connect() is signalled only after the notifications got established such that
+                        # implementations can already send commands expecting a notified response from on_connect()
+                        self.on_connect()
+                    # await disconnect
+                    self._disconnected_event.clear()
+                    await self._disconnected_event.wait()
+                    _log.debug('BLE reconnect')
                 try:
-                    for service in self._ble_client.services:
-                        if service.uuid.casefold() == service_uuid.casefold():
-                            # client offers the service that was requests
-                            self._connected_service_uuid = service_uuid
-                            self._connected_device_name = device_name
-                            break
+                    await asyncio.sleep(self._sleep_between_scans)
+                    self._sleep_between_scans = max(self._sleep_between_scans + self.SCAN_BETWEEN_SCANS_INC, self.SCAN_BETWEEN_SCANS_MAX)
                 except Exception as e: # pylint: disable=broad-except
-                    _log.error(e)
-                if self._connected_service_uuid is None:
-                    # the client does not offer our service thus we put its
-                    # address on the blacklist to be ignored on next discover
-                    # and disconnect
-                    ##blacklist.add(self._ble_client.address) # we don't blacklist as the searched for service might just not yet be discovered
-                    self._disconnect()
-                    self._ble_client = None
-                    self._connected_device_name = None
-                else:
-                    # successfully connected
-                    self._connected = True
-            if self._ble_client is not None:
-                # start notifications
-                self.start_notifications()
-                if self._connected:
-                    # NOTE: on_connect() is signalled only after the notifications got established such that
-                    # implementations can already send commands expecting a notified response from on_connect()
-                    self.on_connect()
-                # await disconnect
-                self._disconnected_event.clear()
-                await self._disconnected_event.wait()
-                _log.debug('BLE reconnect')
-            try:
-                await asyncio.sleep(self._sleep_between_scans)
-                self._sleep_between_scans = max(self._sleep_between_scans + self.SCAN_BETWEEN_SCANS_INC, self.SCAN_BETWEEN_SCANS_MAX)
-            except Exception as e: # pylint: disable=broad-except
-                _log.warning(e)
+                    _log.warning(e)
+        except Exception as e:  # pylint: disable=broad-except
+            _log.exception(e)
 
     # release the async lock _disconnected_event after disconnect triggered to enable the automatic reconnect
     async def set_event(self) -> None:
@@ -729,9 +736,9 @@ class ClientBLE(QObject):
     # this seems only to be called if disconnect from device received and not if disconnecting via API calls
     def disconnected_callback(self, _client:BleakClient) -> None:
         self.on_disconnect() # has to be done before releasing the event lock to have the parser reset before rescanning
+        self.stop_notifications() ## TILAU ## upstream 74ccfde33: before the reconnect is released, so a late stop cannot clear the next session's notifications
         if hasattr(self, '_async_loop_thread') and self._async_loop_thread is not None:
             asyncio.run_coroutine_threadsafe(self.set_event(), self._async_loop_thread.loop)
-        self.stop_notifications()
 
     ## TILAU ## returns whether the message was handed to a write characteristic and
     ## delivered; every early exit below is a silent no-op otherwise.

@@ -263,10 +263,12 @@ is set up in Artisan's own device settings.
 to it directly next time, rather than searching again.
 
 **What changes on screen.** A live printer status indicator appears wherever a label can be
-printed.
+printed. Screens and messages about printing name the printer connected — **Niimbot B1**,
+**Niimbot B21S** — and keep that name while it is switched off.
 
-**Known limits.** Requires the specific supported Niimbot model — see
-[Labels and QR](labels-and-qr.md#printing-on-the-niimbot) for paper sizes and constraints.
+**Known limits.** Supported models: Niimbot B21S, B21 and B1. The B1 Pro and other Niimbot
+models are not. See [Labels and QR](labels-and-qr.md#printing-on-the-niimbot) for paper sizes and
+constraints.
 
 ---
 

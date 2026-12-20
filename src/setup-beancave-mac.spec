@@ -45,6 +45,7 @@ DATA_FILES = [
     ('includes/Icons/*', 'includes/Icons/'),
     ('tilaucore/data/beancave_beans.json', 'tilaucore/data'),
     ('tilaucore/data/roasters.json', 'tilaucore/data'),
+    ('tilaucore/data/label_metrics.json', 'tilaucore/data'),
     ('tilauscope/JetBrainsMono-Bold.ttf', 'tilauscope'),
     ('tilauscope/JetBrainsMono-Regular.ttf', 'tilauscope'),
 ]

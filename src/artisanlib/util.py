@@ -782,6 +782,12 @@ def debugLogLevelToggle() -> bool:
 def natsort(s:str) -> list[int|str]:
     return [int(t) if t.isdigit() else t.casefold() for t in re.split(r'(\d+)', s)]
 
+# rstrip trailing zero decimals only if string is decimal (contains decimal separator .)
+def rstrip_trailing_zeros(s:str) -> str:
+    if '.' in s:
+        return s.rstrip('0').rstrip('.')
+    return s
+
 ## TILAU ##
 def scaleFloat2String(num: float | str) -> str:
     # On suppose que toFloat est déjà optimisé
@@ -937,7 +943,8 @@ def float2float(f: float | str, n: int = 1) -> float:
 
 # removes trailing zeros like f'{n:g}'
 def float2str(n:float) -> str:
-    return f'{n}'.rstrip('0').rstrip('.')
+    s = f'{n}'
+    return s.rstrip('0').rstrip('.') if '.' in s else s
 
 ## TILAU ## conversion table built ONCE at module load (full precision, no per-call rebuild)
 _LB_PER_KG = 2.20462262185  # international avoirdupois pound per kg
@@ -1285,11 +1292,11 @@ def smooth_slice(a:'npt.NDArray[numpy.double]', b:'npt.NDArray[numpy.float64]',
 #            if self.flagon:
 #                online_medfilt = LiveMedian(median_filter_factor)
 #                b = numpy.array(list(map(online_medfilt, b)))
-            bb = medfilt(b, medfilt_factor)
+            b = medfilt(b, medfilt_factor)
 #            #scipyernative which performs equal, but produces larger artefacts at the borders and for intermediate NaN values for k>3
 #            from scipy.signal import medfilt as scipy_medfilt
 #            b = scipy_medfilt(b,3)
-            res = bb
+            res = b
         except Exception as e: # pylint: disable=broad-except
             _log.exception(e)
             res = b
@@ -1344,8 +1351,6 @@ def smooth_list(
         window:str = 'hanning',
         decay_weights:list[int]|None = None,
         decay_smoothing:bool = False,
-        fromIndex:int = -1,
-        toIndex:int = 0,
         re_sample:bool = True,
         back_sample:bool = True,
         a_lin:'npt.NDArray[numpy.double]|None' = None,
@@ -1354,22 +1359,16 @@ def smooth_list(
         replace_error_values:bool=True) -> 'npt.NDArray[numpy.double]':
     if len(aa) > 1 and len(aa) == len(b) and (filter_dropouts or window_len>2):
         #pylint: disable=E1103
-        # 1. truncate
-        if fromIndex > -1: # if fromIndex is set, replace prefix up to fromIndex by None
-            if toIndex==0: # no limit
-                toIndex=len(aa)
-        else: # smooth list on full length
-            fromIndex = 0
-            toIndex = len(aa)
-        a = numpy.array(aa[fromIndex:toIndex], dtype=numpy.double)
+        # 1. convert
+        a = numpy.array(aa, dtype=numpy.double)
         # we mask the error value -1 and Numpy  in the temperature array
-        mb:numpy.ndarray[tuple[Literal[1]],numpy.dtype[numpy.float64]] = cast(numpy.ndarray[tuple[Literal[1]],numpy.dtype[numpy.float64]], numpy.ma.masked_equal(b[fromIndex:toIndex], -1))
+        mb:numpy.ndarray[tuple[Literal[1]],numpy.dtype[numpy.float64]] = cast(numpy.ndarray[tuple[Literal[1]],numpy.dtype[numpy.float64]], numpy.ma.masked_equal(b, -1))
         # split in masked and
         unmasked_slices = [(x,False) for x in numpy.ma.clump_unmasked(mb)] # type:ignore[no-untyped-call,attr-defined,unused-ignore] # the valid readings
         masked_slices = [(x,True) for x in numpy.ma.clump_masked(mb)]  # type:ignore[no-untyped-call,attr-defined,unused-ignore] # the dropped values
         sorted_slices = sorted(unmasked_slices + masked_slices, key=lambda tup: tup[0].start) # pyright:ignore[reportUnknownArgumentType] # pyright: ignore[reportGeneralTypeIssues]
         b_smoothed:list[npt.NDArray[numpy.double]] = [] # pyright:ignore[reportUnknownArgumentType] # b_smoothed collects the smoothed segments in order
-        b_smoothed.append(numpy.full(fromIndex, numpy.nan, dtype=numpy.double)) # pyright:ignore[reportUnknownArgumentType] # append initial segment to the list of resulting segments
+        b_smoothed.append(numpy.full(0, numpy.nan, dtype=numpy.double)) # pyright:ignore[reportUnknownArgumentType] # append initial segment to the list of resulting segments
         # we just smooth the unmsked slices and add the unmasked slices with NaN values
         for (s, m) in sorted_slices:
             if m:
@@ -1379,7 +1378,7 @@ def smooth_list(
                 # a slice with proper data
                 b_smoothed.append(smooth_slice(a[s], mb[s], window_len, window, decay_weights, decay_smoothing, re_sample, back_sample, a_lin,
                     medfilt_factor, filter_dropouts)) # pyright:ignore[reportUnknownArgumentType]
-        b_smoothed.append(numpy.full(len(a)-toIndex, numpy.nan, dtype=numpy.double)) # append the final segment to the list of resulting segments
+        b_smoothed.append(numpy.full(0, numpy.nan, dtype=numpy.double)) # append the final segment to the list of resulting segments
         bb = numpy.concatenate(b_smoothed)
     else:
         bb = numpy.array(b, dtype=numpy.double)
@@ -1412,7 +1411,7 @@ def arrayRoR(tx:'npt.NDArray[numpy.double]', temp:'npt.NDArray[numpy.double]', w
     with warnings.catch_warnings():
         # suppress warning if time difference is 0 which leads to a div by zero resulting in a warning and an inf value
         warnings.simplefilter('ignore')
-        return (temp[wsize:] - temp[:-wsize]) / ((tx[wsize:] - tx[:-wsize])/60.)
+        return (temp[wsize:] - temp[:-wsize]) / ((tx[wsize:] - tx[:-wsize])/60.) # zuban:ignore
 
 # returns deltas and linearized timex;  both results can be None
 # timex: the time array
@@ -1523,7 +1522,7 @@ def computeDeltas(
         # cut out the part after DROP and before CHARGE and remove values beyond the RoRlimit
         return [
             float(d) if ((roast_start_idx <= i <= roast_end_idx) and (d is not None and (not limit_ror or
-                ror_limit_min < d < ror_limit_max)))
+                ror_limit_min < float(d) < ror_limit_max)))
             else None
             for i,d in enumerate(delta1)
         ], timex_lin

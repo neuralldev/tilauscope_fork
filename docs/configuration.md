@@ -126,7 +126,7 @@ nothing in progress to watch.
 | **Color Meter** | Roast colour (Bluetooth) | Which colour meter the roast result form reads, among the [supported colour meters](hardware.md#colour-meter) found nearby. |
 | **Water Quality** | Lebrew AquaGauge (BLE) | Which water probe to use. |
 | **Scale** | Scale (Bluetooth) | Which scale every weight capture reads, among the [supported scales](hardware.md#bluetooth-scale) found nearby. A new choice connects to it when you save. |
-| **Label Printer** | Niimbot B21S (BLE) | Which printer to use. |
+| **Label Printer** | Niimbot (BLE), named after the last printer connected | Which printer to use: a Niimbot B21S, B21 or B1. |
 
 Devices detected nearby but not recognised are listed separately, for identification only — see
 [Getting started](getting-started.md#first-time-setup).
@@ -380,7 +380,11 @@ label, each drawn as it prints on a sample coffee: **Essential**, **Rest**, **Fl
 it is for. The choice applies from the next label printed. What each template shows is in
 [The 30 mm roast label](labels-and-qr.md#the-30-mm-roast-label).
 
-<!-- CAPTURE 4.12 [scene:config_printing] — the PRINTING tab: the Label size dropdown, and under it the five roasted bean label templates with Essential framed in violet. -->
+After a thin rule, a sixth thumbnail shows the **Blend** label. It is not a choice: it prints from
+the **Roasts** tab when two or three roasts are selected — see
+[The blend label](labels-and-qr.md#the-blend-label).
+
+<!-- CAPTURE 4.12 [scene:config_printing] — the PRINTING tab: the Label size dropdown, and under it the five roasted bean label templates with Essential framed in violet, then a thin rule and the Blend thumbnail (two roasts, 60 % and 40 %). -->
 
 ![The PRINTING tab: its Label size choice and the five roasted bean label templates.](assets/configuration-4.12.png)
 

@@ -22,7 +22,7 @@
 # MAINTAINER
 # Marko Luther, 2026, updated by TILAU
 
-__lazy_modules__ = { 're', 'pydantic', 'getpass', 'json', 'threading', 'arabic_reshaper', 'bidi',
+__lazy_modules__ = { 're', 'pydantic', 'getpass', 'json', 'threading',
     'plus.notifications', 'plus.sync', 'plus.blend', 'plus.stock',
     'cryptography.hazmat.primitives.asymmetric', 'cryptography.hazmat.primitives', 'cryptography.exceptions' }
 
@@ -45,10 +45,8 @@ import re
 import functools
 import dateutil.parser
 import copy as copyd
-import arabic_reshaper # type:ignore[import-untyped]
 import io
 from io import StringIO
-from bidi import get_display # type:ignore[import-untyped] # newer rust based implementation of the original Python implementation
 from enum import IntEnum
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric import ed25519
@@ -411,7 +409,10 @@ class Artisan(QtSingleApplication):
                 file_suffix = qfile.suffix()
 
                 if file_suffix == 'alog':
-                    modifiers = QApplication.keyboardModifiers()
+                    if platform.system() == 'Windows':
+                        modifiers = QApplication.queryKeyboardModifiers()
+                    else:
+                        modifiers = QApplication.keyboardModifiers()
                     if aw.comparator is not None:
                         # add Artisan profile to the comparator selection
                         aw.comparatorAddProfileSignal.emit(filename)
@@ -5187,8 +5188,9 @@ class ApplicationWindow(QMainWindow):
                             if s != '':
                                 s = f' {sign} {s}'
                             s = f'x^{i}{s}' if v == 1 else f'{v:.4f}*x^{i}{s}'
-                        s = s.rstrip('0').rstrip('.')
-                        sign = '-' if fiti < 0 else '+'
+                        if '.' in s:
+                            s = s.rstrip('0').rstrip('.')
+                        sign = '-' if float(fiti) < 0 else '+'
                 if sign == '-':
                     s = sign + s
             except Exception as e: # pylint: disable=broad-except
@@ -5882,6 +5884,7 @@ class ApplicationWindow(QMainWindow):
                         artisan_confirmation_dialog(self, self, QApplication.translate('Message','Warning'), message, True)
                     else:
                         res = True
+                        self.qmc.machinesetup = action.text()
                         no_config = True # no further configurations required
                 elif not no_config and action.data()[1] == 'ROEST' and self.qmc.device:
                     no_config = True # no further configurations required
@@ -5911,6 +5914,7 @@ class ApplicationWindow(QMainWindow):
                             self.qmc.batchcounter = max(0, roest_machine['next_batch_number'] - 1)
                         if 'elevation' in roest_machine:
                             self.qmc.elevation = roest_machine['elevation']
+                        self.qmc.machinesetup = action.text()
                         res = True
                     else:
                         res = False
@@ -7061,8 +7065,9 @@ class ApplicationWindow(QMainWindow):
                 # first order the events table
                 self.orderEvents(lock=False)
                 # second detect the minimum time span between two events (could be equal to the sampling rate)
-                min_span:float|None = None
+                min_span:int|None = None
                 last_event_idx:int|None = None # index of last event analyzed
+                # computes min_span (the smallest distance in sampling steps between events) for this event type
                 for i, se in enumerate(self.qmc.specialevents):
                     if self.qmc.specialeventstype[i] == tp and last_event_idx is not None:
                         time_diff = se - self.qmc.specialevents[last_event_idx]
@@ -7070,7 +7075,8 @@ class ApplicationWindow(QMainWindow):
                             min_span = time_diff
                     last_event_idx = i
                 if min_span is not None:
-                    min_span = min(1.0, min_span,self.qmc.delay/1000 * 3)
+#                    min_span = min(1.0, min_span,self.qmc.delay/1000 * 3) # mixes index and time arguments!?
+                    min_span = max(1, min(3, min_span))
                     indexes_to_be_removed:list[int] = []
                     last_event_idx = None # index of last event analyzed
                     last_index_not_removed:int|None = None
@@ -7368,9 +7374,9 @@ class ApplicationWindow(QMainWindow):
             ror_min_delta = float('nan'),
             segmentresultstr = ''
         )
-        mask = numpy.empty(0)
-        fitRoR = '--'  #not a type issue, prettytable accepts text or number
-        RoR_FCs_act = '--'  #not a type issue, prettytable accepts text or number
+        mask = numpy.empty(0, dtype=numpy.int64)
+        fitRoR:str = '--'  #not a type issue, prettytable accepts text or number
+        RoR_FCs_act:str = '--'  #not a type issue, prettytable accepts text or number
         mse_BT = float('nan')
         mse_deltaBT = float('nan')
         rmse_BT = float('nan')
@@ -7452,7 +7458,7 @@ class ApplicationWindow(QMainWindow):
                     RoR_FCs_act_float = self.qmc.delta2[self.qmc.timeindex[2]]
                     try:
                         fcs_idx = self.qmc.timeindex[2]-analysis_start
-                        RoR_FCs_delta = f'{RoR_FCs_act_float - np_dbtb[fcs_idx]:.2f}'
+                        RoR_FCs_delta = f'{RoR_FCs_act_float - np_dbtb[fcs_idx]:.2f}' # type:ignore[operator]
                     except Exception: # pylint: disable=broad-except
                         RoR_FCs_delta = str(float('nan'))
                     RoR_FCs_act = f'{RoR_FCs_act_float:.2f}'
@@ -7580,8 +7586,7 @@ class ApplicationWindow(QMainWindow):
 
                 # fit RoR in C/min/min
                 if exp == 2:
-                    fitRoR = 60*(np_dbtb[-1] - np_dbtb[0]) / (self.qmc.timex[timeindexs_all[-1]] - self.qmc.timex[timeindexs_all[0]])
-                    fitRoR = f'{fitRoR:.2f}'
+                    fitRoR = f'{60*(np_dbtb[-1] - np_dbtb[0]) / (self.qmc.timex[timeindexs_all[-1]] - self.qmc.timex[timeindexs_all[0]]):.2f}'
             else:
                 # there is no background
                 pass
@@ -7748,7 +7753,7 @@ class ApplicationWindow(QMainWindow):
                     # all readings that are masked in the one or the other array are ignored and do not contribute in the following
                     RMSE_et = numpy.sqrt(numpy.mean(numpy.square(np_et_masked - interp_np_etb_masked))) # pyright:ignore[reportUnknownArgumentType]
 
-                    if RMSE_et is not None and numpy.isnan(RMSE_et):
+                    if numpy.isnan(RMSE_et):
                         RMSE_et = None
                 except Exception: # pylint: disable=broad-except
                     # numpy.interp and numpy.sqrt fail with "array of sample points is empty" on empty input
@@ -7773,7 +7778,7 @@ class ApplicationWindow(QMainWindow):
                     # all readings that are masked in the one or the other array are ignored and do not contribute in the following
                     RMSE_bt = numpy.sqrt(numpy.mean(numpy.square(np_bt_masked - interp_np_btb_masked))) # pyright:ignore[reportUnknownArgumentType]
 
-                    if RMSE_bt is not None and numpy.isnan(RMSE_bt):
+                    if numpy.isnan(RMSE_bt):
                         RMSE_bt = None
                 except Exception: # pylint: disable=broad-except
                     # numpy.interp and numpy.sqrt fail with "array of sample points is empty" on empty input
@@ -8032,18 +8037,12 @@ class ApplicationWindow(QMainWindow):
             fontManager.addfont(fontpath)
             self.mpl_fontproperties = FontProperties(fname=fontpath)
 
-    # trims arabic strings to be rendered correctly with unicode fonts if arabic locale is active
-    # if s is a string with one {0} placeholder and a is an argument, the argument is reversed, and then the whole string result is reversed
-    # if it contains any arabic characters
-    def arabicReshape(self, s:str, a:str|None = None) -> str:
-        if self.locale_str in {'ar', 'fa'}:
-            if a:
-                return str(get_display(arabic_reshaper.reshape(s.format(a)))) # pyright:ignore[reportUnknownArgumentType]
-            return str(get_display(arabic_reshaper.reshape(s))) # pyright:ignore[reportUnknownArgumentType]
-        if self.locale_str == 'he':
-            if a:
-                return str(get_display(s.format(a)))
-            return str(get_display(s))
+    # fills the optional {0} placeholder in s with a
+    # right-to-left text is returned in logical order, as matplotlib (since 3.11) and Qt
+    # shape and order Arabic, Persian and Hebrew text themselves; reshaping or reordering
+    # it here as well would draw it backwards
+    @staticmethod
+    def arabicReshape(s:str, a:str|None = None) -> str:
         if a:
             return s.format(a)
         return s
@@ -8192,7 +8191,7 @@ class ApplicationWindow(QMainWindow):
                 window_width = self.width()
                 fmtstr = '%.1f' if self.qmc.LCDdecimalplaces else '%.0f'
                 tx = self.qmc.timex[-1]
-                if self.qmc.timeindex[0]:
+                if self.qmc.timeindex[0] != -1:
                     chrg = self.qmc.timex[self.qmc.timeindex[0]]
                 else:
                     chrg = 0
@@ -9005,8 +9004,10 @@ class ApplicationWindow(QMainWindow):
         if self.qmc.flagstart:
             value = self.qmc.eventsExternal2InternalValue(self.eventslidervalues[n])
             description = str(float2float(self.calcSliderSendValue(n),2)).rstrip('0').rstrip('.') + self.eventsliderunits[n]
-            self.qmc.EventRecordAction(extraevent = 1,eventtype=n,eventvalue=value,eventdescription=description)
-        self.fireslideraction(n)
+#            self.qmc.EventRecordAction(extraevent = 1,eventtype=n,eventvalue=value,eventdescription=description)
+            self.qmc.eventRecordActionSignal.emit(n,value,description,True) # using signal not to block UI
+#        self.fireslideraction(n)
+        self.fireslideractionSignal.emit(n) # using signal not to block UI
 
     @staticmethod
     def sliderLCD() -> MyQLCDNumber:
@@ -10825,7 +10826,7 @@ class ApplicationWindow(QMainWindow):
                             # pidDerivativeLimit(<n>) : n >= 0
                             elif cs.startswith('pidDerivativeLimit(') and cs.endswith(')'):
                                 try:
-                                    value_int = max(0, int(cs[len('pidDerivativeLimit('):-1]))
+                                    value_int = round(max(0, float(cs[len('pidDerivativeLimit('):-1])))
                                     self.pidcontrol.pidDlimit = value_int
                                     self.pidcontrol.confSoftwarePID()
                                 except Exception as e: # pylint: disable=broad-except
@@ -11282,7 +11283,7 @@ class ApplicationWindow(QMainWindow):
                             # palette(<n>) with <n> a number between 0 and 9 or an existing palette label
                             elif cs.startswith('palette(') and cs.endswith(')'):
                                 try:
-                                    p = min(9,max(0,int(cs[len('palette('):-1])))
+                                    p = min(self.qmc.ALARMSET_COUNT-1, max(0, int(cs[len('palette('):-1])))
                                     self.setbuttonsfromSignal.emit(p)
                                     self.sendmessage(f'Artisan Command: {cs}')
                                 except Exception: # pylint: disable=broad-except
@@ -13431,12 +13432,6 @@ class ApplicationWindow(QMainWindow):
                             self.qmc.zoom_follow_onET = False
 
                         self.ntb.update_message()
-                        # force redraw crosslines if active
-                        if self.qmc.crossmarker:
-                            try:
-                                self.ntb.mouse_move(mplLocationevent.lastevent) # type:ignore[attr-defined] # lastevent removed from MPL 3.10
-                            except Exception: # pylint: disable=broad-except
-                                pass
                 elif k == Qt.Key.Key_Z and no_modifier: # 90:   #Z (toggle xy coordinates between 0: cursor, 1: BT, 2: ET, 3: BTB, 4: ETB)
                     if not self.qmc.designerflag and not self.qmc.wheelflag and self.comparator is None:
                         self.qmc.nextFmtDataCurve()
@@ -13723,7 +13718,10 @@ class ApplicationWindow(QMainWindow):
     @staticmethod
     def removeDisallowedFilenameChars(filename:str) -> str:
         invalidFilenameChars = r'[<>:"/\\|?*]'
-        return re.sub(invalidFilenameChars, '', filename)
+        res = re.sub(invalidFilenameChars, '', filename)
+        # replace also newlines
+        return res.replace('\n', '')
+
 
     def generateFilename(self,prefix:str='',previewmode:int=0) -> str:
         filename = ''
@@ -13749,7 +13747,7 @@ class ApplicationWindow(QMainWindow):
 
     #replace autosave delimited fields with the corresponding value
     #previewmode 0=not preview, 1=preview for while recording, 2=preview for while not recording
-    def parseAutosaveprefix(self,fn:str='',previewmode:int=0) -> str:
+    def parseAutosaveprefix(self, fn:str='', previewmode:int=0) -> str:
         try:
             #single, leading delimiter for the fields
             fieldDelim = '~'  #note this value is hard coded in autosavefields
@@ -13801,28 +13799,32 @@ class ApplicationWindow(QMainWindow):
                 droptime_long = '00_00'
 
             # build dtr, devtime and devtime_long
+            devtime = '0'
+            devtime_long = '00_00'
+            dtr = '0.0'
             if 'DROP_time' in cp and 'FCs_time' in cp and cp['DROP_time'] > 0 and cp['DROP_time'] > cp['FCs_time']:
-                devtime_int = int(cp['DROP_time'] - cp['FCs_time'])
-                devtime = str(devtime_int)
-                m, s = divmod(devtime_int, 60)
-                devtime_long = f'{m:02.0f}_{s:02.0f}'
-                dtr = f"{float2float(100 * (cp['DROP_time'] - cp['FCs_time'])/cp['DROP_time'],1)}"
-            else:
-                devtime = '0'
-                devtime_long = '00_00'
-                dtr = '0.0'
+                try:
+                    devtime_int = int(cp['DROP_time'] - cp['FCs_time'])
+                    devtime = str(devtime_int)
+                    m, s = divmod(devtime_int, 60)
+                    devtime_long = f'{m:02.0f}_{s:02.0f}'
+                    dtr = f"{float2float(100 * (cp['DROP_time'] - cp['FCs_time'])/cp['DROP_time'],1)}"
+                except Exception: # pylint: disable=broad-except
+                    pass
 
             #calculate density loss
+            density_loss = '0'
             if 'green_density' in cp and 'roasted_density' in cp:
-                density_loss = f"{float2float(100 *(cp['green_density'] - cp['roasted_density']) / cp['green_density'],1)}"
-            else:
-                density_loss = '0'
+                try:
+                    density_loss = f"{float2float(100 *(cp['green_density'] - cp['roasted_density']) / cp['green_density'],1)}"
+                except Exception: # pylint: disable=broad-except
+                    pass
 
             # strips trailing zero decimals from floats
             # but keeps zeros without decimals
             def drop_trailing_zero(s:str) -> str:
                 s = s.strip()
-                r = s.rstrip('0').rstrip('.')
+                r = (s.rstrip('0').rstrip('.') if '.' in s else s)
                 if r == '':
                     return s
                 return r
@@ -13935,6 +13937,10 @@ class ApplicationWindow(QMainWindow):
                 ('minute',self.qmc.roastdate.toString('mm')),
                 ('currtime',QDateTime.currentDateTime().toString('yy-MM-dd_hhmmss')),
                 #  Energy Use
+                ('co2batchpergreenkg',f"{cp['CO2_batch_per_green_kg']}" if 'CO2_batch_per_green_kg' in cp else '0'),
+                ('co2roastpergreenkg',f"{cp['CO2_roast_per_green_kg']}" if 'CO2_roast_per_green_kg' in cp else '0'),
+                ('btubatchpergreenkg',f"{cp['BTU_batch_per_green_kg']}" if 'BTU_batch_per_green_kg' in cp else '0'),
+                ('bturoastpergreenkg',f"{cp['BTU_roast_per_green_kg']}" if 'BTU_roast_per_green_kg' in cp else '0'),
                 ('btubatch',f"{cp['BTU_batch']}" if 'BTU_batch' in cp else '0'),
                 ('co2batch',f"{cp['CO2_batch']}" if 'CO2_batch' in cp else '0'),
                 ('btupreheat',f"{cp['BTU_preheat']}" if 'BTU_preheat' in cp else '0'),
@@ -13945,10 +13951,6 @@ class ApplicationWindow(QMainWindow):
                 #("co2cooling", f"{cp["CO2_cooling"]}" if "CO2_cooling" in cp else '0'),
                 ('bturoast',f"{cp['BTU_roast']}" if 'BTU_roast' in cp else '0'),
                 ('co2roast',f"{cp['CO2_roast']}" if 'CO2_roast' in cp else '0'),
-                ('co2batchpergreenkg',f"{cp['CO2_batch_per_green_kg']}" if 'CO2_batch_per_green_kg' in cp else '0'),
-                ('co2roastpergreenkg',f"{cp['CO2_roast_per_green_kg']}" if 'CO2_roast_per_green_kg' in cp else '0'),
-                ('btubatchpergreenkg',f"{cp['BTU_batch_per_green_kg']}" if 'BTU_batch_per_green_kg' in cp else '0'),
-                ('bturoastpergreenkg',f"{cp['BTU_roast_per_green_kg']}" if 'BTU_roast_per_green_kg' in cp else '0'),
                 ('effbatch',f"{cp['KWH_batch_per_green_kg']}" if 'KWH_batch_per_green_kg' in cp else '0'),
                 ('effroast',f"{cp['KWH_roast_per_green_kg']}" if 'KWH_roast_per_green_kg' in cp else '0'),
                 ]
@@ -13962,7 +13964,10 @@ class ApplicationWindow(QMainWindow):
                 r'\1',fn) if (previewmode==2 or (previewmode==0 and not self.qmc.flagon)) else re.sub(fr'{offDelim}([^{offDelim}]+){offDelim}',r'',fn)
             #replace the fields with content
             for fi in fields:
-                fn = re.sub(fr'{fieldDelim}{fi[0]}', fr'{fi[1]}', fn, count=0, flags=_ignorecase)
+                try:
+                    fn = re.sub(fr'{fieldDelim}{fi[0]}', fr'{fi[1]}', fn, count=0, flags=_ignorecase)
+                except Exception as e: # pylint: disable=broad-except
+                    _log.exception(e)
 
             #cleaning is performed in generateFilename()
             #fn = self.removeDisallowedFilenameChars(str(fn))
@@ -14568,11 +14573,11 @@ class ApplicationWindow(QMainWindow):
         if 'alarmguard' in profile and len(profile['alarmguard']) == len(self.qmc.alarmflag):
             self.qmc.alarmguard = profile['alarmguard']
         else:
-            self.qmc.alarmguard = [0]*len(self.qmc.alarmflag)
+            self.qmc.alarmguard = [-1]*len(self.qmc.alarmflag)
         if 'alarmnegguard' in profile and len(profile['alarmnegguard']) == len(self.qmc.alarmflag):
             self.qmc.alarmnegguard = profile['alarmnegguard']
         else:
-            self.qmc.alarmnegguard = [0]*len(self.qmc.alarmflag)
+            self.qmc.alarmnegguard = [-1]*len(self.qmc.alarmflag)
         if 'alarmtime' in profile and len(profile['alarmtime']) == len(self.qmc.alarmflag):
             self.qmc.alarmtime = profile['alarmtime']
         else:
@@ -16177,7 +16182,7 @@ class ApplicationWindow(QMainWindow):
     # if not silent and the validation of the signature failed the user is consulted allowing him to allow the loading anyhow or cancel the operation
     def validateProfileDict(self, profile_dict:dict[str,Any], quiet:bool=True, validate_signature:bool = False) -> ProfileData:
         ta:TypeAdapter[ProfileData] = self.getProfileDataTypeAdapter()
-        profile:ProfileData = ta.validate_python(profile_dict)
+        profile:ProfileData = ta.validate_python(profile_dict, strict = True) # strict: disable automatic pydantic type conversions like 1 => True
         ## TILAU ## fork keys: validate the untouched Artisan contract, then
         ## restore every tilau_* key (pydantic drops undeclared keys) before hash
         ## verification. This keeps signed/hashed .alogs round-trippable without
@@ -17479,8 +17484,10 @@ class ApplicationWindow(QMainWindow):
                 roasted_defects_weight = float2float(convertWeight(self.qmc.roasted_defects_weight, weight_units.index(self.qmc.weight[2]),0),1) # in g
             computedProfile['roast_defects_weight'] = roasted_defects_weight
             if weightin != 0.0:
-                res_weight = (weightin - self.qmc.roasted_defects_weight if weightout == 0 else weightout - self.qmc.roasted_defects_weight)
-                computedProfile['total_yield'] = float2float(convertWeight(res_weight,weight_units.index(self.qmc.weight[2]),0),1) # in g
+                # weightin/weightout in g
+                defects_weight = convertWeight(self.qmc.roasted_defects_weight, weight_units.index(self.qmc.weight[2]),0) # in g
+                res_weight = (weightin - defects_weight if weightout == 0 else weightout - defects_weight) # in g
+                computedProfile['total_yield'] = float2float(res_weight,1) # in g
                 total_loss = self.weight_loss(weightin,res_weight)
                 if total_loss:
                     computedProfile['total_loss'] = float2float(total_loss, self.percent_decimals)
@@ -18915,7 +18922,7 @@ class ApplicationWindow(QMainWindow):
             self.plus_language = settings.value('plus_language',self.plus_language)
             self.plus_user_id = settings.value('plus_user_id',self.plus_user_id)
             self.plus_account_id = settings.value('plus_account_id',self.plus_account_id)
-            plus.stock.coffee_label_normal_order = settings.value('standard_bean_labels',plus.stock.coffee_label_normal_order)
+            plus.stock.coffee_label_normal_order = toBool(settings.value('standard_bean_labels',plus.stock.coffee_label_normal_order))
             #restore mode
             old_mode = self.qmc.mode
             self.qmc.mode = ('F' if str(settings.value('Mode',self.qmc.mode)) == 'F' else 'C')
@@ -19187,7 +19194,11 @@ class ApplicationWindow(QMainWindow):
             elif filename is not None: # we reset to the default if loading from a file (like a machine setting)
                 self.qmc.default_etypes_set = [0,0,0,0,0]
             if settings.contains('etypes'):
-                self.qmc.etypes = toStringList(settings.value('etypes',self.qmc.etypes))
+                etypes_loaded = toStringList(settings.value('etypes',self.qmc.etypes))
+                for i, _ in enumerate(self.qmc.etypes):
+                    loaded_et:str|None = etypes_loaded[i] if 0 <= i < len(etypes_loaded) else None
+                    if loaded_et is not None:
+                        self.qmc.etypes[i] = loaded_et
                 # etype specified as empty strings are replaced by their defaults to enable translations in partially customized etypes
                 for i, name in enumerate(self.qmc.etypes):
                     if name == '':
@@ -19204,7 +19215,11 @@ class ApplicationWindow(QMainWindow):
             self.qmc.eventslabelschars = toInt(settings.value('eventslabelschars', self.qmc.eventslabelschars))
             self.qmc.annotationsflag = toInt(settings.value('annotationsflag', self.qmc.annotationsflag))
             self.qmc.showeventsonbt = toBool(settings.value('showeventsonbt', self.qmc.showeventsonbt))
-            self.qmc.showEtypes = [toBool(x) for x in toList(settings.value('showEtypes',self.qmc.showEtypes))]
+            showetypes_loaded = [toBool(x) for x in toList(settings.value('showEtypes',self.qmc.showEtypes))]
+            for i, _ in enumerate(self.qmc.showEtypes):
+                loaded_te:bool|None = showetypes_loaded[i] if 0 <= i < len(showetypes_loaded) else None
+                if loaded_te is not None:
+                    self.qmc.showEtypes[i] = loaded_te
             if settings.contains('autoChargeDrop'):
                 self.qmc.autoChargeFlag = toBool(settings.value('autoChargeDrop',False))
                 self.qmc.autoDropFlag = self.qmc.autoChargeFlag
@@ -24637,7 +24652,7 @@ class ApplicationWindow(QMainWindow):
                                     ws[cr] = dt # type: ignore[assignment, unused-ignore] # Incompatible types in assignment (expression has type "time", target has type "str")
                                     ws[cr].number_format = 'H:MM'
                                 elif typ == 'date':
-                                    ws[cr] = QDateTime(conv_fld).toPyDateTime() # type: ignore[call-overload] # Incompatible types in assignment (expression has type "datetime", target has type "str")
+                                    ws[cr] = QDateTime(conv_fld).toPyDateTime() # type: ignore[arg-type] # Incompatible types in assignment (expression has type "datetime", target has type "str")
                                     fmt = 'YYYY-MM-DD HH:MM'
                                     ws[cr].number_format = fmt
                                     width = len(fmt) + 2.
@@ -25352,7 +25367,7 @@ class ApplicationWindow(QMainWindow):
                                 roots = [r for r in numpy.roots([ror/2.0,bt - tbase,self.qmc.AUCvalue-target]) if r > 0]
                                 if len(roots) > 0:
                                     ts = self.qmc.timeclock.elapsed()/1000.
-                                    self.qmc.AUCguideTime = ts + roots[0]*60 # takes the first positive root and calculates the time in seconds until the target AUC is reached
+                                    self.qmc.AUCguideTime = ts + float(roots[0])*60 # takes the first positive root and calculates the time in seconds until the target AUC is reached
                                 if self.qmc.l_AUCguide is not None:
                                     if 0 < self.qmc.AUCguideTime < self.qmc.endofx:
                                         self.qmc.l_AUCguide.set_xdata([self.qmc.AUCguideTime])
@@ -25517,7 +25532,7 @@ class ApplicationWindow(QMainWindow):
         if BTdrycross is not None and self.qmc.greens_temp > 0:
             LP = self.qmc.greens_temp
             #avoid dividing by zero
-            divisor = self.qmc.timex[dryEndIndex] - self.qmc.timex[self.qmc.timeindex[0]]
+            divisor = self.qmc.timex[dryEndIndex] - (self.qmc.timex[self.qmc.timeindex[0]] if self.qmc.timeindex[0]>-1 else self.qmc.timex[0])
         elif BTdrycross is not None and dryEndIndex and -1 < TP_index < dryEndIndex  < len(self.qmc.timex):
             LP = temp[TP_index]
             #avoid dividing by zero
@@ -26513,6 +26528,13 @@ class ApplicationWindow(QMainWindow):
             self.largePIDLCDs_dialog = None
 
 
+    def weight_unit_changed(self) -> None:
+        # called if weight unit changed to update rendered weights and weight units (eg. on LargeScaleLCD)
+        self.scale_manager.emit_last_weight_signal.emit() # inform connected clients to reformat their weight displays (eg. LargeScaleLCD)
+        if self.largeScaleLCDs_dialog is not None:
+            self.largeScaleLCDs_dialog.updateWeightUnit()
+
+
     ### LargeScaleLCDs
 
     @pyqtSlot()
@@ -26534,13 +26556,10 @@ class ApplicationWindow(QMainWindow):
             self.scale_manager.scale2_disconnected_signal.connect(self.scale2disconnectedSlot)
             self.scale_manager.scale2_weight_changed_signal.connect(self.scale2WeightChangedSlot)
             self.largeScaleLCDs_dialog.show()
-            scale1_weight = (self.scale_manager.get_scale1_last_weight() if self.scale_manager.is_scale1_connected() else None)
-            if scale1_weight is not None:
-                self.scale1WeightChangedSlot(scale1_weight)
-            scale2_weight = (self.scale_manager.get_scale2_last_weight()  if self.scale_manager.is_scale2_connected() else None)
-            if scale2_weight is not None:
-                self.scale2WeightChangedSlot(scale2_weight)
+            # configure logging
             self.scale_manager.connect_all_signal.emit(self.qmc.device_logging)
+            # re-emit last weights if available for both scales if available and connected:
+            self.scale_manager.emit_last_weight_signal.emit()
         else:
             # close dialog
             self.largeScaleLCDs_dialog.close()
@@ -27971,7 +27990,7 @@ class ApplicationWindow(QMainWindow):
                 self.eventsliders == len(palette[9]) == len(palette[10]) == len(palette[11]) == len(palette[12]) and
                 self.eventsliders == len(palette[13]) == len(palette[14]) == len(palette[15]) == len(palette[16]) and
                 self.eventsliders == len(palette[17]) == len(palette[18]) == len(palette[19]) == len(palette[20]) and
-                self.eventsliders == len(palette[21]) == len(palette[23]) == len(palette[23]) == len(palette[24]) and
+                self.eventsliders == len(palette[21]) == len(palette[22]) == len(palette[23]) == len(palette[24]) and
                 self.eventsliders == len(palette[26]) == len(palette[27]))
 
     #restores a palette number to current buttons
@@ -29463,7 +29482,7 @@ def main() -> None:
             # we try to reload the last loaded profile or background
             if appWindow.lastLoadedProfile:
                 try:
-                    appWindow.loadFile(appWindow.lastLoadedProfile)
+                    appWindow.loadFile(appWindow.lastLoadedProfile, quiet=True)
                     if appWindow.curFile is None:
                         # load failed
                         appWindow.lastLoadedProfile = ''

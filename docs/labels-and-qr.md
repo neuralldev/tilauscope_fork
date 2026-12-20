@@ -94,6 +94,25 @@ few seconds, and a printer that stops answering — switched off, or gone to sle
 **Print label** icon, and its words are in the icon's tooltip. Every print button stays unavailable until the
 printer answers again.
 
+### The blend label
+
+Roasts mixed after roasting — two or three of them, poured into one bag — get one label of their
+own. Select the two or three roasts in the **Roasts** tab: the comparison's icons then show a
+**Blend label** icon, two beans side by side, with the printer's state as a dot. It opens
+**Your blend**:
+
+- a bar split into one segment per roast, in the colour its curve is drawn in, with its share in
+  large type. Dragging a handle moves the share between the two roasts on either side of it, so
+  the total always stays 100 %; any split from 1 % to 99 % is allowed. With the keyboard, Tab
+  picks a handle and the arrow keys move it by 1 %. Three quick splits sit under the bar;
+- the label as it will print, drawn again with every change;
+- the number of copies, then **Print**.
+
+The label gives each roast a row: its coffee's name and its share, then its country and its
+notes — with three roasts, its notes alone. The notes come from the cup, as for the roast label.
+The black band at the foot gives the day the blend is ready to brew — the day its last roast is —
+and the date of its youngest roast. The blend label needs the 30 mm roll.
+
 When TilauScope is still looking for another Bluetooth device that is switched off — an
 AirWave turned off after the roast, for example — the printer takes a little longer to show as
 ready, usually under half a minute.
@@ -125,8 +144,9 @@ up on a second bag — if it came out blank, print it again from **Reprint**. A 
 reached the printer — no answer, or the cover open — stops before anything is sent, and says
 why.
 
-!!! info "Hardware — Niimbot B21S"
-    Printing needs a paired Niimbot B21S. The printer identifies its own paper roll
+!!! info "Hardware — Niimbot B21S or B1"
+    Printing needs a paired Niimbot B21S (or B21) or B1. Its model is read from the printer
+    itself, and the screens and messages about printing name it. The printer identifies its own paper roll
     automatically; recognising a roll it has never seen needs an internet connection the
     first time, after which that roll size is remembered.
 

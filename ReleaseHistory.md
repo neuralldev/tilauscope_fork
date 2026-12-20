@@ -1,4 +1,15 @@
 ## [5.0] 2026-11-28
+build 27
+* ⚡ [feat(labels)] : the Niimbot B1 label printer is supported alongside the B21S, with its own print sequence, its roll size and the labels left read the way it counts them; screens and messages about printing name the printer connected instead of always saying B21S
+* ⚡ [feat(labels)] : a blend label for two or three roasts mixed after roasting: select them in the Roasts tab, set each roast's share on one bar with the label drawn as it will print, then print; Devices › Printing shows it beside the five roast label templates
+* 🐛 [fix(labels)] : the installed app now carries the font measures the 50 × 30 mm roast labels are laid out with
+build 26
+* ⚡ [feat(artisan)] : brings in Artisan's changes up to 19 Dec 2026: steadier readings from Acaia, Hottop, Santoker, Orbiter and Lebrew devices, alarms timed from START no longer fall back to CHARGE when the alarm dialog closes, Santoker pre-heating stops at CHARGE with a corrected target, right-to-left text drawn in reading order, and the roast properties typed before the first ON are kept in Keep ON mode
+* 🐛 [fix(roast properties)] : Artisan's Roast Properties dialog opens again instead of failing at once, and shows a roasted weight Artisan only estimated greyed in the empty field until the real weight is typed
+* 🐛 [fix(bluetooth)] : after a Bluetooth link drops, the reconnection no longer risks losing the readings of the new session, and a failure while reconnecting is written to the logs instead of stopping the reconnection silently
+* 🐛 [fix(statistics)] : before DROP is marked, the average rate of rise in the roast statistics line is measured up to the latest reading instead of from the first sample
+* 🐛 [fix(profiles)] : a profile is checked more strictly when it opens, so a value of the wrong type is refused instead of being silently converted
+* ⚡ [feat(roast result)] : a roasted weight Artisan only estimated (batch size taken from the background profile, or the artisan.plus scheduler) shows greyed in the empty field with an ESTIMATE tag and an approximate weight loss; typing or capturing the real weight replaces it, clearing the field brings it back, and saving without weighing keeps it marked as an estimate
 build 25
 build 24
 * 🐛 [fix(roast setup)] : on a small laptop screen, Roast Setup stays inside the screen: its tabs scroll, and Cancel and Start Roast stay in view

@@ -177,6 +177,9 @@ class ViewerMixin:
             QApplication.translate("tilauscope_beancave", "Label (PDF)"), self.generate_and_print_pdf_label)
         self.print_label_action = _action(
             QApplication.translate("tilauscope_beancave", "Print label"), self.generate_and_print_label)
+        self.print_blend_label_action = _action(
+            QApplication.translate("tilauscope_beancave", "Blend label"), self.generate_and_print_blend_label)
+        self.print_blend_label_action.setEnabled(False)
         self.roast_card_action = _action(
             QApplication.translate("tilauscope_beancave", "Roast card (PNG)"), self.on_export_roast_card)
         self.curve_image_action = _action(
@@ -230,6 +233,15 @@ class ViewerMixin:
                               "M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4",
                               QApplication.translate("tilauscope_beancave", "Read the roast folder again")),
         ])
+        # Shown while 2–3 roasts are compared: one label for the blend they make.
+        # Two beans side by side; the printer's state dot follows the roast label's icon.
+        blend_button = PrinterPaletteButton(
+            self.print_blend_label_action,
+            "M11.7 4.5A5 8 20 1 1 6.3 19.5A5 8 20 1 1 11.7 4.5zM17.7 4.5A5 8 20 1 1 12.3 19.5A5 8 20 1 1 17.7 4.5z",
+            QApplication.translate("tilauscope_beancave", "One label for the roasts mixed after roasting"))
+        self.niimbot_overlay.follow_me(blend_button)
+        self.blend_palette = palette_group([blend_button])
+        self.blend_palette.setVisible(False)
         self.palette_divider = QFrame()
         self.palette_divider.setFixedSize(1, 22)
         self.palette_divider.setStyleSheet(f"background:{THEME['SURFACE1']};")
@@ -256,7 +268,7 @@ class ViewerMixin:
         title_row.setSpacing(6)
         title_row.addWidget(self.roast_detail_title, 1)
         for widget in (self.load_artisan_button_viewer, self.load_artisan_background_button_viewer,
-                       self.palette_divider, self.roast_share_palette, self.roast_palette):
+                       self.palette_divider, self.roast_share_palette, self.roast_palette, self.blend_palette):
             title_row.addWidget(widget)
         meta_row = QHBoxLayout()
         meta_row.addWidget(self.roast_detail_meta, 1)
@@ -2247,6 +2259,8 @@ class ViewerMixin:
             action.setEnabled(mono)
         # The printed label also needs the printer ready (heartbeat answered).
         self.print_label_action.setEnabled(mono and getattr(self, "_niimbot_connected", False))
+        self.blend_palette.setVisible(multi)
+        self._update_blend_label_action()
 
     def _if_current_comparison(self, gen: int, slot: Any, *args: Any) -> None:
         if gen == self._multi_load_gen:

@@ -240,6 +240,9 @@ comparison is framed on its roasts — and **View** offers three ways to compare
   the *shape* of a phase can be compared independent of how long it happened to run. No rate of
   rise is drawn in this view: stretching time would make the rate a figure about nothing.
 
+With two or three roasts selected, a **Blend label** icon also prints one label for the roasts
+mixed after roasting — see [The blend label](labels-and-qr.md#the-blend-label).
+
 A comparison is drawn the way the roasting window draws a roast: the same frame, the same phase
 grounds, the same milestone labels parked above the curves. The first roast selected holds the
 chart — it keeps the bean colour, carries the phase grounds and the labelled milestones, and every
@@ -461,6 +464,15 @@ the weight is typed, beside the loss to aim for and its range — the same aim t
 built from this lot's moisture, the level the roast ran and its development. It turns green
 inside the range and orange outside. A roast without first crack and drop marked has no level
 to read, so only the loss itself is shown.
+
+Sometimes Artisan already has a roasted weight it only guessed — for instance when the batch
+size was taken from the background profile. The form then opens with the weight field empty
+and that guess shown greyed inside it (*≈ 340*), a dashed outline and an **ESTIMATE** tag
+reading *Weigh your beans and type the real weight.* The weight loss beside it is marked as
+approximate and is not coloured against the aim. Typing the weight, or clicking the floating
+scale reading (see [Bluetooth scale](hardware.md#bluetooth-scale)), replaces the estimate;
+clearing the field brings it back. Saving without weighing keeps the estimate, still marked as
+one, so the roast does not pass for weighed.
 
 Across the top the form recalls which roast this is — the coffee, its batch number, and the
 five figures the roast produced: total time, charge and drop temperature, development time

@@ -43,13 +43,23 @@ from PyQt6.QtWidgets import (QApplication, QVBoxLayout, QHBoxLayout, QLabel, QPu
 from tilauscope.niimprint import Niimprint_PaperType
 from tilauscope.tilauscope_types import (show_styled_message,
                                          THEME, print_progress_pill)
-from tilauscope.niimprint import (NiimbotHeartbeat, NiimbotRFIDinfo,
+from tilauscope.niimprint import (NIIMBOT_B1_ID, NiimbotHeartbeat, NiimbotRFIDinfo,
                                   niimbot_display_name, niimbot_model)
 from tilauscope.cave.common import (
     _log, _logd, _safe_filename)
 from tilauscope.cave.widgets import (
     QRCodeDialog)
 from tilauscope.cave.workers import NiimbotWorker, _CallableWorker
+
+
+def _roll_size(printer, t: dict) -> tuple[int, int]:
+    """(height along the feed, width across the head) in mm from a Niimbot cloud
+    template. B21 templates are portrait, so the two swap as we print vertical;
+    B1 templates already give the label as it lies under the head."""
+    w, h = int(t["width"]), int(t["height"])
+    if getattr(printer, "model_id", 0) == NIIMBOT_B1_ID:
+        return h, w
+    return w, h
 
 
 def _print_title(printer) -> str:
@@ -254,7 +264,7 @@ class PrintingMixin:
             self.np.paperstyle = self.np.get_paper_type(rfid)
             if rfid is not None and rfid.valid:
                 _logd.debug(f"rfid detected, confirmed paper type={rfid.type} remaining labels={rfid.used_len}/{rfid.total_len}")
-                self.np.remaining_labels = rfid.used_len if rfid.used_len is not None else 0
+                self.np.remaining_labels = self.np.remaining_from_rfid(rfid)
                 self.np.total_labels = rfid.total_len if rfid.total_len is not None else 0
                 # A web request of up to 10 s: off the GUI thread, the roll size lands in _on_cloud_template.
                 barcode = str(rfid.barcode)
@@ -301,6 +311,7 @@ class PrintingMixin:
             self.niimbot_overlay.update_status(text, color)
             self._niimbot_connected = True
             self.print_label_action.setEnabled(self._one_roast_selected())
+            self._update_blend_label_action()
             _logd.debug("everything is ok")
             return
         self._niimbot_connected = False
@@ -314,8 +325,8 @@ class PrintingMixin:
             if self.is_shutting_down or self.np is None:
                 return
             if isinstance(t, dict):
-                try:   # swap as we print vertical on B21
-                    self.np.paper_height, self.np.paper_width = int(t["width"]), int(t["height"])
+                try:
+                    self.np.paper_height, self.np.paper_width = _roll_size(self.np, t)
                 except (KeyError, TypeError, ValueError):
                     _log.warning(f"niimbot cloud template without a roll size: {t}")
             if self._niimbot_awaiting_paper:
@@ -343,6 +354,7 @@ class PrintingMixin:
             THEME["CRITICAL"]
         )
         self.print_label_action.setEnabled(False)
+        self._update_blend_label_action()
     # À ajouter dans la classe BeancaveDlg
     # À ajouter dans la classe BeancaveDlg
     # ── Polling heartbeat Niimbot (5 s) ──────────────────────────────────────
@@ -398,6 +410,7 @@ class PrintingMixin:
             THEME["WARNING"]
         )
         self.print_label_action.setEnabled(False)
+        self._update_blend_label_action()
 
     def _niimbot_ready_status(self) -> tuple[str, str]:
         """Texte + couleur du bandeau quand l'imprimante est prête à imprimer.
@@ -443,17 +456,17 @@ class PrintingMixin:
             self.niimbot_overlay.update_status(status_txt, THEME["WARNING"])
             self._niimbot_connected = False   # every print button reads this flag
             self.print_label_action.setEnabled(False)
+            self._update_blend_label_action()
             return
 
         # ── Mise à jour RFID si rouleau changé ───────────────────────────────
         if rfid is not None and rfid.valid:
             prev_h = self.np.paper_height if self.np else 0
-            self.np.remaining_labels  = rfid.used_len  if rfid.used_len  is not None else 0
+            self.np.remaining_labels  = self.np.remaining_from_rfid(rfid)
             self.np.total_labels = rfid.total_len if rfid.total_len is not None else 0
             t = self.get_cloud_template_info(str(rfid.barcode))
             if t is not None:
-                new_h = int(t["width"])
-                new_w = int(t["height"])
+                new_h, new_w = _roll_size(self.np, t)
                 if new_h != prev_h:
                     _logd.debug(f"Niimbot poll: nouveau rouleau détecté {new_w}x{new_h}mm")
                 self.np.paper_height = new_h
@@ -466,6 +479,7 @@ class PrintingMixin:
             self.niimbot_overlay.update_status(text, color)
             self._niimbot_connected = True
             self.print_label_action.setEnabled(self._one_roast_selected())
+            self._update_blend_label_action()
         else:
             self._niimbot_connected = False
             self.niimbot_overlay.update_status(
@@ -538,29 +552,7 @@ class PrintingMixin:
             img = self.roast_label_image(bean, data)
             copies = self.preview_roast_label(img, self)
             if copies:
-                # Progression dans la pastille flottante (host A) : la barre
-                # d'état garde l'état imprimante au lieu d'être détournée.
-                self._roast_print_copies = copies
-                self.niimbot_thread = QThread()
-                self._roast_print_out = 0
-                self.niimbot_worker = NiimbotWorker(self.np, img, self.np.paperstyle, copies=copies)
-                self._print_pill = print_progress_pill(
-                    self.container, copies, self.niimbot_worker.cancel)
-                self._print_pill.set_margin(28, 28)   # clear of the size grip
-                self.niimbot_worker.copy_progress.connect(self._on_roast_copy_progress)
-                self.niimbot_worker.moveToThread(self.niimbot_thread)
-
-                self.niimbot_worker.print_finished.connect(self._on_print_success)
-                self.niimbot_worker.print_error.connect(self._on_print_error)
-                self.niimbot_worker.print_unconfirmed.connect(self._on_print_unconfirmed)
-                self.niimbot_thread.started.connect(self.niimbot_worker.run)
-                # the worker goes with its thread object, never by its own deleteLater
-                self.niimbot_thread._worker = self.niimbot_worker
-                self.niimbot_worker.print_finished.connect(self.niimbot_thread.quit)
-                self.niimbot_worker.print_error.connect(self.niimbot_thread.quit)
-                self.niimbot_worker.print_unconfirmed.connect(self.niimbot_thread.quit)
-                self.niimbot_thread.finished.connect(self.niimbot_thread.deleteLater)
-                self.niimbot_thread.start()
+                self._start_label_print(img, copies)
         except ValueError as e:
             self._show_message(self,
                 _print_title(self.np),
@@ -572,6 +564,114 @@ class PrintingMixin:
                 QApplication.translate("Error Message", "Error") + f" : {e}",
                 QMessageBox.Icon.Critical)
             _logd.error(f"Label printing error: {e}")
+
+    def _start_label_print(self, img, copies: int) -> None:
+        """Send the label image to the Niimbot on its worker thread, with the progress pill."""
+        # Progression dans la pastille flottante (host A) : la barre
+        # d'état garde l'état imprimante au lieu d'être détournée.
+        self._roast_print_copies = copies
+        self.niimbot_thread = QThread()
+        self._roast_print_out = 0
+        self.niimbot_worker = NiimbotWorker(self.np, img, self.np.paperstyle, copies=copies)
+        self._print_pill = print_progress_pill(
+            self.container, copies, self.niimbot_worker.cancel)
+        self._print_pill.set_margin(28, 28)   # clear of the size grip
+        self.niimbot_worker.copy_progress.connect(self._on_roast_copy_progress)
+        self.niimbot_worker.moveToThread(self.niimbot_thread)
+
+        self.niimbot_worker.print_finished.connect(self._on_print_success)
+        self.niimbot_worker.print_error.connect(self._on_print_error)
+        self.niimbot_worker.print_unconfirmed.connect(self._on_print_unconfirmed)
+        self.niimbot_thread.started.connect(self.niimbot_worker.run)
+        # the worker goes with its thread object, never by its own deleteLater
+        self.niimbot_thread._worker = self.niimbot_worker
+        self.niimbot_worker.print_finished.connect(self.niimbot_thread.quit)
+        self.niimbot_worker.print_error.connect(self.niimbot_thread.quit)
+        self.niimbot_worker.print_unconfirmed.connect(self.niimbot_thread.quit)
+        self.niimbot_thread.finished.connect(self.niimbot_thread.deleteLater)
+        self.niimbot_thread.start()
+
+    # ── Blend of 2–3 roasts mixed after roasting ─────────────────────────────
+
+    def _blend_selection_ok(self) -> bool:
+        """2 or 3 roasts selected: what the blend label takes."""
+        from tilaucore.label_30mm import BLEND_MAX, BLEND_MIN  # noqa: PLC0415
+        return BLEND_MIN <= len(self.selected_roast_fnames()) <= BLEND_MAX
+
+    def _update_blend_label_action(self) -> None:
+        action = getattr(self, "print_blend_label_action", None)
+        if action is not None:
+            action.setEnabled(self._blend_selection_ok() and getattr(self, "_niimbot_connected", False))
+
+    def _bean_of_roast(self, data: dict, fname: str):
+        """The green bean a roast was made from, else a bean named after the roast."""
+        from tilaucore.beans import GreenBean  # noqa: PLC0415
+        bean_field = (data or {}).get("beans", "") or ""
+        match = self.uuid_pattern.search(bean_field)
+        if match and self.cave and getattr(self.cave, "green_beans", None):
+            bean = getattr(self, "uuidmap", {}).get(match.group(1))
+            if bean is not None:
+                return bean
+        name = str((data or {}).get("title") or "").strip() or Path(fname).stem
+        return GreenBean(name=name)
+
+    @pyqtSlot()
+    def generate_and_print_blend_label(self) -> None:
+        """One label for 2 or 3 roasts mixed after roasting: their coffees and shares."""
+        from tilaucore import label_30mm, tasting_log  # noqa: PLC0415
+        from tilauscope.cave.blend_dialog import ask_blend  # noqa: PLC0415
+        from tilauscope.label_printer import paint_30mm  # noqa: PLC0415
+        title = QApplication.translate("tilauscope_beancave", "Blend label")
+        running = getattr(self, "niimbot_thread", None)
+        try:
+            busy = running is not None and running.isRunning()
+        except RuntimeError:  # C++ object already deleted by its finished → deleteLater
+            busy = False
+        if busy:
+            self._show_message(self, title,
+                QApplication.translate("tilauscope_beancave", "A print is already in progress"),
+                QMessageBox.Icon.Warning)
+            return
+        fnames = self.selected_roast_fnames()
+        if not self._blend_selection_ok():
+            self._show_message(self, title,
+                QApplication.translate("tilauscope_beancave", "Select 2 or 3 roasts for a blend label."),
+                QMessageBox.Icon.Warning)
+            return
+        try:
+            if self.np is None:
+                raise ValueError(QApplication.translate("tilauscope_beancave", "Printer: Disconnected"))
+            if self.np.remaining_labels == 0:
+                raise ValueError(QApplication.translate("tilauscope_beancave",
+                    "There is no more labels on the roll, please load a new roll"))
+            if self.np.paper_height != 30:
+                raise ValueError(QApplication.translate("tilauscope_beancave",
+                    "The blend label needs 50 × 30 mm labels") + f" ({self.np.paper_width}x{self.np.paper_height})")
+            tastings = tasting_log.load(getattr(self, 'beancave_directory', None)).entries
+            roasts = []
+            for fname in fnames:
+                data = self.get_alog_data(Path(self.alog_directory) / fname)
+                if data is None:
+                    raise ValueError(QApplication.translate("tilauscope_beancave", "Could not read") + f" {fname}")
+                tasting = tastings.get(str(data.get('roastUUID') or ''))
+                roasts.append((self._bean_of_roast(data, fname), data,
+                               list(tasting.tasted_notes or []) if tasting else []))
+
+            def render(shares: list[int]):
+                parts = [(bean, data, share, notes) for (bean, data, notes), share in zip(roasts, shares, strict=True)]
+                return paint_30mm(label_30mm.blend_layout(parts, lambda text: QApplication.translate(*text)))
+
+            colours = [self._comparison_colour(i) for i in range(len(roasts))]
+            choice = ask_blend(self, [bean.name or "" for bean, _data, _notes in roasts], colours, render)
+            if choice is not None:
+                shares, copies = choice
+                self._start_label_print(render(shares), copies)
+        except ValueError as e:
+            self._show_message(self, title, str(e), QMessageBox.Icon.Warning)
+        except Exception as e:  # noqa: BLE001
+            self._show_message(self, title,
+                QApplication.translate("Error Message", "Error") + f" : {e}", QMessageBox.Icon.Critical)
+            _logd.error(f"Blend label printing error: {e}")
 
     def roast_label_image(self, bean, data: dict):
         """The roast's Niimbot label for the roll in the printer: BeanCave's roast print and the result form at

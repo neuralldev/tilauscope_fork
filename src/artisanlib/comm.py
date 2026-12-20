@@ -1124,8 +1124,8 @@ class serialport:
             if self.aw.qmc.backgroundprofile is not None and len(self.aw.qmc.timeB)>0: # a non-empty background profile is loaded
                 # set CM reference timeb to first reading of the background profile, if any
                 first_timeb:float = self.aw.qmc.timeB[0]
-                t1 = -1
-                t2 = -1
+                t1 = -1.
+                t2 = -1.
                 # update counts and sum_of_squared_differences
                 BTlimit = self.aw.qmc.phases[1]
                 BT = (self.aw.qmc.temp2[-1] if len(self.aw.qmc.temp2)>0 else -1)
@@ -3283,11 +3283,11 @@ class serialport:
                     elif r[index+11] == 10: # 10="\x0a"
                         ts1 = s1
                         s1 = s2
-                        s2 = s2-s1
+                        s2 = s2 - ts1
                     elif r[index+11] == 138: # 138="\x8a"
                         ts1 = s1
                         s1 = s2
-                        s2 = s1 + s2
+                        s2 = ts1 + s2
                     elif r[index+11] in {66, 194}:  # 66="\x42" and 194="\xc2"
                         s1 = s2
                         s2 = -1.

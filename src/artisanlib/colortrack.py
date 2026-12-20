@@ -25,9 +25,7 @@
 # AUTHOR
 # Marko Luther, 2024
 
-__lazy_modules__ = { 'asyncio' }
 
-import asyncio
 import logging
 import numpy as np
 
@@ -37,6 +35,7 @@ from collections.abc import Callable
 from typing import override, Final, TYPE_CHECKING
 
 if TYPE_CHECKING:
+    import asyncio
     from PyQt6.QtCore import QRegularExpressionMatch # pylint: disable=unused-import
     from artisanlib.atypes import SerialSettings # pylint: disable=unused-import
     import numpy.typing as npt # pylint: disable=unused-import
@@ -62,7 +61,7 @@ class ColorTrack(AsyncComm):
         self._color_regex: Final[QRegularExpression] = QRegularExpression(r'\d+\.\d+')
 
         # weights for averaging (length 5)
-        self._weights:Final[npt.NDArray[np.float64]] = np.array([1,2,3,5,7])
+        self._weights:Final[npt.NDArray[np.float64]] = np.array([1.,2.,3.,5.,7.])
         # received but not yet consumed readings
         self._received_readings:npt.NDArray[np.float64] = np.array([])
 
@@ -94,7 +93,7 @@ class ColorTrack(AsyncComm):
 
     # https://www.oreilly.com/library/view/using-asyncio-in/9781492075325/ch04.html
     @override
-    async def read_msg(self, stream: asyncio.StreamReader) -> None:
+    async def read_msg(self, stream:'asyncio.StreamReader') -> None:
         line = await stream.readline()
         if self._logging:
             _log.debug('received: %s',line)

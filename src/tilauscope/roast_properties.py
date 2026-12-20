@@ -5668,17 +5668,22 @@ class RoastResultDialog(QDialog):
 
         # Whole-bean weight (large field)
         # the loaded profile's weight, in grams: qmc keeps the profile's own unit
-        self._roasted_weight_edit = QLineEdit(str(round(_to_grams(qmc.weight[1], qmc.weight[2]), 1)))
-        self._roasted_weight_edit.setPlaceholderText("0")
+        roasted_g = round(_to_grams(qmc.weight[1], qmc.weight[2]), 1)
+        # Artisan flags a weight out it guessed (scheduler, batch size taken from the
+        # background) rather than one weighed: shown greyed in the empty field, kept
+        # as an estimate until the operator types or captures the real weight.
+        self._roasted_estimate_g: float | None = (
+            roasted_g if getattr(qmc, 'end_weight_est', 0) == 1 and roasted_g > 0 else None)
+        if self._roasted_estimate_g is None:
+            self._roasted_weight_edit = QLineEdit(str(roasted_g))
+            self._roasted_weight_edit.setPlaceholderText("0")
+        else:
+            self._roasted_weight_edit = QLineEdit()
+            self._roasted_weight_edit.setPlaceholderText(f"≈ {self._roasted_estimate_g:g}")
         self._roasted_weight_edit.setMinimumHeight(48)
         self._roasted_weight_edit.setMaximumWidth(150)
         self._roasted_weight_edit.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self._roasted_weight_edit.setStyleSheet(
-            f"QLineEdit {{ font-size: 26px; font-weight: bold; color: {THEME['TEXT']};"
-            f"background: {THEME['SURFACE']}; border: 1px solid {THEME['BORDER']};"
-            f"border-radius: 8px; padding: 6px 12px; }}"
-            f"QLineEdit:focus {{ border-color: {THEME['ACCENT']}; }}"
-        )
+        self._roasted_weight_edit.textChanged.connect(self._refresh_estimate_cue)
         self._roasted_weight_edit.textChanged.connect(self._update_loss_label)
         rw_unit = QLabel("g")
         rw_unit.setStyleSheet(f"color: {THEME['SUBTEXT']}; font-size: 18px;")
@@ -5694,6 +5699,26 @@ class RoastResultDialog(QDialog):
         weight_row.addWidget(self._loss_lbl)
         weight_row.addStretch()
         left_col.addLayout(weight_row)
+
+        # Estimate cue — only while the field shows Artisan's guess
+        self._estimate_cue = QWidget()
+        cue_row = QHBoxLayout(self._estimate_cue)
+        cue_row.setContentsMargins(0, 0, 0, 0)
+        cue_row.setSpacing(8)
+        estimate_pill = QLabel(QApplication.translate("tilauscope_roast_setup", "ESTIMATE"))
+        estimate_pill.setStyleSheet(
+            f"color: {THEME['YELLOW']}; background: rgba(249, 226, 175, 0.12);"
+            f"border-radius: 10px; padding: 3px 10px; font-size: 11px; font-weight: bold;"
+            f"letter-spacing: 1px;"
+        )
+        estimate_hint = QLabel(QApplication.translate("tilauscope_roast_setup",
+            "Weigh your beans and type the real weight."))
+        estimate_hint.setStyleSheet(f"color: {THEME['SUBTEXT1']}; font-size: 12px;")
+        cue_row.addWidget(estimate_pill)
+        cue_row.addWidget(estimate_hint)
+        cue_row.addStretch()
+        left_col.addWidget(self._estimate_cue)
+        self._refresh_estimate_cue()
 
         # Defects field
         defect_row = QHBoxLayout()
@@ -5957,16 +5982,41 @@ class RoastResultDialog(QDialog):
 
     # ── Live label updates ────────────────────────────────────────────────────
 
+    def _roasted_grams(self) -> tuple[float, bool]:
+        """(roasted weight in g, whether it is Artisan's estimate).
+
+        A typed or captured weight wins; an empty or zero field falls back on the
+        estimate, so clearing the field goes back to it.
+        """
+        try:
+            typed = float(self._roasted_weight_edit.text().replace(',', '.') or '0')
+        except ValueError:
+            typed = 0.0
+        if typed > 0 or self._roasted_estimate_g is None:
+            return typed, False
+        return self._roasted_estimate_g, True
+
+    @pyqtSlot()
+    def _refresh_estimate_cue(self) -> None:
+        """Dashed border and ESTIMATE pill while the field shows the estimate."""
+        estimated = self._roasted_grams()[1]
+        border = f"1px dashed {THEME['YELLOW']}" if estimated else f"1px solid {THEME['BORDER']}"
+        self._roasted_weight_edit.setStyleSheet(
+            f"QLineEdit {{ font-size: 26px; font-weight: bold; color: {THEME['TEXT']};"
+            f"background: {THEME['SURFACE']}; border: {border};"
+            f"border-radius: 8px; padding: 6px 12px; }}"
+            f"QLineEdit:focus {{ border-color: {THEME['ACCENT']}; }}"
+        )
+        if hasattr(self, '_estimate_cue'):
+            self._estimate_cue.setVisible(estimated)
+
     @pyqtSlot()
     def _update_defect_percentage(self) -> None:
         """Recompute and display the defect % whenever either weight/defectchanges."""
         roasted:float = 0.0
         defects:float = 0.0
         percent:float = 0.0
-        try:
-            roasted = float(self._roasted_weight_edit.text().replace(',', '.') or '0')
-        except ValueError:
-            pass
+        roasted = self._roasted_grams()[0]
         try:
             defects = float(self._defects_edit.text().replace(',', '.') or '0')
         except ValueError:
@@ -6006,10 +6056,7 @@ class RoastResultDialog(QDialog):
         if not green:
             self._loss_lbl.setText("")
             return
-        try:
-            roasted = float(self._roasted_weight_edit.text().replace(',', '.') or '0')
-        except ValueError:
-            roasted = 0.0
+        roasted, estimated = self._roasted_grams()
         try:
             defects = float(self._defects_edit.text().replace(',', '.') or '0')
         except ValueError:
@@ -6018,7 +6065,12 @@ class RoastResultDialog(QDialog):
         if (roasted-defects) > 0 and green > 0:
             loss_pct = (1.0 - ((roasted - defects) / green)) * 100.0
             aim = self._loss_aim()
-            if aim is None:
+            if estimated:
+                # no aim colour: judging a guess would read as a verdict on the roast
+                color = THEME['OVERLAY2']
+                hint = QApplication.translate("tilauscope_roast_setup",
+                    "≈ {0:.1f} % loss, from the estimate  (green: {1:.0f} g)").format(loss_pct, green)
+            elif aim is None:
                 color = THEME['SUBTEXT']
                 hint = QApplication.translate("tilauscope_roast_setup",
                     "{0:.1f} % loss  (green: {1:.0f} g)").format(loss_pct, green)
@@ -6253,19 +6305,19 @@ class RoastResultDialog(QDialog):
 
     # ── OK / Cancel ──────────────────────────────────────────────────────────
 
+    #: Artisan's guessed weight out, in g, while it is not weighed (set in the form build).
+    _roasted_estimate_g: float | None = None
+
     #: What saving the form writes into qmc — put back when the save fails.
     _QMC_FIELDS: Final[tuple[str, ...]] = (
-        'beans', 'weight', 'roasted_defects_weight', 'whole_color', 'ground_color',
+        'beans', 'weight', 'end_weight_est', 'roasted_defects_weight', 'whole_color', 'ground_color',
         'color_system_idx', 'tipping_flag', 'scorching_flag', 'roastingnotes',
         'roastbatchprefix', 'roastbatchnr', 'roastbatchpos',
     )
 
     @pyqtSlot()
     def _on_ok(self) -> None:
-        try:
-            roasted_w = float(self._roasted_weight_edit.text().replace(',', '.') or '0')
-        except ValueError:
-            roasted_w = 0.0
+        roasted_w, roasted_estimated = self._roasted_grams()
         try:
             defects_w = float(self._defects_edit.text().replace(',', '.') or '0')
         except ValueError:
@@ -6298,6 +6350,7 @@ class RoastResultDialog(QDialog):
             # tuple; the form's grams go back in the profile's own unit.
             w0, _, w2 = qmc.weight
             qmc.weight        = (w0, _from_grams(roasted_w, w2), w2)
+            qmc.end_weight_est = 1 if roasted_estimated else 0  # an untouched estimate stays one
             # These fields are Agtron: kept in the profile's own colour system,
             # as the last roast's card and the Roasts tab keep them (roast_edit)
             # A colour left as shown keeps the meter's own reading: the Agtron shown is
