@@ -23,9 +23,11 @@ import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
 
 /**
- * Niimbot B21S label printer, same protocol and print flow as the desktop driver
- * (niimprint.py, D110M V4 firmware): packets 55 55 type len data xor AA AA, one
- * packet per write without response, an answer to a request is its type + 1.
+ * Niimbot B21S and B1 label printers, same protocol and print flows as the desktop
+ * driver (niimprint.py: D110M V4 firmware on the B21S, niimbluelib's B1 task on the
+ * B1, picked from the model the printer reports on connect): packets 55 55 type len
+ * data xor AA AA, one packet per write without response, an answer to a request is
+ * its type + 1. The last model seen is remembered, to name the printer while it is off.
  * Every exchange runs on one job thread, so the keep-alive never cuts into a
  * print. Two keep-alives in a row without an answer are a lost printer. A print
  * ends PRINTED (the printer reported the label out), FAILED (stopped before any
@@ -38,6 +40,7 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
     private val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
     private val answers = LinkedBlockingQueue<Packet>()
     private val written = Semaphore(0)
+    private val prefs = context.getSharedPreferences("printer", Context.MODE_PRIVATE)
 
     // Job thread only, except where noted.
     @Volatile private var gatt: BluetoothGatt? = null
@@ -57,6 +60,8 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
     private var print: String? = null // sending, printing, printed, unconfirmed, failed
     private var progress = 0
     private var failure: String? = null // no_answer, cover_open
+    private var modelId = 0 // read on connect; 0 until then
+    private var model: String? = prefs.getString(MODEL_KEY, null) // "B1", "B21S"…: the last one seen
 
     private class Packet(val type: Int, val data: ByteArray) {
         fun bytes(): ByteArray {
@@ -195,7 +200,7 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
         jobs.schedule({ if (gatt === attempt && state == "connecting") drop() }, CONNECT_TIMEOUT_MS, TimeUnit.MILLISECONDS)
     }
 
-    /** As the desktop does on connect: the initial packet, a heartbeat, the roll's tag. */
+    /** As the desktop does on connect: the initial packet, a heartbeat, the model, the roll's tag. */
     private fun greet() {
         write(INITIAL_PACKET)
         Thread.sleep(100)
@@ -203,6 +208,7 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
             drop()
             return
         }
+        readModel()
         readRoll()
         missed = 0
         state = "connected"
@@ -217,20 +223,15 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
     private fun run(rows: ByteArray): String {
         if (!heartbeat()) return fail("no_answer")
         if ((paper ?: 0) != 0 || (cover ?: 0) != 0) return fail("cover_open")
-        if (exchange(SET_LABEL_DENSITY, byteArrayOf(DENSITY.toByte()), 16) == null) return fail("no_answer")
-        if (exchange(SET_LABEL_TYPE, byteArrayOf((rollType ?: 0).toByte()), 16) == null) return fail("no_answer")
         val height = rows.size / ROW_BYTES
-        // From printStart on, a job may be open on the printer: close it before giving up.
-        var ready = exchange(START_PRINT, byteArrayOf(0, 1, 0, 0, 0, 0, 0, 0, 0)) != null
-        if (ready) {
-            write(Packet(GET_PRINT_STATUS, ByteArray(0)).bytes())
-            val size = byteArrayOf((height shr 8).toByte(), height.toByte(), (WIDTH shr 8).toByte(), WIDTH.toByte(), 0, 1) +
-                ByteArray(7)
-            ready = exchange(SET_DIMENSION, size) != null
-        }
-        if (!ready) {
-            exchange(END_PRINT, byteArrayOf(1))
-            return fail("no_answer")
+        Niimbot.setup(modelId, rollType, height, WIDTH).forEachIndexed { i, step ->
+            if (!step.answered) {
+                write(Packet(step.type, step.data).bytes())
+            } else if (exchange(step.type, step.data, step.offset) == null) {
+                // From printStart on (the third step), a job may be open on the printer: close it before giving up.
+                if (i >= 2) exchange(END_PRINT, byteArrayOf(1))
+                return fail("no_answer")
+            }
         }
         Thread.sleep(PACKET_INTERVAL_MS)
         val packets = packets(rows, height)
@@ -315,6 +316,17 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
         return true
     }
 
+    /** The model id (info 8) picks the print flow; the name is kept for display. */
+    private fun readModel() {
+        val data = exchange(GET_INFO, byteArrayOf(DEVICE_TYPE.toByte()), DEVICE_TYPE)?.data
+        modelId = data?.fold(0) { id, b -> (id shl 8) or (b.toInt() and 0xff) } ?: 0
+        val name = Niimbot.modelName(modelId, gatt?.device?.name.orEmpty())
+        if (name.isNotEmpty()) {
+            model = name
+            prefs.edit().putString(MODEL_KEY, name).apply()
+        }
+    }
+
     private fun readRoll() {
         val data = exchange(GET_RFID, byteArrayOf(1))?.data ?: return
         if (data.isEmpty() || data[0].toInt() == 0) return
@@ -324,7 +336,8 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
             i += 1 + (data[i].toInt() and 0xff) // serial
             if (data.size - i >= 4) {
                 labelsTotal = ((data[i].toInt() and 0xff) shl 8) or (data[i + 1].toInt() and 0xff)
-                labelsLeft = ((data[i + 2].toInt() and 0xff) shl 8) or (data[i + 3].toInt() and 0xff)
+                val counter = ((data[i + 2].toInt() and 0xff) shl 8) or (data[i + 3].toInt() and 0xff)
+                labelsLeft = Niimbot.labelsLeft(modelId, labelsTotal ?: 0, counter)
             }
             if (data.size - i >= 5) rollType = data[i + 4].toInt() and 0xff
         } catch (_: IndexOutOfBoundsException) {
@@ -382,6 +395,7 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
         }
         gatt = null
         battery = null; cover = null; paper = null; rollType = null; labelsLeft = null; labelsTotal = null
+        modelId = 0
         print = null
         failure = null
     }
@@ -410,7 +424,8 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
         onState(JSONObject().put("state", state).put("battery", battery ?: JSONObject.NULL).put("cover", cover ?: JSONObject.NULL)
             .put("paper", paper ?: JSONObject.NULL).put("roll_type", rollType ?: JSONObject.NULL)
             .put("labels_left", labelsLeft ?: JSONObject.NULL).put("labels_total", labelsTotal ?: JSONObject.NULL)
-            .put("print", print ?: JSONObject.NULL).put("progress", progress).put("failure", failure ?: JSONObject.NULL))
+            .put("print", print ?: JSONObject.NULL).put("progress", progress).put("failure", failure ?: JSONObject.NULL)
+            .put("model", model ?: JSONObject.NULL))
     }
 
     private companion object {
@@ -418,22 +433,20 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
         val CHANNEL_UUID: UUID = UUID.fromString("bef8d6c9-9c21-4c9e-b632-bd58c1009f9f")
         val CCCD_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
         val INITIAL_PACKET = byteArrayOf(0xC1.toByte(), 0x01, 0x01, 0xC1.toByte())
+        const val MODEL_KEY = "model"
         const val GET_RFID = 0x1A
+        const val GET_INFO = 0x40
+        const val DEVICE_TYPE = 8
         const val HEARTBEAT = 0xDC
-        const val SET_LABEL_TYPE = 0x23
-        const val SET_LABEL_DENSITY = 0x21
-        const val START_PRINT = 0x01
         const val END_PRINT = 0xF3
         const val END_PAGE_PRINT = 0xE3
-        const val SET_DIMENSION = 0x13
-        const val GET_PRINT_STATUS = 0xA3
+        const val GET_PRINT_STATUS = Niimbot.GET_PRINT_STATUS
         const val PRINT_STATUS_ANSWER = 0xB3
         const val PRINT_BITMAP_ROW_INDEXED = 0x83
         const val PRINT_EMPTY_ROW = 0x84
         const val PRINT_BITMAP_ROW = 0x85
         const val PRINTER_ACK = 0xD3
         val ERROR_TYPES = setOf(0x00, 0xDA, 0xDB)
-        const val DENSITY = 3
         const val WIDTH = 384
         const val ROW_BYTES = WIDTH / 8
         const val MAX_ROWS_PER_BLOCK = 200
@@ -446,5 +459,46 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
         const val HEARTBEAT_MS = 5000L
         const val CONNECT_TIMEOUT_MS = 15_000L
         const val RECONNECT_MS = 2000L
+    }
+}
+
+/** What tells the B1 from the B21S, out of the link so its bytes can be checked (desktop niimprint.py). */
+internal object Niimbot {
+    const val B1_ID = 4096
+    private val MODELS = mapOf(768 to "B21", 777 to "B21S", B1_ID to "B1")
+    private const val SET_LABEL_DENSITY = 0x21
+    private const val SET_LABEL_TYPE = 0x23
+    private const val START_PRINT = 0x01
+    private const val START_PAGE_PRINT = 0x03
+    private const val SET_DIMENSION = 0x13
+    const val GET_PRINT_STATUS = 0xA3
+    private const val DENSITY = 3
+    private const val UNKNOWN_ROLL = 0
+    private const val WITH_GAPS = 1
+    private const val CONTINUOUS = 3
+
+    /** One step before the image: a request and the offset of its answer, or a packet sent one way. */
+    class Step(val type: Int, val data: ByteArray, val offset: Int = 1, val answered: Boolean = true)
+
+    /** "B1", "B21S"… from the id the printer reports; an unknown id: the advertised name before "-". */
+    fun modelName(id: Int, advertised: String): String = MODELS[id] ?: advertised.substringBefore("-").trim()
+
+    /** The B21S roll tag counts the labels left, the B1 one the labels used. */
+    fun labelsLeft(id: Int, total: Int, counter: Int): Int = if (id == B1_ID) maxOf(0, total - counter) else counter
+
+    /** B1: niimbluelib's B1 task (7-byte printStart, pageStart, 6-byte page size); a continuous or unknown roll
+     *  goes out as gaps, the B1 has none. Else D110M V4: 9-byte printStart, a one-way status, 13-byte page size. */
+    fun setup(id: Int, rollType: Int?, height: Int, width: Int): List<Step> {
+        val b1 = id == B1_ID
+        val roll = rollType ?: UNKNOWN_ROLL
+        val type = if (b1 && (roll == UNKNOWN_ROLL || roll == CONTINUOUS)) WITH_GAPS else roll
+        val size = byteArrayOf((height shr 8).toByte(), height.toByte(), (width shr 8).toByte(), width.toByte(), 0, 1)
+        val head = listOf(Step(SET_LABEL_DENSITY, byteArrayOf(DENSITY.toByte()), 16), Step(SET_LABEL_TYPE, byteArrayOf(type.toByte()), 16))
+        return head + if (b1) {
+            listOf(Step(START_PRINT, byteArrayOf(0, 1, 0, 0, 0, 0, 0)), Step(START_PAGE_PRINT, byteArrayOf(1)), Step(SET_DIMENSION, size))
+        } else {
+            listOf(Step(START_PRINT, byteArrayOf(0, 1, 0, 0, 0, 0, 0, 0, 0)), Step(GET_PRINT_STATUS, ByteArray(0), answered = false),
+                Step(SET_DIMENSION, size + ByteArray(7)))
+        }
     }
 }

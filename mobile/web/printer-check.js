@@ -55,7 +55,7 @@ var PrinterCheck = (function () {
     g.fillText(line, 16, y);
     g.fillRect(14, H - 50, W - 28, 2);
     g.font = "18px sans-serif"; g.fillText(when, 16, H - 20);
-    var tag = "B21S"; g.fillText(tag, W - 16 - g.measureText(tag).width, H - 20);
+    var tag = link.model ? "Niimbot " + link.model : "Niimbot"; g.fillText(tag, W - 16 - g.measureText(tag).width, H - 20);
     return Label.oneBit(c);
   }
 
@@ -126,12 +126,14 @@ var PrinterCheck = (function () {
   window.onPrinter = function (d) {
     if (!box) return;
     if (d.state === "connected") wasConnected = true;
+    var renamed = d.model !== link.model; // the printer the link names (the last one seen until it answers)
     link = d;
+    if (renamed) label = draw1bit(stamp());
     draw();
   };
 
   return {
-    open: function (container, device) { box = container; address = device.address; name = device.name || "the printer"; label = draw1bit(stamp()); connect(); },
+    open: function (container, device) { box = container; address = device.address; name = device.name || "the printer"; link = {}; label = draw1bit(stamp()); connect(); },
     close: function () { if (box) send("printer_disconnect"); box = null; }
   };
 })();

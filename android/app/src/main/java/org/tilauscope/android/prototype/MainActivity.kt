@@ -368,7 +368,7 @@ class MainActivity : Activity() {
             "cave_pick" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_CAVE)
             "cave_import" -> pickedCave?.let { (stage, name) -> service.execute("cave_import", stage, name) }
             "cave_export" -> sendCave()
-            "save_setup", "save_mqtt", "choose_coffee", "save_coffee", "save_storage", "set_roast_setup", "get_roast", "get_plan", "set_plan_choice", "save_tasting", "roast_label", "roast_card", "get_roast_energy", "edit_roast" ->
+            "save_setup", "save_mqtt", "choose_coffee", "save_coffee", "save_storage", "set_roast_setup", "get_roast", "get_plan", "set_plan_choice", "save_tasting", "roast_label", "blend_label", "roast_card", "get_roast_energy", "edit_roast" ->
                 service.execute(method, argument)
             "get_roasts", "resume_preheat", "resume_follow", "get_alarms", "exit_simulation", "get_energy",
             "resume_auto", "cancel_auto_drop" -> service.execute(method)

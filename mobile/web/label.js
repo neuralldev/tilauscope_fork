@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Tilau
 // This file is part of TilauScope.
 
-// The B21S labels drawn on the tablet. The roast label is laid out by the core
+// The Niimbot labels (B21S, B1) drawn on the tablet. The roast label is laid out by the core
 // (tilaucore.label_30mm, the template chosen in Settings › Devices) as a list of shapes on the
 // 384 × 240 dot label; the desktop paints the same list with Pillow. Text is DejaVu Sans with each
 // character placed on Pillow's own advance (label-metrics.js), so it lands where the desktop prints it.
@@ -109,13 +109,15 @@ var Label = (function () {
       return true;
     };
     /** The core's layout of the label asked for (null when it could not make it). */
-    ctl.print = function (layout) {
-      if (!layout) { set(null); toast("No label for this roast: it needs its coffee in the BeanCave and Dry end, First crack and Drop marked"); return; }
+    ctl.print = function (layout, why) {
+      if (!layout) { set(null); toast(why || "No label for this roast: it needs its coffee in the BeanCave and Dry end, First crack and Drop marked"); return; }
       ready().then(function () {
         if (!found()) { set(null); toast(NOT_FOUND); return; }
         send("printer_print", base64(oneBit(roast30(layout)).rows));
       }, function () { set(null); toast("The label could not be drawn"); });
     };
+    /** The printer's model once it has answered ("B1", "B21S"), else "". */
+    ctl.model = function () { return link.model || ""; };
     /** The icon: grey until the printer is found, then its state. */
     ctl.icon = function (enabled) {
       var colour = !enabled || (!found() && ctl.state !== "working" && !PROBLEMS[ctl.state]) ? "#6C7086"

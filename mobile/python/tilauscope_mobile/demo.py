@@ -1142,6 +1142,29 @@ class Demo:
         return json.dumps(label_30mm.layout((self.config or {}).get("roast_label") or "", bean, profile,
                                             tasting.tasted_notes if tasting else None))
 
+    def blend_label(self, data: str) -> str:
+        """The desktop's blend label (tilaucore.label_30mm.blend_layout) of 2 or 3 listed roasts mixed after
+        roasting: {roasts: [{origin, name}], shares: [%], seq, print}. seq and print come back as sent, so the
+        page tells a preview from a print and drops a preview already overtaken.
+
+        ValueError when a roast's coffee is not in the BeanCave, or the shares are not whole percents of 1 to 99
+        adding up to 100.
+        """
+        request = json.loads(data)
+        roasts, shares = request["roasts"], request["shares"]
+        if len(shares) != len(roasts) or sum(shares) != 100 or any(type(s) is not int or not 1 <= s <= 99 for s in shares):
+            raise ValueError("A blend's shares are whole percents of 1 to 99 that add up to 100")
+        tastings = tasting_log.load(self.cave.directory).entries
+        parts = []
+        for roast, share in zip(roasts, shares, strict=True):
+            profile = self._roast_over(json.dumps({"origin": roast["origin"], "name": roast["name"]}), "")
+            bean = self._bean_of(profile)
+            if bean is None:
+                raise ValueError("A roast's coffee is not in the BeanCave")
+            tasting = tastings.get(str(profile.get("roastUUID") or ""))
+            parts.append((bean, profile, share, list(tasting.tasted_notes or []) if tasting else []))
+        return json.dumps({"layout": label_30mm.blend_layout(parts), "seq": request.get("seq"), "print": bool(request.get("print"))})
+
     @staticmethod
     def label_samples() -> list:
         """The five templates on a made-up coffee, for Settings › Devices."""

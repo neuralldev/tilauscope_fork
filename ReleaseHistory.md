@@ -1,4 +1,8 @@
 ## [5.0] 2026-11-28
+build 28
+* ⚡ [feat(labels)] : on the Android and iPad apps, the Niimbot B1 label printer is supported alongside the B21S, and the printer's check in Settings › Devices names the model connected
+* ⚡ [feat(labels)] : on the Android and iPad apps, BeanCave › Roasts prints the blend label: the blend icon beside the search numbers the two or three roasts touched, the panel beside the list sets each roast's share on one bar with the label drawn as it will print, and touching the icon again leaves the blend; on a phone, the list narrows to make room
+* ⚡ [feat(docs)] : the Labels and QR guide shows the blend label on the Android and iPad apps, on a tablet and on a phone
 build 27
 * ⚡ [feat(labels)] : the Niimbot B1 label printer is supported alongside the B21S, with its own print sequence, its roll size and the labels left read the way it counts them; screens and messages about printing name the printer connected instead of always saying B21S
 * ⚡ [feat(labels)] : a blend label for two or three roasts mixed after roasting: select them in the Roasts tab, set each roast's share on one bar with the label drawn as it will print, then print; Devices › Printing shows it beside the five roast label templates

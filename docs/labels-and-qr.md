@@ -98,8 +98,20 @@ printer answers again.
 
 Roasts mixed after roasting — two or three of them, poured into one bag — get one label of their
 own. Select the two or three roasts in the **Roasts** tab: the comparison's icons then show a
-**Blend label** icon, two beans side by side, with the printer's state as a dot. It opens
-**Your blend**:
+**Blend label** icon, two beans side by side, with the printer's state as a dot.
+
+<!-- CAPTURE 4.20 [scene:cave_blend_icon] — the Roasts tab's head with two roasts compared and a B1 ready: the
+     two names and their colour chips, the comparison's icons with the Blend label icon
+     last, its dot green. -->
+
+![Two roasts compared in the Roasts tab: the Blend label icon, two beans side by side, at the end of the icons, with the printer ready.](assets/labels-and-qr-4.20.png)
+
+It opens **Your blend**:
+
+<!-- CAPTURE 4.21 [scene:cave_blend_dialog] — Your blend on two coffees split 60 / 40: the bar in the comparison's
+     colours, the 60 / 40 split lit under it, the label as it will print, one copy. -->
+
+![Your blend: the split bar at 60 / 40 in the curves' colours, three quick splits, the label as it will print, the copies and Print.](assets/labels-and-qr-4.21.png)
 
 - a bar split into one segment per roast, in the colour its curve is drawn in, with its share in
   large type. Dragging a handle moves the share between the two roasts on either side of it, so
@@ -116,6 +128,34 @@ and the date of its youngest roast. The blend label needs the 30 mm roll.
 When TilauScope is still looking for another Bluetooth device that is switched off — an
 AirWave turned off after the roast, for example — the printer takes a little longer to show as
 ready, usually under half a minute.
+
+### On the Android and iPad apps
+
+The apps print the same labels on a Niimbot B21S or B1, declared in **Settings › Devices**. The
+roast label prints from the printer icon at the end of a roast's actions, in **BeanCave › Roasts**,
+and its dot says whether the printer is found.
+
+The blend label is there too. In **BeanCave › Roasts**, touch the blend icon — two beans side by
+side, beside the search: it lights up, and each roast you then touch takes a number, 1 to 3, in
+its colour. Touch a numbered roast again to take it out. From two roasts on, the panel beside the
+list shows the same bar as on the computer, with a handle to drag between each two roasts and
+three quick splits under it, then the label as it will print and **Print**, with the name of the
+printer under it. A roast whose coffee is not in BeanCave cannot go on a blend label: it stays
+greyed. The apps print one label at a time, with no count of copies. Touch the blend icon again
+to leave the blend: the list and the roast shown before come back.
+
+<!-- CAPTURE 4.22 [scene:tablet_blend] — BeanCave › Roasts on a tablet, the blend icon lit: two roasts numbered 1 and 2 in
+     their colours, the bar at 60 / 40 with its handle, the label as it will print, Print for a
+     Niimbot B1. -->
+
+![The blend on a tablet: two roasts numbered in the Roasts list, the bar at 60 / 40, the label as it will print and Print for the Niimbot B1.](assets/labels-and-qr-4.22.png)
+
+On a phone, the list narrows while you pick, to leave the bar and the label room beside it.
+
+<!-- CAPTURE 4.23 [scene:phone_blend] — the same on a phone, in landscape: the list narrowed to three numbered roasts,
+     the bar with two handles at 50 / 25 / 25, the label and Print. -->
+
+![The blend on a phone: the list narrowed to three numbered roasts, the bar with two handles at 50 / 25 / 25, the label and Print.](assets/labels-and-qr-4.23.png)
 
 ### While a label is printing
 

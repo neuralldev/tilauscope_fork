@@ -5,8 +5,9 @@
 // The Roasts tab, as the desktop's: roasts on two lines under day or coffee
 // headings, the desktop's three sorts, the selected roast beside the list with the
 // shared summary tiles, and the roast full screen. Read only, but for the roast label
-// (label.js), printed from the printer icon at the end of the actions, and a roast
-// deleted from the bin a swipe to the right shows.
+// (label.js), printed from the printer icon at the end of the actions, a roast
+// deleted from the bin a swipe to the right shows, and the blend label: the blend icon beside
+// the search picks 2 or 3 roasts, numbered in the list, and the panel beside it splits them.
 "use strict";
 var RoastsTab = (function () {
   var SORTS = [["recent", "Most recent"], ["oldest", "Oldest first"], ["coffee", "Coffee A–Z"]];
@@ -43,14 +44,18 @@ var RoastsTab = (function () {
     return r.ground ? '<span class="rdot" style="background:' + r.swatch + '"></span>' : '<span class="rdot ring" style="border-color:' + r.swatch + '"></span>';
   }
   function row(r) {
+    var pick = blend ? blend.picked.indexOf(key(r)) : -1;
     var byCoffee = sort === "coffee", w = r.weight_in_g > 0 ? Math.round(r.weight_in_g) + " g" : "";
     if (byCoffee && w && r.weight_out_g > 0) w += " → " + Math.round(r.weight_out_g) + " g";
     var first = byCoffee ? day(r.epoch) : r.title || r.coffee;
     var second = (byCoffee ? [r.process, w] : [r.process, r.crop || "", w]).filter(Boolean).join(" · ");
     return '<div class="rlane"><button class="rbin" aria-label="Delete the roast">' + BIN + "</button>" +
-      '<button class="rr' + (key(r) === selected ? " sel" : "") + (r.simulated ? " rdim" : "") + '" data-k="' + esc(key(r)) + '">' + dot(r) +
+      '<button class="rr' + (!blend && key(r) === selected ? " sel" : "") + (r.simulated ? " rdim" : "") + (pick >= 0 ? " rpick" : "") +
+      (blend && pick < 0 && (blend.picked.length >= BLEND_MAX || !r.bean_uuid) ? " roff" : "") + '" data-k="' + esc(key(r)) + '"' +
+      (pick >= 0 ? ' style="outline:2px solid ' + HUES[pick] + ';outline-offset:-2px"' : "") + ">" + dot(r) +
       '<span class="rt"><span class="l1"><span>' + esc(first) + '</span><span class="w num">' + time(r.epoch) + '</span></span><span class="l2"><span>' +
-      esc(second) + "</span>" + tag(r) + "</span></span></button></div>";
+      esc(second) + "</span>" + tag(r) + "</span></span>" + (blend ? '<span class="rnum"' + (pick >= 0 ? ' style="background:' + HUES[pick] +
+      ";border-color:" + HUES[pick] + '"' : "") + ">" + (pick >= 0 ? pick + 1 : "") + "</span>" : "") + "</button></div>";
   }
 
   // A row swiped to the right shows the bin behind it; touching anywhere else closes it.
@@ -113,8 +118,8 @@ var RoastsTab = (function () {
     });
     $("rlist").innerHTML = html || '<div class="none">' + (rows.length ? "No roast matches" : "No roast on this device yet. Roasts saved after a roast, and those imported from the computer in Settings › BeanCave, show here.") + "</div>";
     opened = null;
-    $("rlist").querySelectorAll(".rr").forEach(function (b) { b.onclick = function () { select(b.dataset.k); }; });
-    $("rlist").querySelectorAll(".rlane").forEach(swipe);
+    $("rlist").querySelectorAll(".rr").forEach(function (b) { b.onclick = function () { if (blend) pickRoast(b.dataset.k); else select(b.dataset.k); }; });
+    if (!blend) $("rlist").querySelectorAll(".rlane").forEach(swipe); // no bin while roasts are picked for a blend
     $("rsorts").innerHTML = SORTS.map(function (s) { return '<button data-s="' + s[0] + '"' + (s[0] === sort ? ' class="on"' : "") + ">" + s[1] + (s[0] === sort ? " ↓" : "") + "</button>"; }).join("");
     $("rsorts").querySelectorAll("button").forEach(function (b) { b.onclick = function () { sort = b.dataset.s; remember(); renderList(); }; });
     $("rfilter").innerHTML = filter ? '<button class="filt" id="rclear">' + esc(filter.name) + ' ✕</button><span class="sb">' + list.length + " roasts</span>" : "";
@@ -124,7 +129,7 @@ var RoastsTab = (function () {
       wanted = null;
       if (b) { select(k); if (b.scrollIntoView) b.scrollIntoView({ block: "center" }); return; }
     }
-    if (!selected && list.length) select(key(list[0]));
+    if (!selected && list.length && !blend) select(key(list[0]));
   }
   function remember() { try { localStorage.setItem("roastSort", sort); } catch (e) { /* the sort is a convenience */ } }
 
@@ -294,6 +299,7 @@ var RoastsTab = (function () {
   function printable(d) { return !!(d.coffee && labelPrinter.device); }
   // Grey until the printer is found, then what it is doing.
   function drawPrint() {
+    drawBlendPrint();
     if (!$("rprint")) return;
     var icon = labelPrinter.icon(true);
     $("rprint").classList.toggle("working", icon.working);
@@ -301,6 +307,140 @@ var RoastsTab = (function () {
     $("rprint").style.background = icon.colour + "1f";
     $("rprinticon").setAttribute("stroke", icon.colour);
     $("rprinticon").setAttribute("d", icon.path);
+  }
+  // ---------- the blend label ----------
+  // As the desktop's: 2 or 3 roasts mixed after roasting, their shares in whole percents of 1 to 99 adding up to 100,
+  // laid out by the core (tilaucore.label_30mm.blend_layout). One label a touch on Print; no copies on a tablet.
+  var BLEND_MAX = 3, HUES = ["#CBA6F7", "#94E2D5", "#A6E3A1"];
+  var EVEN = { 2: [50, 50], 3: [34, 33, 33] }, QUICK = { 2: [[50, 50], [60, 40], [70, 30]], 3: [[34, 33, 33], [50, 25, 25], [40, 30, 30]] };
+  var blend = null, previewTimer = null; // {picked: ["origin/name"], shares, seq, url}
+  var blendPrinting = false; // a blend label asked of the core: it still prints once the blend is left
+  var GRIP = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var BEANS = '<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.7 4.5A5 8 20 1 1 6.3 19.5A5 8 20 1 1 11.7 4.5zM17.7 4.5A5 8 20 1 1 12.3 19.5A5 8 20 1 1 17.7 4.5z" fill="none" stroke="var(--yellow)" stroke-width="2"/></svg>';
+  var PRINTER = '<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /** The blend icon: shown with a label printer; touched again, it leaves the blend and the list is the list again. */
+  function toggleBlend() {
+    if (blend) { leaveBlend(); return; }
+    closeSwipe();
+    blend = { picked: [], shares: [], seq: 0, url: null };
+    $("rblend").classList.add("on"); $("rblend").setAttribute("aria-pressed", "true");
+    $("roastsview").classList.add("blending");
+    if (labelPrinter.state !== "working") labelPrinter.state = null;
+    labelPrinter.watch(true);
+    renderList(); drawBlend();
+  }
+  /** [leaving] the tab: nothing is drawn or asked again, hide() lets the printer go. */
+  function leaveBlend(leaving) {
+    if (!blend) return;
+    blend = null; clearTimeout(previewTimer);
+    $("rblend").classList.remove("on"); $("rblend").setAttribute("aria-pressed", "false");
+    $("roastsview").classList.remove("blending");
+    if (leaving) return;
+    // The printer stays watched: a blend label being printed is not cut, the roast shown next sets the watch.
+    var back = selected;
+    renderList(); // selects the first roast when none was shown
+    if (back) select(back); // the roast shown before comes back
+    else if (!selected) { labelPrinter.watch(false); $("rdetail").innerHTML = ""; } // no roast listed
+  }
+  function byKey(k) { return rows.filter(function (r) { return key(r) === k; })[0]; }
+  function pickRoast(k) {
+    var i = blend.picked.indexOf(k), r = byKey(k);
+    if (i >= 0) blend.picked.splice(i, 1);
+    else if (!r || !r.bean_uuid) { toast("This roast's coffee is not in the BeanCave: it cannot go on a blend label"); return; }
+    else if (blend.picked.length < BLEND_MAX) blend.picked.push(k);
+    else return;
+    blend.shares = (EVEN[blend.picked.length] || []).slice();
+    blend.url = null;
+    renderList(); drawBlend(); askPreview();
+  }
+  function blendName(k) { var r = byKey(k); return r ? r.coffee || r.title : ""; }
+  function drawBlend() {
+    var n = blend.picked.length;
+    if (n < 2) {
+      var slots = [0, 1, 2].map(function (k) {
+        return '<div class="bl-slot"' + (k < n ? ' style="border-style:solid;border-color:' + HUES[k] + ";background:" + HUES[k] + ';color:#11111B"' : "") + ">" + (k < n ? k + 1 : "+") + "</div>";
+      }).join("");
+      $("rdetail").innerHTML = '<div class="bl"><div class="bl-wait"><div class="bl-slots">' + slots + "</div>Tap 2 or 3 roasts</div></div>";
+      return;
+    }
+    var segs = blend.picked.map(function (k, i) {
+      return '<div class="bl-seg' + (i === n - 1 ? " last" : "") + '" style="background:' + HUES[i] + '"><b></b><span>' + esc(blendName(k)) + "</span></div>";
+    }).join("");
+    var handles = blend.picked.slice(1).map(function (k, h) { return '<button class="bl-h" data-h="' + h + '" aria-label="Move the split">' + GRIP + "</button>"; }).join("");
+    $("rdetail").innerHTML = '<div class="bl"><div class="bl-head">' + BEANS + "Blend</div>" +
+      '<div class="bl-bar" id="bbar">' + segs + handles + "</div>" +
+      '<div class="bl-pre">' + QUICK[n].map(function (q, i) { return '<button data-q="' + i + '">' + q.join("/") + "</button>"; }).join("") + "</div>" +
+      '<div class="bl-foot"><div class="bl-prev"><img id="bprev" alt="The blend label as it will print"' + (blend.url ? ' src="' + blend.url + '"' : "") + "></div>" +
+      '<button id="bprint">' + PRINTER + '<span><b>Print</b><small id="bmodel"></small></span></button></div></div>';
+    $("rdetail").querySelectorAll("[data-q]").forEach(function (b) {
+      b.onclick = function () { blend.shares = QUICK[n][+b.dataset.q].slice(); drawShares(); askPreview(); };
+    });
+    $("rdetail").querySelectorAll(".bl-h").forEach(drag);
+    $("bprint").onclick = printBlend;
+    drawShares(); drawBlendPrint();
+  }
+  /** The bar and the quick splits after a change of shares, without drawing the panel again. */
+  function drawShares() {
+    var segs = $("bbar").querySelectorAll(".bl-seg"), handles = $("bbar").querySelectorAll(".bl-h"), at = 0;
+    blend.shares.forEach(function (share, i) {
+      segs[i].style.width = share + "%"; segs[i].querySelector("b").textContent = share + "%";
+      at += share;
+      if (handles[i]) handles[i].style.left = at + "%";
+    });
+    var n = blend.shares.length;
+    $("rdetail").querySelectorAll("[data-q]").forEach(function (b) { b.classList.toggle("on", QUICK[n][+b.dataset.q].join() === blend.shares.join()); });
+  }
+  /** A handle moves the share between the two roasts on either side of it; each keeps 1 % at least. */
+  function drag(handle) {
+    var h = +handle.dataset.h;
+    handle.addEventListener("pointerdown", function (e) { handle.setPointerCapture(e.pointerId); });
+    handle.addEventListener("pointermove", function (e) {
+      if (!handle.hasPointerCapture || !handle.hasPointerCapture(e.pointerId)) return;
+      var box = $("bbar").getBoundingClientRect();
+      if (!box.width) return;
+      var before = blend.shares.slice(0, h).reduce(function (a, b) { return a + b; }, 0), pair = blend.shares[h] + blend.shares[h + 1];
+      var mine = Math.max(1, Math.min(pair - 1, Math.round((e.clientX - box.left) / box.width * 100) - before));
+      if (mine === blend.shares[h]) return;
+      blend.shares[h] = mine; blend.shares[h + 1] = pair - mine;
+      drawShares(); askPreview();
+    });
+  }
+  function blendRequest(print) {
+    return JSON.stringify({ roasts: blend.picked.map(function (k) { var i = k.indexOf("/"); return { origin: k.slice(0, i), name: k.slice(i + 1) }; }),
+      shares: blend.shares, seq: ++blend.seq, print: print });
+  }
+  /** The label as it will print, asked again a moment after the last change. */
+  function askPreview() {
+    clearTimeout(previewTimer);
+    if (!blend || blend.picked.length < 2) return;
+    previewTimer = setTimeout(function () { if (blend && blend.picked.length >= 2) send("blend_label", blendRequest(false)); }, 150);
+  }
+  function printBlend() {
+    if (!blend || blend.picked.length < 2 || !labelPrinter.start()) return;
+    blendPrinting = true;
+    send("blend_label", blendRequest(true));
+  }
+  function drawBlendPrint() {
+    if (!$("bprint")) return;
+    var icon = labelPrinter.icon(true);
+    $("bprint").classList.toggle("off", icon.colour === "#6C7086");
+    $("bprint").classList.toggle("working", icon.working);
+    $("bmodel").textContent = labelPrinter.model() ? "Niimbot " + labelPrinter.model() : "Niimbot";
+  }
+  /** The core's answer: a print goes to the printer, the latest layout (preview or print) to the panel. */
+  function blendReply(reply) {
+    if (!reply) { // the session refused: a coffee gone from the BeanCave, a roast file gone
+      if (blendPrinting) { blendPrinting = false; labelPrinter.print(null, "No blend label: each roast needs its coffee in the BeanCave"); }
+      return;
+    }
+    if (reply.print) { blendPrinting = false; labelPrinter.print(reply.layout); } // the preview it overtook is drawn from it
+    if (!blend || reply.seq !== blend.seq) return; // the blend left, or overtaken by a later change
+    Label.ready().then(function () {
+      if (!blend || reply.seq !== blend.seq) return;
+      blend.url = Label.oneBit(Label.roast30(reply.layout)).url;
+      if ($("bprev")) $("bprev").src = blend.url;
+    });
   }
   // The desktop's banner above a tasted roast: what was tasted, and Edit.
   function banner(d) {
@@ -404,16 +544,26 @@ var RoastsTab = (function () {
       onOpenCoffee = openCoffee;
       try { sort = localStorage.getItem("roastSort") || "recent"; } catch (e) { sort = "recent"; }
       $("rsearch").oninput = function () { query = this.value; renderList(); };
+      $("rblend").onclick = toggleBlend;
     },
-    show: function (coffee, roast) { filter = coffee || null; selected = null; wanted = roast || null; send("get_roasts"); }, // roast: "origin/name", opened (Planning › Details)
-    hide: function () { labelPrinter.watch(false); MeasureSheets.close(); }, // a panel left open would save to a roast no longer shown
-    setPrinter: function (device) { labelPrinter.device = device && device.enabled ? device : null; },
+    show: function (coffee, roast) { leaveBlend(true); filter = coffee || null; selected = null; wanted = roast || null; send("get_roasts"); }, // roast: "origin/name", opened (Planning › Details)
+    hide: function () { leaveBlend(true); labelPrinter.watch(false); MeasureSheets.close(); }, // a panel left open would save to a roast no longer shown
+    setPrinter: function (device) { labelPrinter.device = device && device.enabled ? device : null; $("rblend").classList.toggle("hidden", !labelPrinter.device); },
     setDevices: function (d) {
       devices = { scale: d.scale && d.scale.enabled ? d.scale : null, colour: d.colour && d.colour.enabled ? d.colour : null };
     },
     label: function (layout) { labelPrinter.print(layout); },
+    blend: blendReply,
     card: function (card) { cardSharer.reply(card); },
-    rows: function (list) { rows = list; renderList(); },
-    roast: function (d) { if (d && d.origin + "/" + d.name === selected) showDetail(d); else if (!d) $("rdetail").innerHTML = '<div class="none">This roast could not be read.</div>'; }
+    rows: function (list) {
+      rows = list;
+      if (blend) { // a roast deleted meanwhile leaves the blend
+        var before = blend.picked.length;
+        blend.picked = blend.picked.filter(byKey);
+        if (blend.picked.length !== before) { blend.shares = (EVEN[blend.picked.length] || []).slice(); blend.url = null; drawBlend(); askPreview(); }
+      }
+      renderList();
+    },
+    roast: function (d) { if (blend) return; if (d && d.origin + "/" + d.name === selected) showDetail(d); else if (!d) $("rdetail").innerHTML = '<div class="none">This roast could not be read.</div>'; }
   };
 })();

@@ -22,8 +22,9 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 
-from PyQt6.QtCore import QRect, QSize, Qt, pyqtSignal
-from PyQt6.QtGui import QColor, QFont, QFontMetrics, QKeyEvent, QMouseEvent, QPainter, QPaintEvent, QPen, QPixmap
+from PyQt6.QtCore import QRect, QRectF, QSize, Qt, pyqtSignal
+from PyQt6.QtGui import (QColor, QFont, QFontMetrics, QKeyEvent, QMouseEvent, QPainter, QPainterPath, QPaintEvent, QPen,
+                         QPixmap)
 from PyQt6.QtWidgets import QApplication, QDialog, QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from tilauscope.tilauscope_types import THEME
@@ -104,6 +105,10 @@ class BlendSplitBar(QWidget):
             small.setPixelSize(13)
             small.setWeight(QFont.Weight.DemiBold)
             h = self.height()
+            # Rounded ends, as the presets and the Print button
+            outline = QPainterPath()
+            outline.addRoundedRect(QRectF(self.rect()), 12, 12)
+            p.setClipPath(outline)
             x = 0
             for i, share in enumerate(self._shares):
                 right = self._x_of(sum(self._shares[:i + 1]))
@@ -260,7 +265,8 @@ class BlendLabelDialog(QDialog):
         footer = QHBoxLayout()
         footer.setSpacing(10)
         stepper = QFrame()
-        stepper.setStyleSheet(f"QFrame {{ background: {THEME['SURFACE']}; border-radius: 18px; }}")
+        stepper.setStyleSheet(f"QFrame {{ background: {THEME['SURFACE']}; border-radius: 20px; }}")
+        stepper.setFixedHeight(40)   # radius = half the height: a pill, as Print
         step_row = QHBoxLayout(stepper)
         step_row.setContentsMargins(4, 2, 4, 2)
         step_qss = (f"QPushButton {{ border: 0; background: transparent; color: {THEME['TEXT']};"
@@ -288,8 +294,11 @@ class BlendLabelDialog(QDialog):
                              f"QPushButton:hover {{ color: {THEME['TEXT']}; }}")
         print_btn = QPushButton("🖨  " + QApplication.translate("tilauscope_beancave", "Print"))
         print_btn.setDefault(True)
+        # Qt drops border-radius altogether when it exceeds half the height: the
+        # height is fixed so the 19 px radius always rounds the ends.
+        print_btn.setFixedHeight(38)
         print_btn.setStyleSheet(f"QPushButton {{ border: 0; background: {THEME['YELLOW']}; color: {THEME['CRUST']};"
-                                f" font-size: 14px; font-weight: 700; padding: 10px 22px; border-radius: 19px; }}"
+                                f" font-size: 14px; font-weight: 700; padding: 0 22px; border-radius: 19px; }}"
                                 f"QPushButton:hover {{ background: {THEME['TEXT']}; }}")
         for button in (cancel, print_btn):
             button.setCursor(Qt.CursorShape.PointingHandCursor)
