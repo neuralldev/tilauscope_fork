@@ -763,7 +763,7 @@ class ZoneEditorDialog(QDialog):
         if self._aw_win is None:
             return
         try:
-            if getattr(self._host, '_aw_capture_cb', None) is self._aw_win.update_value:
+            if getattr(self._host, '_aw_capture_cb', None) == self._aw_win.update_value:  # a bound method is a new object each time: never `is`
                 self._host._aw_capture_cb = None
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
             _logd.exception("aw capture unregister failed")

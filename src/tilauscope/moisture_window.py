@@ -158,6 +158,22 @@ class MoistureFloatWindow(QDialog):
         self.stop()
         super().closeEvent(event)
 
+    def done(self, result: int) -> None:  # noqa: N802
+        # Escape only hides a dialog, and a later close() sends no closeEvent: the meter is released here
+        try:
+            self.stop()
+        except Exception:  # noqa: BLE001  pylint: disable=broad-except
+            _logd.exception("moisture meter release failed")
+        super().done(result)
+
+    def showEvent(self, event) -> None:  # noqa: ANN001, N802
+        # shown again after Escape released it: the meter connects again
+        super().showEvent(event)
+        try:
+            self.start()
+        except Exception:  # noqa: BLE001  pylint: disable=broad-except
+            _logd.exception("moisture meter start failed")
+
     # ── Slots ────────────────────────────────────────────────────────────────
 
     @pyqtSlot()

@@ -434,6 +434,12 @@ def read_alog_metadata(path: Path) -> "AlogMetadata | None":
 # Directory scanning
 # ════════════════════════════════════════════════════════════════════════════
 
+def is_roast_file(path: Path) -> bool:
+    """A .alog of the folder. macOS leaves a "._" twin beside each file it copies to a
+    foreign disk or archive (its extended attributes): never a roast."""
+    return path.suffix.lower() == '.alog' and not path.name.startswith('._')
+
+
 def directory_signature(directory: Path) -> "tuple[int, int]":
     """(file count, total bytes) over the directory's .alog files.
 
@@ -446,7 +452,7 @@ def directory_signature(directory: Path) -> "tuple[int, int]":
     total = 0
     try:
         for f in directory.iterdir():
-            if f.suffix.lower() == '.alog':
+            if is_roast_file(f):
                 try:
                     total += f.stat().st_size
                 except OSError:
@@ -473,7 +479,7 @@ def scan_directory(directory: Path,
     for f in listing:
         if should_stop is not None and should_stop():
             return records  # partial but coherent: no pruning below
-        if f.suffix.lower() != '.alog':
+        if not is_roast_file(f):
             continue
         f_str = str(f)
         seen.add(f_str)

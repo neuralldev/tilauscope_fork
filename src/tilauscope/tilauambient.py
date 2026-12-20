@@ -565,26 +565,6 @@ class TilauAmbient(QObject): # pyright: ignore [reportGeneralTypeIssues] # Argum
         finally:
             tempbt.stop()
     
-    def ReadBlockCrackCounter(self) -> int:
-        """Lit le dernier compteur de crack depuis les arrays Artisan.
-        - flagstart=True  : extratemp1/2 (profil permanent)
-        - flagstart=False : RTextratemp1/2 (buffer RT, alimente a chaque cycle)
-        """
-        if self.extradevicenumber < 0:
-            return -1
-        idx = self.extradevicenumber
-        qmc = self.aw.qmc
-        try:
-            if qmc.flagstart:
-                arr = qmc.extratemp2[idx] if idx % 2 == 0 else qmc.extratemp1[idx]
-                return int(arr[-1]) if arr and arr[-1] != -1 else -1
-            elif qmc.flagon:
-                rt = qmc.RTextratemp2 if idx % 2 == 0 else qmc.RTextratemp1
-                return int(rt[idx]) if idx < len(rt) and rt[idx] != -1 else -1
-            return -1
-        except (IndexError, TypeError):
-            return -1
-    
         # sends a command to the probe
     def send_command(self, commands:str):
         # commandes supportees (separees par des virgules) :

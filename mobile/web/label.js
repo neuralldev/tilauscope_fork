@@ -89,12 +89,20 @@ var Label = (function () {
   /** The label printer seen from a page: looked for while its icon shows, so the icon says whether
    *  it is there, then one roast label at a time. onChange() redraws the icon; toast() says a problem. */
   function printer(onChange, toast) {
-    var link = {}, jobSeen = false, watching = false, ctl = { device: null, state: null };
-    function set(state) { ctl.state = state; if (PROBLEMS[state]) toast(PROBLEMS[state]); onChange(); }
+    var link = {}, jobSeen = false, watching = false, release = false, ctl = { device: null, state: null };
+    function set(state) {
+      ctl.state = state;
+      if (PROBLEMS[state]) toast(PROBLEMS[state]);
+      if (release && state !== "working") { release = false; ctl.watch(false); return; } // let go once the label is out
+      onChange();
+    }
     function found() { return link.state === "connected"; }
     /** Looks for the printer while [on] (the link reconnects by itself), lets it go otherwise. */
     ctl.watch = function (on) {
       on = !!(on && ctl.device);
+      // A label being printed is never cut: the printer is let go once it is out.
+      if (!on && watching && ctl.state === "working") { release = true; return; }
+      release = false;
       if (on === watching) return;
       watching = on; link = {}; ctl.state = null;
       send(on ? "printer_connect" : "printer_disconnect", on ? ctl.device.address : "");

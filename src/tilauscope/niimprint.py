@@ -606,6 +606,8 @@ class NiimbotBLE(ClientBLE):
             self.model_id = int(raw)
         except (ValueError, TypeError):
             self.model_id = 0
+        if self.model_id not in _NIIMBOT_MODELS and self.ble_name.startswith("B1-"):
+            self.model_id = NIIMBOT_B1_ID   # its answer lost: a B1 never goes the B21S way
         self.model_name = (_NIIMBOT_MODELS.get(self.model_id)
                            or self.ble_name.split("-")[0].strip())
         _logd.info(f"Niimbot model id={self.model_id} name={self.model_name!r} ble={self.ble_name!r}")
@@ -615,6 +617,16 @@ class NiimbotBLE(ClientBLE):
             except Exception:  # pylint: disable=broad-except
                 pass
         return self.model_name
+
+    def read_roll_if_idle(self) -> NiimbotRFIDinfo | None:
+        """The roll's tag, read again; None while a print holds the link, whose
+        answers a read in between would take."""
+        if not self._ble_lock.acquire(blocking=False):
+            return None
+        try:
+            return self.get_rfid()
+        finally:
+            self._ble_lock.release()
 
     def remaining_from_rfid(self, rfid: NiimbotRFIDinfo) -> int:
         """Labels left on the roll. The B21S tag counts the labels left, the B1

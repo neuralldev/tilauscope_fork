@@ -319,8 +319,9 @@ class PrinterLink(private val context: Context, private val onState: (JSONObject
     /** The model id (info 8) picks the print flow; the name is kept for display. */
     private fun readModel() {
         val data = exchange(GET_INFO, byteArrayOf(DEVICE_TYPE.toByte()), DEVICE_TYPE)?.data
-        modelId = data?.fold(0) { id, b -> (id shl 8) or (b.toInt() and 0xff) } ?: 0
-        val name = Niimbot.modelName(modelId, gatt?.device?.name.orEmpty())
+        val advertised = gatt?.device?.name.orEmpty()
+        modelId = Niimbot.modelId(data?.fold(0) { id, b -> (id shl 8) or (b.toInt() and 0xff) } ?: 0, advertised)
+        val name = Niimbot.modelName(modelId, advertised)
         if (name.isNotEmpty()) {
             model = name
             prefs.edit().putString(MODEL_KEY, name).apply()
@@ -479,6 +480,11 @@ internal object Niimbot {
 
     /** One step before the image: a request and the offset of its answer, or a packet sent one way. */
     class Step(val type: Int, val data: ByteArray, val offset: Int = 1, val answered: Boolean = true)
+
+    /** The id the printer reports; when its answer is lost or unknown, a printer advertised "B1-…" is a B1,
+     *  never sent the B21S flow. */
+    fun modelId(reported: Int, advertised: String): Int =
+        if (reported !in MODELS && advertised.startsWith("B1-")) B1_ID else reported
 
     /** "B1", "B21S"… from the id the printer reports; an unknown id: the advertised name before "-". */
     fun modelName(id: Int, advertised: String): String = MODELS[id] ?: advertised.substringBefore("-").trim()

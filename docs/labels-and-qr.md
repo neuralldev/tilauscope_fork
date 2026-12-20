@@ -122,6 +122,7 @@ It opens **Your blend**:
 
 The label gives each roast a row: its coffee's name and its share, then its country and its
 notes — with three roasts, its notes alone. The notes come from the cup, as for the roast label.
+A roast whose coffee is no longer in BeanCave takes its row under the roast's own title.
 The black band at the foot gives the day the blend is ready to brew — the day its last roast is —
 and the date of its youngest roast. The blend label needs the 30 mm roll.
 
@@ -140,9 +141,11 @@ side, beside the search: it lights up, and each roast you then touch takes a num
 its colour. Touch a numbered roast again to take it out. From two roasts on, the panel beside the
 list shows the same bar as on the computer, with a handle to drag between each two roasts and
 three quick splits under it, then the label as it will print and **Print**, with the name of the
-printer under it. A roast whose coffee is not in BeanCave cannot go on a blend label: it stays
-greyed. The apps print one label at a time, with no count of copies. Touch the blend icon again
-to leave the blend: the list and the roast shown before come back.
+printer under it. A roast whose coffee is no longer in BeanCave goes on the label under the
+roast's own title, as on the computer. The apps print one label at a time, with no count of
+copies. Touch the blend icon again to leave the blend: the list and the roast shown before come
+back. A label already printing comes out in full, even if you leave the blend or the Roasts tab
+meanwhile.
 
 <!-- CAPTURE 4.22 [scene:tablet_blend] — BeanCave › Roasts on a tablet, the blend icon lit: two roasts numbered 1 and 2 in
      their colours, the bar at 60 / 40 with its handle, the label as it will print, Print for a

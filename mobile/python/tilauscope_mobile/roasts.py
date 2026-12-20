@@ -15,7 +15,7 @@ import os
 from pathlib import Path
 import shutil
 
-from tilaucore.alog_index import _UUID_RE, load_index, read_alog_metadata, save_index, scan_directory
+from tilaucore.alog_index import _UUID_RE, is_roast_file, load_index, read_alog_metadata, save_index, scan_directory
 from tilaucore.artisan_compat import events_internal_to_external_value, fromCtoFstrict, fromFtoCstrict
 from tilaucore.display_colours import LEVER_COLOURS
 from tilaucore.energy_model import ESTIMATED, MEASURED, MIXED, NONE
@@ -219,7 +219,9 @@ class Roasts:
         """(path, metadata, verdict) of each file: 'new', 'already' (same roast held, or twice in the lot) or 'invalid'."""
         held = self.held()
         for source in map(Path, paths):
-            meta = read_alog_metadata(source) if source.suffix.lower() == ".alog" else None
+            if source.name.startswith("._"):
+                continue # macOS's twin of a copied file, not a roast: not even counted as invalid
+            meta = read_alog_metadata(source) if is_roast_file(source) else None
             if meta is None or not meta.roast_uuid:
                 yield source, meta, "invalid"
             elif _same_roast(meta.roast_uuid) in held:

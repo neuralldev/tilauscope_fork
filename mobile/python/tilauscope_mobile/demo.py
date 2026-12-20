@@ -1147,8 +1147,8 @@ class Demo:
         roasting: {roasts: [{origin, name}], shares: [%], seq, print}. seq and print come back as sent, so the
         page tells a preview from a print and drops a preview already overtaken.
 
-        ValueError when a roast's coffee is not in the BeanCave, or the shares are not whole percents of 1 to 99
-        adding up to 100.
+        A roast whose coffee is not in the BeanCave goes on it under its own title, as on the desktop.
+        ValueError when the shares are not whole percents of 1 to 99 adding up to 100.
         """
         request = json.loads(data)
         roasts, shares = request["roasts"], request["shares"]
@@ -1158,9 +1158,8 @@ class Demo:
         parts = []
         for roast, share in zip(roasts, shares, strict=True):
             profile = self._roast_over(json.dumps({"origin": roast["origin"], "name": roast["name"]}), "")
-            bean = self._bean_of(profile)
-            if bean is None:
-                raise ValueError("A roast's coffee is not in the BeanCave")
+            bean = self._bean_of(profile) or GreenBean(
+                name=str(profile.get("title") or "").strip() or Path(roast["name"]).stem)
             tasting = tastings.get(str(profile.get("roastUUID") or ""))
             parts.append((bean, profile, share, list(tasting.tasted_notes or []) if tasting else []))
         return json.dumps({"layout": label_30mm.blend_layout(parts), "seq": request.get("seq"), "print": bool(request.get("print"))})

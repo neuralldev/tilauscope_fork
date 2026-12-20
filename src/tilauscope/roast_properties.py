@@ -1175,7 +1175,7 @@ class _AmbientFloatWindow(QDialog):
         self._altitude    = float(alt) if alt is not None and -500.0 <= float(alt) <= 6000.0 else None
         if not self._live_frame:
             self._show_live_frame()
-        tc    = _temp_color(temp)
+        tc    = _temp_color(temp, self._aw.qmc.mode == "F")   # temp is in the display unit
         hc    = _hum_color(hum)
 
         # Update icons to reflect current value range
@@ -1202,6 +1202,25 @@ class _AmbientFloatWindow(QDialog):
         self._timer.stop()
         self._detach_device()
         super().closeEvent(event)
+
+    def done(self, result: int) -> None:  # noqa: N802
+        # Escape only hides a dialog, and a later close() sends no closeEvent: stop polling here
+        try:
+            self._timer.stop()
+            self._detach_device()
+        except Exception:  # noqa: BLE001  pylint: disable=broad-except
+            _logd.exception("AmbientCard: stop failed")
+        super().done(result)
+
+    def showEvent(self, event) -> None:  # noqa: ANN001, N802
+        # shown again after Escape stopped it: polling (and the re-attach watchdog) resumes
+        super().showEvent(event)
+        try:
+            if not self._timer.isActive():
+                self._attach_device()
+                self._timer.start()
+        except Exception:  # noqa: BLE001  pylint: disable=broad-except
+            _logd.exception("AmbientCard: restart failed")
 
 _SVG_ALTITUDE = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">'
@@ -5039,6 +5058,8 @@ class _ColorFloatWindow(QDialog):
                 self._series.clear()
                 self._basis = None   # the next sample may be the other one
             if reading.basis in ('whole', 'ground'):
+                if self._series.readings and self._basis is not None and reading.basis != self._basis:
+                    self._series.clear()   # the meter names another sample: never averaged with the last one
                 self._basis = reading.basis
             self._series.add(reading.value)
             self._refresh()

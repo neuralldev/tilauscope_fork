@@ -100,6 +100,7 @@ class LifecycleMixin:
         self._niimbot_poll_timer: QTimer | None = None   # timer heartbeat 5 s
         self._niimbot_silent = False  # True while the printer ignores its heartbeat
         self._niimbot_prev_closingstate: int | None = None  # pour détecter réouverture capot
+        self._niimbot_cover_was_open = False  # closed again: the roll may have changed, read it again
         if _IS_WINDOWS:
             # Tool + Window: stays above aw without system-wide StaysOnTopHint (avoids crash on open)
             self.setWindowFlags(
@@ -910,7 +911,7 @@ class LifecycleMixin:
         msg = (
             QApplication.translate("tilauscope_beancave",
                 "One or more directories configured at startup are no longer valid. "
-                "Please select them again in TilausCope Configuration > BeanCave.") +
+                "Please select them again in TilauScope Configuration > BeanCave.") +
             "\n\n" +
             "\n".join(problems)
         )

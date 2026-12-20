@@ -107,7 +107,8 @@ class DropDoorWatch:
         idx = min(bisect.bisect_left(timex, at), len(timex) - 1)
         if idx > 0 and at - timex[idx - 1] < timex[idx] - at:
             idx -= 1
-        idx = max(qmc.timeindex[0] + 1, idx)
+        # never before a mark already set (an FC tapped as the beans fell), as on the tablet
+        idx = max(qmc.timeindex[0] + 1, *qmc.timeindex[1:6], idx)
         qmc.autoDropIdx = idx
         qmc.markDropSignal.emit(False)
         self.dropped_at = stringfromseconds(timex[min(idx, len(timex) - 1)] - timex[qmc.timeindex[0]])

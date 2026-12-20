@@ -335,6 +335,44 @@ class PrintingMixin:
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
             _log.exception("niimbot roll size could not be applied")
 
+    def _read_roll_again(self) -> None:
+        """The roll's tag and its size off the GUI thread, as on connect: labels left, size, paper type."""
+        printer = self.np
+        if printer is None:
+            return
+
+        def read() -> tuple:
+            rfid = printer.read_roll_if_idle()
+            if rfid is None or not rfid.valid:
+                return rfid, None
+            return rfid, self.get_cloud_template_info(str(rfid.barcode))
+
+        self._launch_worker(_CallableWorker(read), on_ok=self._on_roll_read)
+
+    @pyqtSlot(object)
+    def _on_roll_read(self, result: object) -> None:
+        # A Qt slot: an escape would close the application.
+        try:
+            if self.is_shutting_down or self.np is None or not isinstance(result, tuple):
+                return
+            rfid, template = result
+            if rfid is None or not rfid.valid:
+                return   # a print held the link, or no tag: what is known stays
+            self.np.remaining_labels = self.np.remaining_from_rfid(rfid)
+            self.np.total_labels = rfid.total_len if rfid.total_len is not None else 0
+            self.np.paperstyle = self.np.get_paper_type(rfid)
+            if isinstance(template, dict):
+                try:
+                    self.np.paper_height, self.np.paper_width = _roll_size(self.np, template)
+                except (KeyError, TypeError, ValueError):
+                    _log.warning(f"niimbot cloud template without a roll size: {template}")
+            _logd.debug(f"Niimbot roll read again: {self.np.paper_width}x{self.np.paper_height}mm, "
+                        f"{self.np.remaining_labels}/{self.np.total_labels} labels")
+            if self._niimbot_connected:
+                self._show_niimbot_paper_state()
+        except Exception:  # noqa: BLE001  pylint: disable=broad-except
+            _log.exception("niimbot roll could not be read again")
+
     @pyqtSlot(str)
     def _on_cloud_template_error(self, _err: str) -> None:
         self._on_cloud_template(None)
@@ -457,7 +495,12 @@ class PrintingMixin:
             self._niimbot_connected = False   # every print button reads this flag
             self.print_label_action.setEnabled(False)
             self._update_blend_label_action()
+            self._niimbot_cover_was_open = True
             return
+        if self._niimbot_cover_was_open:
+            # Cover closed again: a new roll may be in, read once the connection read it.
+            self._niimbot_cover_was_open = False
+            self._read_roll_again()
 
         # ── Mise à jour RFID si rouleau changé ───────────────────────────────
         if rfid is not None and rfid.valid:

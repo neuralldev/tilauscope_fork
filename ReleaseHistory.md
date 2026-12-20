@@ -1,4 +1,23 @@
 ## [5.0] 2026-11-28
+build 29
+* 🐛 [fix(labels)] : on the Android and iPad apps, a roast whose coffee is no longer in BeanCave goes on the blend label under the roast's title, as on the computer, instead of being refused
+* 🐛 [fix(labels)] : on the Android and iPad apps, leaving the blend or the Roasts tab while a label prints no longer cuts the print, and the app no longer reconnects to the label printer from another tab
+* 🐛 [fix(roasts)] : the "._" files a Mac leaves beside roasts copied to another disk or into an archive are no longer listed, nor imported, as empty roasts
+* 🐛 [fix(labels)] : a Niimbot roll changed while the printer stays connected is read again once the cover closes, so its labels left and size show at once and printing is no longer refused after a used-up roll is replaced
+* 🐛 [fix(labels)] : on the computer and the Android and iPad apps, a Niimbot B1 whose model answer is lost on connecting still prints the B1 way, instead of failing with "the printer did not answer" and a swapped roll size
+* 🐛 [fix(beancave)] : after the water activity window of a coffee's editor or of the sack wizard is closed, the AquaGauge's readings fill the main form's water activity field again, instead of going nowhere until BeanCave is closed
+* 🐛 [fix(colour)] : with a colour meter that names its sample (DiFluid Omni), a ground reading after whole-bean readings left unsaved starts a new series on the colour card, instead of being averaged with them and saved as the ground colour
+* 🐛 [fix(moisture)] : closing the MOISTURE & DENSITY card with Escape releases the moisture meter; it stayed connected until TilauScope quit, so the next measurement and DiFluid's own app could not reach it; 🌾 Measure connects it again
+* 🐛 [fix(roast_setup)] : in °F, the AMBIENT card coloured a comfortable room red as if it were hot; its colour now follows the room's real temperature, as on the weather card
+* 🐛 [fix(roast_setup)] : closing the AMBIENT card with Escape stops it; it kept reading the probe and re-planning the closed Roast Setup until BeanCave closed
+* 🐛 [fix(drop_door)] : a First crack tapped as the beans fell through the drop door no longer leaves the door's DROP before it (a negative development time); DROP lands on the First crack's sample at the earliest, as on the tablet
+* ⚡ [feat(i18n)] : French, German, Spanish, Italian and Chinese updated for the new blend labels, full screen and onboarding screens
+* ⚡ [feat(i18n)] : Japanese interface translated (3640 phrases)
+* ⚡ [feat(i18n)] : Korean interface translated (3637 phrases)
+* ⚡ [feat(i18n)] : Portuguese (Portugal) interface translated (3643 phrases)
+* ⚡ [feat(i18n)] : Portuguese (Brazil) interface translated (3641 phrases)
+* 🐛 [fix(beancave)] : the warning about invalid startup folders now spells TilauScope correctly
+* ⚡ [feat(i18n)] : Dutch interface translated (3654 phrases)
 build 28
 * ⚡ [feat(labels)] : on the Android and iPad apps, the Niimbot B1 label printer is supported alongside the B21S, and the printer's check in Settings › Devices names the model connected
 * ⚡ [feat(labels)] : on the Android and iPad apps, BeanCave › Roasts prints the blend label: the blend icon beside the search numbers the two or three roasts touched, the panel beside the list sets each roast's share on one bar with the label drawn as it will print, and touching the icon again leaves the blend; on a phone, the list narrows to make room
