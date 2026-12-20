@@ -55,6 +55,9 @@ if not, why (Bluetooth off, no box paired), the first reading received, and why 
 dropped. A serial port that cannot be opened is named, with the reason the system gives. A
 device's address keeps only its last two bytes (for example …6E:7A), enough to tell two boxes apart.
 
+For a window that opens partly off the screen, the archive gives the size and scaling of each
+screen, and where the roast windows opened.
+
 ![the TilauScope menu, fully open](assets/getting-started-1.1.2.png)
 
 !!! note

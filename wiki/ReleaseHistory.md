@@ -1,4 +1,9 @@
 ## [5.0] 2026-11-28
+build 24
+* 🐛 [fix(roast setup)] : on a small laptop screen, Roast Setup stays inside the screen: its tabs scroll, and Cancel and Start Roast stay in view
+* 🐛 [fix(roast result)] : on a small laptop screen, the end-of-roast form opens inside the screen with Save roast in view, instead of running off its right edge
+* ⚡ [feat(diagnostics)] : the exported logs give each screen's size and scaling at startup, and the size and place Roast Setup and the end-of-roast form opened at
+* 🐛 [fix(windows)] : the Windows build verifies as a genuine TilauScope build again: it no longer logs "build signature invalid" at every start or shows "unofficial build", and the roasts it saves load on a Mac like any other
 build 23
 * 🐛 [fix(labels)] : after a roast, BeanCave finds the Niimbot printer again and connects to it while TilauScope is still looking for a Bluetooth device that is switched off, such as an AirWave; until now the printer never showed as ready
 build 22

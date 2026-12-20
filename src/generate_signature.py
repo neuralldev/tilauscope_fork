@@ -26,6 +26,10 @@ from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.hazmat.primitives import serialization
 
 
+## TILAU ## the signature the Windows build carries in place of __signature__
+WINDOWS_FIELD = 'signature_windows'
+
+
 def read_init_file(filepath: str) -> str:
     try:
         with open(filepath, encoding='utf-8') as f:
@@ -104,28 +108,28 @@ def generate_signature(
     signature_hex: str = signature_bytes.hex()
     return signature_hex
 
-def remove_existing_signature(content: str) -> str:
-    # Remove an existing __signature__ line from content if it exists
+def remove_existing_signature(content: str, field: str = 'signature') -> str:
+    # Remove an existing __<field>__ line from content if it exists
     content = re.sub(
-        r'^__signature__\s*=\s*[\'"]([^\'"]*)[\'"]\n',
+        rf'^__{field}__\s*=\s*[\'"]([^\'"]*)[\'"]\n',
         '',
         content,
         flags=re.MULTILINE
     )
     return content
 
-def write_signature_to_file(filepath: str, signature_hex: str) -> None:
+def write_signature_to_file(filepath: str, signature_hex: str, field: str = 'signature') -> None:
     try:
         with open(filepath, encoding='utf-8') as f:
             content: str = f.read()
 
-        # Remove existing __signature__ line if it exists
-        content = remove_existing_signature(content)
+        # Remove existing __<field>__ line if it exists
+        content = remove_existing_signature(content, field)
 
         # Append the new signature
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write(content)
-            f.write(f'__signature__ = \'{signature_hex}\'\n')
+            f.write(f'__{field}__ = \'{signature_hex}\'\n')
     except OSError as e:
         print(f'ERROR: Failed to write signature to file: {e}')
         sys.exit(1)
@@ -209,6 +213,7 @@ def main() -> None:
         (build_service == 'GITHUB_ACTIONS' and os.environ.get('GITHUB_EVENT_NAME') == 'pull_request'):
         print('INFO: Pull Request - signature set to the empty string')
         write_signature_to_file(init_filepath, '')
+        write_signature_to_file(init_filepath, '', WINDOWS_FIELD)
         return
 
     # Read the file
@@ -240,6 +245,12 @@ def main() -> None:
 
     # Write the signature to the file (replaces if it exists)
     write_signature_to_file(init_filepath, signature_hex)
+
+    ## TILAU ## one snapshot feeds both builds, and the app verifies the
+    # signature against the OS it runs on: the Windows workflow swaps this one
+    # in for __signature__ (build-windows.yml).
+    write_signature_to_file(init_filepath, generate_signature(private_key, revision or '', version or '', 'Windows'),
+                            WINDOWS_FIELD)
 
     print('INFO: Signature written successfully.')
     print(f'INFO: Signature: {signature_hex}')

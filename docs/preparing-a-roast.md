@@ -15,6 +15,9 @@ four tabs. **Plan**, beside it on the bean record, opens the same sheet straight
 sheet commits to nothing: preheating only starts with the roast. Everything below lives there,
 unless stated otherwise.
 
+On a screen too short for the whole sheet, such as a small laptop, the tabs scroll while the
+title and the **Cancel** and **⬥ Start Roast** buttons stay in view.
+
 ---
 
 ## The bean and the batch

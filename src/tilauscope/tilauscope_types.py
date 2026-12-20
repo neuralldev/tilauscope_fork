@@ -474,6 +474,50 @@ def drop_stay_on_top(window) -> None:
         _log.warning("drop_stay_on_top failed: %s", exc)
 
 
+def keep_on_screen(window) -> None:
+    """Shrink `window` to its screen's free area and move it wholly onto it.
+
+    For the frameless, always-on-top dialogs: with no title bar to drag, a part
+    left off the screen (its footer buttons, often) cannot be brought back. The
+    window cannot shrink below its own minimum size, which the caller sets.
+    Each call is logged with the screen, so a report of a window out of reach
+    shows what screen it opened on.
+    """
+    try:
+        screen = window.screen() or QApplication.primaryScreen()
+        if screen is None:
+            return
+        free = screen.availableGeometry()
+        before = window.geometry()
+        window.resize(min(window.width(), free.width()), min(window.height(), free.height()))
+        x = min(max(window.x(), free.left()), free.right() + 1 - window.width())
+        y = min(max(window.y(), free.top()), free.bottom() + 1 - window.height())
+        window.move(max(x, free.left()), max(y, free.top()))
+        after = window.geometry()
+        _log.info('window fit %s: screen free %dx%d at (%d,%d), window %dx%d at (%d,%d) -> %dx%d at (%d,%d), min %dx%d%s',
+                  type(window).__name__, free.width(), free.height(), free.x(), free.y(),
+                  before.width(), before.height(), before.x(), before.y(),
+                  after.width(), after.height(), after.x(), after.y(),
+                  window.minimumWidth(), window.minimumHeight(),
+                  '' if free.contains(window.frameGeometry()) else ', STILL OFF SCREEN')
+    except Exception as exc:  # noqa: BLE001  placing a window is never worth a crash
+        _log.warning('keep_on_screen failed: %s', exc)
+
+
+def log_screens() -> None:
+    """One line per screen: full and free size, scaling. Read at startup, so a
+    report of a window out of reach says what the operator's screen was."""
+    try:
+        for i, screen in enumerate(QApplication.screens()):
+            full, free = screen.geometry(), screen.availableGeometry()
+            _log.info('screen %d%s: %dx%d, free %dx%d at (%d,%d), scale %.2f, logical dpi %.0f',
+                      i, ' (primary)' if screen is QApplication.primaryScreen() else '',
+                      full.width(), full.height(), free.width(), free.height(), free.x(), free.y(),
+                      screen.devicePixelRatio(), screen.logicalDotsPerInch())
+    except Exception as exc:  # noqa: BLE001
+        _log.warning('log_screens failed: %s', exc)
+
+
 def open_in_os_viewer(file_path: str, window=None, helpers=()) -> None:
     """Open `file_path` with the OS viewer, in front of `window`.
 

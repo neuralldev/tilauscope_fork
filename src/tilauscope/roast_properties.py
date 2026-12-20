@@ -62,7 +62,7 @@ from tilaucore.roast_colour import ColourSeries, agtron_scale_for, from_agtron, 
 from artisanlib.util import fromCtoFstrict, convertWeight, weight_units, events_internal_to_external_value
 from tilauscope.tilauscope_types import (
     GreenBean, THEME, show_styled_message, AGTRON_SCALES, format_batch_label, roast_batch_tag,
-    open_in_os_viewer, ensure_color_system, call_later,
+    open_in_os_viewer, ensure_color_system, call_later, keep_on_screen,
     get_agtron_color, decode_alog_text, SCREEN_SIZE_RANGES, operator_level,
     park_until_finished,
 )
@@ -2387,6 +2387,11 @@ def _default_autosave_prefix(qmc: Any) -> str:
     return '~title_~date_~time'
 
 
+#: The least height the Roast Setup tabs shrink to on a short screen: the tab
+#: bar and a few fields, the rest scrolls.
+_MIN_TABS_HEIGHT: Final = 200
+
+
 class RoastSetupDialog(QDialog):
     """
     Pre-roast setup dialog.
@@ -2724,7 +2729,16 @@ class RoastSetupDialog(QDialog):
                 background: {THEME['BG']};
             }}
         """)
-        card_layout.addWidget(self._tabs, 1)
+        # The tabs scroll on a screen too short for them (_fit_to_screen); on
+        # one with room the scroll area holds them at their full height.
+        self._tabs_scroll = QScrollArea()
+        self._tabs_scroll.setWidgetResizable(True)
+        self._tabs_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._tabs_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self._tabs_scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
+        self._tabs_scroll.viewport().setAutoFillBackground(False)
+        self._tabs_scroll.setWidget(self._tabs)
+        card_layout.addWidget(self._tabs_scroll, 1)
 
         # ── TAB 1: Roast fields ───────────────────────────────────────────
         tab1 = QWidget()
@@ -3928,7 +3942,35 @@ class RoastSetupDialog(QDialog):
 
     def showEvent(self, event) -> None:  # noqa: ANN001
         super().showEvent(event)
+        try:
+            self._fit_to_screen()
+        except Exception as e:  # noqa: BLE001
+            _log.exception('roast setup fit to screen failed: %s', e)
         QTimer.singleShot(100, self._show_scale_window)
+
+    def _fit_to_screen(self) -> None:
+        """Keep the whole window, Start Roast included, on the screen's free
+        area: frameless, it has no title bar to drag a cut-off footer back. The
+        tabs scroll when the screen is too short for them (issue #29)."""
+        screen = self.screen() or QApplication.primaryScreen()
+        if screen is None:
+            return
+        free = screen.availableGeometry()
+        tabs = self._tabs.minimumSizeHint()
+        self._tabs_scroll.setMinimumWidth(tabs.width())
+        self._set_tabs_height(tabs.height())
+        excess = self.minimumSizeHint().height() - free.height()
+        if excess > 0:
+            self._set_tabs_height(max(_MIN_TABS_HEIGHT, tabs.height() - excess))
+        keep_on_screen(self)
+
+    def _set_tabs_height(self, height: int) -> None:
+        self._tabs_scroll.setMinimumHeight(height)
+        # The card's layout, then the window's, recompute now: the window's
+        # minimum height follows at once, not at the next event loop pass.
+        for layout in (self._tabs_scroll.parentWidget().layout(), self.layout()):
+            layout.invalidate()
+            layout.activate()
 
     def mouseMoveEvent(self, event) -> None:
         if self._drag_pos is not None and event.buttons() & Qt.MouseButton.LeftButton:
@@ -5119,12 +5161,12 @@ class RoastResultDialog(QDialog):
         self._connect_scale()
         self._build_ui()
         # Frameless modal: clamp to the screen or the footer becomes unreachable.
-        self.setMinimumWidth(920)
+        avail = self.screen().availableGeometry()
+        self.setMinimumWidth(min(920, avail.width()))
         # Push the body's own minimum width through the scroll area, which does
         # not propagate it: without this the window can be narrower than what it
         # holds, and the content is cut rather than the window widened.
         self._body_scroll.setMinimumWidth(self._body.minimumSizeHint().width())
-        avail = self.screen().availableGeometry()
         max_h = avail.height() - 40
         self.setMaximumHeight(max_h)
         # Height of the body plus the chrome around it, not the scroll area's
@@ -5351,6 +5393,7 @@ class RoastResultDialog(QDialog):
 
     def showEvent(self, event) -> None:  # noqa: ANN001
         super().showEvent(event)
+        keep_on_screen(self)   # frameless: Save must never open off the screen
         QTimer.singleShot(120, self._show_helpers)
 
     # ── Roast metrics (read-only, computed from loaded profile) ──────────────

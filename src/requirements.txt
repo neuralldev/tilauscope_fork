@@ -29,15 +29,15 @@
 setuptools==84.2.1
 wheel==0.48.0
 pyserial==3.5
-pymodbus==3.15.0
-python-snap7==3.1.2
-Phidget22==1.25.20260408
+pymodbus==3.16.3
+python-snap7==3.8.0
+Phidget22==1.27.20261112
 Unidecode==1.4.0
-qrcode==8.2
-zxing-cpp==3.1.0 # ## TILAU ## QR decoding for the BeanCave webcam scanner
-zeroconf==0.150.0 # ## TILAU ## Bonjour registration of tilauscope.local for the record web server
+qrcode==8.3.1
+zxing-cpp==3.2.2 # ## TILAU ## QR decoding for the BeanCave webcam scanner
+zeroconf==0.154.1 # ## TILAU ## Bonjour registration of tilauscope.local for the record web server
 requests==2.34.2
-certifi==2026.10.18 # ## TILAU ## HTTPS authorities of the built app (tilauscope/frozen_certificates.py)
+certifi==2026.11.20 # ## TILAU ## HTTPS authorities of the built app (tilauscope/frozen_certificates.py)
 requests-file==3.0.1
 pyusb==1.3.1
 persist-queue==1.1.0
@@ -45,44 +45,44 @@ portalocker==3.2.0
 xlrd==2.0.2
 websockets>=17.0.1,<17.1.0
 psutil==7.2.2
-protobuf>=7.35.1,<8.0.0
-numpy==2.5.3
-scipy==1.18.0
+protobuf>=7.37.1,<8.0.0
+numpy==2.5.5
+scipy==1.18.1
 wquantiles==0.6
 colorspacious==1.1.2
 openpyxl==3.1.5
 keyring==25.7.0
-prettytable==3.18.0
-lxml==6.1.1
-matplotlib==3.11.1
+prettytable==3.19.0
+lxml==6.2.1
+matplotlib==3.11.2
 jinja2==3.1.6
 aiohttp==3.14.5
 aiohttp_jinja2==1.6
 aiohttp-retry==2.9.1 # plus.uploader (Artisan 5.0 profile upload)
-python-bidi==0.6.11
-arabic-reshaper==3.0.1
+python-bidi==0.6.12
+arabic-reshaper==3.1.0
 pillow==13.0.0
-pydantic==2.13.4
-babel==2.18.0
-bleak==3.0.2
-python-statemachine==3.2.0
-yoctopuce==2.1.15391
+pydantic==2.14.4
+babel==2.19.0
+bleak==3.1.0
+python-statemachine==3.2.2
+yoctopuce==2.1.17561
 PyQt6==6.11.0
 PyQt6-Qt6==6.11.2 # 6.11.1 aborts on WaitCursor under macOS 27.2
 PyQt6-WebEngine==6.11.0
 PyQt6-WebEngine-Qt6==6.11.2
 qt6-tools==6.5.0.1.3
-paho-mqtt==2.1.0
+paho-mqtt==2.2.0
 jmespath==1.1.0
 cryptography==50.0.1
-pyfulgur==0.40.0 # HTML -> PDF engine used by Artisan's roast report export (htmltext2pdf)
+pyfulgur==0.43.0 # HTML -> PDF engine used by Artisan's roast report export (htmltext2pdf)
 #
 #
 ######
 # packages that differ per platform
 #
 ###
-pyinstaller==6.21.0; platform_system=='Linux' or sys_platform=='darwin' # on Windows pyinstaller is separately installed (see above)
+pyinstaller==6.22.3; platform_system=='Linux' or sys_platform=='darwin' # on Windows pyinstaller is separately installed (see above)
 #
 ########
 ### macOS specific packages
@@ -105,30 +105,30 @@ SecretStorage==3.5.0; platform_system=='Linux'
 ########
 ### Windows specific packages
 ###
-build==1.5.0; platform_system=='Windows'
+build==1.6.1; platform_system=='Windows'
 pywin32==312; platform_system=='Windows'
-pyinstaller-hooks-contrib>=2026.6; platform_system=='Windows'
-pyinstaller-versionfile==3.0.1; platform_system=='Windows'
+pyinstaller-hooks-contrib>=2026.11; platform_system=='Windows'
+pyinstaller-versionfile==3.1.0; platform_system=='Windows'
 libusb-package==1.0.30.1; platform_system=='Windows' # Aillio R1/R2 over USB; ships its own PyInstaller hook for libusb-1.0.dll (x64 wheel only)
-tzdata==2026.3; platform_system=='Windows'
+tzdata==2026.6; platform_system=='Windows'
 wakepy==1.0.0
-pip-tools==7.6.0
-fpdf2==2.8.8
-contourpy>=1.3.3
+pip-tools==7.7.0
+fpdf2==2.9.0
+contourpy>=1.4.0
 python-dateutil>=2.9.0.post0
-fonttools>=4.63.0
-kiwisolver>=1.5.0
-pyparsing>=3.3.2
-mashumaro>=3.22
+fonttools>=4.69.1
+kiwisolver>=1.5.1
+pyparsing>=3.3.4
+mashumaro>=3.23
 types_fpdf2>=2.8.4.20260724
 httpx==0.28.1 # AI streaming imports httpx directly; openai 2.x only brings it transitively
 openai>=2.0.0,<3.0.0 # openai 3 swaps httpx for httpx2; lift only after testing AI streaming and bean extraction
 beautifulsoup4==4.15.0
-instructor==1.17.0
+instructor==1.18.0
 win_inet_pton==1.1.0; platform_system=='Windows'
 #google-api-python-client>=2.176.0; platform_system=='Windows'
-google-api-python-client>=2.198.0
-google-auth>=2.58.0
-google-auth-httplib2>=0.4.2
-google-auth-oauthlib>=1.4.0
+google-api-python-client>=2.204.1
+google-auth>=2.63.7
+google-auth-httplib2>=0.4.4
+google-auth-oauthlib>=1.6.0
 

@@ -466,7 +466,8 @@ Across the top the form recalls which roast this is — the coffee, its batch nu
 five figures the roast produced: total time, charge and drop temperature, development time
 and DTR. Below that, the fields to fill sit on the left and the notes box on the right. On a
 screen too short for the whole form, this middle part scrolls while the title and **⬥ Save
-roast** stay in place.
+roast** stay in place; on a narrow screen the form opens inside it, with **⬥ Save roast** in
+view.
 
 Under the notes box, **Seen on the beans** offers two marks: **Tipping**, when the ends of the
 beans are burnt dark, and **Scorching**, when their flat side carries dark patches — see

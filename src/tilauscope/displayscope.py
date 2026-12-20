@@ -29,7 +29,7 @@ from artisanlib.main import ApplicationWindow
 from tilauscope.beancave import BeancaveDlg
 from tilauscope.last_roast_card import last_roast_of
 from tilauscope.cave.lifecycle import live_beancave
-from tilauscope.tilauscope_types import THEME, _IS_MACOS, TilauMessageBox
+from tilauscope.tilauscope_types import THEME, _IS_MACOS, TilauMessageBox, log_screens
 from tilauscope.header_icons import (
     SVG_POWER, SVG_PLAY, SVG_STOP,
     SVG_RESET, SVG_BEANCAVE, SVG_ASSISTANT, SVG_SWAP, COL_DISABLED,
@@ -200,6 +200,7 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
         super().__init__(None)
 
         self.aw = aw
+        log_screens()
         # DisplayScope owns the keep-awake lifecycle: monitoring can now be
         # operated without relying on Artisan's canvas to hold this service.
         self.tilau_ssbserver = TilauController(self)
