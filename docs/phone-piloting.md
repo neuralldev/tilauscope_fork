@@ -180,7 +180,7 @@ that was in control, a countdown of how long its hold still has left.
 
 If it reconnects within that window, piloting resumes exactly as it was, with no need to
 request control again. If it doesn't, the hold is released and control is free for whoever
-asks for it next — the roast itself is never affected either way, since the machine simply
+asks for it next: the other phones are told at once and offer **Take control** again. The roast itself is never affected either way, since the machine simply
 stops receiving new instructions rather than doing anything unexpected.
 
 An **observer** phone that loses connection sees a plainer message — the roast carries on

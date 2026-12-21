@@ -22,8 +22,11 @@ from tilaucore.alarms import (AIRWAVE, AMBIENT, ANCHORS, EVENT_BUTTON, IF_ALARM,
 from tilaucore.artisan_compat import events_internal_to_external_value
 from tilaucore.artisan_setup import LEVERS, MachineSetup
 
+from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
+
 from .alog import EXTRA_DEVICES
 from .files import write_text_atomic
+from .i18n import translate
 from .session import Session
 
 # The tablet's channels of each desktop device, by the stable key the desktop writes in tilau_name_map.
@@ -48,19 +51,37 @@ def timeindex(milestones: dict[str, int]) -> list[int]:
     return marks
 
 
-ANCHOR_WORDS = {"on": "Start", "start": "Start", "charge": "Charge", "tp": "TP", "dry_end": "Dry end",
-                "first_crack": "First crack", "first_crack_end": "First crack end", "second_crack": "Second crack",
-                "second_crack_end": "Second crack end", "drop": "Drop", "cool_end": "Cool end"}
-PHASES = {"on": "Setup", "start": "Setup", "charge": "Drying", "tp": "Drying", "dry_end": "Maillard",
-          "first_crack": "Development", "first_crack_end": "Development", "second_crack": "Development",
-          "second_crack_end": "Development", "drop": "Finish", "cool_end": "Finish"}
+# Their words, in the app's language when shown (mobile/I18N-SPEC.md)
+ANCHOR_WORDS = {"on": QT_TRANSLATE_NOOP("Label", "Start"), "start": QT_TRANSLATE_NOOP("Label", "Start"),
+                "charge": QT_TRANSLATE_NOOP("Tooltip", "Charge"), "tp": QT_TRANSLATE_NOOP("Label", "TP"),
+                "dry_end": QT_TRANSLATE_NOOP("tilauscope_common", "Dry end"),
+                "first_crack": QT_TRANSLATE_NOOP("tilauscope_common", "First crack"),
+                "first_crack_end": QT_TRANSLATE_NOOP("tilauscope_tablet", "First crack end"),
+                "second_crack": QT_TRANSLATE_NOOP("tilauscope_tablet", "Second crack"),
+                "second_crack_end": QT_TRANSLATE_NOOP("tilauscope_tablet", "Second crack end"),
+                "drop": QT_TRANSLATE_NOOP("Tooltip", "Drop"), "cool_end": QT_TRANSLATE_NOOP("tilauscope_common", "Cool end")}
+_SETUP, _DRYING = QT_TRANSLATE_NOOP("tilauscope_tablet", "Setup"), QT_TRANSLATE_NOOP("Label", "Drying")
+_DEVELOPMENT, _FINISH = QT_TRANSLATE_NOOP("Label", "Development"), QT_TRANSLATE_NOOP("tilauscope_tablet", "Finish")
+_CONDITIONAL = QT_TRANSLATE_NOOP("tilauscope_common", "Conditional")
+PHASES = {"on": _SETUP, "start": _SETUP, "charge": _DRYING, "tp": _DRYING, "dry_end": QT_TRANSLATE_NOOP("Label", "Maillard"),
+          "first_crack": _DEVELOPMENT, "first_crack_end": _DEVELOPMENT, "second_crack": _DEVELOPMENT,
+          "second_crack_end": _DEVELOPMENT, "drop": _FINISH, "cool_end": _FINISH}
 SOURCES = {-2: "ET RoR", -1: "BT RoR", 0: "ET", 1: "BT"}
-CONDITIONS = ("below", "above", "at", "not at")
+CONDITIONS = (QT_TRANSLATE_NOOP("tilauscope_tablet", "below"), QT_TRANSLATE_NOOP("tilauscope_tablet", "above"),
+              QT_TRANSLATE_NOOP("tilauscope_tablet", "at"), QT_TRANSLATE_NOOP("tilauscope_tablet", "not at"))
 # Artisan's own actions, by code, for the rows the tablet does not run
-ARTISAN_ACTIONS = {1: "Call program", 7: "START", 8: "DRY END", 9: "FC START", 10: "FC END", 11: "SC START",
-                   12: "SC END", 13: "DROP", 14: "COOL END", 15: "OFF", 16: "CHARGE", 17: "Ramp/soak on",
-                   18: "Ramp/soak off", 19: "PID on", 20: "PID off", 21: "PID SV", 22: "Playback on",
-                   23: "Playback off", 24: "Canvas colour", 25: "Canvas colour reset", 28: "Kernel command"}
+ARTISAN_ACTIONS = {1: QT_TRANSLATE_NOOP("tilauscope_tablet", "Call program"), 7: QT_TRANSLATE_NOOP("Label", "START"),
+                   8: QT_TRANSLATE_NOOP("Label", "DRY END"), 9: QT_TRANSLATE_NOOP("Label", "FC START"),
+                   10: QT_TRANSLATE_NOOP("Label", "FC END"), 11: QT_TRANSLATE_NOOP("Label", "SC START"),
+                   12: QT_TRANSLATE_NOOP("Label", "SC END"), 13: QT_TRANSLATE_NOOP("Label", "DROP"),
+                   14: QT_TRANSLATE_NOOP("Button", "COOL END"), 15: QT_TRANSLATE_NOOP("Label", "OFF"),
+                   16: QT_TRANSLATE_NOOP("Label", "CHARGE"), 17: QT_TRANSLATE_NOOP("tilauscope_tablet", "Ramp/soak on"),
+                   18: QT_TRANSLATE_NOOP("tilauscope_tablet", "Ramp/soak off"), 19: QT_TRANSLATE_NOOP("tilauscope_tablet", "PID on"),
+                   20: QT_TRANSLATE_NOOP("tilauscope_tablet", "PID off"), 21: QT_TRANSLATE_NOOP("Label", "PID SV"),
+                   22: QT_TRANSLATE_NOOP("tilauscope_tablet", "Playback on"), 23: QT_TRANSLATE_NOOP("tilauscope_tablet", "Playback off"),
+                   24: QT_TRANSLATE_NOOP("tilauscope_tablet", "Canvas colour"),
+                   25: QT_TRANSLATE_NOOP("tilauscope_tablet", "Canvas colour reset"),
+                   28: QT_TRANSLATE_NOOP("tilauscope_tablet", "Kernel command")}
 EXTRACTOR_SPEED = (30, 100) # the AirWave's speed range (desktop: AirwaveSpeed)
 # The crack counter's commands as the desktop names them (tilauambient.send_command), exact words only:
 # "CAL" is the start of "CALMAILLARD". Their codes are the probe firmware's audio commands.
@@ -283,7 +304,7 @@ class TabletAlarms:
         """When the row fires, what it does, and why the tablet does not run it (None when it does)."""
         a = self.rows[i]
         anchor = ANCHORS.get(a.anchor, "")
-        when = "then" if a.anchor == IF_ALARM else ANCHOR_WORDS.get(anchor, "?")
+        when = translate("tilauscope_tablet", "then") if a.anchor == IF_ALARM else translate(*ANCHOR_WORDS[anchor]) if anchor in ANCHOR_WORDS else "?"
         if a.offset > 0:
             when += f" + {_span(a.offset)}"
         why = None
@@ -292,26 +313,28 @@ class TabletAlarms:
             if source is None:
                 source, why = self.probe(a.source)
             value = in_unit(a.temperature, threshold_kind(a.source, self.desktop_devices), self.unit)
-            condition = f"{source} {CONDITIONS[a.cond] if 0 <= a.cond < 4 else '?'} {round(value, 1):g}"
-            when = f"{when} and {condition}" if a.offset > 0 else (condition if a.anchor == IF_ALARM else f"{when} · {condition}")
+            condition = f"{source} {translate(*CONDITIONS[a.cond]) if 0 <= a.cond < 4 else '?'} {round(value, 1):g}"
+            when = (translate("tilauscope_tablet", "{0} and {1}").format(when, condition) if a.offset > 0
+                    else (condition if a.anchor == IF_ALARM else f"{when} · {condition}"))
         what, why = self._what(a, why)
         if not a.on:
-            why = "Off in this list"
+            why = translate("tilauscope_tablet", "Off in this list")
         if anchor not in ("if_alarm", "on", "start", "charge", "tp", "dry_end", "first_crack", "drop"):
-            why = why or "This milestone is not marked here"
+            why = why or translate("tilauscope_tablet", "This milestone is not marked here")
         return {"when": when, "what": what, "why": why, "phase": self._phase(i, set())}
 
     def probe(self, source: int) -> tuple[str, str | None]:
         """The computer's extra probe an alarm source names, and why the tablet cannot read it (None if it can)."""
         position, channel = (source - 2) // 2, (source - 2) % 2
         if position >= len(self.desktop_devices):
-            return f"Extra probe {source - 1}", "The computer's extra devices are not known yet: import its roasts"
+            return (translate("tilauscope_tablet", "Extra probe {0}").format(source - 1),
+                    translate("tilauscope_tablet", "The computer's extra devices are not known yet: import its roasts"))
         key = self.desktop_devices[position]
         if key not in CHANNELS:
             name = DESKTOP_ONLY.get(key, (f"{key} 1", f"{key} 2"))[channel]
             if name in LEVERS:
                 name = self.levers.get(name, {}).get("name") or name.capitalize()
-            return name, "This device of the computer is not read here"
+            return name, translate("tilauscope_tablet", "This device of the computer is not read here")
         return CHANNELS[key][2][channel], None
 
     def _what(self, a: Alarm, why: str | None) -> tuple[str, str | None]:
@@ -319,7 +342,7 @@ class TabletAlarms:
             lever = LEVERS[SLIDERS[a.action]]
             name = self.levers.get(lever, {}).get("name") or lever.capitalize()
             if lever not in self.levers:
-                why = why or f"No {name.lower()} on this roaster"
+                why = why or translate("tilauscope_tablet", "No {0} on this roaster").format(name.lower())
             return f"{name} {slider_value(a.text)} %", why
         if a.action == EVENT_BUTTON:
             numbers = [n for n, _ in event_buttons(a.text)]
@@ -327,34 +350,34 @@ class TabletAlarms:
                          and (self.setup.event_buttons[n - 1].kind not in (4, 9) or self.setup.event_buttons[n - 1].command)]
             label = ", ".join(str(n) for n in numbers) or a.text
             if not pressable:
-                why = why or "This button is not in the roaster setup here"
-            return f"Button {label}", why
+                why = why or translate("tilauscope_tablet", "This button is not in the roaster setup here")
+            return translate("tilauscope_tablet", "Button {0}").format(label), why
         if a.action == POPUP:
-            return f"Message “{a.text}”", why
+            return translate("tilauscope_tablet", "Message “{0}”").format(a.text), why
         if a.action == AIRWAVE:
             if not self.extractor:
-                why = why or "No extractor in the setup here"
+                why = why or translate("tilauscope_tablet", "No extractor in the setup here")
             elif not _extractor_commands(a.text):
-                why = why or "Only FAN, MODE and POWER run here"
+                why = why or translate("tilauscope_tablet", "Only FAN, MODE and POWER run here")
             return extractor_sentence(a.text), why
         if a.action == AMBIENT:
             if not self.ambient:
-                why = why or "No TilauAmbient in the setup here"
+                why = why or translate("tilauscope_tablet", "No TilauAmbient in the setup here")
             elif not _ambient_commands(a.text):
-                why = why or "Unknown TilauAmbient command"
+                why = why or translate("tilauscope_tablet", "Unknown TilauAmbient command")
             return f"TilauAmbient {a.text}", why
-        name = ARTISAN_ACTIONS.get(a.action, f"Action {a.action}")
+        name = translate(*ARTISAN_ACTIONS[a.action]) if a.action in ARTISAN_ACTIONS else f"Action {a.action}"
         if a.action in (19, 20):
-            return name, why or "The preheat is set in Roast Setup"
-        return name, why or "Not run here"
+            return name, why or translate("tilauscope_tablet", "The preheat is set in Roast Setup")
+        return name, why or translate("tilauscope_tablet", "Not run here")
 
     def _phase(self, i: int, seen: set) -> str:
         a = self.rows[i]
         if a.anchor == IF_ALARM:
             if 0 <= a.guard < len(self.rows) and a.guard not in seen:
                 return self._phase(a.guard, seen | {i})
-            return "Conditional"
-        return PHASES.get(ANCHORS.get(a.anchor, ""), "Conditional")
+            return translate(*_CONDITIONAL)
+        return translate(*PHASES.get(ANCHORS.get(a.anchor, ""), _CONDITIONAL))
 
     def view(self, now: float, charge_s: float | None) -> dict:
         rows = []

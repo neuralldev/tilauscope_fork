@@ -79,11 +79,12 @@ var Label = (function () {
   function base64(bytes) { var s = ""; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
 
   var PRINTER_ICON = "M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z", PRINTED_ICON = "M6 13.5l4.5 4.5L20 8";
-  var NOT_FOUND = "Label printer not found: turn it on, TilauScope finds it by itself";
+  var NOT_FOUND = tr("Label printer not found: turn it on, TilauScope finds it by itself");
+  var NO_LABELS = tr("No labels left on the roll: load a new roll");
   var PROBLEMS = {
-    cover_open: "The printer cover is open: close it, then touch the printer again",
-    no_answer: "The printer did not answer, nothing was printed: touch the printer again",
-    unconfirmed: "Check the label, it may be blank: touch the printer to print again"
+    cover_open: tr("The printer cover is open: close it, then touch the printer again"),
+    no_answer: tr("The printer did not answer, nothing was printed: touch the printer again"),
+    unconfirmed: tr("Check the label, it may be blank: touch the printer to print again")
   };
 
   /** The label printer seen from a page: looked for while its icon shows, so the icon says whether
@@ -112,17 +113,18 @@ var Label = (function () {
     ctl.start = function () {
       if (ctl.state === "working") return false;
       if (!found()) { toast(NOT_FOUND); return false; }
+      if (link.labels_left === 0) { toast(NO_LABELS); return false; } // as the desktop: an empty roll prints nothing
       jobSeen = false;
       set("working");
       return true;
     };
     /** The core's layout of the label asked for (null when it could not make it). */
     ctl.print = function (layout, why) {
-      if (!layout) { set(null); toast(why || "No label for this roast: it needs its coffee in the BeanCave and Dry end, First crack and Drop marked"); return; }
+      if (!layout) { set(null); toast(why || tr("No label for this roast: it needs its coffee in the BeanCave and Dry end, First crack and Drop marked")); return; }
       ready().then(function () {
         if (!found()) { set(null); toast(NOT_FOUND); return; }
         send("printer_print", base64(oneBit(roast30(layout)).rows));
-      }, function () { set(null); toast("The label could not be drawn"); });
+      }, function () { set(null); toast(tr("The label could not be drawn")); });
     };
     /** The printer's model once it has answered ("B1", "B21S"), else "". */
     ctl.model = function () { return link.model || ""; };

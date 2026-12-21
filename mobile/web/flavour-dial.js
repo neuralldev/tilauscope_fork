@@ -78,10 +78,10 @@ var FlavourDial = (function () {
     var on = leaves.filter(function (n) { return chosen[n]; }), kept = Object.keys(chosen).filter(function (n) { return chosen[n] && leaves.indexOf(n) < 0; });
     var colour = {};
     arcs.forEach(function (a) { if (a[0] === 3) colour[a[5][0]] = a[2]; });
-    $("fd-chips").innerHTML = '<div class="fd-eb">CHOSEN · ' + on.length + "</div>" + (on.length ? '<div class="fd-chips">' + on.map(function (n) {
+    $("fd-chips").innerHTML = '<div class="fd-eb">' + trf("CHOSEN · {0}", on.length) + "</div>" + (on.length ? '<div class="fd-chips">' + on.map(function (n) {
       return '<button data-n="' + esc(n) + '" style="background:' + colour[n] + ";color:" + (lum(colour[n]) > 160 ? "#11111B" : "#fff") + '">' + esc(n) + " ✕</button>";
-    }).join("") + "</div>" : '<div class="fd-none">Tap a note on the dial</div>') +
-      (kept.length ? '<div class="fd-eb">KEPT · NOT ON THE WHEEL</div><div class="fd-chips">' + kept.map(function (n) { return '<span>' + esc(n) + "</span>"; }).join("") + "</div>" : "");
+    }).join("") + "</div>" : '<div class="fd-none">' + trh("Tap a note on the dial") + "</div>") +
+      (kept.length ? '<div class="fd-eb">' + trh("KEPT · NOT ON THE WHEEL") + '</div><div class="fd-chips">' + kept.map(function (n) { return '<span>' + esc(n) + "</span>"; }).join("") + "</div>" : "");
     $("fd-chips").querySelectorAll("button").forEach(function (b) { b.onclick = function () { delete chosen[b.dataset.n]; draw(); }; });
   }
 
@@ -110,8 +110,8 @@ var FlavourDial = (function () {
       face(first ? leaves.indexOf(first) : families[0][2] + families[0][3] / 2);
       box = document.createElement("div");
       box.id = "fd";
-      box.innerHTML = '<div class="ehead"><button class="eback" id="fd-back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="t"><b>FLAVOUR NOTES — ' + esc(name.toUpperCase()) + '</b><small>Turn the dial with a family or by dragging, tap a note</small></span>' +
-        '<span style="flex:1"></span><button class="btn save" id="fd-use">✓ Use these notes</button></div>' +
+      box.innerHTML = '<div class="ehead"><button class="eback" id="fd-back" aria-label="' + trh("Back") + '"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="t"><b>' + trf("FLAVOUR NOTES — {0}", esc(caps(name))) + "</b><small>" + trh("Turn the dial with a family or by dragging, tap a note") + "</small></span>" +
+        '<span style="flex:1"></span><button class="btn save" id="fd-use">✓ ' + trh("Use these notes") + '</button></div>' +
         '<div class="fd-body"><div class="fd-side"><div id="fd-tabs"></div><div id="fd-chips"></div></div>' +
         '<svg id="fd-svg" viewBox="0 -320 904 640" preserveAspectRatio="xMinYMid meet"></svg></div>';
       document.body.appendChild(box);

@@ -15,7 +15,7 @@ var RoastCard = (function () {
   // Plot frame, lanes, key moments rows (tilaucore.roast_card ROW_Y0, ROW_STEP)
   var X0 = 150, X1 = 1730, Y0 = 300, LANE_H = 52, LANE_GAP = 14, ROW_Y0 = 392, ROW_STEP = 39;
   var SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', MONO = '"CardMono", monospace';
-  var NAMES = { charge: "Charge", tp: "TP", dry: "Dry end", fc: "First crack", drop: "Drop" };
+  var NAMES = { charge: tr("Charge"), tp: tr("TP"), dry: tr("Dry end"), fc: tr("First crack"), drop: tr("Drop") };
   var fonts = null, ctx = null;
 
   // The figures' font; a font not loaded leaves the monospace fallback, and is tried again next time.
@@ -110,7 +110,7 @@ var RoastCard = (function () {
   function dateLabel(d) {
     if (!(d.epoch > 0)) return d.date;
     var when = new Date(d.epoch * 1000);
-    return when.getDate() + " " + when.toLocaleString(undefined, { month: "short" }) + " " + when.getFullYear() + " · " +
+    return when.getDate() + " " + when.toLocaleString(LANG, { month: "short" }) + " " + when.getFullYear() + " · " +
       ("0" + when.getHours()).slice(-2) + ":" + ("0" + when.getMinutes()).slice(-2);
   }
 
@@ -127,13 +127,13 @@ var RoastCard = (function () {
     line(640, 56, 640, 210, BORDER, 2);
 
     var f = d.figures, dash = "—", dev = PHASES[2];
-    var colourLabel = !d.agtron ? "Colour" : d.basis === "ground" ? "Colour · ground"
-      : d.basis === "estimated" ? "Colour · ground (est.)" : "Colour · whole bean";
+    var colourLabel = !d.agtron ? tr("Colour") : d.basis === "ground" ? tr("Colour · ground")
+      : d.basis === "estimated" ? tr("Colour · ground (est.)") : tr("Colour · whole bean");
     var columns = [
-      [["Total duration", f.duration, TEXT], ["Development", f.development, dev], ["Development rise", f.rise, dev]],
-      [["Green weight", f.green, TEXT], ["Roasted weight", f.roasted, TEXT], ["Weight loss", f.loss, TEXT]],
-      [[colourLabel, d.agtron ? "Agtron " + d.agtron_text : dash, TEXT], ["Energy", d.energy || dash, TEXT]]
-        .concat(f.ambient.length ? [["Ambient", f.ambient.join(" · "), TEXT]] : [])
+      [[tr("Total duration"), f.duration, TEXT], [tr("Development"), f.development, dev], [tr("Development rise"), f.rise, dev]],
+      [[tr("Green weight"), f.green, TEXT], [tr("Roasted weight"), f.roasted, TEXT], [tr("Weight loss"), f.loss, TEXT]],
+      [[colourLabel, d.agtron ? "Agtron " + d.agtron_text : dash, TEXT], [tr("Energy"), d.energy || dash, TEXT]]
+        .concat(f.ambient.length ? [[tr("Ambient"), f.ambient.join(" · "), TEXT]] : [])
     ];
     columns.forEach(function (column, ci) {
       column.forEach(function (row, ri) {
@@ -194,7 +194,7 @@ var RoastCard = (function () {
     // milestones: dot on the bean curve and a callout on two alternating rows
     d.moments.forEach(function (m, n) {
       if (m.bt == null) return;
-      var x = X(m.t), y = Y(m.bt), row = Y0 + (n % 2 === 0 ? 26 : 79), label = NAMES[m.key].toUpperCase();
+      var x = X(m.t), y = Y(m.bt), row = Y0 + (n % 2 === 0 ? 26 : 79), label = caps(NAMES[m.key]);
       var figures = mmss(m.t) + " · " + fixed(m.bt, 0) + " " + unit;
       ctx.font = sans(22, true);
       var width = ctx.measureText(label).width + 10;
@@ -209,7 +209,7 @@ var RoastCard = (function () {
     });
 
     // phase strip
-    var names = ["Drying", "Maillard", "Development"], sy = y1 + 20;
+    var names = [tr("Drying"), tr("Maillard"), tr("Development")], sy = y1 + 20;
     if (d.phases.every(function (v) { return v != null; })) {
       for (var q = 0; q < 3; q++) {
         var left = X(bounds[q]), width = X(bounds[q + 1]) - X(bounds[q]) - 3, length = d.phases[q];
@@ -266,7 +266,7 @@ var RoastCard = (function () {
     var ty = (lanes.length ? ly - LANE_GAP : sy + 46) + 34, tick = total <= 900 ? 60 : 120;
     for (var t = 0; t <= Math.floor(total); t += tick) draw(X(t), ty, mmss(t), mono(22), FAINT, "center");
     var lx = X0;
-    [["Bean temperature", BLUE], ["Air temperature", PEACH], ["Rate of rise", RISE]].forEach(function (item) {
+    [[tr("Bean temperature"), BLUE], [tr("Air temperature"), PEACH], [tr("Rate of rise"), RISE]].forEach(function (item) {
       ctx.fillStyle = item[1];
       ctx.fillRect(lx, 1251, 26, 5);
       lx += 36 + draw(lx + 36, 1262, item[0], sans(22), MUTED) + 30;
@@ -276,8 +276,8 @@ var RoastCard = (function () {
   // ── key moments ──────────────────────────────────────────────────────────
   function moments(d) {
     rrect(1846, 248, 522, 1040, 18, SURFACE, BORDER);
-    draw(1874, 300, "Key moments", sans(26, true), TEXT);
-    [["Time", 1874, "left"], ["Bean", 2036, "right"], ["Rise", 2136, "right"], ["Event", 2168, "left"]].forEach(function (h) {
+    draw(1874, 300, tr("Key moments"), sans(26, true), TEXT);
+    [[tr("Time"), 1874, "left"], [tr("Bean"), 2036, "right"], [tr("Rise"), 2136, "right"], [tr("Event"), 2168, "left"]].forEach(function (h) {
       draw(h[1], 344, h[0], sans(20), FAINT, h[2]);
     });
     var colours = { charge: TEXT, tp: MUTED, dry: PHASES[0], fc: PHASES[1], drop: PHASES[2] };
@@ -308,7 +308,7 @@ var RoastCard = (function () {
       moments(d);
     } else {
       rrect(32, 248, 2336, 1040, 18, SURFACE, BORDER);
-      draw(W / 2, 780, "Charge or drop not marked", sans(30), MUTED, "center");
+      draw(W / 2, 780, tr("Charge or drop not marked"), sans(30), MUTED, "center");
     }
     draw(64, 1328, "TilauScope", sans(22, true), FAINT);
     return canvas;
@@ -339,7 +339,7 @@ var RoastCard = (function () {
       busy = false;
       clearTimeout(timer);
       if (button) button.classList.remove("working");
-      if (!ok) toast("The roast card could not be made");
+      if (!ok) toast(tr("The roast card could not be made"));
     }
     window.onCardShared = done;
     return {

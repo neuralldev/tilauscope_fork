@@ -43,7 +43,7 @@
 .seg{display:flex;background:var(--overlay);border-radius:14px;padding:4px;gap:4px}
 .seg button{height:42px;padding:0 20px;border-radius:11px;font-size:15px;font-weight:600;color:var(--sub)}.seg button.on{background:var(--blue);color:var(--bg)}
 .pbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 20px}
-.pchoice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pchoice .k{width:190px;flex:none;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600;text-transform:uppercase}
+.pchoice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pchoice .k{width:190px;flex:none;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600}
 .pchoice .opts{display:flex;gap:6px;flex-wrap:wrap}
 .chip{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-size:14px;color:var(--sub)}.chip.on{background:var(--blue);border-color:var(--blue);color:var(--bg);font-weight:700}
 .pcols{flex:1;min-height:0;display:flex;gap:14px}
@@ -99,36 +99,40 @@
 <script src="device-cards.js"></script>
 <script src="wheel.js"></script>
 <div id="app">
- <div class="ehead"><button class="eback" id="back" aria-label="Back to the roast"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="t"><b id="title">ROAST SETUP</b><small>What goes with this roast, and its plan</small></span><span style="flex:1"></span><div class="seg" id="tabs"><button data-t="setup" class="on">Setup</button><button data-t="plan">Plan</button></div><span style="flex:1"></span></div>
+ <div class="ehead"><button class="eback" id="back" aria-label="Back to the roast" data-i18n-a><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="t"><b id="title">ROAST SETUP</b><small data-i18n>What goes with this roast, and its plan</small></span><span style="flex:1"></span><div class="seg" id="tabs"><button data-t="setup" class="on" data-i18n>Setup</button><button data-t="plan" data-i18n>Plan</button></div><span style="flex:1"></span></div>
  <div class="pbody hidden" id="plan"></div>
  <div class="body" id="setup">
   <div class="colL"><div id="left" style="display:contents"></div>
-   <div class="card" style="gap:8px"><div class="eb">PREHEAT · TILAUPID<span class="st"><span class="seg" style="padding:3px" id="phon"><button data-on="0" style="height:34px;padding:0 14px">Off</button><button data-on="1" style="height:34px;padding:0 14px">On</button></span></span></div>
-    <div class="f" style="min-height:46px"><label style="width:70px">Target</label><input class="in short" id="phtarget" inputmode="decimal" placeholder="—" style="width:90px"><span class="u deg">°C</span><span class="sb" id="phnote"></span></div>
-    <div class="f" id="phinputrow" style="min-height:46px"><label style="width:70px">Input</label><span class="seg" style="padding:3px" id="phinput"><button data-in="BT" style="height:34px;padding:0 16px">BT</button><button data-in="ET" style="height:34px;padding:0 16px">ET</button></span></div>
+   <div class="card" style="gap:8px"><div class="eb"><span id="phhead"></span><span class="st"><span class="seg" style="padding:3px" id="phon"><button data-on="0" style="height:34px;padding:0 14px" data-i18n>Off</button><button data-on="1" style="height:34px;padding:0 14px" data-i18n>On</button></span></span></div>
+    <div class="f" style="min-height:46px"><label style="width:70px" data-i18n>Target</label><input class="in short" id="phtarget" inputmode="decimal" placeholder="—" style="width:90px"><span class="u deg">°C</span><span class="sb" id="phnote"></span></div>
+    <div class="f" id="phinputrow" style="min-height:46px"><label style="width:70px" data-i18n>Input</label><span class="seg" style="padding:3px" id="phinput"><button data-in="BT" style="height:34px;padding:0 16px">BT</button><button data-in="ET" style="height:34px;padding:0 16px">ET</button></span></div>
    </div>
   </div>
   <div class="colM">
-   <div class="card"><div class="eb">GREEN WEIGHT</div>
+   <div class="card"><div class="eb" id="ebgreen"></div>
     <div class="big"><label class="weight" id="greenzone"><input id="green" type="number" inputmode="numeric" placeholder="—"><span>g</span></label><div id="scale"></div></div>
     <div id="stockbox"></div></div>
-   <div class="card"><div class="eb">BEFORE THE ROAST</div>
-    <div class="f"><label>Density</label><input class="in short" id="density" inputmode="decimal" placeholder="—"><span class="u">g/l</span><button class="mini" id="measure">⚖ Measure</button></div>
+   <div class="card"><div class="eb" id="ebbefore"></div>
+    <div class="f"><label data-i18n>Density</label><input class="in short" id="density" inputmode="decimal" placeholder="—"><span class="u">g/l</span><button class="mini" id="measure"></button></div>
     <div id="denscard" class="hidden"></div>
     <div id="mmcard" class="hidden"></div>
-    <div class="f"><label>Moisture</label><input class="in short" id="moisture" inputmode="decimal" placeholder="—"><span class="u">%</span><span class="sb" id="moisturenote"></span></div>
-    <div class="f"><label>Bean temperature</label><input class="in short" id="greens_temp" inputmode="decimal" placeholder="—"><span class="u deg">°C</span></div>
-    <div class="f"><label>Roast title</label><input class="in wide" id="rtitle"></div>
+    <div class="f"><label data-i18n>Moisture</label><input class="in short" id="moisture" inputmode="decimal" placeholder="—"><span class="u">%</span><span class="sb" id="moisturenote"></span></div>
+    <div class="f"><label data-i18n>Bean temperature</label><input class="in short" id="greens_temp" inputmode="decimal" placeholder="—"><span class="u deg">°C</span></div>
+    <div class="f"><label data-i18n>Roast title</label><input class="in wide" id="rtitle"></div>
    </div>
   </div>
  </div>
- <div class="bar"><button class="go" id="ready">Ready to roast ›</button><small id="barnote"></small></div>
+ <div class="bar"><button class="go" id="ready" data-i18n>Ready to roast ›</button><small id="barnote"></small></div>
 </div>
 <div id="toast"></div>
 <script>
 "use strict";
 // The desktop's Roast Setup for the chosen coffee: what goes into the roast file and the stock.
 var cave = null, coffee = null, snap = null, devices = {}, sc = null, asked = false, decrease = true, volume = 100, measuring = false, meter = null, mmWoke = false, mmReleased = false; // meter: the moisture & density meter's last state
+
+$("phhead").textContent = caps(tr("Preheat · TilauPID")); $("ebgreen").textContent = caps(tr("Green weight")); $("ebbefore").textContent = caps(tr("Before the roast"));
+$("measure").textContent = "⚖ " + tr("Measure");
+$("title").textContent = caps(tr("Roast setup"));
 
 function toast(text) { var t = $("toast"); t.textContent = text; t.style.display = "block"; setTimeout(function () { t.style.display = "none"; }, 3500); }
 function kgs(g) { return g >= 1000 ? (g / 1000).toFixed(1) + " kg" : Math.round(Math.max(0, g)) + " g"; }
@@ -160,7 +164,7 @@ window.onSnapshot = function (method, d) {
     // a moisture & density meter takes the place of the scale's density measurement
     var mm = d.reply.config.devices.moisture;
     devices.moisture = mm && mm.enabled ? mm : null;
-    $("measure").textContent = devices.moisture ? "🌾 Measure" : "⚖ Measure";
+    $("measure").textContent = (devices.moisture ? "🌾 " : "⚖ ") + tr("Measure");
     // Measure tapped before the configuration was known: switch to the right card now
     if (measuring && devices.moisture) wakeMeter();
     showMeasureCard();
@@ -169,11 +173,11 @@ window.onSnapshot = function (method, d) {
   }
   if (method === "get_plan" || method === "set_plan_choice" || method === "set_auto_mark") {
     if (d && d.reply) { plan = d.reply; if (tab === "plan") renderPlan(); offerPlanCharge(); }
-    else toast("The plan could not be built");
+    else toast(tr("The plan could not be built"));
     return;
   }
-  if (method === "choose_coffee") { if (d) go("roast.html"); else toast("The coffee is chosen between roasts"); return; }
-  if (method === "set_roast_setup") { if (d) go("roast.html"); else toast("Roast Setup could not be applied"); return; }
+  if (method === "choose_coffee") { if (d) go("roast.html"); else toast(tr("The coffee is chosen between roasts")); return; }
+  if (method === "set_roast_setup") { if (d) go("roast.html"); else toast(tr("Roast Setup could not be applied")); return; }
   if (!d || d.reply) return;
   snap = d;
   if (!asked) { asked = true; send("get_coffees"); send("get_setup"); }
@@ -186,7 +190,12 @@ var room = null;
 
 // Plan: the desktop's PLAN tab — level, use, roadmap and notes — with the planned curve over the band of past roasts.
 var plan = null, tab = "setup", planTimer = null;
-var USES = { filter: "Filter", omni: "Omni", espresso: "Espresso" };
+var USES = { filter: tr("Filter"), omni: tr("Omni"), espresso: tr("Espresso") };
+// A level the plan names (English, the core's key) as the colour row writes it
+function levelName(english) {
+  var l = (snap && snap.colour_levels || []).filter(function (x) { return x[4] === english; })[0];
+  return l ? l[0] : english;
+}
 var MARKS = { charge: "var(--blue)", dry_end: "var(--yellow)", fc_start: "var(--peach)", drop: "var(--red)" };
 var AUTO_OF = { charge: "charge", dry_end: "dry_end", fc_start: "first_crack", drop: "drop" }; // plan row -> milestone
 function autoChip(r) {
@@ -235,25 +244,25 @@ function chartSvg(p, W, H) {
     s += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-dasharray="4 5"/><text x="' + (X(t) + 4) + '" y="' + (T + 12) + '" font-size="11" font-weight="600" fill="var(--sub)">' + m[1] + "</text>";
   });
   s += '<path d="' + path(c.t, c.ror, RY) + '" fill="none" stroke="var(--ror)" stroke-width="2"/><path d="' + path(c.t, c.bt, Y) + '" fill="none" stroke="var(--blue)" stroke-width="3"/>';
-  return '<div class="pleg"><span><i style="background:var(--blue)"></i>Planned BT</span><span><i style="background:var(--ror)"></i>Planned RoR</span>' +
-    (b ? '<span><i style="background:var(--blue);opacity:.35;height:9px"></i>Past roasts, min–max and mean</span>' : "") +
+  return '<div class="pleg"><span><i style="background:var(--blue)"></i>' + trh("Planned BT") + '</span><span><i style="background:var(--ror)"></i>' + trh("Planned RoR") + "</span>" +
+    (b ? '<span><i style="background:var(--blue);opacity:.35;height:9px"></i>' + trh("Past roasts, min–max and mean") + "</span>" : "") +
     '</div><svg width="100%" height="100%" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none">' + s + "</svg>";
 }
 function renderPlan() {
   var box = $("plan");
-  if (!plan) { box.innerHTML = '<div class="phint">⟳ Building the roadmap…</div>'; return; }
-  var html = '<div class="pchoice"><span class="k">Roast level</span><div class="opts">' + plan.levels.map(function (l) {
-      return '<button class="chip' + (l === plan.level ? " on" : "") + '" data-level="' + esc(l) + '">' + esc(l) + "</button>"; }).join("") + "</div></div>" +
-    '<div class="pchoice"><span class="k">What is this coffee for?</span><div class="opts">' + plan.destinations.map(function (d) {
+  if (!plan) { box.innerHTML = '<div class="phint">' + trh("⟳ Building the roadmap…") + "</div>"; return; }
+  var html = '<div class="pchoice"><span class="k">' + esc(caps(tr("Roast level"))) + '</span><div class="opts">' + plan.levels.map(function (l) {
+      return '<button class="chip' + (l === plan.level ? " on" : "") + '" data-level="' + esc(l) + '">' + esc(levelName(l)) + "</button>"; }).join("") + "</div></div>" +
+    '<div class="pchoice"><span class="k">' + esc(caps(tr("What is this coffee for?"))) + '</span><div class="opts">' + plan.destinations.map(function (d) {
       return '<button class="chip' + (d === plan.destination ? " on" : "") + '" data-use="' + d + '">' + esc(USES[d] || d) + "</button>"; }).join("") + "</div></div>";
-  var hint = { no_coffee: "Choose the coffee first.", no_machine: "Choose your machine in Settings › General to see the plan.",
-    no_level: "Choose a roast level above to see the roadmap.", no_weight: "Weigh the batch to compute the plan, before starting the roast." }[plan.state];
+  var hint = { no_coffee: tr("Choose the coffee first."), no_machine: tr("Choose your machine in Settings › General to see the plan."),
+    no_level: tr("Choose a roast level above to see the roadmap."), no_weight: tr("Weigh the batch to compute the plan, before starting the roast.") }[plan.state];
   if (hint) html += '<div class="phint">' + esc(hint) + "</div>";
   else {
     html += '<div class="pcols"><div class="prm"><div class="rmcard">' + plan.rows.map(function (r) {
         return '<div class="rmrow"><i style="background:' + MARKS[r.key] + '"></i><span class="nm"><span class="n">' + esc(r.label) + "</span>" + autoChip(r) + '</span><span class="t">' + (isNaN(parseFloat(r.temp)) ? esc(r.temp) : Math.round(shownT(parseFloat(r.temp)))) + " " + deg() + '</span><span class="w">' +
           esc(r.time) + '</span><span class="l">' + esc(r.levers) + "</span></div>"; }).join("") +
-      (plan.cooled.grams ? '<div class="rmfoot">After cooling, aim for <b>−' + esc(plan.cooled.loss) + " %</b> · ≈ " + plan.cooled.grams + " g on the scale</div>" : "") + "</div>" +
+      (plan.cooled.grams ? '<div class="rmfoot">' + trf("After cooling, aim for {0} · ≈ {1} g on the scale", "<b>−" + esc(plan.cooled.loss) + " %</b>", plan.cooled.grams) + "</div>" : "") + "</div>" +
       plan.notes.map(function (n) {
         if (n.kind === "reference") // the desktop's ★ line, or ☆ when the reference is not used
           return '<div class="pref' + (n.used ? "" : " off") + '"><span class="pstar">' + (n.used ? "★" : "☆") + "</span><span>" + esc(n.text) + "</span></div>";
@@ -273,7 +282,7 @@ function renderPlan() {
 
 function fill() {
   var s = cave.setup;
-  $("title").textContent = "ROAST SETUP — " + coffee.name.toUpperCase();
+  $("title").textContent = caps(trt("Roast setup — {0}", coffee.name));
   $("green").value = s.green || (snap && snap.weights_g.green) || "";
   decrease = s.decrease;
   $("density").value = shown(s.density, 0);
@@ -299,19 +308,19 @@ function renderPreheat() {
   document.querySelectorAll("#phon button").forEach(function (b) { b.classList.toggle("on", (b.dataset.on === "1") === preheat.on); });
   document.querySelectorAll("#phinput button").forEach(function (b) { b.classList.toggle("on", b.dataset.in === preheat.input); });
   var typed = parseFloat($("phtarget").value);
-  $("phnote").textContent = preheat.planCharge != null && !preheat.typed ? "the plan's charge"
-    : preheat.planCharge != null && Math.abs(typed - shownT(preheat.planCharge)) >= 0.5 ? "plan: " + Math.round(shownT(preheat.planCharge)) + " " + deg() : "";
+  $("phnote").textContent = preheat.planCharge != null && !preheat.typed ? tr("the plan's charge")
+    : preheat.planCharge != null && Math.abs(typed - shownT(preheat.planCharge)) >= 0.5 ? trt("plan: {0} {1}", Math.round(shownT(preheat.planCharge)), deg()) : "";
 }
 
 function renderLeft() {
-  $("left").innerHTML = '<div class="card"><div class="eb">THE COFFEE<span class="st"><button class="mini" id="nocoffee">No coffee</button><button class="mini" id="change">Change coffee</button></span></div><span class="nm">' + esc(coffee.name) + '</span><span class="sb">' +
+  $("left").innerHTML = '<div class="card"><div class="eb">' + esc(caps(tr("The coffee"))) + '<span class="st"><button class="mini" id="nocoffee">' + trh("No coffee") + '</button><button class="mini" id="change">' + trh("Change coffee") + '</button></span></div><span class="nm">' + esc(coffee.name) + '</span><span class="sb">' +
     esc([coffee.country, coffee.process, coffee.varieties, coffee.sca > 0 ? "SCA " + coffee.sca.toFixed(1) : ""].filter(Boolean).join(" · ")) + "</span>" +
-    '<div class="stock"><b class="num">' + Math.round(coffee.stock_g) + ' g</b><span>in stock</span></div><div class="fam">🌱 Bean family <b>' + esc(coffee.family) + "</b></div></div>" +
-    '<div class="card"><div class="eb">ROOM · PROBE' + (room && room.temperature_c != null ? '<span class="st">' + DeviceCards.dot("var(--green)") + "live</span>"
-      : room && room.no_sensor ? '<span class="st" style="color:var(--peach)">' + DeviceCards.dot("var(--peach)") + "no sensor</span>" : "") + "</div>" +
-    (devices.probe ? '<div class="room num"><div><span>Temperature</span><b>' + (room && room.temperature_c != null ? shownT(room.temperature_c).toFixed(1) + " " + deg() : "—") +
-      "</b></div><div><span>Humidity</span><b>" + (room && room.humidity_pct != null ? Math.round(room.humidity_pct) + " %" : "—") + '</b></div></div><span class="sb">Kept with the roast at Charge.</span>'
-      : '<span class="sb">No room probe in Settings › Devices.</span>') + "</div>";
+    '<div class="stock"><b class="num">' + Math.round(coffee.stock_g) + ' g</b><span>' + trh("in stock") + '</span></div><div class="fam">' + trf("🌱 Bean family {0}", "<b>" + esc(coffee.family) + "</b>") + "</div></div>" +
+    '<div class="card"><div class="eb">' + esc(caps(tr("Room · Probe"))) + (room && room.temperature_c != null ? '<span class="st">' + DeviceCards.dot("var(--green)") + trh("live") + "</span>"
+      : room && room.no_sensor ? '<span class="st" style="color:var(--peach)">' + DeviceCards.dot("var(--peach)") + trh("no sensor") + "</span>" : "") + "</div>" +
+    (devices.probe ? '<div class="room num"><div><span>' + trh("Temperature") + '</span><b>' + (room && room.temperature_c != null ? shownT(room.temperature_c).toFixed(1) + " " + deg() : "—") +
+      "</b></div><div><span>" + trh("Humidity") + "</span><b>" + (room && room.humidity_pct != null ? Math.round(room.humidity_pct) + " %" : "—") + '</b></div></div><span class="sb">' + trh("Kept with the roast at Charge.") + "</span>"
+      : '<span class="sb">' + trh("No room probe in Settings › Devices.") + "</span>") + "</div>";
   $("change").onclick = function () { go("coffee.html"); };
   $("nocoffee").onclick = function () { send("choose_coffee", ""); }; // the next roast names no coffee
 }
@@ -319,27 +328,26 @@ function renderLeft() {
 function renderStock() {
   var g = parseInt($("green").value, 10) || 0;
   if (cave.owner === "computer") {
-    $("stockbox").innerHTML = '<div class="info">The computer keeps this stock: it takes the green weight off when it receives this roast. ' +
-      "If TilauScope cannot reach it when the roast starts, it tells you, and the computer's stock stays as it is.</div>";
+    $("stockbox").innerHTML = '<div class="info">' + trh("The computer keeps this stock: it takes the green weight off when it receives this roast. If TilauScope cannot reach it when the roast starts, it tells you, and the computer's stock stays as it is.") + "</div>";
     return;
   }
-  var html = '<button class="check" id="decrease"><span class="box' + (decrease ? " on" : "") + '">' + (decrease ? "✓" : "") + "</span>Decrease the stock by this weight</button>";
-  if (decrease && g > 0) html += g > coffee.stock_g ? '<div class="warn"><b>Only ' + Math.round(coffee.stock_g) + " g in stock for " + g + " g.</b> The roast is not blocked; the stock goes to 0 g. Check the weight, or the stock in the BeanCave.</div>"
-    : '<div class="after">Left after this roast: <b class="num">' + Math.round(coffee.stock_g - g) + " g</b> · taken off when the recording starts</div>";
+  var html = '<button class="check" id="decrease"><span class="box' + (decrease ? " on" : "") + '">' + (decrease ? "✓" : "") + "</span>" + trh("Decrease the stock by this weight") + "</button>";
+  if (decrease && g > 0) html += g > coffee.stock_g ? '<div class="warn">' + trf("{0} The roast is not blocked; the stock goes to 0 g. Check the weight, or the stock in the BeanCave.", "<b>" + esc(trt("Only {0} g in stock for {1} g.", Math.round(coffee.stock_g), g)) + "</b>") + "</div>"
+    : '<div class="after">' + trf("Left after this roast: {0} · taken off when the recording starts", '<b class="num">' + Math.round(coffee.stock_g - g) + " g</b>") + "</div>";
   $("stockbox").innerHTML = html;
   $("decrease").onclick = function () { decrease = !decrease; renderStock(); };
 }
 
 function renderDevices() {
-  DeviceCards.scale($("scale"), sc, { configured: !!devices.scale, use: "Use as green weight",
-    missing: "No scale in Settings › Devices. Touch the weight to set it, or pair the scale there.", typing: "You can set the weight by hand meanwhile." },
+  DeviceCards.scale($("scale"), sc, { configured: !!devices.scale, use: tr("Use as green weight"),
+    missing: tr("No scale in Settings › Devices. Touch the weight to set it, or pair the scale there."), typing: tr("You can set the weight by hand meanwhile.") },
     function (grams) { $("green").value = grams; $("green").classList.add("got"); renderStock(); });
   if (measuring && devices.moisture) DeviceCards.moisture($("mmcard"), meter, function (v) {
     function put(id, d) { return function (x) { $(id).value = x.toFixed(d); $(id).classList.add("got"); $(id).classList.remove("bad"); }; }
     DeviceCards.applyReading([
-      { label: "Density", unit: "g/l", digits: 0, bounds: cave.limits.density, current: num("density"), value: v.density, write: put("density", 0) },
-      { label: "Moisture", unit: "%", digits: 1, bounds: cave.limits.last_humidity, current: num("moisture"), value: v.moisture, write: put("moisture", 1) },
-      { label: "Bean temperature", unit: deg(), digits: 1, bounds: null, current: num("greens_temp"),
+      { label: tr("Density"), unit: "g/l", digits: 0, bounds: cave.limits.density, current: num("density"), value: v.density, write: put("density", 0) },
+      { label: tr("Moisture"), unit: "%", digits: 1, bounds: cave.limits.last_humidity, current: num("moisture"), value: v.moisture, write: put("moisture", 1) },
+      { label: tr("Bean temperature"), unit: deg(), digits: 1, bounds: null, current: num("greens_temp"),
         value: v.temp_c != null ? shownT(v.temp_c) : null, write: put("greens_temp", 1) }
     ], toast, render);
   });
@@ -350,29 +358,30 @@ function renderDevices() {
 function renderBar() {
   var idle = snap && snap.state === "idle";
   $("ready").disabled = !idle;
-  $("barnote").textContent = !snap ? "" : snap.state === "recording" ? "A roast is recording: Roast Setup is for the next one." :
-    snap.state === "stopped" ? "Start a new roast on the roast screen first (New roast)." :
-    "Name, link to the bean, weight, density, moisture and bean temperature go into the roast file, as from the desktop.";
+  $("barnote").textContent = !snap ? "" : snap.state === "recording" ? tr("A roast is recording: Roast Setup is for the next one.") :
+    snap.state === "stopped" ? tr("Start a new roast on the roast screen first (New roast).") :
+    tr("Name, link to the bean, weight, density, moisture and bean temperature go into the roast file, as from the desktop.");
 }
 
 function render() {
   renderLeft(); renderStock(); renderDevices(); renderBar();
   var c = cave.coffees.filter(function (x) { return x.uuid === coffee.uuid; })[0];
-  $("moisturenote").textContent = c && c.edit.last_humidity && num("moisture") === c.edit.last_humidity ? "from the coffee" : "";
+  $("moisturenote").textContent = c && c.edit.last_humidity && num("moisture") === c.edit.last_humidity ? tr("from the coffee") : "";
 }
 
+var LIMIT_LABEL = { density: tr("Density"), moisture: tr("Moisture") };
 function ready() {
   var g = $("green").value.trim(), lim = cave.limits, bad = null;
   ["density", "moisture", "greens_temp", "phtarget"].forEach(function (id) { $(id).classList.remove("bad"); });
-  if (g !== "" && !/^\d+$/.test(g)) bad = ["green", "The green weight is a whole number of grams"];
+  if (g !== "" && !/^\d+$/.test(g)) bad = ["green", tr("The green weight is a whole number of grams")];
   [["density", lim.density], ["moisture", lim.last_humidity]].forEach(function (p) {
     var n = num(p[0]);
-    if (!bad && (isNaN(n) || n < p[1][0] || n > p[1][1])) bad = [p[0], p[0][0].toUpperCase() + p[0].slice(1) + " is between " + p[1][0] + " and " + p[1][1]];
+    if (!bad && (isNaN(n) || n < p[1][0] || n > p[1][1])) bad = [p[0], trt("{0} is between {1} and {2}", LIMIT_LABEL[p[0]], p[1][0], p[1][1])];
   });
-  if (!bad && isNaN(num("greens_temp"))) bad = ["greens_temp", "The bean temperature is a number"];
+  if (!bad && isNaN(num("greens_temp"))) bad = ["greens_temp", tr("The bean temperature is a number")];
   var ph = $("phtarget").value.trim(), target = ph === "" ? null : typedT(num("phtarget"));
   if (!bad && target != null && !(target >= 50 && target <= 300)) // as the session checks it, said in the unit shown
-    bad = ["phtarget", UNIT === "F" ? "A preheat target is between 122 and 572 °F" : "A preheat target is between 50 and 300 °C"];
+    bad = ["phtarget", UNIT === "F" ? tr("A preheat target is between 122 and 572 °F") : tr("A preheat target is between 50 and 300 °C")];
   if (bad) { $(bad[0]).classList.add("bad"); toast(bad[1]); return; }
   send("set_roast_setup", JSON.stringify({ green: g === "" ? null : parseInt(g, 10), decrease: cave.owner !== "computer" && decrease,
     density: num("density"), moisture: num("moisture"), greens_temp: num("greens_temp") ? typedT(num("greens_temp")) : 0, title: $("rtitle").value,
@@ -389,7 +398,7 @@ $("green").onchange = function () {
   var range = cave.batch || [50, 1000], typed = $("green").value.trim();
   if (typed !== "" && typedGrams(typed, range[0], range[1]) == null) {
     $("green").classList.add("bad");
-    toast("This roaster takes " + range[0] + " to " + range[1] + " g");
+    toast(trt("This roaster takes {0} to {1} g", range[0], range[1]));
   }
 };
 document.querySelectorAll("#tabs button").forEach(function (b) { b.onclick = function () { showTab(b.dataset.t); }; });
@@ -420,12 +429,12 @@ $("phtarget").oninput = function () { preheat.typed = true; renderPreheat(); };
 // The short-range measures on the wheel, as on the coffee editor; "—" leaves it empty. The preheat
 // target and the density, long ranges, stay typed.
 Wheel.field($("moisture"), function () {
-  return { name: "Moisture", unit: "%", min: cave.limits.last_humidity[0], max: cave.limits.last_humidity[1], step: 0.1, start: 11 };
+  return { name: tr("Moisture"), unit: "%", min: cave.limits.last_humidity[0], max: cave.limits.last_humidity[1], step: 0.1, start: 11 };
 });
 Wheel.field($("greens_temp"), function () {
   // greens straight from the freezer included
-  return UNIT === "F" ? { name: "Bean temperature", unit: "°F", min: -4, max: 122, step: 1, start: 68 }
-    : { name: "Bean temperature", unit: "°C", min: -20, max: 50, step: 0.5, start: 20 };
+  return UNIT === "F" ? { name: tr("Bean temperature"), unit: "°F", min: -4, max: 122, step: 1, start: 68 }
+    : { name: tr("Bean temperature"), unit: "°C", min: -20, max: 50, step: 0.5, start: 20 };
 });
 $("back").onclick = function () { go("roast.html"); };
 document.querySelectorAll("input").forEach(function (el) {

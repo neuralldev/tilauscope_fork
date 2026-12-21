@@ -13,7 +13,10 @@ SOURCES = \
     help/*.py \
     plus/*.py \
     tilaucore/*.py \
-    tilauscope/*.py
+    tilauscope/*.py \
+    ../mobile/python/tilauscope_mobile/*.py \
+    ../mobile/i18n_pages/*.py \
+    ../mobile/i18n_native.py
 
 # the list of translation has to be synced with the script pylupdate6pro (for pylupdate6)
 TRANSLATIONS = \

@@ -624,6 +624,8 @@ class TilauWebControl:
         if self._controller_ws is None:  # nobody reconnected in time -> release
             self._controller = None
             _log.info("control: controller lock released (deadman grace expired)")
+            # same announcement as a release by hand: the other phones can take control
+            self.broadcast('event', {"kind": "control", "state": "released"})
 
     def _cancel_grace(self) -> None:
         if self._grace_handle is not None:

@@ -124,7 +124,8 @@ The label gives each roast a row: its coffee's name and its share, then its coun
 notes — with three roasts, its notes alone. The notes come from the cup, as for the roast label.
 A roast whose coffee is no longer in BeanCave takes its row under the roast's own title.
 The black band at the foot gives the day the blend is ready to brew — the day its last roast is —
-and the date of its youngest roast. The blend label needs the 30 mm roll.
+and the date of its youngest roast. The blend label needs the 30 mm roll, and is refused for the
+same reasons as the roast label: no labels left, or a roll that was not recognised.
 
 When TilauScope is still looking for another Bluetooth device that is switched off — an
 AirWave turned off after the roast, for example — the printer takes a little longer to show as
@@ -134,7 +135,8 @@ ready, usually under half a minute.
 
 The apps print the same labels on a Niimbot B21S or B1, declared in **Settings › Devices**. The
 roast label prints from the printer icon at the end of a roast's actions, in **BeanCave › Roasts**,
-and its dot says whether the printer is found.
+and its dot says whether the printer is found. As on the computer, a roll with no labels left
+prints nothing: the app says so, and asks for a new roll.
 
 The blend label is there too. In **BeanCave › Roasts**, touch the blend icon — two beans side by
 side, beside the search: it lights up, and each roast you then touch takes a number, 1 to 3, in

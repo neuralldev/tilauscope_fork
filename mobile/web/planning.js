@@ -10,8 +10,8 @@
 var PlanningTab = (function () {
   var data = null, shown = false, picked = null, onDetails = null;
   var DW = 24, PITCH = 84, HEAD = 36, GUTTER = 36, BEFORE = 3, AFTER = 10; // a day's width, a line's height, the card's edge before its first day, days drawn around the roasts
-  var STATE = { fresh: ["Resting", "var(--accent)"], optimal: ["Ready", "var(--green)"],
-    near_peak: ["Drink soon", "var(--yellow)"], stale: ["Past its best", "var(--peach)"] };
+  var STATE = { fresh: [tr("Resting"), "var(--accent)"], optimal: [tr("Ready"), "var(--green)"],
+    near_peak: [tr("Drink soon"), "var(--yellow)"], stale: [tr("Past its best"), "var(--peach)"] };
   var ICON = {
     bean: function (size, colour) {
       var fill = colour ? 'fill="' + colour + '"' : 'fill="none" stroke="var(--muted)" stroke-width="1.6"';
@@ -37,7 +37,7 @@ var PlanningTab = (function () {
 
   // Days are counted from the core's today, never the tablet's clock: the bars and the words agree.
   function dateAt(off) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(data.today); return new Date(+m[1], +m[2] - 1, +m[3] + off); }
-  function shortDate(off) { return dateAt(off).toLocaleDateString(undefined, { day: "numeric", month: "short" }); }
+  function shortDate(off) { return dateAt(off).toLocaleDateString(LANG, { day: "numeric", month: "short" }); }
   function methods(r) { return Object.keys(r.windows); } // filter first, espresso under it
   function last(r) { var m = methods(r); return r.windows[m[m.length - 1]]; } // the window that closes last (espresso for omni)
   function key(r) { return r.origin + "/" + r.name; }
@@ -48,20 +48,20 @@ var PlanningTab = (function () {
     return [start, end];
   }
 
-  var DESTINATION = { filter: "Filter", espresso: "Espresso", omni: "Omni" };
+  var DESTINATION = { filter: tr("Filter"), espresso: tr("Espresso"), omni: tr("Omni") };
   var TINT = { filter: "var(--blue)", espresso: "var(--accent)" }; // each way of brewing keeps its colour, bar and legend
   function tint(hex, a) { // the roast's colour, faded into its card
     var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex || "#6C7086") || [0, "6c", "70", "86"];
     return "rgba(" + parseInt(m[1], 16) + "," + parseInt(m[2], 16) + "," + parseInt(m[3], 16) + "," + a + ")";
   }
   function toolbar() {
-    var legend = [["Resting", "var(--bg);box-shadow:inset 0 0 0 1px var(--line)"], ["Ready", "var(--green)"], ["Drink soon", "rgba(249,226,175,.55)"]].map(function (l) {
+    var legend = [[trh("Resting"), "var(--bg);box-shadow:inset 0 0 0 1px var(--line)"], [trh("Ready"), "var(--green)"], [trh("Drink soon"), "rgba(249,226,175,.55)"]].map(function (l) {
       return '<span><i style="background:' + l[1] + '"></i>' + l[0] + "</span>";
-    }).join("") + '<span class="pl-frz">' + ICON.snow(14) + "Freeze by</span><i class=\"pl-sep\"></i>" +
-      ["filter", "espresso", "omni"].map(function (d) { return '<span class="pl-dest"><b style="color:' + (TINT[d] || "var(--sub)") + '">' + ICON[d] + "</b>" + DESTINATION[d] + "</span>"; }).join("");
+    }).join("") + '<span class="pl-frz">' + ICON.snow(14) + trh("Freeze by") + "</span><i class=\"pl-sep\"></i>" +
+      ["filter", "espresso", "omni"].map(function (d) { return '<span class="pl-dest"><b style="color:' + (TINT[d] || "var(--sub)") + '">' + ICON[d] + "</b>" + esc(DESTINATION[d]) + "</span>"; }).join("");
     return '<div class="pl-bar"><span class="pl-legend">' + legend + "</span>" +
-      '<button class="pl-info" id="pl-info" aria-label="About these windows">' + ICON.info + "</button><span style=\"flex:1\"></span>" +
-      '<button class="pl-today" id="pl-today">' + ICON.today + "Today</button></div>";
+      '<button class="pl-info" id="pl-info" aria-label="' + trh("About these windows") + '">' + ICON.info + "</button><span style=\"flex:1\"></span>" +
+      '<button class="pl-today" id="pl-today">' + ICON.today + trh("Today") + "</button></div>";
   }
 
   function bars(from) {
@@ -90,9 +90,9 @@ var PlanningTab = (function () {
     if (!shown || !data) return;
     var view = $("planview");
     if (!data.roasts.length) {
-      view.innerHTML = '<div class="empty"><span class="pl-big">' + ICON.calendar + "</span><b>No roasts to plan yet</b>" +
-        "<p>Each roast shows up here with the day it is ready to brew, its best days, and when to freeze what you won't drink in time.</p>" +
-        '<button class="pl-go" id="pl-go">Go to Roast</button></div>';
+      view.innerHTML = '<div class="empty"><span class="pl-big">' + ICON.calendar + "</span><b>" + trh("No roasts to plan yet") + "</b>" +
+        "<p>" + trh("Each roast shows up here with the day it is ready to brew, its best days, and when to freeze what you won't drink in time.") + "</p>" +
+        '<button class="pl-go" id="pl-go">' + trh("Go to Roast") + "</button></div>";
       $("pl-go").onclick = function () { go("roast.html"); };
       return;
     }
@@ -102,11 +102,11 @@ var PlanningTab = (function () {
     for (var d = from; d <= span[1]; d++) {
       if (dateAt(d).getDay() !== 1) continue; // a line each Monday
       weeks += '<i class="pl-wk" style="left:' + (d - from) * DW + 'px"></i><span class="pl-wl" style="left:' + (d - from) * DW + 'px">' +
-        esc(dateAt(d).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })) + "</span>";
+        esc(dateAt(d).toLocaleDateString(LANG, { weekday: "short", day: "numeric", month: "short" })) + "</span>";
     }
     var width = (span[1] - from) * DW, height = HEAD + lanes * PITCH + 230; // room under the last line for the sheet
     view.innerHTML = toolbar() + '<div class="pl-frame"><div class="pl-scroll" id="pl-scroll"><div class="pl-canvas" style="width:' + width + "px;height:" + height + 'px">' +
-      weeks + '<i class="pl-now" style="left:' + -from * DW + 'px"></i><span class="pl-np" style="left:' + -from * DW + 'px">Today</span>' + bars(from) +
+      weeks + '<i class="pl-now" style="left:' + -from * DW + 'px"></i><span class="pl-np" style="left:' + -from * DW + 'px">' + trh("Today") + "</span>" + bars(from) +
       '</div></div><div class="pl-sheet" id="pl-sheet"></div></div>';
     var scroll = $("pl-scroll");
     scroll.scrollTop = keepY;
@@ -152,15 +152,15 @@ var PlanningTab = (function () {
 
   function first(r, w) { // the tile that answers "can I brew it now?"
     var left = w.end - r.day;
-    if (w.status === "fresh") return [shortDate(-r.day + w.ready), "Ready on"];
-    if (w.status === "optimal") return left === 0 ? ["Today", "Last good day"] : [left === 1 ? "1 day" : left + " days", "Left to enjoy it"];
-    if (w.status === "near_peak") return ["Now", "Drink it soon"];
-    return ["Flat", "Past its best"];
+    if (w.status === "fresh") return [shortDate(-r.day + w.ready), trh("Ready on")];
+    if (w.status === "optimal") return left === 0 ? [tr("Today"), trh("Last good day")] : [left === 1 ? tr("1 day") : trt("{0} days", left), trh("Left to enjoy it")];
+    if (w.status === "near_peak") return [tr("Now"), trh("Drink it soon")];
+    return [tr("Flat"), trh("Past its best")];
   }
   function freezeWords(r, w) {
-    if (w.freeze === "before") return "Won't finish it by " + shortDate(-r.day + w.end) + "? Freeze it";
-    if (w.freeze === "now") return "Freeze what's left now";
-    if (w.freeze === "next_time") return "Next time, freeze it sooner";
+    if (w.freeze === "before") return trt("Won't finish it by {0}? Freeze it", shortDate(-r.day + w.end));
+    if (w.freeze === "now") return tr("Freeze what's left now");
+    if (w.freeze === "next_time") return tr("Next time, freeze it sooner");
     return "";
   }
 
@@ -169,10 +169,10 @@ var PlanningTab = (function () {
     if (!s) return;
     if (!r) { picked = null; s.classList.remove("up"); return; }
     var w = last(r), single = methods(r).length === 1, st = STATE[w.status], frz = freezeWords(r, w);
-    var freeze = [ICON.snow(20), "", shortDate(-r.day + w.end), "Freeze by", "var(--teal)"];
+    var freeze = [ICON.snow(20), "", shortDate(-r.day + w.end), trh("Freeze by"), "var(--teal)"];
     // [icon, tag, value, caption, colour]: one destination tells its state, its best day and when to freeze;
     // omni tells the state of each way it is brewed, then when to freeze
-    var rows = single ? [[ICON.cup, st[0]].concat(first(r, w), [st[1]]), [ICON.star, "", shortDate(-r.day + w.peak), "Best day", "var(--yellow)"], freeze]
+    var rows = single ? [[ICON.cup, st[0]].concat(first(r, w), [st[1]]), [ICON.star, "", shortDate(-r.day + w.peak), trh("Best day"), "var(--yellow)"], freeze]
       : methods(r).map(function (m) {
         var v = r.windows[m], sv = STATE[v.status];
         return [ICON[m], DESTINATION[m]].concat(first(r, v), [sv[1]]);
@@ -181,18 +181,18 @@ var PlanningTab = (function () {
       return '<span class="pl-t"><span class="pl-th"><span class="pl-ti" style="color:' + t[4] + '">' + t[0] + "</span>" +
         (t[1] ? '<em style="color:' + t[4] + '">' + esc(t[1]) + "</em>" : "") + '</span><b class="num">' + esc(t[2]) + "</b><small>" + t[3] + "</small></span>";
     }).join("");
-    var chips = '<span class="pl-dc">' + (r.destination ? ICON[r.destination] + (r.destination === "omni" ? "Omni · filter and espresso" : DESTINATION[r.destination]) : "Destination not set") + "</span>" +
-      [[ICON.pin, r.country], [ICON.roasted, "Roasted " + shortDate(-r.day)]].filter(function (c) { return c[1]; })
+    var chips = '<span class="pl-dc">' + (r.destination ? ICON[r.destination] + (r.destination === "omni" ? trh("Omni · filter and espresso") : esc(DESTINATION[r.destination])) : trh("Destination not set")) + "</span>" +
+      [[ICON.pin, r.country], [ICON.roasted, trt("Roasted {0}", shortDate(-r.day))]].filter(function (c) { return c[1]; })
         .map(function (c) { return "<span>" + c[0] + esc(c[1]) + "</span>"; }).join("");
     s.innerHTML = '<span class="pl-grip"></span><div class="pl-sb">' +
       '<div class="pl-id"><div class="pl-who"><span class="pl-bean">' + ICON.bean(40, r.swatch) + '</span><span><b>' + esc(r.coffee) + "</b><small>" +
-      (r.colour ? esc(r.level) + " · Agtron " + Math.round(r.colour) : "Colour not measured yet") + '</small></span></div><div class="pl-chips">' + chips + "</div>" +
-      (r.destination_from === "coffee" ? '<span class="pl-from">Destination taken from the coffee: this roast did not record one.</span>' : "") + "</div>" +
-      '<div class="pl-ring' + (single ? "" : " two") + '">' + rings(r) + '<span><small>DAY</small><b class="num">' + r.day + "</b>" +
-      (single ? '<em style="color:' + st[1] + '">' + st[0] + "</em>" : "") + "</span></div>" +
+      (r.colour ? esc(r.level) + " · Agtron " + Math.round(r.colour) : trh("Colour not measured yet")) + '</small></span></div><div class="pl-chips">' + chips + "</div>" +
+      (r.destination_from === "coffee" ? '<span class="pl-from">' + trh("Destination taken from the coffee: this roast did not record one.") + "</span>" : "") + "</div>" +
+      '<div class="pl-ring' + (single ? "" : " two") + '">' + rings(r) + '<span><small>' + trh("DAY") + '</small><b class="num">' + r.day + "</b>" +
+      (single ? '<em style="color:' + st[1] + '">' + esc(st[0]) + "</em>" : "") + "</span></div>" +
       '<div class="pl-mid"><div class="pl-tiles">' + tiles + "</div>" + (frz ? '<span class="pl-fz">' + ICON.snow(16) + esc(frz) + "</span>" : "") + "</div>" +
-      '<div class="pl-acts"><button class="pl-brew" disabled>' + ICON.cup + "Brew</button>" +
-      '<button class="pl-det" id="pl-det">' + ICON.details + "Details</button></div></div>";
+      '<div class="pl-acts"><button class="pl-brew" disabled>' + ICON.cup + trh("Brew") + "</button>" +
+      '<button class="pl-det" id="pl-det">' + ICON.details + trh("Details") + "</button></div></div>";
     s.onclick = function (e) { e.stopPropagation(); };
     $("pl-det").onclick = function () { onDetails(r.origin, r.name); };
     swipeDown(s);
@@ -215,8 +215,8 @@ var PlanningTab = (function () {
   function info() { // the windows' assumption, one tap away rather than always on screen
     var scrim = document.createElement("div");
     scrim.className = "ce-scrim";
-    scrim.innerHTML = '<div class="tsheet pl-about"><h3>About these windows</h3><p>Windows assume an opened bag at room temperature. ' +
-      "Frozen coffee and unopened valve bags age far more slowly.</p><p>" + ICON.snow(16) + " marks the day to freeze, in sealed portions, what you won't drink in time.</p></div>";
+    scrim.innerHTML = '<div class="tsheet pl-about"><h3>' + trh("About these windows") + "</h3><p>" + trh("Windows assume an opened bag at room temperature. Frozen coffee and unopened valve bags age far more slowly.") +
+      "</p><p>" + trf("{0} marks the day to freeze, in sealed portions, what you won't drink in time.", ICON.snow(16)) + "</p></div>";
     scrim.onclick = function (e) { if (e.target === scrim) scrim.remove(); }; // touching elsewhere closes it: no X
     document.body.appendChild(scrim);
   }

@@ -32,6 +32,10 @@ echo "*** compiling translations"
 /opt/homebrew/opt/qt/bin/lrelease -verbose translations/*.ts
 if [ $? -ne 0 ]; then exit $?; else echo "** Success"; fi
 
+echo "************* tablet translations **************"
+python3 ../tools/l10n/mobile_export.py
+if [ $? -ne 0 ]; then exit $?; else echo "** Success"; fi
+
 if [ $# != 0 ]; then
     # create a zip with the generated files
     echo "************* zip generated files **************"

@@ -40,10 +40,11 @@ function icon(name, size) {
 var SLIDER = { 6: "burner", 3: "air", 4: "drum", 5: "extractor" };
 var TILES = [[6, "flame", "burner"], [3, "fan", "air"], [4, "drum", "drum"], [5, "wind", "extractor"],
   [2, "button", "Button"], [0, "msg", "Message"], [26, "wind", "Extractor"], [27, "probe", "TilauAmbient"]];
+var TILE_NAME = { Button: tr("Button"), Message: tr("Message"), Extractor: tr("Extractor"), TilauAmbient: "TilauAmbient" }; // the sheet's names; the lever tiles read the core's
 var IF_ALARM = 10, START = -1, ON = 9;
 // The extractor's command (26), in the desktop's grammar: POWER ON|OFF, MODE the catalyst (Tilau, 2026-11-24: FAN fan
 // only, STD normal, EXT strong) and FAN <30..100> the fan's speed. Anything else written stays as it is.
-var CATALYST = [["FAN", "Off"], ["STD", "Normal"], ["EXT", "Strong"]];
+var CATALYST = [["FAN", tr("Off")], ["STD", tr("Normal")], ["EXT", tr("Strong")]];
 // Its parts in the order written, each command kept in its place; a comment after "#" is kept as it is.
 var EXTRACTOR_WORD = { power: "POWER", mode: "MODE", speed: "FAN" };
 function extractorParts(text) {
@@ -89,18 +90,18 @@ function onAlarmReply(method, reply) {
 
 function renderAlarms() {
   if (editing) { renderEditor(); return; }
-  var html = '<div class="al-top"><h1>Alarms</h1><span class="lede" style="margin:0">for every roast</span><span style="flex:1"></span>' +
-    '<button class="ib yel" id="al-new" aria-label="New list">' + icon("plus", 22) + '</button>' +
-    '<button class="ib" id="al-import" aria-label="Import a list">' + icon("import", 22) + "</button></div>";
+  var html = '<div class="al-top"><h1>' + trh("Alarms") + '</h1><span class="lede" style="margin:0">' + trh("for every roast") + '</span><span style="flex:1"></span>' +
+    '<button class="ib yel" id="al-new" aria-label="' + trh("New list") + '">' + icon("plus", 22) + '</button>' +
+    '<button class="ib" id="al-import" aria-label="' + trh("Import a list") + '">' + icon("import", 22) + "</button></div>";
   if (!alarms) { $("main").innerHTML = html; return; }
   var rows = alarms.lists.map(function (l) {
     var sub = l.count + (l.not_run ? ' · <span class="nr">' + icon("pid", 12) + " " + l.not_run + "</span>" : "");
-    return '<div class="swipe" data-l="' + esc(l.name) + '"><button class="under" aria-label="Delete">' + icon("trash", 22) + "</button>" +
+    return '<div class="swipe" data-l="' + esc(l.name) + '"><button class="under" aria-label="' + trh("Delete") + '">' + icon("trash", 22) + "</button>" +
       '<div class="lrow' + (alarms.active === l.name ? " sel" : "") + '"><span class="chk">' + (alarms.active === l.name ? "✓" : "") +
-      "</span><span><b>" + esc(l.name) + "</b><small>" + sub + '</small></span><button class="chev" aria-label="Open">' + icon("chev", 22) + "</button></div></div>";
+      "</span><span><b>" + esc(l.name) + "</b><small>" + sub + '</small></span><button class="chev" aria-label="' + trh("Open") + '">' + icon("chev", 22) + "</button></div></div>";
   }).join("");
   rows += '<div class="lrow' + (alarms.active ? "" : " sel") + '" data-none="1"><span class="chk">' + (alarms.active ? "" : "✓") +
-    "</span><span><b>None</b><small>no alarm</small></span></div>";
+    "</span><span><b>" + trh("None") + "</b><small>" + trh("no alarm") + "</small></span></div>";
   $("main").innerHTML = html + '<div class="lists">' + rows + "</div>";
   $("al-new").onclick = function () { send("new_alarm_list"); };
   $("al-import").onclick = function () { send("alarms_pick"); };
@@ -156,7 +157,7 @@ function anchorName(code) {
 function span(s) { return s < 60 ? s + " s" : Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
 function sourceName(code) {
   var s = editing.sources.filter(function (x) { return x.code === code; })[0];
-  return s ? s.name : "Probe " + code;
+  return s ? s.name : trt("Probe {0}", code);
 }
 function momentChip(r) {
   var delay = r.offset > 0 ? " · +" + span(r.offset) : "";
@@ -169,8 +170,8 @@ function conditionChip(r) {
 }
 function guardChips(r) {
   var html = "";
-  if (r.anchor !== IF_ALARM && r.guard >= 0) html += '<span class="c r" data-z="when">' + icon("link", 16) + "only #" + (r.guard + 1) + "</span>";
-  if (r.negguard >= 0) html += '<span class="c r" data-z="when">' + icon("link", 16) + "not #" + (r.negguard + 1) + "</span>";
+  if (r.anchor !== IF_ALARM && r.guard >= 0) html += '<span class="c r" data-z="when">' + icon("link", 16) + trf("only #{0}", r.guard + 1) + "</span>";
+  if (r.negguard >= 0) html += '<span class="c r" data-z="when">' + icon("link", 16) + trf("not #{0}", r.negguard + 1) + "</span>";
   return html;
 }
 function actionChip(r) {
@@ -184,23 +185,23 @@ function actionChip(r) {
   var label = r.action === 2 ? "#" + r.text : r.action === 0 ? "“" + r.text + "”" : r.action === 26 ? r.what : r.text;
   if (!tile) {
     var named = editing.computer_actions.filter(function (x) { return x.code === r.action; })[0];
-    return '<span class="c a no" data-z="do">' + icon("pid", 16) + esc(named ? named.name : "Action " + r.action) + "</span>";
+    return '<span class="c a no" data-z="do">' + icon("pid", 16) + esc(named ? named.name : trt("Action {0}", r.action)) + "</span>";
   }
   return '<span class="c a' + skip + '" data-z="do">' + icon(tile[1], 16) + esc(label) + "</span>";
 }
 
 function renderEditor() {
   var e = editing, phase = null;
-  var html = '<div class="al-top"><button class="ib" id="ed-back" aria-label="Back">' + icon("back", 22) + '</button><h1>' + esc(e.name) +
+  var html = '<div class="al-top"><button class="ib" id="ed-back" aria-label="' + trh("Back") + '">' + icon("back", 22) + '</button><h1>' + esc(e.name) +
     '</h1><span class="lede" style="margin:0">' + e.rows.length + '</span><span style="flex:1"></span>' +
-    '<button class="ib yel" id="ed-add" aria-label="New alarm">' + icon("plus", 22) + '</button>' +
-    '<button class="ib" id="ed-share" aria-label="Send the list">' + icon("share", 22) + "</button></div><div class=\"alist\" id=\"alist\">";
+    '<button class="ib yel" id="ed-add" aria-label="' + trh("New alarm") + '">' + icon("plus", 22) + '</button>' +
+    '<button class="ib" id="ed-share" aria-label="' + trh("Send the list") + '">' + icon("share", 22) + "</button></div><div class=\"alist\" id=\"alist\">";
   e.rows.forEach(function (r, i) {
-    if (r.phase !== phase) { phase = r.phase; html += '<div class="ph">' + esc(phase) + "</div>"; }
-    html += '<div class="swipe arow' + (r.on ? "" : " off") + '" data-i="' + i + '"><button class="under" aria-label="Delete">' + icon("trash", 22) + "</button>" +
-      '<div class="rowin"><span class="grip">' + icon("grip", 20) + '</span><button class="num' + (r.on ? " on" : "") + '" aria-label="On or off">' + r.n + "</button>" +
+    if (r.phase !== phase) { phase = r.phase; html += '<div class="ph">' + esc(caps(phase)) + "</div>"; }
+    html += '<div class="swipe arow' + (r.on ? "" : " off") + '" data-i="' + i + '"><button class="under" aria-label="' + trh("Delete") + '">' + icon("trash", 22) + "</button>" +
+      '<div class="rowin"><span class="grip">' + icon("grip", 20) + '</span><button class="num' + (r.on ? " on" : "") + '" aria-label="' + trh("On or off") + '">' + r.n + "</button>" +
       momentChip(r) + conditionChip(r) + guardChips(r) +
-      '<span class="arrow">→</span>' + actionChip(r) + '<button class="bell' + (r.beep ? " on" : "") + '" aria-label="Beep">' + icon(r.beep ? "bell" : "bellx", 19) +
+      '<span class="arrow">→</span>' + actionChip(r) + '<button class="bell' + (r.beep ? " on" : "") + '" aria-label="' + trh("Beep") + '">' + icon(r.beep ? "bell" : "bellx", 19) +
       "</button></div></div>";
   });
   if (!e.rows.length) html += '<div class="empty-al">' + icon("bell", 40) + "</div>";
@@ -222,7 +223,7 @@ function edit(i, fields) { send("edit_alarm", JSON.stringify({ name: editing.nam
 
 function showUndo(n) {
   var t = $("al-undo");
-  t.innerHTML = "Alarm " + n + " deleted <button class=\"und\" aria-label=\"Undo\">" + icon("undo", 20) + "</button>";
+  t.innerHTML = trf("Alarm {0} deleted", n) + " <button class=\"und\" aria-label=\"" + trh("Undo") + "\">" + icon("undo", 20) + "</button>";
   t.style.display = "flex";
   t.querySelector("button").onclick = function () { send("undo_alarm", editing.name); t.style.display = "none"; };
   clearTimeout(undoTimer);
@@ -299,11 +300,11 @@ function fillZone() {
       (r.source !== -3 ? '<div class="zrow"><div class="segs">' + CONDS.map(function (c, k) {
         return '<button class="seg-b' + (k === r.cond ? " on k" : "") + '" data-cond="' + k + '">' + c + "</button>"; }).join("") + "</div>" +
         stepper("temperature", r.temperature, r.temperature) + "</div>" : "") +
-      (r.anchor !== IF_ALARM ? '<div class="zrow"><span class="zh">' + icon("link", 18) + ' only</span><div class="segs">' + refs("guard", r.guard) + "</div></div>" : "") +
-      '<div class="zrow"><span class="zh">' + icon("link", 18) + ' not</span><div class="segs">' + refs("negguard", r.negguard) + "</div></div>";
+      (r.anchor !== IF_ALARM ? '<div class="zrow"><span class="zh">' + icon("link", 18) + ' ' + trh("only") + '</span><div class="segs">' + refs("guard", r.guard) + "</div></div>" : "") +
+      '<div class="zrow"><span class="zh">' + icon("link", 18) + ' ' + trh("not") + '</span><div class="segs">' + refs("negguard", r.negguard) + "</div></div>";
   } else {
     var tiles = TILES.map(function (t) {
-      var name = SLIDER[t[0]] ? (editing.levers[t[2]] || t[2]) + (t[2] === "extractor" ? " %" : "") : t[2]; // its fan, beside its command
+      var name = SLIDER[t[0]] ? (editing.levers[t[2]] || t[2]) + (t[2] === "extractor" ? " %" : "") : TILE_NAME[t[2]]; // its fan, beside its command
       var off = SLIDER[t[0]] && !editing.levers[t[2]];
       return '<button class="tile' + (t[0] === r.action ? " on" : "") + (off ? " dim" : "") + '" data-action="' + t[0] + '">' + icon(t[1], 28) + "<small>" + esc(name) + "</small></button>";
     }).join("");
@@ -321,9 +322,9 @@ function fillZone() {
           return '<button class="seg-b' + (xp[field] === o[0] ? " on" : "") + '" data-x' + field + '="' + o[0] + '">' + o[1] + "</button>";
         }).join("");
       };
-      value = '<div class="zrow"><span class="zl">Power</span><div class="segs">' + choice("power", [["", "Unchanged"], ["ON", "On"], ["OFF", "Off"]]) + "</div></div>" +
-        '<div class="zrow"><span class="zl">Catalyst</span><div class="segs">' + choice("mode", [["", "Unchanged"]].concat(CATALYST)) + "</div></div>" +
-        '<div class="zrow"><span class="zl">Fan</span><div class="segs">' + choice("speed", [["", "Unchanged"]]) + "</div>" +
+      value = '<div class="zrow"><span class="zl">' + trh("Power") + '</span><div class="segs">' + choice("power", [["", tr("Unchanged")], ["ON", tr("On")], ["OFF", tr("Off")]]) + "</div></div>" +
+        '<div class="zrow"><span class="zl">' + trh("Catalyst") + '</span><div class="segs">' + choice("mode", [["", tr("Unchanged")]].concat(CATALYST)) + "</div></div>" +
+        '<div class="zrow"><span class="zl">' + trh("Fan") + '</span><div class="segs">' + choice("speed", [["", tr("Unchanged")]]) + "</div>" +
         '<div class="step">' + [-10, -1].map(function (d) { return '<button data-xd="' + d + '">' + (d < 0 ? "−" : "+") + Math.abs(d) + "</button>"; }).join("") +
         "<b" + (xp.speed ? "" : ' style="color:var(--muted)"') + ">" + (xp.speed || "—") + " %</b>" +
         [1, 10].map(function (d) { return '<button data-xd="' + d + '">+' + d + "</button>"; }).join("") + "</div></div>";

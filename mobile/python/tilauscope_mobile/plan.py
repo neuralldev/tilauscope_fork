@@ -15,12 +15,13 @@ from pathlib import Path
 from tilaucore.artisan_compat import fromCtoFstrict
 from tilaucore.roast_colour import AGTRON_SCALES, set_whole_to_ground_offset
 from tilaucore.roast_plan import ROAST_DESTINATION_KEYS, RoastPlanEngine
-from tilaucore.roast_plan_view import (confidence, control_trajectories, english, entry_levels, plan_cooled_weight,
+from tilaucore.roast_plan_view import (confidence, control_trajectories, entry_levels, plan_cooled_weight,
                                       reference_line, tasting_change_text)
 from tilaucore.roasters import RoasterManager, roaster_display_name
 
 from .catalogue import MACHINES
 from .machine import setup as machine_setup
+from .i18n import translate
 from .roasts import Roasts
 
 LEVELS = [scale.name for scale in reversed(AGTRON_SCALES)]  # lightest first, as the desktop lists them
@@ -55,16 +56,22 @@ def _mmss(text) -> str:
     return text[1:] if len(text) == 5 and text.startswith("0") else text
 
 
+def _said(text: tuple) -> str:
+    """A (context, English) pair of the desktop's plan view, in the app's language."""
+    return translate(*text)
+
+
 def _levers(levels: dict, index: int, with_drum: bool) -> str:
     """'Burner 65 % · Air 30 % · Drum 65 %', the desktop roadmap's words."""
     parts = []
-    for key, word in (("heater", "Burner"), ("airflow", "Air")):
+    words = {"heater": translate("tilauscope_roast_setup", "Burner {0} %"), "airflow": translate("tilauscope_roast_setup", "Air {0} %")}
+    for key in ("heater", "airflow"):
         values = levels.get(key) or []
         if len(values) > index and values[index] is not None:
-            parts.append(f"{word} {values[index]:.0f} %")
+            parts.append(words[key].format(f"{values[index]:.0f}"))
     drum = levels.get("drum") or []
     if with_drum and drum and drum[0] is not None:  # the drum is set once, at charge
-        parts.append(f"Drum {drum[0]:.0f} %")
+        parts.append(translate("tilauscope_roast_setup", "Drum {0} %").format(f"{drum[0]:.0f}"))
     return " · ".join(parts)
 
 
@@ -97,27 +104,27 @@ def view(engine: TabletPlan, bean, level: str, green_g: float, room: tuple, unit
     levels = entry_levels(plan)
     dev_pct = f"{float(plan.get('Development Phase %')):.0f}"
     rows = [
-        {"key": "charge", "label": "CHARGE", "temp": plan.get("Charge Temp"), "time": "",
+        {"key": "charge", "label": translate("Label", "CHARGE"), "temp": plan.get("Charge Temp"), "time": "",
          "levers": _levers(levels, 0, True)},
-        {"key": "dry_end", "label": "DRY END", "temp": plan.get("End of Dry Temp"),
+        {"key": "dry_end", "label": translate("Label", "DRY END"), "temp": plan.get("End of Dry Temp"),
          "time": "~" + _mmss(plan.get("Dry Phase")), "levers": _levers(levels, 1, False)},
-        {"key": "fc_start", "label": "FC START", "temp": plan.get("First Crack Temp"),
+        {"key": "fc_start", "label": translate("Label", "FC START"), "temp": plan.get("First Crack Temp"),
          "time": "~" + _mmss(plan.get("FC Time")), "levers": _levers(levels, 2, False)},
-        {"key": "drop", "label": "DROP", "temp": plan.get("Drop Temp"), "time": "~" + _mmss(plan.get("Total Time")),
-         "levers": f"Development {_mmss(plan.get('Development Phase'))} ({dev_pct} %)"},
+        {"key": "drop", "label": translate("Label", "DROP"), "temp": plan.get("Drop Temp"), "time": "~" + _mmss(plan.get("Total Time")),
+         "levers": translate("tilauscope_beancave", "Development {0}").format(f"{_mmss(plan.get('Development Phase'))} ({dev_pct} %)")},
     ]
     notes = []
     if plan.get("Tasting Change"):
         change = plan["Tasting Change"] # the plan works in °C: a temperature change is worded in the unit shown
         if unit == "F" and not (change["lever"].startswith("burner_") or change["lever"] == "development_s"):
             change = {**change, "before": fromCtoFstrict(float(change["before"])), "after": fromCtoFstrict(float(change["after"]))}
-        notes.append({"kind": "tasting", "text": tasting_change_text(change, unit, english)})
+        notes.append({"kind": "tasting", "text": tasting_change_text(change, unit, _said)})
     # As the desktop: the ★ line replaces what the plan rests on; a reference not used says why, then that.
-    reference = reference_line(plan, level, english)
+    reference = reference_line(plan, level, _said)
     if reference is not None and reference[1]:
         notes.append({"kind": "reference", "used": True, "text": reference[0]})
     else:
-        text, guessing = confidence(plan, int(getattr(bean, "count", 0) or 0), english)
+        text, guessing = confidence(plan, int(getattr(bean, "count", 0) or 0), _said)
         if reference is not None:
             notes.append({"kind": "reference", "used": False, "text": reference[0] + " " + text})
         else:

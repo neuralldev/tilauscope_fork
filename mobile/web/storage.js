@@ -9,14 +9,14 @@ var StorageTab = (function () {
   var data = null, selected = null, kind = "aw", shown = false, timer = null, broker = null, roomOpen = false;
   var openCoffee = null, newCoffee = null; // the BeanCave page's: the record's editor, a new coffee
   var REFRESH_MS = 10000; // the room's humidity arrives by MQTT whenever its sensor publishes
-  var ZONE = { mold_risk: ["Mould risk", "var(--red)"], watch: ["Ages fast", "var(--yellow)"], too_dry: ["Too dry", "var(--peach)"],
-    optimal: ["Optimal", "var(--green)"], unknown: ["Not measured", "var(--sub)"] };
+  var ZONE = { mold_risk: [trh("Mould risk"), "var(--red)"], watch: [trh("Ages fast"), "var(--yellow)"], too_dry: [trh("Too dry"), "var(--peach)"],
+    optimal: [trh("Optimal"), "var(--green)"], unknown: [trh("Not measured"), "var(--sub)"] };
   // The desktop's advice (beancave_storage_tab._verdict_html), told shorter
-  var ACTION = { mold_risk: "Roast it first, or move it into a sealed bag in a room below 60 % humidity.",
-    watch: "Woody, papery notes are likely within a few months. Roast it soon and keep it sealed and cool.",
-    too_dry: "It can taste flat. Roast it soon and keep it sealed so it dries no further.", optimal: "Well kept. Nothing to do." };
+  var ACTION = { mold_risk: trh("Roast it first, or move it into a sealed bag in a room below 60 % humidity."),
+    watch: trh("Woody, papery notes are likely within a few months. Roast it soon and keep it sealed and cool."),
+    too_dry: trh("It can taste flat. Roast it soon and keep it sealed so it dries no further."), optimal: trh("Well kept. Nothing to do.") };
   // The desktop's conditionings, in its words (beancave_storage_tab.conditioning_label); sealed ones hold their aw
-  var KEPT = [["vacuum", "Vacuum-sealed"], ["grainpro", "GrainPro (valve)"], ["ecotact", "Ecotact bag"], ["bocal", "Sealed jar"], ["toile", "Open cloth bag"]];
+  var KEPT = [["vacuum", tr("Vacuum-sealed")], ["grainpro", tr("GrainPro (valve)")], ["ecotact", tr("Ecotact bag")], ["bocal", tr("Sealed jar")], ["toile", tr("Open cloth bag")]];
   var GAUGE = { lo: 0.30, hi: 0.75 }; // the zones' bounds come with the coffees (storage.zones): never a copy of them here
   function bands() { var z = data.zones; return [[z.dry, "var(--peach)"], [z.warn, "var(--green)"], [z.risk, "var(--yellow)"], [GAUGE.hi, "var(--red)"]]; }
   var ICON = {
@@ -33,23 +33,23 @@ var StorageTab = (function () {
 
   function day(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
-    return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "";
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG, { day: "numeric", month: "short" }) : "";
   }
   function stock(g) { return g >= 1000 ? (g / 1000).toFixed(1) + " kg" : Math.round(g) + " g"; } // a residue reads in grams, never "0.0 kg"
-  function keptWord(key) { var k = KEPT.filter(function (x) { return x[0] === key; })[0]; return k ? k[1] : "Not set"; }
+  function keptWord(key) { var k = KEPT.filter(function (x) { return x[0] === key; })[0]; return k ? k[1] : tr("Not set"); }
   function awText(aw) { return aw == null ? "—" : aw.toFixed(2); }
   function current() { return data && data.coffees.filter(function (c) { return c.uuid === selected; })[0]; }
 
   // Where its moisture is heading, and why, in the operator's words
   function trend(c) {
     var room = data.room;
-    if (c.trend === "sealed") return ["lock", "Sealed", "The room barely reaches it: its water activity holds.", "var(--teal)"];
-    if (c.trend === "gaining") return ["up", "Gaining moisture", "The room (" + Math.round(room.rh) + " %) is damper than the bean.", "var(--yellow)"];
-    if (c.trend === "drying") return ["down", "Slowly drying", "The room (" + Math.round(room.rh) + " %) is drier than the bean.", "var(--blue)"];
-    if (c.trend === "stable") return ["flat", "Stable", "The bean and the room (" + Math.round(room.rh) + " %) are in balance.", "var(--green)"];
-    if (c.aw == null) return ["flat", "Not known yet", "Measure its water activity to see where it is heading.", "var(--sub)"];
-    if (!room.name) return ["flat", "Room not known", "Pick the storage room's sensor at the top.", "var(--sub)"];
-    return ["flat", "Waiting for the room", "No reading from " + room.name + " yet.", "var(--sub)"];
+    if (c.trend === "sealed") return ["lock", trh("Sealed"), tr("The room barely reaches it: its water activity holds."), "var(--teal)"];
+    if (c.trend === "gaining") return ["up", trh("Gaining moisture"), trt("The room ({0} %) is damper than the bean.", Math.round(room.rh)), "var(--yellow)"];
+    if (c.trend === "drying") return ["down", trh("Slowly drying"), trt("The room ({0} %) is drier than the bean.", Math.round(room.rh)), "var(--blue)"];
+    if (c.trend === "stable") return ["flat", trh("Stable"), trt("The bean and the room ({0} %) are in balance.", Math.round(room.rh)), "var(--green)"];
+    if (c.aw == null) return ["flat", trh("Not known yet"), tr("Measure its water activity to see where it is heading."), "var(--sub)"];
+    if (!room.name) return ["flat", trh("Room not known"), tr("Pick the storage room's sensor at the top."), "var(--sub)"];
+    return ["flat", trh("Waiting for the room"), trt("No reading from {0} yet.", room.name), "var(--sub)"];
   }
 
   function gauge(c) {
@@ -57,7 +57,7 @@ var StorageTab = (function () {
     var bar = bands().map(function (b) { var w = (b[0] - from) / span * 100; from = b[0]; return '<i style="width:' + w.toFixed(1) + "%;background:" + b[1] + '"></i>'; }).join("");
     var mark = c.aw == null ? "" : '<span class="st-mark" style="left:' + (Math.max(0, Math.min(1, (c.aw - GAUGE.lo) / span)) * 100).toFixed(1) + '%"></span>';
     var z = data.zones, f2 = function (v) { return v.toFixed(2); };
-    var scale = [[z.dry, "Too dry"], [z.warn, f2(z.dry) + " · Optimal"], [z.risk, f2(z.warn)], [GAUGE.hi, f2(z.risk) + " · Mould"]], at = GAUGE.lo;
+    var scale = [[z.dry, trh("Too dry")], [z.warn, f2(z.dry) + " · " + trh("Optimal")], [z.risk, f2(z.warn)], [GAUGE.hi, f2(z.risk) + " · " + trh("Mould")]], at = GAUGE.lo;
     return '<div class="st-gauge' + (c.aw == null ? " off" : "") + '"><div class="st-bar">' + bar + "</div>" + mark + "</div>" +
       '<div class="st-scale num">' + scale.map(function (s) { var w = (s[0] - at) / span * 100; at = s[0]; return '<span style="width:' + w.toFixed(1) + '%">' + s[1] + "</span>"; }).join("") + "</div>";
   }
@@ -86,10 +86,10 @@ var StorageTab = (function () {
       return '<span class="st-tick ' + side + '" style="left:' + x.toFixed(1) + '%"><b class="num">' + (aw ? pts[i][1].toFixed(2) : pts[i][1].toFixed(1) + " %") + "</b><small>" + day(pts[i][0]) + "</small></span>";
     }).join("");
     // Both kinds always shown; one with fewer than two dated values has no line to draw: greyed (Tilau, 2026-11-29)
-    var seg = '<div class="st-seg">' + [["aw", "aw"], ["moisture", "Moisture"]].map(function (k) {
+    var seg = '<div class="st-seg">' + [["aw", "aw"], ["moisture", trh("Moisture")]].map(function (k) {
       return '<button data-k="' + k[0] + '"' + (k[0] === drawn ? ' class="on"' : "") + (kinds.indexOf(k[0]) < 0 ? " disabled" : "") + ">" + k[1] + "</button>";
     }).join("") + "</div>";
-    return '<div class="zone st-hist"><div class="zh">OVER TIME' + seg + '</div><div class="st-chart" role="img" aria-label="' + (aw ? "Water activity" : "Moisture") + ' over time">' +
+    return '<div class="zone st-hist"><div class="zh">' + trh("OVER TIME") + seg + '</div><div class="st-chart" role="img" aria-label="' + (aw ? trh("Water activity over time") : trh("Moisture over time")) + '">' +
       '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + lines + line + "</svg>" + dots + '</div><div class="st-ticks">' + ticks + "</div></div>";
   }
 
@@ -98,8 +98,8 @@ var StorageTab = (function () {
     if (!r) return;
     b.classList.remove("hidden");
     b.classList.toggle("set", !!r.name);
-    var value = !r.name ? "Not set" : r.rh == null ? "…" : Math.round(r.rh) + " %" + (r.whole != null ? " · " + r.whole + " " + deg() : "");
-    b.innerHTML = ICON.drop + "<span>Room</span><b class=\"num\">" + esc(value) + "</b><span class=\"zcue\">›</span>";
+    var value = !r.name ? tr("Not set") : r.rh == null ? "…" : Math.round(r.rh) + " %" + (r.whole != null ? " · " + r.whole + " " + deg() : "");
+    b.innerHTML = ICON.drop + "<span>" + trh("Room") + "</span><b class=\"num\">" + esc(value) + "</b><span class=\"zcue\">›</span>";
   }
 
   function render() {
@@ -107,8 +107,8 @@ var StorageTab = (function () {
     roomPill();
     var view = $("storeview"), coffees = data.coffees;
     if (!coffees.length) {
-      view.innerHTML = '<div class="empty st-empty"><span class="st-big">' + ICON.box + "</span><b>No coffee in stock</b><p>Coffees with green beans left show here, the one to look after first at the top.</p>" +
-        (data.editable ? '<button class="add" id="st-new">+ New coffee</button>' : "") + "</div>";
+      view.innerHTML = '<div class="empty st-empty"><span class="st-big">' + ICON.box + "</span><b>" + trh("No coffee in stock") + "</b><p>" + trh("Coffees with green beans left show here, the one to look after first at the top.") + "</p>" +
+        (data.editable ? '<button class="add" id="st-new">+ ' + trh("New coffee") + "</button>" : "") + "</div>";
       if ($("st-new")) $("st-new").onclick = function () { newCoffee(); };
       if (roomOpen) roomSheet();
       return;
@@ -122,20 +122,20 @@ var StorageTab = (function () {
         '<span class="s num">' + awText(x.aw) + '<small style="color:' + zx[1] + '">' + zx[0] + "</small></span></button>";
     }).join("");
     var asks = data.room.warm || c.conditioning === "toile" || c.trend === "gaining"; // a line below asks for something
-    var action = c.zone === "unknown" ? (data.editable ? "Tap to measure it with the AquaGauge, or type it." : "Not measured yet.")
-      : c.zone === "optimal" && asks ? "Water activity is in range." : ACTION[c.zone];
+    var action = c.zone === "unknown" ? (data.editable ? trh("Tap to measure it with the AquaGauge, or type it.") : trh("Not measured yet."))
+      : c.zone === "optimal" && asks ? trh("Water activity is in range.") : ACTION[c.zone];
     var awZone = '<div class="zone st-awz' + (c.zone === "mold_risk" ? " risk" : "") + '"' + (data.editable ? ' id="st-aw" role="button"' : "") + ">" +
-      '<div class="zh">WATER ACTIVITY' + (data.editable ? '<span class="st-measure">' + ICON.probe + "Measure</span>" : "") + "</div>" +
+      '<div class="zh">' + trh("WATER ACTIVITY") + (data.editable ? '<span class="st-measure">' + ICON.probe + trh("Measure") + "</span>" : "") + "</div>" +
       '<div class="st-aw"><b class="num">' + awText(c.aw) + '</b><span class="st-word" style="color:' + z[1] + '">' + z[0] + "</span>" +
-      (c.aw_date ? '<span class="st-date">measured ' + day(c.aw_date) + "</span>" : "") + "</div>" + gauge(c) + '<div class="st-do">' + action + "</div>" +
-      (c.zone !== "unknown" && data.room.warm ? '<div class="st-do st-more">The room is warm (' + data.room.whole + " " + deg() + "): below " + data.room.limit + " " + deg() + " the coffee keeps longer, sealed or not.</div>" : "") +
-      (c.zone !== "unknown" && c.conditioning === "toile" ? '<div class="st-do st-more">A cloth bag follows the room: beyond two months, a sealed bag keeps it better. A desiccant only helps inside a sealed bag.</div>' : "") +
+      (c.aw_date ? '<span class="st-date">' + trf("measured {0}", esc(day(c.aw_date))) + "</span>" : "") + "</div>" + gauge(c) + '<div class="st-do">' + action + "</div>" +
+      (c.zone !== "unknown" && data.room.warm ? '<div class="st-do st-more">' + trf("The room is warm ({0}): below {1} the coffee keeps longer, sealed or not.", data.room.whole + " " + deg(), data.room.limit + " " + deg()) + "</div>" : "") +
+      (c.zone !== "unknown" && c.conditioning === "toile" ? '<div class="st-do st-more">' + trh("A cloth bag follows the room: beyond two months, a sealed bag keeps it better. A desiccant only helps inside a sealed bag.") + "</div>" : "") +
       "</div>";
-    var kept = '<div class="zone"><div class="zh">KEPT IN</div><div class="st-chips">' + KEPT.map(function (k) {
+    var kept = '<div class="zone"><div class="zh">' + trh("KEPT IN") + '</div><div class="st-chips">' + KEPT.map(function (k) {
       var sealed = k[0] !== "toile";
-      return '<button class="st-chip' + (c.conditioning === k[0] ? " on" : "") + '" data-c="' + k[0] + '"' + (data.editable ? "" : " disabled") + ">" + (sealed ? ICON.small_lock : "") + k[1] + "</button>";
-    }).join("") + "</div>" + (data.editable ? "" : '<span class="sb">The computer keeps these coffees: change how this one is kept there.</span>') + "</div>";
-    var heading = '<div class="zone"><div class="zh">HEADING</div><div class="st-trend"><span class="st-ti" style="color:' + t[3] + '">' + ICON[t[0]] +
+      return '<button class="st-chip' + (c.conditioning === k[0] ? " on" : "") + '" data-c="' + k[0] + '"' + (data.editable ? "" : " disabled") + ">" + (sealed ? ICON.small_lock : "") + esc(k[1]) + "</button>";
+    }).join("") + "</div>" + (data.editable ? "" : '<span class="sb">' + trh("The computer keeps these coffees: change how this one is kept there.") + "</span>") + "</div>";
+    var heading = '<div class="zone"><div class="zh">' + trh("HEADING") + '</div><div class="st-trend"><span class="st-ti" style="color:' + t[3] + '">' + ICON[t[0]] +
       '</span><span class="st-tt"><b>' + t[1] + "</b><span>" + esc(t[2]) + "</span></span></div></div>";
     view.innerHTML = '<div class="st-list">' + rows + '</div><div class="st-detail"><div class="st-title"><span>' + esc(c.name) + "</span><small>" +
       esc([c.country, c.process].filter(Boolean).join(" · ")) + '</small></div><div class="st-cols"><div class="st-col">' + awZone + kept +
@@ -156,10 +156,10 @@ var StorageTab = (function () {
     var rows = r.sensors.map(function (s, i) {
       return '<button class="st-sensor' + (s.on ? " on" : "") + '" data-i="' + i + '"><span class="st-radio"></span><span class="st-sn"><b>' + esc(s.name) + "</b><small>" + esc(s.topic) + "</small></span>" +
         '<b class="num">' + (s.rh == null ? "…" : Math.round(s.rh) + " %") + "</b></button>";
-    }).join("") + '<button class="st-sensor' + (r.name ? "" : " on") + '" data-i="-1"><span class="st-radio"></span><span class="st-sn"><b>None</b><small>No trend without the room</small></span></button>';
-    var inner = '<div class="tsheet st-rs"><div class="st-rh"><h3>Storage room</h3><button class="gl" id="st-add" aria-label="Add a sensor in Settings › Network">' + ICON.plus + "</button></div>" +
-      (r.sensors.length ? "" : '<p class="sb">No humidity sensor yet: add one in Settings › Network, feeding the room humidity.</p>') + rows +
-      (r.emc != null ? '<p class="sb">An open bag kept here settles near ' + r.emc.toFixed(1) + " % moisture.</p>" : "") + "</div>";
+    }).join("") + '<button class="st-sensor' + (r.name ? "" : " on") + '" data-i="-1"><span class="st-radio"></span><span class="st-sn"><b>' + trh("None") + "</b><small>" + trh("No trend without the room") + "</small></span></button>";
+    var inner = '<div class="tsheet st-rs"><div class="st-rh"><h3>' + trh("Storage room") + '</h3><button class="gl" id="st-add" aria-label="' + trh("Add a sensor in Settings › Network") + '">' + ICON.plus + "</button></div>" +
+      (r.sensors.length ? "" : '<p class="sb">' + trh("No humidity sensor yet: add one in Settings › Network, feeding the room humidity.") + "</p>") + rows +
+      (r.emc != null ? '<p class="sb">' + trf("An open bag kept here settles near {0} % moisture.", r.emc.toFixed(1)) + "</p>" : "") + "</div>";
     var s = old || document.createElement("div");
     s.id = "st-sheet"; s.className = "ce-scrim";
     s.innerHTML = inner;
@@ -196,7 +196,7 @@ var StorageTab = (function () {
     hide: function () { shown = false; closeRoom(); $("st-room").classList.add("hidden"); if (timer) { clearInterval(timer); timer = null; } },
     refresh: function () { if (shown) send("get_storage"); },
     reply: function (method, d) {
-      if (!d) { if (method === "save_storage") toast("This could not be saved"); return; }
+      if (!d) { if (method === "save_storage") toast(tr("This could not be saved")); return; }
       if (method === "get_storage_room") { if (!data) return; data.room = d.room; } // coffees read the room's humidity: their trend waits for the next full reply
       else data = d;
       if (!heldWhilePressed(document.body, render)) render(); // the room sheet too: a finger on it keeps its row

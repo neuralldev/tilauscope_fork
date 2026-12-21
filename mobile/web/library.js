@@ -14,7 +14,7 @@ var LibraryTab = (function () {
     machine: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4.5v15M4.5 12h15" stroke="currentColor" stroke-width="1.4"/></svg>'
   };
   // Their tasting in the desktop's words (library_tab.verdict_sentence)
-  var VERDICT = { yes: "Liked it · would roast it the same way", almost: "Almost · would change a little", no: "Did not like it · would roast it differently" };
+  var VERDICT = { yes: trh("Liked it · would roast it the same way"), almost: trh("Almost · would change a little"), no: trh("Did not like it · would roast it differently") };
   var grain = "var(--text)"; // the bean temperature colour of the roast screen (the shared display colours), set once Settings answers
   var phase = "idle";          // idle, loading, ready, error
   var failure = "";            // the library's error kind, when phase is error
@@ -30,31 +30,31 @@ var LibraryTab = (function () {
   // Why a roast cannot be published, and what to correct (the desktop's library_tab.card_refusal; Tilau, 2026-11-24:
   // a tablet publishes only the roasts it recorded).
   var REFUSAL = {
-    computer: "This roast was recorded on the computer: publish it from the computer.",
-    shared: "This roast was shared by another roaster: it is theirs to publish.",
-    unreadable: "This roast file cannot be read now. Open the roast again, then try once more.",
-    no_coffee: "Only a real roast of a coffee of your BeanCave can be published: the library lists a roast under its coffee.",
-    unmarked: "This roast has no Charge or no Drop marked, so the library cannot show its curve.",
-    crop: "The library takes a crop year between 1990 and 2100. Correct the crop year in the coffee's BeanCave record, or leave it empty, then publish again.",
-    batch_g: "The library takes batches up to 5 kg, so this roast cannot be published.",
-    total_s: "From Charge to Drop, this roast lasts less than a minute or more than an hour, so it cannot be published.",
-    after_fc_s: "First crack is marked after Drop, or more than 30 minutes before it, so this roast cannot be published.",
-    drop_c: "The bean temperature at Drop must be between 100 and 300 °C for the library, so this roast cannot be published."
+    computer: tr("This roast was recorded on the computer: publish it from the computer."),
+    shared: tr("This roast was shared by another roaster: it is theirs to publish."),
+    unreadable: tr("This roast file cannot be read now. Open the roast again, then try once more."),
+    no_coffee: tr("Only a real roast of a coffee of your BeanCave can be published: the library lists a roast under its coffee."),
+    unmarked: tr("This roast has no Charge or no Drop marked, so the library cannot show its curve."),
+    crop: tr("The library takes a crop year between 1990 and 2100. Correct the crop year in the coffee's BeanCave record, or leave it empty, then publish again."),
+    batch_g: tr("The library takes batches up to 5 kg, so this roast cannot be published."),
+    total_s: tr("From Charge to Drop, this roast lasts less than a minute or more than an hour, so it cannot be published."),
+    after_fc_s: tr("First crack is marked after Drop, or more than 30 minutes before it, so this roast cannot be published."),
+    drop_c: tr("The bean temperature at Drop must be between 100 and 300 °C for the library, so this roast cannot be published.")
   };
   // What happened and what to do, for a library error while publishing or withdrawing (library_tab.failure_sentence).
   function sendFailure(kind) {
-    if (kind === "offline") return "The library cannot be reached. Check the internet connection, then try again.";
-    if (kind === "rate") return "The library takes a limited number of coffees from each device per day. Try again tomorrow.";
-    if (kind === "local") return "TilauScope could not write the coffee on this device. Check the free space, then try again.";
-    if (kind === "too_large") return "This roast is too large for the library and cannot be published.";
-    if (kind === "not_mine") return "This device has no record of publishing this coffee, so it cannot withdraw it. Withdraw it from the device that published it.";
-    return "The library did not accept the request. Check that this device's date and time are correct, then try again.";
+    if (kind === "offline") return tr("The library cannot be reached. Check the internet connection, then try again.");
+    if (kind === "rate") return tr("The library takes a limited number of coffees from each device per day. Try again tomorrow.");
+    if (kind === "local") return tr("TilauScope could not write the coffee on this device. Check the free space, then try again.");
+    if (kind === "too_large") return tr("This roast is too large for the library and cannot be published.");
+    if (kind === "not_mine") return tr("This device has no record of publishing this coffee, so it cannot withdraw it. Withdraw it from the device that published it.");
+    return tr("The library did not accept the request. Check that this device's date and time are correct, then try again.");
   }
 
   function mmss(s) { return Math.floor(s / 60) + ":" + ("0" + Math.round(s % 60)).slice(-2); }
   function dayOf(iso) {
     var d = new Date(iso);
-    return isNaN(d) ? "" : d.toLocaleDateString(undefined, { day: "numeric", month: "short" }).toUpperCase();
+    return isNaN(d) ? "" : caps(d.toLocaleDateString(LANG, { day: "numeric", month: "short" }));
   }
 
   // The roast curve of a card: bean temperature CHARGE to DROP, first crack dashed.
@@ -65,26 +65,26 @@ var LibraryTab = (function () {
       return (pad + p[0] / c.total_s * (w - 2 * pad)).toFixed(1) + "," + (h - pad - (p[1] - lo) / (hi - lo) * (h - 2 * pad)).toFixed(1);
     }).join(" ");
     var fx = pad + (c.total_s - c.after_fc_s) / c.total_s * (w - 2 * pad);
-    return '<svg class="curve" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Roast curve of ' + esc(c.name) + '">' +
+    return '<svg class="curve" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + trf("Roast curve of {0}", esc(c.name)) + '">' +
       (c.after_fc_s > 0 ? '<line x1="' + fx.toFixed(1) + '" y1="' + pad + '" x2="' + fx.toFixed(1) + '" y2="' + (h - pad) + '" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="3 4"/>' : "") +
       '<polyline points="' + pts + '" fill="none" style="stroke:' + grain + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
   }
   function tiles(c) {
-    return '<div class="tl num" style="grid-template-columns:repeat(4,minmax(0,1fr))">' + tile(c.batch_g + " g", "Batch") + tile(mmss(c.total_s), "Roast") +
-      tile(c.after_fc_s > 0 ? mmss(c.after_fc_s) : "—", "After first crack") + tile(Math.round(shownT(c.drop_c)) + " " + deg(), "Drop") + "</div>";
+    return '<div class="tl num" style="grid-template-columns:repeat(4,minmax(0,1fr))">' + tile(c.batch_g + " g", tr("Batch")) + tile(mmss(c.total_s), tr("Roast")) +
+      tile(c.after_fc_s > 0 ? mmss(c.after_fc_s) : "—", tr("After first crack")) + tile(Math.round(shownT(c.drop_c)) + " " + deg(), tr("Drop")) + "</div>";
   }
   // As the desktop's: another machine is a curve to read, not to copy.
   function machineLine(c) {
     if (!c.roaster) return "";
     var name = esc(c.roaster_name || c.roaster);
-    if (c.other_machine) return '<div class="mach other">' + ICON.machine + "<span>Roasted on a " + name + ". Use it as a curve to read, not to copy.</span></div>";
-    return '<div class="mach">' + ICON.machine + "<span>Roasted on a " + name + (c.same_machine ? ", like yours" : "") + "</span></div>";
+    if (c.other_machine) return '<div class="mach other">' + ICON.machine + "<span>" + trf("Roasted on a {0}. Use it as a curve to read, not to copy.", name) + "</span></div>";
+    return '<div class="mach">' + ICON.machine + "<span>" + (c.same_machine ? trf("Roasted on a {0}, like yours", name) : trf("Roasted on a {0}", name)) + "</span></div>";
   }
   function roastDay(iso) { // the operator's short date; the day as written, whatever the time zone
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-    return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(LANG, { day: "numeric", month: "short", year: "numeric" }) : "";
   }
-  function where(c) { return [c.country, c.process, c.crop ? "crop " + c.crop : ""].filter(Boolean).join(" · "); }
+  function where(c) { return [c.country, c.process, c.crop ? trt("crop {0}", c.crop) : ""].filter(Boolean).join(" · "); }
   function chipsOf(list) { return list.length ? '<div class="chips">' + list.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div>" : ""; }
 
   // ── the sheet ──────────────────────────────────────────────────────────────
@@ -106,23 +106,23 @@ var LibraryTab = (function () {
     if (!r || r.state !== "ok") { // damaged, or written by a newer TilauScope
       var newer = r && r.state === "newer";
       openSheet('<div class="tsheet" style="align-items:center;text-align:center;gap:16px;padding:30px 36px">' + ICON.warn +
-        "<h3>" + (newer ? "This file needs a newer TilauScope" : "This file cannot be read") + "</h3>" +
-        "<p class=\"sb\" style=\"font-size:15px\">" + (newer ? "Update the app, then open the file again." : "It is damaged or incomplete. Nothing was changed.") + "</p>" +
-        (newer ? "" : '<p class="sb" style="font-size:15px">Ask the roaster to send it again.</p>') + "</div>");
+        "<h3>" + (newer ? trh("This file needs a newer TilauScope") : trh("This file cannot be read")) + "</h3>" +
+        "<p class=\"sb\" style=\"font-size:15px\">" + (newer ? trh("Update the app, then open the file again.") : trh("It is damaged or incomplete. Nothing was changed.")) + "</p>" +
+        (newer ? "" : '<p class="sb" style="font-size:15px">' + trh("Ask the roaster to send it again.") + "</p>") + "</div>");
       seen = {}; // a staged file to drop when the sheet is closed
       return;
     }
     var c = r.card, computer = r.owner === "computer";
-    var counts = [r.roasts + (r.roasts === 1 ? " roast" : " roasts")];
-    if (r.tastings) counts.push(r.tastings === 1 ? "Its tasting" : r.tastings + " tastings");
-    if (r.settings) counts.push(r.settings + (r.settings === 1 ? " brew setting" : " brew settings"));
-    openSheet('<div class="tsheet" role="dialog" aria-label="' + esc(r.name) + '"><h3>' + esc(r.name) + ' <span class="blendtag">' + (r.mode === "move" ? "MOVED" : "SHARED") + "</span></h3>" +
+    var counts = [r.roasts === 1 ? tr("1 roast") : trt("{0} roasts", r.roasts)];
+    if (r.tastings) counts.push(r.tastings === 1 ? tr("Its tasting") : trt("{0} tastings", r.tastings));
+    if (r.settings) counts.push(r.settings === 1 ? tr("1 brew setting") : trt("{0} brew settings", r.settings));
+    openSheet('<div class="tsheet" role="dialog" aria-label="' + esc(r.name) + '"><h3>' + esc(r.name) + ' <span class="blendtag">' + (r.mode === "move" ? trh("MOVED") : trh("SHARED")) + "</span></h3>" +
       '<div class="sb" style="font-size:15px">' + esc(where(r)) + "</div>" + (c ? curve(c, 590, 150) + tiles(c) + machineLine(c) : "") +
       chipsOf(counts) +
-      (computer ? '<div class="mach other">On this device only: the next exchange with your computer removes it.</div>' : "") +
+      (computer ? '<div class="mach other">' + trh("On this device only: the next exchange with your computer removes it.") + "</div>" : "") +
       '<div class="tacts" style="justify-content:space-between">' +
-      (computer ? '<button class="btn ico" id="cs-send">' + ICON.send + "Send the file to the computer</button>" : '<span class="sb" style="font-size:15px">Nothing here is replaced.</span>') +
-      '<button class="go ico" id="cs-import">' + ICON.down + "Import</button></div>" +
+      (computer ? '<button class="btn ico" id="cs-send">' + ICON.send + trh("Send the file to the computer") + "</button>" : '<span class="sb" style="font-size:15px">' + trh("Nothing here is replaced.") + "</span>") +
+      '<button class="go ico" id="cs-import">' + ICON.down + trh("Import") + "</button></div>" +
       "</div>");
     seen = r;
     $("cs-import").onclick = function () { this.disabled = true; send("coffee_import"); };
@@ -134,8 +134,8 @@ var LibraryTab = (function () {
     var t = theirs[c.uuid];
     if (!t) { theirs[c.uuid] = { asked: true }; send("coffee_theirs", c.uuid); }
     var card = t && t.card;
-    return '<div class="zone acc" id="theirs"><div class="zh acc">THEIR ROAST</div>' +
-      (card ? curve(card, 700, 190) + tiles(card) + machineLine(card) : '<span class="dim">' + (t && !t.asked ? "Their roast cannot be read" : "Reading their roast…") + "</span>") + "</div>";
+    return '<div class="zone acc" id="theirs"><div class="zh acc">' + trh("THEIR ROAST") + "</div>" +
+      (card ? curve(card, 700, 190) + tiles(card) + machineLine(card) : '<span class="dim">' + (t && !t.asked ? trh("Their roast cannot be read") : trh("Reading their roast…")) + "</span>") + "</div>";
   }
   function theirsDay(c) { var t = theirs[c.uuid]; return t && t.shared_on ? " " + dayOf(t.shared_on) : ""; }
   function theirsArrived(r) { if (r && r.uuid) theirs[r.uuid] = r; }
@@ -160,20 +160,20 @@ var LibraryTab = (function () {
     $("lb-browse").classList.add("hidden");
     $("lb-state").classList.remove("hidden");
     $("lb-state").innerHTML = '<div class="empty"><b' + (phase === "loading" ? ' class="pulse"' : "") + ">" + title + "</b>" + (text ? "<p>" + text + "</p>" : "") +
-      (retry ? '<button class="btn" id="lb-retry">Try again</button>' : "") + "</div>";
+      (retry ? '<button class="btn" id="lb-retry">' + trh("Try again") + "</button>" : "") + "</div>";
     if (retry) $("lb-retry").onclick = first;
   }
 
   // The desktop's sentences for a roast card that could not be loaded (library_tab.failure_sentence, "card").
   function cardFailure(kind) {
-    if (kind === "offline") return "The roast card could not be loaded: the library cannot be reached. Check the internet connection, then select the roast again.";
-    if (kind === "unknown") return "The roast card could not be loaded: its author withdrew this roast from the library.";
-    return "The roast card could not be loaded. Select the roast again to try once more.";
+    if (kind === "offline") return tr("The roast card could not be loaded: the library cannot be reached. Check the internet connection, then select the roast again.");
+    if (kind === "unknown") return tr("The roast card could not be loaded: its author withdrew this roast from the library.");
+    return tr("The roast card could not be loaded. Select the roast again to try once more.");
   }
   function row(c) {
     return '<button class="lb-row' + (c.id === selected ? " sel" : "") + '" data-id="' + esc(c.id) + '"><span class="l1"><b>' + esc(c.name) + '</b><span class="d">' +
       esc(roastDay(c.roasted)) + '</span></span><span class="l2">' + esc([c.country, c.process].filter(Boolean).join(" · ")) + '</span><span class="l3">' +
-      esc(c.roaster_name || c.roaster || "") + "</span>" + (c.mine ? '<span class="mtag">MINE</span>' : "") + "</button>";
+      esc(c.roaster_name || c.roaster || "") + "</span>" + (c.mine ? '<span class="mtag">' + trh("MINE") + "</span>" : "") + "</button>";
   }
   // The selected card's roast: the Roasts tab's own picture once its package is read, a sentence until then or in its place.
   function roastZone(c) {
@@ -181,25 +181,25 @@ var LibraryTab = (function () {
     if (d) return '<div class="mini">' + RoastsTab.curve(d, 760, 330) + "</div>" + RoastsTab.tiles(d);
     if (failed[c.id]) return '<div class="mini lb-msg">' + esc(cardFailure(failed[c.id])) + "</div>";
     if (asked.indexOf(c.id) < 0) { asked.push(c.id); send("library_card", c.id); }
-    return '<div class="mini lb-msg">Loading the roast card…</div>';
+    return '<div class="mini lb-msg">' + trh("Loading the roast card…") + "</div>";
   }
   function detail(c) {
     var verdict = VERDICT[c.verdict];
     $("lb-side").innerHTML = '<div><h3>' + esc(c.name) + '</h3><span class="when">' + esc([c.country, c.process, roastDay(c.roasted)].filter(Boolean).join(" · ")) + "</span></div>" +
-      roastZone(c) + '<div class="lb-bar"><div class="lb-said"><div class="zh">THEIR TASTING</div>' +
-      '<div class="lb-verdict' + (verdict ? "" : " not") + '">' + (verdict || "Not tasted") + "</div>" + chipsOf(c.flavours) + "</div>" +
-      (c.mine ? '<button class="btn danger-o" id="lb-withdraw"' + (withdrawing ? " disabled" : "") + ">Withdraw from the library</button></div>" +
-        '<div class="lb-pub">Published ' + esc(roastDay(c.published)) + " · other roasters can import it now.<small>Published from this device: only this device can withdraw it.</small></div>"
-        : '<button class="go ico" id="lb-import"' + (getting ? " disabled" : "") + ">" + ICON.down + "Import this coffee</button></div>" + machineLine(c));
+      roastZone(c) + '<div class="lb-bar"><div class="lb-said"><div class="zh">' + trh("THEIR TASTING") + "</div>" +
+      '<div class="lb-verdict' + (verdict ? "" : " not") + '">' + (verdict || trh("Not tasted")) + "</div>" + chipsOf(c.flavours) + "</div>" +
+      (c.mine ? '<button class="btn danger-o" id="lb-withdraw"' + (withdrawing ? " disabled" : "") + ">" + trh("Withdraw from the library") + "</button></div>" +
+        '<div class="lb-pub">' + trf("Published {0} · other roasters can import it now.", esc(roastDay(c.published))) + "<small>" + trh("Published from this device: only this device can withdraw it.") + "</small></div>"
+        : '<button class="go ico" id="lb-import"' + (getting ? " disabled" : "") + ">" + ICON.down + trh("Import this coffee") + "</button></div>" + machineLine(c));
     if (c.mine) $("lb-withdraw").onclick = function () { withdrawSheet(c); };
     else $("lb-import").onclick = function () { getting = c.id; draw(); send("library_get", c.id); };
   }
 
   function draw() {
-    if (phase === "loading") { state("Loading the library…"); return; }
+    if (phase === "loading") { state(trh("Loading the library…")); return; }
     if (phase === "error") {
-      if (failure === "offline") state("The library cannot be reached", "Check the internet connection. Your own coffees and roasts are not affected.", true);
-      else state("The library cannot answer now", "Try again in a few minutes. Your own coffees and roasts are not affected.", true);
+      if (failure === "offline") state(trh("The library cannot be reached"), trh("Check the internet connection. Your own coffees and roasts are not affected."), true);
+      else state(trh("The library cannot answer now"), trh("Try again in a few minutes. Your own coffees and roasts are not affected."), true);
       return;
     }
     if (phase !== "ready") return;
@@ -209,22 +209,22 @@ var LibraryTab = (function () {
     mineChip.classList.toggle("hidden", !mineCount && !own); // shown once this tablet has published
     mineChip.classList.toggle("on", own);
     mineChip.setAttribute("aria-pressed", String(own));
-    mineChip.textContent = "Mine · " + mineCount;
+    mineChip.textContent = trt("Mine · {0}", mineCount);
     var chip = $("lb-mine"), on = mine && !!machine;
     chip.classList.toggle("on", on);
     chip.setAttribute("aria-pressed", String(on));
     chip.disabled = !machine; // no machine set in Settings: nothing to match
-    $("lb-count").textContent = total == null ? "Newest first" : total === 1 ? "1 roast · newest first" : total + " roasts · newest first"; // null: a search over many of Mine
+    $("lb-count").textContent = total == null ? tr("Newest first") : total === 1 ? tr("1 roast · newest first") : trt("{0} roasts · newest first", total); // null: a search over many of Mine
     var rows = $("lb-rows"), top = rows.scrollTop;
     if (!cards.length) {
       rows.innerHTML = "";
-      $("lb-side").innerHTML = own && !$("lb-search").value.trim() ? '<div class="empty"><b>You have not published a roast yet</b><p>Open one of your roasts in the Roasts tab, then touch the cloud.</p></div>'
-        : $("lb-search").value.trim() || on || own ? '<div class="empty"><b>No coffee matches</b><p>Clear the search, or turn off ' + (own ? "My machine and Mine" : "My machine") + ".</p></div>"
-        : '<div class="empty"><b>No roast in the library yet</b></div>';
+      $("lb-side").innerHTML = own && !$("lb-search").value.trim() ? '<div class="empty"><b>' + trh("You have not published a roast yet") + "</b><p>" + trh("Open one of your roasts in the Roasts tab, then touch the cloud.") + "</p></div>"
+        : $("lb-search").value.trim() || on || own ? '<div class="empty"><b>' + trh("No coffee matches") + "</b><p>" + (own ? trh("Clear the search, or turn off My machine and Mine.") : trh("Clear the search, or turn off My machine.")) + "</p></div>"
+        : '<div class="empty"><b>' + trh("No roast in the library yet") + "</b></div>";
       return;
     }
-    rows.innerHTML = cards.map(row).join("") + (more === "loading" ? '<div class="lb-more" id="lb-more">Loading more…</div>' :
-      more === "failed" ? '<button class="lb-more" id="lb-more">Could not load more. Touch to try again.</button>' : "");
+    rows.innerHTML = cards.map(row).join("") + (more === "loading" ? '<div class="lb-more" id="lb-more">' + trh("Loading more…") + "</div>" :
+      more === "failed" ? '<button class="lb-more" id="lb-more">' + trh("Could not load more. Touch to try again.") + "</button>" : "");
     rows.scrollTop = top;
     rows.querySelectorAll(".lb-row").forEach(function (b) {
       b.onclick = function () { selected = b.dataset.id; delete failed[selected]; draw(); }; // touching the row again after a failure retries
@@ -264,7 +264,7 @@ var LibraryTab = (function () {
       else toast(sendFailure(r && r.error));
     } else if (method === "library_send") { // the library opens on it, under Mine, nothing else filtering it
       if (r && r.id) {
-        toast("Published: " + r.name); own = true; mine = false; $("lb-search").value = ""; selected = r.id;
+        toast(trt("Published: {0}", r.name)); own = true; mine = false; $("lb-search").value = ""; selected = r.id;
         first(); showTab("library");
       } else toast(sendFailure(r && r.error));
     } else if (method === "library_withdraw") {
@@ -273,13 +273,13 @@ var LibraryTab = (function () {
       var gone = cards.filter(function (c) { return c.id === r.id; })[0];
       cards = cards.filter(function (c) { return c.id !== r.id; }); if (total != null) total = Math.max(0, total - 1); mineCount = Math.max(0, mineCount - 1);
       if (!pick()) selected = cards.length ? cards[0].id : null;
-      toast("Withdrawn: " + (gone ? gone.name : "the coffee"));
+      toast(gone ? trt("Withdrawn: {0}", gone.name) : tr("Withdrawn"));
       draw();
     } else if (method === "library_get") {
       getting = null; draw();
       if (r && r.path) { send("coffee_opened"); return; }
-      toast(!r ? "This coffee could not be downloaded" : r.error === "offline" ? "No connection: the coffee was not downloaded" :
-        r.error === "unknown" ? "This coffee is no longer in the library" : "This coffee could not be downloaded");
+      toast(!r ? tr("This coffee could not be downloaded") : r.error === "offline" ? tr("No connection: the coffee was not downloaded") :
+        r.error === "unknown" ? tr("This coffee is no longer in the library") : tr("This coffee could not be downloaded"));
     }
   }
 
@@ -288,19 +288,19 @@ var LibraryTab = (function () {
   function publishSheet(r) {
     if (!r || r.refused) {
       openSheet('<div class="tsheet" style="align-items:center;text-align:center;gap:14px;padding:30px 36px">' + ICON.warn +
-        "<h3>This roast cannot be published</h3><p class=\"sb\" style=\"font-size:15px\">" + esc(r ? REFUSAL[r.refused] ||
-          "This roast holds a value the library does not accept, so it cannot be published." : "This roast cannot be read now. Try again.") + "</p></div>");
+        "<h3>" + trh("This roast cannot be published") + "</h3><p class=\"sb\" style=\"font-size:15px\">" + esc(r ? REFUSAL[r.refused] ||
+          tr("This roast holds a value the library does not accept, so it cannot be published.") : tr("This roast cannot be read now. Try again.")) + "</p></div>");
       return;
     }
-    var goes = ["The coffee: origin, process, flavours", "This roast and its curve"].concat(r.tasting ? ["Your tasting"] : [], r.brewing ? ["Brew settings"] : []);
-    var stays = ["Your name and organisation", "Stock, sacks, price", "Room conditions, altitude", "File locations, alarms"];
+    var goes = [tr("The coffee: origin, process, flavours"), tr("This roast and its curve")].concat(r.tasting ? [tr("Your tasting")] : [], r.brewing ? [tr("Brew settings")] : []);
+    var stays = [tr("Your name and organisation"), tr("Stock, sacks, price"), tr("Room conditions, altitude"), tr("File locations, alarms")];
     function list(items) { return items.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join(""); }
-    openSheet('<div class="tsheet pub" role="dialog" aria-label="Publish to the library"><div class="pub-h"><span class="pub-ic">' + ICON.cloud + "</span><div><h3>Publish this roast of " +
-      esc(r.coffee) + '</h3><span class="sb">' + esc([roastDay(r.day), r.batch_g + " g", r.machine].filter(Boolean).join(" · ")) + "</span></div></div>" +
-      '<div class="pub-cols"><div class="pub-go"><div class="zh">GOES TO THE LIBRARY</div>' + list(goes) + '</div><div class="pub-stay"><div class="zh">STAYS ON THIS DEVICE</div>' + list(stays) + "</div></div>" +
-      '<p class="sb" style="font-size:14px">Withdrawing it later removes it from the library, not from the roasters who already imported it.</p>' +
-      '<button class="pub-ok" id="pub-ok" role="switch" aria-checked="false"><span class="sw"></span>Any roaster may use this coffee and adapt it.</button>' +
-      '<div class="tacts" style="justify-content:flex-end;align-items:center;gap:14px"><span class="sb">Touch outside to cancel</span><button class="go" id="pub-go" disabled>Publish</button></div></div>');
+    openSheet('<div class="tsheet pub" role="dialog" aria-label="' + trh("Publish to the library") + '"><div class="pub-h"><span class="pub-ic">' + ICON.cloud + "</span><div><h3>" + trf("Publish this roast of {0}", esc(r.coffee)) +
+      '</h3><span class="sb">' + esc([roastDay(r.day), r.batch_g + " g", r.machine].filter(Boolean).join(" · ")) + "</span></div></div>" +
+      '<div class="pub-cols"><div class="pub-go"><div class="zh">' + trh("GOES TO THE LIBRARY") + "</div>" + list(goes) + '</div><div class="pub-stay"><div class="zh">' + trh("STAYS ON THIS DEVICE") + "</div>" + list(stays) + "</div></div>" +
+      '<p class="sb" style="font-size:14px">' + trh("Withdrawing it later removes it from the library, not from the roasters who already imported it.") + "</p>" +
+      '<button class="pub-ok" id="pub-ok" role="switch" aria-checked="false"><span class="sw"></span>' + trh("Any roaster may use this coffee and adapt it.") + "</button>" +
+      '<div class="tacts" style="justify-content:flex-end;align-items:center;gap:14px"><span class="sb">' + trh("Touch outside to cancel") + '</span><button class="go" id="pub-go" disabled>' + trh("Publish") + "</button></div></div>");
     $("pub-ok").onclick = function () {
       var on = this.getAttribute("aria-checked") !== "true";
       this.setAttribute("aria-checked", String(on)); this.classList.toggle("on", on); $("pub-go").disabled = !on;
@@ -308,13 +308,13 @@ var LibraryTab = (function () {
     $("pub-go").onclick = function () {
       closeSheet(false);
       send("library_publish", JSON.stringify({ origin: r.origin, name: r.name }));
-      toast("Publishing " + r.coffee + "…");
+      toast(trt("Publishing {0}…", r.coffee));
     };
   }
   function withdrawSheet(c) {
-    openSheet('<div class="tsheet" style="gap:14px"><h3>Withdraw ' + esc(c.name) + " from the library?</h3>" +
-      '<p class="sb" style="font-size:15px">Roasters who already imported it keep their copy.</p>' +
-      '<div class="tacts" style="justify-content:flex-end;align-items:center;gap:14px"><span class="sb">Touch outside to cancel</span><button class="btn danger" id="wd-go">Withdraw</button></div></div>');
+    openSheet('<div class="tsheet" style="gap:14px"><h3>' + trf("Withdraw {0} from the library?", esc(c.name)) + "</h3>" +
+      '<p class="sb" style="font-size:15px">' + trh("Roasters who already imported it keep their copy.") + "</p>" +
+      '<div class="tacts" style="justify-content:flex-end;align-items:center;gap:14px"><span class="sb">' + trh("Touch outside to cancel") + '</span><button class="btn danger" id="wd-go">' + trh("Withdraw") + "</button></div></div>");
     $("wd-go").onclick = function () {
       closeSheet(false);
       if (withdrawing) return; // one request at a time: a second would only be refused

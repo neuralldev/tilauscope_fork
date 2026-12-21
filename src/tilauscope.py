@@ -7,7 +7,6 @@ import warnings
 from typing import Any
 import sys
 import ctypes
-import os
 import io
 from platform import system
 

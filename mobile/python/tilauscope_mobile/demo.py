@@ -21,6 +21,7 @@ import uuid
 
 from tilaucore.alog_index import _UUID_RE, _literal, _slice_value
 from tilaucore.bean_edit import NUMBERS, REQUIRED_TO_CREATE, ZONES
+from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
 from datetime import date
 from tilaucore.beans import GreenBean, RoastTasting
 from tilaucore.currency import CURRENCIES
@@ -35,7 +36,8 @@ from tilaucore.roast_analysis import roast_weight_loss_band
 from tilaucore.units import weight_loss_pct
 from tilaucore import label_30mm
 
-from . import alog, catalogue, coffee_share, config as configuration, cracks, machine, mqtt, planning, storage
+from . import alog, catalogue, coffee_share, config as configuration, cracks, i18n, machine, mqtt, planning, storage
+from .i18n import LEVEL_WORDS, level_name, translate
 from .automation import AutoMarks
 from .follow import LEVER_OF, FollowedRoast, live as follow_live
 from .alarms import (ANCHOR_WORDS, ARTISAN_ACTIONS, Act, AlarmLists, TabletAlarms, from_unit, in_unit, rows_in_unit,
@@ -92,6 +94,19 @@ INITIAL_LEVERS = {"burner": 65, "air": 40, "drum": 70, "extractor": 20}
 
 # Roast levels for the colour row: name, lowest and highest value, tint (shared SCA scale).
 COLOUR_LEVELS = [(s.name, s.agtron_range.min_value, s.agtron_range.max_value, s.color_map) for s in AGTRON_SCALES]
+# The levers' own names, unless the operator renamed one (the extractor)
+LEVER_WORDS = {"Burner": QT_TRANSLATE_NOOP("ComboBox", "Burner"), "Air": QT_TRANSLATE_NOOP("ComboBox", "Air"),
+               "Drum": QT_TRANSLATE_NOOP("ComboBox", "Drum"), "Extractor": QT_TRANSLATE_NOOP("tilauscope_common", "Extractor")}
+
+
+def colour_levels() -> list:
+    """COLOUR_LEVELS in the app's language, each with its English name last (the key the plan names)."""
+    return [(translate(*LEVEL_WORDS[name]) if name in LEVEL_WORDS else name, low, high, tint, name)
+            for name, low, high, tint in COLOUR_LEVELS]
+
+
+def lever_name(name: str) -> str:
+    return translate(*LEVER_WORDS[name]) if name in LEVER_WORDS else name
 
 CHOICE_FILE = "roast_choice.json" # the chosen coffee and its Roast Setup, kept across restarts
 FORECAST_ALPHA = 0.2 # weight of the newest reading in the drawn forecast, as the desktop's
@@ -153,7 +168,7 @@ def _memory(memory) -> dict | None:
     if memory is None:
         return None
     tasting = memory.tasting
-    return {"count": memory.count, "epoch": memory.epoch, "level": memory.level, "weight_in_g": memory.weight_in_g,
+    return {"count": memory.count, "epoch": memory.epoch, "level": level_name(memory.level), "weight_in_g": memory.weight_in_g,
             "dev_pct": memory.dev_pct, "loss_pct": memory.loss_pct, "colour": memory.colour,
             "colour_basis": memory.colour_basis, "verdict": tasting.verdict if tasting else None,
             "said": _said(tasting),
@@ -590,7 +605,10 @@ class Demo:
                            "end_roast": machine.end_roast(machine_key) if machine_key else [],
                            "has_et": machine.has_et(machine_key), # no environment probe: no ET shown or offered
                            "simulation": self.replay is not None, # no device is connected while replaying
-                           "label_samples": self.label_samples()}) # Settings › Devices: the roast label's templates
+                           "label_samples": self.label_samples(), # Settings › Devices: the roast label's templates
+                           # Settings › General: the languages the tablet has, the system's, and those printing English labels
+                           "languages": {"offered": i18n.offered(), "system": i18n.system(),
+                                         "no_label_font": list(i18n.NO_LABEL_FONT)}})
 
     def save_setup(self, data: str) -> str:
         """Applied between roasts only, never during one."""
@@ -599,6 +617,7 @@ class Demo:
         if not self.config_path:
             raise ValueError("No configuration file")
         self.config = configuration.save(self.config_path, json.loads(data))
+        i18n.use(self.config["language"]) # the messages; the host gives the pages their words again
         apply_colour_gap(self.config.get("machine"))
         self._apply_levers()
         self._warm_preheat()
@@ -677,7 +696,10 @@ class Demo:
         """BeanCave › Planning: this cave's roasts (the tablet's and the computer's) with their rest windows."""
         beans = {b.uuid: b for b in self.cave.beans()} if self.cave and self.cave.state()["present"] else {}
         records = self.roasts.records() if self.roasts else []
-        return json.dumps(planning.planning(records, beans, date.today()))
+        reply = planning.planning(records, beans, date.today())
+        for roast in reply.get("roasts", []):
+            roast["level"] = level_name(roast.get("level", ""))
+        return json.dumps(reply)
 
     def save_storage(self, data: str) -> str:
         """The storage room's sensor ({sensor: {topic, field} or None}), or how a coffee is kept
@@ -729,7 +751,7 @@ class Demo:
                            "has_reference": bool(reference),
                            "rest_days": (date.today() - date.fromtimestamp(detail["epoch"])).days if detail["epoch"] else None,
                            "words": _tasting_words((self.config or {}).get("unit", "C")), "colours": catalogue.export()["colours"],
-                           "colour_levels": COLOUR_LEVELS})
+                           "colour_levels": colour_levels()})
 
     def delete_roast(self, data: str) -> str:
         """{origin, name}: the roast file leaves the tablet (from the computer: only its copy); the stock stays."""
@@ -1167,7 +1189,7 @@ class Demo:
     @staticmethod
     def label_samples() -> list:
         """The five templates on a made-up coffee, for Settings › Devices."""
-        return [{"template": t, "name": label_30mm.TEMPLATE_NAMES[t][1], "hint": label_30mm.TEMPLATE_HINTS[t][1],
+        return [{"template": t, "name": translate(*label_30mm.TEMPLATE_NAMES[t]), "hint": translate(*label_30mm.TEMPLATE_HINTS[t]),
                  "label": label_30mm.sample(t, qr=False)} for t in label_30mm.TEMPLATES]
 
     def roast_card(self, data: str = "") -> str:
@@ -1767,10 +1789,11 @@ class Demo:
         buttons = [{"n": k + 1, "command": b.command or "", "kind": b.kind} for k, b in enumerate(run.setup.event_buttons)]
         return json.dumps({"name": name, "rows": rows, "sources": sources, "buttons": buttons,
                            # ON and START are both the tablet's Start: the editor offers START
-                           "anchors": [{"code": code, "name": ANCHOR_WORDS.get(key, "After another alarm")}
+                           "anchors": [{"code": code, "name": translate(*ANCHOR_WORDS[key]) if key in ANCHOR_WORDS
+                                                else translate("tilauscope_tablet", "After another alarm")}
                                        for code, key in ANCHORS.items() if key != "on"],
-                           "levers": {k: v["name"] for k, v in run.levers.items()},
-                           "computer_actions": [{"code": c, "name": n} for c, n in ARTISAN_ACTIONS.items()]})
+                           "levers": {k: lever_name(v["name"]) for k, v in run.levers.items()},
+                           "computer_actions": [{"code": c, "name": translate(*n)} for c, n in ARTISAN_ACTIONS.items()]})
 
     def _alarm_rows(self, name: str) -> list[Alarm]:
         if self.alarm_lists is None or name not in self.alarm_lists.names():
@@ -2447,13 +2470,13 @@ class Demo:
             "has_et": machine.has_et(self._machine()), # no environment probe (Skywalker V1): no ET line
             "readonly": self.readonly, "configured": self.config is not None,
             "levers": {k: {"value": v, "echo": self.echo[k], "pending": k in self.pending,
-                           "step": self.lever_setup[k]["step"], "name": self.lever_setup[k]["name"]}
+                           "step": self.lever_setup[k]["step"], "name": lever_name(self.lever_setup[k]["name"])}
                        for k, v in self.levers.items()},
             "settings": [list(setting) for setting in session.settings],
             "ambient_at_charge": session.ambient,
             "weights_g": dict(session.weights),
             "last_roast": {k: v for k, v in self._last_roast.items() if k != "process"} if self._last_roast else None,
-            "colours": dict(session.colours), "colour_levels": COLOUR_LEVELS,
+            "colours": dict(session.colours), "colour_levels": colour_levels(),
             "exported": session.exported,
             "coffee": {"name": self.coffee["name"], "stock_g": self.coffee["stock_g"], "decrease": self.setup["decrease"]}
                       if self.coffee else None,

@@ -17,7 +17,7 @@ from tilaucore.label_30mm import DEFAULT_TEMPLATE, TEMPLATES
 from tilaucore.roast_colour import AGTRON_SCALES
 from tilaucore.roast_plan import ROAST_DESTINATION_KEYS
 
-from . import mqtt
+from . import i18n, mqtt
 from .catalogue import DEVICES, MACHINES
 
 DEFAULT_STEP = 5
@@ -32,6 +32,7 @@ def default() -> dict:
     return {"schema_version": 1, "machine": None, "roaster": None, "devices": {},
             "levers": {key: {"name": name, "step": DEFAULT_STEP} for key, name in LEVER_NAMES.items()},
             "operator": "", "unit": "C", "cave_owner": "tablet", "currency": "", # "" = the system currency, as on the desktop
+            "language": "", # "" = the system language, when the tablet has it (I18N-SPEC D1)
             "plan_level": "", "roast_destination": "omni", # no level until one is chosen; the desktop's default use
             "preheat_on": False, "preheat_input": "BT", # TilauPID at the start of the roast, and the probe it reads
             "alarm_list": None, # the alarm list every roast runs (ALARM-SPEC decision 8), None for none
@@ -88,6 +89,10 @@ def validate(data: dict) -> dict:
     if currency and not (isinstance(currency, str) and len(currency) == 3 and currency.isascii() and currency.isupper()):
         raise ValueError("A currency is an ISO code such as EUR")
     clean["currency"] = currency
+    language = data.get("language") or ""
+    if language and language not in i18n.CODES:
+        raise ValueError("Unknown language")
+    clean["language"] = language
     level = data.get("plan_level") or ""
     if level and level not in {scale.name for scale in AGTRON_SCALES}:
         raise ValueError("Unknown roast level")

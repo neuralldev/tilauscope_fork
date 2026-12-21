@@ -6,7 +6,8 @@
 
 AUTO is tilaucore.autopilot with the tablet as its host; the guided bubble asks for the plan's
 steps through tilaucore.guidance_steps, with the desktop's windows and estimates. A RoR crash
-is tilaucore.guidance_crash in every mode. Words are English (decision 6).
+is tilaucore.guidance_crash in every mode. Words are in the app's language (mobile/I18N-SPEC.md):
+the desktop's where it has them.
 """
 
 from collections import deque
@@ -14,14 +15,23 @@ from collections.abc import Hashable
 from typing import Any
 
 from tilaucore.autopilot import AutoPilot, crash_readable
+from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
 from tilaucore.guidance_crash import CrashDetector
 from tilaucore.guidance_steps import GestureTrack, gesture_steps, no_burner_step, plan_steps
+
+from .i18n import translate
 
 NOW_WINDOW_C = 1.0            # "Now" means the bean is on the step (the desktop's)
 FIRST_CRACK_WINDOW_C = 10.0   # first crack soon: within this of its target (the desktop's)
 ROR_HISTORY = 64
-LEVER_WORDS = {"burner": "Burner", "air": "Air", "drum": "Drum", "extractor": "Extractor"}
-PHASE_OF = {"DRY": "Drying", "MAI": "Maillard", "DEV": "Development"}
+LEVER_WORDS = {"burner": QT_TRANSLATE_NOOP("ComboBox", "Burner"), "air": QT_TRANSLATE_NOOP("ComboBox", "Air"),
+               "drum": QT_TRANSLATE_NOOP("ComboBox", "Drum"), "extractor": QT_TRANSLATE_NOOP("tilauscope_common", "Extractor")}
+PHASE_OF = {"DRY": QT_TRANSLATE_NOOP("Label", "Drying"), "MAI": QT_TRANSLATE_NOOP("Label", "Maillard"),
+            "DEV": QT_TRANSLATE_NOOP("Label", "Development")}
+
+
+def _lever(lever) -> str:
+    return translate(*LEVER_WORDS[lever]) if lever in LEVER_WORDS else str(lever)
 
 
 def _clock(seconds: float) -> str:
@@ -42,11 +52,12 @@ def _eta_s(bt: float, target: float, ror: float | None, ror_end: float | None = 
 
 
 def crash_words(dev: bool, raise_burner: bool) -> tuple[str, str]:
+    title = translate("tilauscope_tablet", "The roast is losing speed")
     if dev and raise_burner:
-        return "The roast is losing speed", "Air and burner up one step"
+        return title, translate("tilauscope_tablet", "Air and burner up one step")
     if dev:
-        return "The roast is losing speed", "Air up one step · leave the burner"
-    return "The roast is losing speed", "Air up one step, then the burner if it does not pick up"
+        return title, translate("tilauscope_tablet", "Air up one step · leave the burner")
+    return title, translate("tilauscope_tablet", "Air up one step, then the burner if it does not pick up")
 
 
 class Pilot:
@@ -104,27 +115,30 @@ class Pilot:
 
     def _words(self, kind: str, data: dict) -> str | None:
         def moves(items) -> str:
-            return " · ".join(f"{LEVER_WORDS.get(lever, lever)} {pct:.0f} %" for lever, pct in items)
+            return " · ".join(f"{_lever(lever)} {pct:.0f} %" for lever, pct in items)
         if kind == "phase":
-            return f"{PHASE_OF.get(data['phase'], data['phase'])} · {moves(data['moves'])}"
+            phase = translate(*PHASE_OF[data["phase"]]) if data["phase"] in PHASE_OF else data["phase"]
+            return f"{phase} · {moves(data['moves'])}"
         if kind == "dev_step":
             return moves(data["moves"])
-        if kind == "ramp":
-            return f"Burner {data['burner']:.0f} %"
-        if kind == "devfire":
-            return f"Burner {data['burner']:.0f} %"
+        if kind in ("ramp", "devfire"):
+            return translate("tilauscope_common", "Burner {0} %").format(f"{data['burner']:.0f}")
         if kind == "net":
-            return f"Air +{data['step']:.0f} % · the roast is losing speed"
+            return "{0} · {1}".format(translate("tilauscope_tablet", "Air +{0} %").format(f"{data['step']:.0f}"),
+                                      translate("tilauscope_tablet", "The roast is losing speed"))
         if kind == "marked":
-            return "Dry end marked" if data["which"] == "DE" else "First crack marked"
+            return (translate("tilauscope_tablet", "Dry end marked") if data["which"] == "DE"
+                    else translate("tilauscope_tablet", "First crack marked"))
         if kind == "drop_marked":
-            return "Drop marked"
+            return translate("tilauscope_tablet", "Drop marked")
         if kind == "cooling":
-            return f"Cooling · {moves(data['moves'])}" if data["moves"] else "Cooling"
+            cooling = translate("Label", "Cooling")
+            return f"{cooling} · {moves(data['moves'])}" if data["moves"] else cooling
         if kind == "paused":
-            return "Paused: the levers are yours" if data.get("reason") == "takeover" else "Paused: the roast is losing speed"
+            return (translate("tilauscope_tablet", "Paused: the levers are yours") if data.get("reason") == "takeover"
+                    else translate("tilauscope_tablet", "Paused: the roast is losing speed"))
         if kind == "armed":
-            return "Back on the levers" # the toast carries the AUTO tag
+            return translate("tilauscope_tablet", "Back on the levers") # the toast carries the AUTO tag
         return None
 
     def on_state(self, state: str, lag_s: float | None) -> None:
@@ -193,30 +207,34 @@ class Guide:
         due = no_burner_step(due, False)
 
         def words(step) -> str:
-            return f"{LEVER_WORDS[step[1]]} {step[2]} %"
+            return f"{_lever(step[1])} {step[2]} %"
+        now = translate("tilauscope_common", "Now")
         if phase == "DRY":
             if due is None:
                 return None
-            sub = f"Now · next: {words(ahead).lower()} at {ahead[0]:.0f}°" if ahead else "Now"
+            sub = (f"{now} · " + translate("tilauscope_common", "Next: {0} at {1}°").format(words(ahead), f"{ahead[0]:.0f}")
+                   if ahead else now)
             return {"tone": "guide", "title": words(due), "sub": sub}
         if phase == "MAI":
             fc = targets.get("first_crack")
             eta = _eta_s(bt, fc, ror) if fc else None
             if due is not None:
-                sub = f"Now · first crack in about {_clock(eta)}" if eta else "Now"
+                sub = f"{now} · " + translate("tilauscope_common", "First crack in about {0}").format(_clock(eta)) if eta else now
                 return {"tone": "guide", "title": words(due), "sub": sub}
             if fc and fc - bt <= FIRST_CRACK_WINDOW_C:
-                return {"tone": "listen", "title": "Listen: first crack soon",
-                        "sub": f"In about {_clock(eta)}" if eta else ""}
+                return {"tone": "listen", "title": translate("tilauscope_tablet", "Listen: first crack soon"),
+                        "sub": translate("tilauscope_common", "In about {0}").format(_clock(eta)) if eta else ""}
             return None
         if drop is None:
             return None
+        drop_at = translate("tilauscope_common", "Drop at {0}°").format(f"{drop:.0f}")
         if bt >= drop - NOW_WINDOW_C:
-            return {"tone": "guide", "title": f"Drop at {drop:.0f}°", "sub": "Now"}
+            return {"tone": "guide", "title": drop_at, "sub": now}
         if due is not None:
-            return {"tone": "guide", "title": words(due), "sub": f"Now · drop at {drop:.0f}°"}
+            return {"tone": "guide", "title": words(due), "sub": f"{now} · {drop_at}"}
         eta = _eta_s(bt, drop, ror, targets.get("ror_drop"))
-        return {"tone": "guide", "title": f"Drop at {drop:.0f}°", "sub": f"In about {_clock(eta)}" if eta else ""}
+        return {"tone": "guide", "title": drop_at,
+                "sub": translate("tilauscope_common", "In about {0}").format(_clock(eta)) if eta else ""}
 
     def _steps(self, levers: dict) -> list:
         return [step for step in plan_steps(self.plan) if step[1] in levers]

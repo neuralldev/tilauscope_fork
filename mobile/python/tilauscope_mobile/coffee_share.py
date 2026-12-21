@@ -380,7 +380,7 @@ class Browser:
         except Exception: # noqa: BLE001 — a roast from elsewhere
             return {"id": coffee_id, "error": "local"}
         # Their energy was measured on their machine, and its sheet reads a roast of this tablet: not shown
-        detail["tiles"] = [t for t in detail["tiles"] if t["caption"] != "Energy"]
+        detail["tiles"] = [t for t in detail["tiles"] if t["key"] != "Energy"]
         return {"id": coffee_id, "detail": detail}
 
     def download(self, coffee_id: str, directory: str) -> dict:

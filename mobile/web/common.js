@@ -7,6 +7,41 @@
 var $ = function (id) { return document.getElementById(id); };
 var send = function (method, arg) { if (window.TilauBridge) TilauBridge.call(method, arg || ""); };
 var go = function (page) { location.href = page; };
+var reload = function () { location.reload(); }; // the same page, with the words the app gives it now
+// The tablet's language (mobile/I18N-SPEC.md): {"lang", "T"} from the app, worked out by the core as the page opens.
+// The English stays in the pages: a word missing from T, or no table at all, shows as written.
+var I18N = (function () {
+  try { var s = window.TilauBridge && TilauBridge.i18n ? TilauBridge.i18n() : ""; return (s && JSON.parse(s)) || {}; } catch (e) { return {}; }
+})();
+var T = I18N.T || {};
+var LANG = String(I18N.lang || "en").replace("_", "-"); // dates are written in it: fr, pt-BR, zh-TW
+document.documentElement.lang = LANG;
+// A text in the tablet's language. Called with an English literal only: the guard reads the pages' calls
+// (mobile/tests/test_i18n_guard.py). tr for textContent and attributes, trh for HTML; trt (text) and trf (HTML)
+// put values in the numbered holes {0}, {1}…, as given: trf's caller escapes them.
+function tr(english) {
+  var t = Object.prototype.hasOwnProperty.call(T, english) ? T[english] : english;
+  return LANG === "fr" && t === t.toLocaleUpperCase("fr") ? unaccented(t) : t; // a translation written in capitals
+}
+// French capitals carry no accent (Tilau's terminology: FIN SECHAGE); other languages keep theirs (RÖSTUNG).
+function unaccented(text) { return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC"); }
+// A text shown in capitals: in place of CSS text-transform, which would keep the French accents.
+function caps(text) { var t = String(text).toLocaleUpperCase(LANG); return LANG === "fr" ? unaccented(t) : t; }
+function trh(english) { return esc(tr(english)); }
+function fillHoles(text, args) {
+  return text.replace(/\{(\d)\}/g, function (hole, n) { return args[+n + 1] == null ? hole : String(args[+n + 1]); });
+}
+function trt(english) { return fillHoles(tr(english), arguments); }
+function trf(english) { return fillHoles(trh(english), arguments); }
+// The page's own words: an element marked data-i18n holds its English text and nothing else.
+function applyI18n() {
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = tr(el.textContent.trim()); });
+  // data-i18n-a: the element's spoken and placeholder words, its text left alone
+  document.querySelectorAll("[data-i18n-a]").forEach(function (el) {
+    ["aria-label", "placeholder", "title"].forEach(function (a) { if (el.hasAttribute(a)) el.setAttribute(a, tr(el.getAttribute(a))); });
+  });
+}
+document.addEventListener("DOMContentLoaded", applyI18n);
 // A phone held in landscape (PHONE-SPEC D2), decided once as the page loads: the `phone` class on <html> is what
 // the pages' CSS reads. A tablet's soft keyboard shrinks the window below that height, and must neither change the
 // layout nor reload the page (the text being typed would go). A window that crosses it with no field being typed
@@ -74,7 +109,7 @@ var systemCurrency = function () { return (window.TilauBridge && TilauBridge.cur
 (function () {
   var splash = document.createElement("div");
   splash.id = "splash";
-  splash.setAttribute("aria-label", "Starting");
+  splash.setAttribute("aria-label", tr("Starting"));
   splash.innerHTML =
     '<div class="bean"><svg viewBox="0 0 512 512" width="132" height="132" aria-hidden="true">' +
     '<defs><mask id="spcrease" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">' +
@@ -83,9 +118,9 @@ var systemCurrency = function () { return (window.TilauBridge && TilauBridge.cur
     '</mask></defs><g transform="rotate(-28 256 256)"><path mask="url(#spcrease)" fill="currentColor" ' +
     'd="M 256,51 C 338.8,51 406,142.8 406,256 C 406,369.2 338.8,461 256,461 C 173.2,461 106,369.2 106,256 C 106,142.8 173.2,51 256,51 Z"/></g></svg></div>' +
     '<div style="margin-top:28px;font-size:30px;font-weight:600;letter-spacing:.3px">TilauScope</div>' +
-    '<div style="margin-top:8px;font-size:15px;color:var(--sub)">Getting the roaster ready…</div>' +
+    '<div style="margin-top:8px;font-size:15px;color:var(--sub)">' + trh("Getting the roaster ready…") + "</div>" +
     '<div class="bar"><i></i></div>' +
-    '<div style="position:absolute;bottom:24px;font-size:12px;color:var(--muted)">Lab · 0.1.0 prototype</div>';
+    '<div style="position:absolute;bottom:24px;font-size:12px;color:var(--muted)">' + trh("Lab · 0.1.0 prototype") + "</div>";
   document.body.insertBefore(splash, document.body.firstChild);
 })();
 

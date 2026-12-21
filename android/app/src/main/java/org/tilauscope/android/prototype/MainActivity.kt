@@ -30,6 +30,8 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.Toast
+import com.chaquo.python.Python
+import com.chaquo.python.android.AndroidPlatform
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -55,6 +57,7 @@ class MainActivity : Activity() {
     private var importing: File? = null // the coffee file an import is reading: no new copy deletes it meanwhile
     private var coffeeWaiting = false // a coffee was opened while a roast is on: its sheet waits for the roast's end
     private var coffeeHeldTold = false
+    @Volatile private var pageWords: String? = null // the pages' words, worked out once, again after Settings are saved
     private lateinit var web: WebView
 
     private val connection = object : ServiceConnection {
@@ -107,6 +110,10 @@ class MainActivity : Activity() {
         /** {"bytes", "since"} of the diagnostic log, for Settings › General. */
         @JavascriptInterface
         fun logInfo(): String = AppLog.info()
+
+        /** The pages' words in the tablet's language, {"lang", "T"} (mobile/I18N-SPEC.md §3.4); "" leaves them English. */
+        @JavascriptInterface
+        fun i18n(): String = pageWords ?: readPageWords().also { pageWords = it }
 
         /** True once per launch of the app, on its first page: the launch jingle (common.js). */
         @JavascriptInterface
@@ -706,7 +713,20 @@ class MainActivity : Activity() {
         }
     }
 
+    /** WebView thread: the core works the language out from the saved settings and the system's (i18n.start). */
+    private fun readPageWords(): String = try {
+        synchronized(Python::class.java) {
+            if (!Python.isStarted()) Python.start(AndroidPlatform(applicationContext))
+        }
+        Python.getInstance().getModule("tilauscope_mobile.i18n").callAttr("start",
+            File(filesDir, SessionService.CONFIG_FILE).absolutePath, java.util.Locale.getDefault().toLanguageTag()).toString()
+    } catch (error: Exception) {
+        AppLog.e("TilauScopeAndroid", "The tablet's language could not be read: English", error)
+        ""
+    }
+
     private fun deliver(method: String, result: JSONObject?) {
+        if (method == "save_setup" && result != null) pageWords = null // the language may have changed: the next page asks again
         // a download that failed leaves the coffee already on the preview sheet where it is
         if (method == "library_get") result?.optJSONObject("reply")?.optString("path")?.takeIf { it.isNotEmpty() }?.let { staged = File(it) }
         if (method == "coffee_import" && result != null) {

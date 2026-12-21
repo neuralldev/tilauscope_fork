@@ -82,11 +82,11 @@ h1{margin:0;font-size:28px;font-weight:600;line-height:1.2}
 <script src="check.js"></script>
 <div id="page">
  <div class="steps">
-  <span class="lead">First setup</span><span style="flex:1"></span>
-  <span class="step" id="st1"><i>1</i>Machine</span><span class="rail"></span>
-  <span class="step" id="st2"><i>2</i>Connection</span><span class="rail"></span>
-  <span class="step" id="st3"><i>3</i>Check</span><span class="rail"></span>
-  <span class="step" id="st4"><i>4</i>Devices</span>
+  <span class="lead" data-i18n>First setup</span><span style="flex:1"></span>
+  <span class="step" id="st1"><i>1</i><span data-i18n>Machine</span></span><span class="rail"></span>
+  <span class="step" id="st2"><i>2</i><span data-i18n>Connection</span></span><span class="rail"></span>
+  <span class="step" id="st3"><i>3</i><span data-i18n>Check</span></span><span class="rail"></span>
+  <span class="step" id="st4"><i>4</i><span data-i18n>Devices</span></span>
  </div>
  <div id="body" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:18px"></div>
  <div class="foot" id="foot"></div>
@@ -108,11 +108,11 @@ var ICONS = {
 var setup = null, draft = null, step = 1, heard = [], scanState = "", asked = false;
 
 function bars(rssi) {
-  var n = rssi > -60 ? 3 : rssi > -75 ? 2 : 1, out = '<span class="bars" aria-label="Signal">';
+  var n = rssi > -60 ? 3 : rssi > -75 ? 2 : 1, out = '<span class="bars" aria-label="' + trh("Signal") + '">';
   [8, 13, 18, 23].forEach(function (h, i) { out += '<span style="height:' + h + 'px;background:' + (i < n ? "var(--green)" : "") + '"></span>'; });
   return out + "</span>";
 }
-function strength(rssi) { return rssi > -60 ? "strong signal" : rssi > -75 ? "medium signal" : "weak signal"; }
+function strength(rssi) { return rssi > -60 ? tr("strong signal") : rssi > -75 ? tr("medium signal") : tr("weak signal"); }
 
 window.onSnapshot = function (method, d) {
   if (d && d.unit) setUnit(d.unit);
@@ -144,14 +144,14 @@ function render() {
 }
 
 function renderMachine() {
-  var cat = setup.catalogue, html = '<div><h1>Which roaster do you use?</h1><div class="lede">TilauScope talks to it over Bluetooth.</div></div><div class="grid3">';
+  var cat = setup.catalogue, html = "<div><h1>" + trh("Which roaster do you use?") + '</h1><div class="lede">' + trh("TilauScope talks to it over Bluetooth.") + '</div></div><div class="grid3">';
   Object.keys(cat.machines).forEach(function (key) {
     var m = cat.machines[key], sel = draft.machine === key;
     html += '<button class="mcard' + (sel ? " sel" : "") + '" data-m="' + key + '"><span style="display:flex;align-items:center"><span class="brand2">' + esc(m.manufacturer) +
       '</span><span style="flex:1"></span>' + (sel ? TICK : "") + '</span><span style="display:flex;align-items:baseline;gap:10px"><span class="model">' +
       esc(m.model) + '</span><span style="flex:1"></span><span class="badge">' + esc(PHONE.matches ? m.link.replace(/^Bluetooth · (?=.)/, "") : m.link) + "</span></span></button>"; // a phone: the lede already says Bluetooth
   });
-  html += '</div><div style="display:flex;flex-direction:column;gap:8px"><span class="label">NOT AVAILABLE HERE YET</span><div class="chips">';
+  html += '</div><div style="display:flex;flex-direction:column;gap:8px"><span class="label">' + trh("NOT AVAILABLE HERE YET") + '</span><div class="chips">';
   cat.unavailable.forEach(function (u) { html += '<span class="chipx">' + esc(u[0]) + "<small>" + esc(u[1]) + "</small></span>"; });
   $("body").innerHTML = html + "</div></div>";
   $("body").querySelectorAll(".mcard").forEach(function (b) {
@@ -160,15 +160,15 @@ function renderMachine() {
       draft.machine = b.dataset.m; render();
     };
   });
-  $("foot").innerHTML = '<span class="small">Nothing is changed before the last step.</span><span style="flex:1"></span>' +
-    '<button class="btn ghost" id="later">Later</button><button class="btn primary" id="next"' + (draft.machine ? "" : " disabled") + ">Next ›</button>";
+  $("foot").innerHTML = '<span class="small">' + trh("Nothing is changed before the last step.") + '</span><span style="flex:1"></span>' +
+    '<button class="btn ghost" id="later">' + trh("Later") + '</button><button class="btn primary" id="next"' + (draft.machine ? "" : " disabled") + ">" + trh("Next ›") + "</button>";
   $("later").onclick = function () { go("roast.html"); };
   $("next").onclick = function () { step = 2; send("scan_start"); render(); };
 }
 
 function problem() {
-  if (scanState === "denied") return '<div class="problem">TilauScope needs permission to look for Bluetooth devices.<button class="btn ghost" id="retry" style="align-self:flex-start">Allow</button></div>';
-  if (scanState === "bluetooth_off") return '<div class="problem">Bluetooth is off. Turn it on, then try again.<button class="btn ghost" id="retry" style="align-self:flex-start">Try again</button></div>';
+  if (scanState === "denied") return '<div class="problem">' + trh("TilauScope needs permission to look for Bluetooth devices.") + '<button class="btn ghost" id="retry" style="align-self:flex-start">' + trh("Allow") + "</button></div>";
+  if (scanState === "bluetooth_off") return '<div class="problem">' + trh("Bluetooth is off. Turn it on, then try again.") + '<button class="btn ghost" id="retry" style="align-self:flex-start">' + trh("Try again") + "</button></div>";
   return "";
 }
 
@@ -176,24 +176,24 @@ function renderConnection() {
   var m = setup.catalogue.machines[draft.machine];
   var found = heard.filter(function (h) { return h.kind === "machine" && h.key === draft.machine; });
   var html = '<div id="conn" style="flex:1;display:flex;gap:40px;min-height:0"><div style="width:400px;display:flex;flex-direction:column">' +
-    "<h1>Switch on your<br>" + esc([m.manufacturer, m.model].filter(Boolean).join(" ")) + '</h1><div class="lede">Keep it close by. It appears here as soon as it is found.</div>' +
+    "<h1>" + trf("Switch on your {0}", "<br>" + esc([m.manufacturer, m.model].filter(Boolean).join(" "))) + '</h1><div class="lede">' + trh("Keep it close by. It appears here as soon as it is found.") + "</div>" +
     '<div class="pinger"><span></span><span></span><b>' + BT + "</b></div></div>" +
-    '<div style="flex:1;display:flex;flex-direction:column;gap:12px">' + problem() + '<span class="label">FOUND NEARBY</span>';
+    '<div style="flex:1;display:flex;flex-direction:column;gap:12px">' + problem() + '<span class="label">' + trh("FOUND NEARBY") + "</span>";
   found.forEach(function (f) {
     var sel = draft.roaster && draft.roaster.address === f.address;
     html += '<button class="found' + (sel ? " sel" : "") + '" data-a="' + esc(f.address) + '" data-n="' + esc(f.name) + '">' + (sel ? TICK : "") +
       '<span style="display:flex;flex-direction:column;gap:3px"><span class="t">' + esc([m.manufacturer, m.model].filter(Boolean).join(" ")) + '</span><span class="s num">' +
       esc(f.name) + " · " + esc(f.address.slice(-5)) + '</span></span><span style="flex:1"></span>' + bars(f.rssi) + "</button>";
   });
-  if (!found.length && scanState === "scanning") html += '<div class="looking"><span style="width:8px;height:8px;border-radius:4px;background:var(--muted)"></span>Still looking…</div>';
-  html += '<span style="flex:1"></span><div class="note"><span style="color:var(--yellow)">●</span>Next connects to the roaster. Before anything else, TilauScope makes sure the burner is off.</div></div></div>';
+  if (!found.length && scanState === "scanning") html += '<div class="looking"><span style="width:8px;height:8px;border-radius:4px;background:var(--muted)"></span>' + trh("Still looking…") + "</div>";
+  html += '<span style="flex:1"></span><div class="note"><span style="color:var(--yellow)">●</span>' + trh("Next connects to the roaster. Before anything else, TilauScope makes sure the burner is off.") + "</div></div></div>";
   $("body").innerHTML = html;
   if ($("retry")) $("retry").onclick = function () { send("scan_start"); };
   $("body").querySelectorAll(".found").forEach(function (b) {
     b.onclick = function () { draft.roaster = { name: b.dataset.n, address: b.dataset.a }; render(); };
   });
-  $("foot").innerHTML = '<button class="btn ghost" id="back">‹ Back</button><span style="flex:1"></span>' +
-    (draft.roaster ? "" : '<span class="small">You can link it later in Settings.</span>') + '<button class="btn primary" id="next">Next ›</button>';
+  $("foot").innerHTML = '<button class="btn ghost" id="back">' + trh("‹ Back") + '</button><span style="flex:1"></span>' +
+    (draft.roaster ? "" : '<span class="small">' + trh("You can link it later in Settings.") + "</span>") + '<button class="btn primary" id="next">' + trh("Next ›") + "</button>";
   $("back").onclick = function () { step = 1; send("scan_stop"); render(); };
   $("next").onclick = function () {
     if (!draft.roaster) { step = 4; render(); return; } // nothing to check
@@ -205,30 +205,30 @@ function renderConnection() {
 Check.onChange = function () { if (step === 3) checkFoot(); };
 function leaveCheck(to) { Check.close(); step = to; if (to === 4) send("scan_start"); render(); }
 function checkFoot() {
-  $("foot").innerHTML = '<button class="btn ghost" id="back">‹ Back</button><span style="flex:1"></span>' +
-    (Check.passed() ? "" : '<button class="btn ghost" id="skip" style="border:0">Skip the check</button>') +
-    '<button class="btn primary" id="next"' + (Check.passed() ? "" : " disabled") + ">Next ›</button>";
+  $("foot").innerHTML = '<button class="btn ghost" id="back">' + trh("‹ Back") + '</button><span style="flex:1"></span>' +
+    (Check.passed() ? "" : '<button class="btn ghost" id="skip" style="border:0">' + trh("Skip the check") + "</button>") +
+    '<button class="btn primary" id="next"' + (Check.passed() ? "" : " disabled") + ">" + trh("Next ›") + "</button>";
   $("back").onclick = function () { leaveCheck(2); send("scan_start"); };
   $("next").onclick = function () { leaveCheck(4); };
   if ($("skip")) $("skip").onclick = function () { leaveCheck(4); };
 }
 
 function renderDevices() {
-  var devices = setup.catalogue.devices, html = '<div><h1>Your other devices</h1><div class="lede">Switch on the ones you use. Each one found nearby can be added.</div></div>' + problem() + '<div class="grid2">';
+  var devices = setup.catalogue.devices, html = "<div><h1>" + trh("Your other devices") + '</h1><div class="lede">' + trh("Switch on the ones you use. Each one found nearby can be added.") + "</div></div>" + problem() + '<div class="grid2">';
   Object.keys(devices).forEach(function (key) {
     var f = heard.filter(function (h) { return h.kind === "device" && h.key === key; }).sort(function (a, b) { return b.rssi - a.rssi; })[0];
     var kept = draft.devices[key], on = kept && kept.enabled;
-    var status = f ? "Found · " + strength(f.rssi) : kept ? "Saved · not heard right now" : "Not found · switch it on to add it";
+    var status = f ? tr("Found · {0}").replace("{0}", strength(f.rssi)) : kept ? tr("Saved · not heard right now") : tr("Not found · switch it on to add it");
     html += '<div class="drow' + (f || kept ? " ok" : "") + '"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[key] +
       '" fill="none" stroke="' + (f || kept ? "#A6E3A1" : "#6C7086") + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
       '<span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span class="t">' + esc(devices[key].label) + '</span><span class="s">' + esc(status) + "</span></span>" +
-      (f || kept ? '<button class="switch' + (on ? " on" : "") + '" role="switch" aria-checked="' + !!on + '" aria-label="Use ' + esc(devices[key].label) + '" data-k="' + key + '" data-a="' +
+      (f || kept ? '<button class="switch' + (on ? " on" : "") + '" role="switch" aria-checked="' + !!on + '" aria-label="' + trf("Use {0}", esc(devices[key].label)) + '" data-k="' + key + '" data-a="' +
         esc(f ? f.address : kept.address) + '" data-n="' + esc(f ? f.name : kept.name) + '"></button>' : "") + "</div>";
   });
   html += "</div>";
   var others = heard.filter(function (h) { return h.kind === "other"; });
   if (others.length) {
-    html += '<div style="display:flex;flex-direction:column;gap:8px"><span class="label">ALSO NEARBY · RECOGNISED, NOT USED BY TILAUSCOPE</span><div class="chips">';
+    html += '<div style="display:flex;flex-direction:column;gap:8px"><span class="label">' + trh("ALSO NEARBY · RECOGNISED, NOT USED BY TILAUSCOPE") + '</span><div class="chips">';
     others.forEach(function (o) { html += '<span class="chipx" style="color:var(--sub)"><span style="width:8px;height:8px;border-radius:4px;background:#CBA6F7"></span>' + esc(o.key) + "</span>"; });
     html += "</div></div>";
   }
@@ -242,8 +242,8 @@ function renderDevices() {
       render();
     };
   });
-  $("foot").innerHTML = '<button class="btn ghost" id="back">‹ Back</button><span style="flex:1"></span><span class="small">You can add the others later in Settings.</span>' +
-    '<button class="btn finish" id="finish">✓ Finish</button>';
+  $("foot").innerHTML = '<button class="btn ghost" id="back">' + trh("‹ Back") + '</button><span style="flex:1"></span><span class="small">' + trh("You can add the others later in Settings.") + "</span>" +
+    '<button class="btn finish" id="finish">' + trh("✓ Finish") + "</button>";
   $("back").onclick = function () {
     if (!draft.roaster) { step = 2; render(); return; }
     step = 3; send("scan_stop"); Check.open($("body"), draft.roaster.address); render();

@@ -277,11 +277,14 @@ class SlidersMixin:
     def set_slider_value(self, n, value, immediate: bool = False) -> bool:
         """Set control `n` and send it out to Artisan. Clamped to its range.
 
-        Returns whether the control exists. What the machine actually received
-        is what Artisan applied, which the commit mirrors back onto the slider.
+        Returns whether the value was applied: False when the control does not
+        exist or is greyed (controls disabled, machine link lost), so one-tap
+        gestures, AUTO and the phone follow the same rule as the desktop slider.
+        What the machine actually received is what Artisan applied, which the
+        commit mirrors back onto the slider.
         """
         slider = self._slider(n)
-        if slider is None:
+        if slider is None or not self.machine_slider_enabled(n):
             return False
         slider.setValue(max(slider.minimum(), min(slider.maximum(), int(value))))
         self.handle_ui_input_released(n, immediate)

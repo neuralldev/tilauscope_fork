@@ -9,11 +9,11 @@
 // the AquaGauge for water activity.
 "use strict";
 var CaveEdit = (function () {
-  var TITLES = { essentials: "Essentials", provenance: "Provenance", characteristics: "Characteristics", sensory: "Sensory & notes", all: "New coffee" };
-  var LABELS = { name: "Bean name", country: "Country", crop: "Crop year", weight_left: "Stock", farm: "Farm", supplier: "Supplier",
-    altitude: "Altitude", price_per_kg: "Price", is_blend: "Type", bean1_ratio: "This bean", bean2_name: "Component 2", bean3_name: "Component 3",
-    category: "Category", process: "Process", species: "Species", varieties: "Varieties", density: "Density", last_humidity: "Humidity",
-    water_activity: "Water activity", screen_size: "Screen size", sca: "SCA score", flavour_notes: "Flavour notes", tips: "Roasting tips / memo" };
+  var TITLES = { essentials: tr("Essentials"), provenance: tr("Provenance"), characteristics: tr("Characteristics"), sensory: tr("Sensory & notes"), all: tr("New coffee") };
+  var LABELS = { name: tr("Bean name"), country: tr("Country"), crop: tr("Crop year"), weight_left: tr("Stock"), farm: tr("Farm"), supplier: tr("Supplier"),
+    altitude: tr("Altitude"), price_per_kg: tr("Price"), is_blend: tr("Type"), bean1_ratio: tr("This bean"), bean2_name: tr("Component 2"), bean3_name: tr("Component 3"),
+    category: tr("Category"), process: tr("Process"), species: tr("Species"), varieties: tr("Varieties"), density: tr("Density"), last_humidity: tr("Humidity"),
+    water_activity: tr("Water activity"), screen_size: tr("Screen size"), sca: tr("SCA score"), flavour_notes: tr("Flavour notes"), tips: tr("Roasting tips / memo") };
   // The measures with a short range, set on the wheel: [lowest, highest, step, likely value], inside the core's
   // bounds (bean_edit.NUMBERS). A long range (altitude, density, score, stock, price) stays typed.
   var WHEELS = { crop: [2000, new Date().getFullYear() + 1, 1, new Date().getFullYear()],
@@ -56,7 +56,7 @@ var CaveEdit = (function () {
   // ---------- form ----------
   function row(n, key, control) {
     var req = ed.zone === "all" && cave.required.indexOf(key) >= 0;
-    return '<div class="ce-f" style="grid-row:' + n + '"><label>' + LABELS[key] + (req ? " <i>*</i>" : "") + "</label>" + control + "</div>";
+    return '<div class="ce-f" style="grid-row:' + n + '"><label>' + esc(LABELS[key]) + (req ? " <i>*</i>" : "") + "</label>" + control + "</div>";
   }
   function textInput(key) {
     return '<input class="ce-in' + (ed.got[key] ? " got" : "") + '" data-k="' + key + '" value="' + esc(ed.v[key]) + '">';
@@ -68,30 +68,30 @@ var CaveEdit = (function () {
   }
   function pickInput(key) {
     var v = ed.v[key], label = v;
-    if (key === "screen_size") label = (lists().screen_sizes.filter(function (s) { return s[0] === v; })[0] || ["", "Unknown"])[1];
-    return '<button class="ce-in pick' + (v ? "" : " ph") + '" data-p="' + key + '">' + esc(label || "Choose…") + '<span class="chev">›</span></button>';
+    if (key === "screen_size") label = (lists().screen_sizes.filter(function (s) { return s[0] === v; })[0] || ["", tr("Unknown")])[1];
+    return '<button class="ce-in pick' + (v ? "" : " ph") + '" data-p="' + key + '">' + esc(label || tr("Choose…")) + '<span class="chev">›</span></button>';
   }
 
   function render() {
     var rows = [], cards = [], n = 1, keys = fields();
     function add(html) { rows.push(html.replace("grid-row:N", "grid-row:" + n)); return n++; }
-    function section(title) { if (ed.zone === "all") add('<div class="ce-sec" style="grid-row:N">' + title.toUpperCase() + "</div>"); }
+    function section(title) { if (ed.zone === "all") add('<div class="ce-sec" style="grid-row:N">' + esc(caps(title)) + "</div>"); }
     function has(k) { return keys.indexOf(k) >= 0; }
     if (has("name")) {
-      section("Essentials");
+      section(TITLES.essentials);
       add(row("N", "name", textInput("name"))); add(row("N", "country", pickInput("country"))); add(row("N", "crop", numInput("crop")));
-      var stock = add(row("N", "weight_left", numInput("weight_left") + (ed.got.weight_left ? '<span class="ce-note">from the scale</span>' : "")));
+      var stock = add(row("N", "weight_left", numInput("weight_left") + (ed.got.weight_left ? '<span class="ce-note">' + trh("from the scale") + "</span>" : "")));
       cards.push([stock, ["scale"]]);
     }
     if (has("farm")) {
-      section("Provenance");
+      section(TITLES.provenance);
       add(row("N", "farm", textInput("farm"))); add(row("N", "supplier", textInput("supplier")));
       add(row("N", "altitude", numInput("altitude"))); add(row("N", "price_per_kg", numInput("price_per_kg")));
     }
     if (has("category")) {
-      section("Characteristics");
-      var top = add(row("N", "is_blend", '<span class="ce-seg"><button data-b="0"' + (ed.v.is_blend ? "" : ' class="on"') + '>Single origin</button><button data-b="1"' +
-        (ed.v.is_blend ? ' class="on"' : "") + ">Blend</button></span>"));
+      section(TITLES.characteristics);
+      var top = add(row("N", "is_blend", '<span class="ce-seg"><button data-b="0"' + (ed.v.is_blend ? "" : ' class="on"') + '>' + trh("Single origin") + '</button><button data-b="1"' +
+        (ed.v.is_blend ? ' class="on"' : "") + ">" + trh("Blend") + "</button></span>"));
       if (ed.v.is_blend) {
         add(row("N", "bean1_ratio", numInput("bean1_ratio")));
         add(row("N", "bean2_name", pickInput("bean2_name") + numInput("bean2_ratio")));
@@ -99,7 +99,7 @@ var CaveEdit = (function () {
       }
       add(row("N", "category", pickInput("category"))); add(row("N", "process", pickInput("process")));
       add(row("N", "species", pickInput("species"))); add(row("N", "varieties", pickInput("varieties")));
-      add(row("N", "density", numInput("density") + '<button class="ce-mini" id="ce-measure">' + (devices.moisture ? "🌾" : "⚖") + " Measure</button>"));
+      add(row("N", "density", numInput("density") + '<button class="ce-mini" id="ce-measure">' + (devices.moisture ? "🌾" : "⚖") + " " + trh("Measure") + "</button>"));
       add(row("N", "last_humidity", numInput("last_humidity")));
       add(row("N", "water_activity", numInput("water_activity")));
       add(row("N", "screen_size", pickInput("screen_size")));
@@ -107,13 +107,13 @@ var CaveEdit = (function () {
       cards.push([top, (ed.density ? (devices.moisture ? ["moisture"] : []).concat(DeviceCards.scaleDensity(devices) ? ["density"] : []) : []).concat(["aw"])]);
     }
     if (has("sca")) {
-      section("Sensory & notes");
+      section(TITLES.sensory);
       add(row("N", "sca", numInput("sca")));
-      add(row("N", "flavour_notes", textInput("flavour_notes") + '<button class="ce-mini" id="ce-wheel">🎡 Flavours</button>'));
+      add(row("N", "flavour_notes", textInput("flavour_notes") + '<button class="ce-mini" id="ce-wheel">🎡 ' + trh("Flavours") + "</button>"));
       add(row("N", "tips", '<textarea class="ce-in memo" data-k="tips">' + esc(ed.v.tips) + "</textarea>"));
     }
     var miss = ed.zone === "all" ? missing() : [];
-    if (miss.length) add('<div class="ce-callout" style="grid-row:N">Fill the required fields (*): ' + miss.map(function (k) { return LABELS[k].toLowerCase(); }).join(", ") + ".</div>");
+    if (miss.length) add('<div class="ce-callout" style="grid-row:N">' + trf("Fill the required fields (*): {0}.", esc(miss.map(function (k) { return LABELS[k].toLowerCase(); }).join(", "))) + "</div>");
     var stacks = cards.map(function (c) {
       return '<div class="ce-devs" style="grid-row:' + c[0] + " / span 8" + '">' + c[1].map(function (d) { return '<div id="ce-dev-' + d + '"></div>'; }).join("") + "</div>";
     });
@@ -151,8 +151,8 @@ var CaveEdit = (function () {
     var o = key === "screen_size" ? lists().screen_sizes : options(key, ed.v).map(function (x) { return [x, x || "—"]; });
     var box = document.createElement("div");
     box.className = "ce-scrim";
-    box.innerHTML = '<div class="ce-pick"><h3>' + LABELS[key] + (key === "varieties" && ed.v.species ? " <small>" + esc(ed.v.species) + "</small>" : "") + "</h3>" +
-      (o.length > 12 ? '<input class="ce-in" id="ce-q" placeholder="Search…">' : "") + '<div class="ce-list" id="ce-list"></div></div>';
+    box.innerHTML = '<div class="ce-pick"><h3>' + esc(LABELS[key]) + (key === "varieties" && ed.v.species ? " <small>" + esc(ed.v.species) + "</small>" : "") + "</h3>" +
+      (o.length > 12 ? '<input class="ce-in" id="ce-q" placeholder="' + trh("Search…") + '">' : "") + '<div class="ce-list" id="ce-list"></div></div>';
     document.body.appendChild(box);
     function fill() {
       var q = plain($("ce-q") ? $("ce-q").value : "").trim();
@@ -184,25 +184,26 @@ var CaveEdit = (function () {
     if (mm) DeviceCards.moisture(mm, mt, function (v) {
       function put(key) { return function (x) { ed.v[key] = x; ed.got[key] = true; ed.bad[key] = false; }; }
       DeviceCards.applyReading([
-        { label: "Density", unit: "g/l", digits: 0, bounds: cave.limits.density, current: ed.v.density, value: v.density, write: put("density") },
-        { label: "Humidity", unit: "%", digits: 1, bounds: cave.limits.last_humidity, current: ed.v.last_humidity, value: v.moisture, write: put("last_humidity") }
+        { label: tr("Density"), unit: "g/l", digits: 0, bounds: cave.limits.density, current: ed.v.density, value: v.density, write: put("density") },
+        { label: tr("Humidity"), unit: "%", digits: 1, bounds: cave.limits.last_humidity, current: ed.v.last_humidity, value: v.moisture, write: put("last_humidity") }
       ], toast, render);
     });
-    if (s) DeviceCards.scale(s, sc, { configured: !!devices.scale, use: "Use as stock", hint: "Weigh the whole stock, bag removed or tared.",
-      missing: "No scale in Settings › Devices. Type the stock, or pair the scale there.", typing: "You can type the stock meanwhile." },
+    if (s) DeviceCards.scale(s, sc, { configured: !!devices.scale, use: trh("Use as stock"), hint: trh("Weigh the whole stock, bag removed or tared."),
+      missing: trh("No scale in Settings › Devices. Type the stock, or pair the scale there."), typing: trh("You can type the stock meanwhile.") },
       function (g) { take("weight_left", g); });
     if (d) DeviceCards.density(d, sc, !!devices.scale, ed.volume, function (v) { ed.volume = v; renderDevices(); }, function (v) { take("density", v); });
     if (a) {
-      if (!devices.water) a.innerHTML = card("wait", "💧 WATER ACTIVITY", "", '<div class="ce-hint">No AquaGauge in Settings › Devices. Touch the aw to set it, or pair the probe there.</div>');
-      else if (!wt || wt.state !== "connected") a.innerHTML = card("wait", "💧 WATER ACTIVITY", dot("var(--muted)") + "probe not connected…", '<div class="ce-hint">Switch the AquaGauge on. Touch the aw to set it meanwhile.</div>');
+      var AW = "💧 " + trh("WATER ACTIVITY");
+      if (!devices.water) a.innerHTML = card("wait", AW, "", '<div class="ce-hint">' + trh("No AquaGauge in Settings › Devices. Touch the aw to set it, or pair the probe there.") + "</div>");
+      else if (!wt || wt.state !== "connected") a.innerHTML = card("wait", AW, dot("var(--muted)") + trh("probe not connected…"), '<div class="ce-hint">' + trh("Switch the AquaGauge on. Touch the aw to set it meanwhile.") + "</div>");
       else if (wt.measuring) {
         var el = measuredAt ? Math.round((Date.now() - measuredAt) / 1000) : 0;
-        a.innerHTML = card("", "💧 WATER ACTIVITY", dot("var(--blue)") + "Measuring · " + Math.floor(el / 60) + ":" + ("0" + el % 60).slice(-2),
-          '<div class="ce-read num" style="color:var(--blue)">' + (wt.aw > 0 ? wt.aw.toFixed(3) : "–––") + "</div>" + spark() + '<button class="ce-use" disabled>Use · when the measurement ends</button>');
+        a.innerHTML = card("", AW, dot("var(--blue)") + trf("Measuring · {0}", Math.floor(el / 60) + ":" + ("0" + el % 60).slice(-2)),
+          '<div class="ce-read num" style="color:var(--blue)">' + (wt.aw > 0 ? wt.aw.toFixed(3) : "–––") + "</div>" + spark() + '<button class="ce-use" disabled>' + trh("Use · when the measurement ends") + "</button>");
       } else if (wt.final && wt.aw > 0) {
-        a.innerHTML = card("", "💧 WATER ACTIVITY", dot("var(--green)") + "Result", '<div class="ce-read num">' + wt.aw.toFixed(2) + '</div><button class="ce-use" id="ce-use-aw">Use as aw</button>');
+        a.innerHTML = card("", AW, dot("var(--green)") + trh("Result"), '<div class="ce-read num">' + wt.aw.toFixed(2) + '</div><button class="ce-use" id="ce-use-aw">' + trh("Use as aw") + "</button>");
         $("ce-use-aw").onclick = function () { take("water_activity", Number(wt.aw.toFixed(2))); };
-      } else a.innerHTML = card("", "💧 WATER ACTIVITY", dot("var(--green)") + "connected", '<div class="ce-read dim">––</div><div class="ce-hint">Probe connected — measure to read.</div>');
+      } else a.innerHTML = card("", AW, dot("var(--green)") + trh("connected"), '<div class="ce-read dim">––</div><div class="ce-hint">' + trh("Probe connected — measure to read.") + "</div>");
     }
   }
   function spark() {
@@ -256,7 +257,7 @@ var CaveEdit = (function () {
       var lim = cave.limits[k];
       if (!lim) return;
       var raw = String(ed.v[k] == null ? "" : ed.v[k]).replace(",", ".").trim(), n = raw === "" ? 0 : Number(raw);
-      if (isNaN(n) || n < lim[0] || n > lim[1]) { ed.bad[k] = true; bad = bad || LABELS[k] + " is between " + lim[0] + " and " + lim[1]; }
+      if (isNaN(n) || n < lim[0] || n > lim[1]) { ed.bad[k] = true; bad = bad || trt("{0} is between {1} and {2}", LABELS[k], lim[0], lim[1]); }
       else ed.v[k] = n;
     });
     if (bad) { render(); toast(bad); return; }
@@ -277,9 +278,9 @@ var CaveEdit = (function () {
       ed = { zone: zone, coffee: coffee, v: load(values), got: {}, bad: {}, density: false, volume: 100 };
       var box = document.createElement("div");
       box.id = "ce";
-      box.innerHTML = '<div class="ehead"><button class="eback" id="ce-back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="t"><b>' + esc((TITLES[zone] + (coffee ? " — " + coffee.name : "")).toUpperCase()) + "</b><small>" +
-        (coffee ? "Only this section is changed. Save writes the record immediately." : "Fill what you know — everything can be refined later from the sheet.") +
-        '</small></span><span style="flex:1"></span><button class="btn save" id="ce-save">✓ ' + (coffee ? "Save" : "Create") + "</button></div>" +
+      box.innerHTML = '<div class="ehead"><button class="eback" id="ce-back" aria-label="' + trh("Back") + '"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="t"><b>' + esc(caps(TITLES[zone] + (coffee ? " — " + coffee.name : ""))) + "</b><small>" +
+        (coffee ? trh("Only this section is changed. Save writes the record immediately.") : trh("Fill what you know — everything can be refined later from the sheet.")) +
+        '</small></span><span style="flex:1"></span><button class="btn save" id="ce-save">✓ ' + (coffee ? trh("Save") : trh("Create")) + "</button></div>" +
         '<div class="ce-body"><div class="ce-form" id="ce-form"></div></div>';
       document.body.appendChild(box);
       $("ce-back").onclick = close; // with Save on the screen, leaving it drops the changes
@@ -289,7 +290,7 @@ var CaveEdit = (function () {
     },
     saved: function (reply) {
       if (!ed) return;
-      if (!reply) { toast("The coffee could not be saved"); return; }
+      if (!reply) { toast(tr("The coffee could not be saved")); return; }
       close();
     },
     isOpen: function () { return !!ed; }

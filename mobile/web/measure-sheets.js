@@ -46,12 +46,12 @@ var MeasureSheets = (function () {
   function meterLine() {
     var live = meter && meter.state === "connected";
     return '<span class="st" style="color:' + (live ? "var(--green)" : "var(--muted)") + '">● ' +
-      (live ? "Colour meter connected" : o.configured ? "Colour meter not answering" : "No colour meter") + "</span>";
+      (live ? trh("Colour meter connected") : o.configured ? trh("Colour meter not answering") : trh("No colour meter")) + "</span>";
   }
   function renderColour() {
     var r = series.readings, n = r.length, full = n === size, m = mean(), next = series.redo != null ? series.redo : full ? series.next : n;
-    var h = '<div class="ms-left"><div class="ms-head"><span class="t">Colour</span>' + meterLine() + "</div>" +
-      '<div class="ms-row">' + (o.only ? "" : '<div class="ms-seg">' + [["whole", "Whole beans"], ["ground", "Ground"]].map(function (b) {
+    var h = '<div class="ms-left"><div class="ms-head"><span class="t">' + trh("Colour") + '</span>' + meterLine() + "</div>" +
+      '<div class="ms-row">' + (o.only ? "" : '<div class="ms-seg">' + [["whole", trh("Whole beans")], ["ground", trh("Ground")]].map(function (b) {
         return '<button data-basis="' + b[0] + '"' + (basis === b[0] ? ' class="on"' : "") + ">" + b[1] + "</button>";
       }).join("") + "</div>") + '<div class="ms-seg n">' + [1, 2, 3, 4, 5].map(function (k) {
         return '<button data-count="' + k + '"' + (k === size ? ' class="on"' : "") + (k < n ? " disabled" : "") + ">" + k + "</button>";
@@ -60,9 +60,9 @@ var MeasureSheets = (function () {
     for (var i = 0; i < size; i++) {
       var v = r[i], has = v != null, nx = i === next;
       h += '<button class="ms-slot' + (nx ? " next" : has ? "" : " empty") + '" data-slot="' + i + '"' + (has ? "" : " disabled") +
-        '><span class="no">NO.' + (i + 1) + '</span><i style="background:' + (has ? swatch(v) : "var(--overlay)") + '"></i><span class="sv num"' +
+        '><span class="no">' + trf("NO.{0}", i + 1) + '</span><i style="background:' + (has ? swatch(v) : "var(--overlay)") + '"></i><span class="sv num"' +
         (has ? "" : ' style="color:var(--line)"') + ">" + (has ? v.toFixed(1) : "—") + '</span><span class="no">' +
-        (nx ? (has ? "next" : "measure") : has ? "tap to redo" : "") + "</span></button>";
+        (nx ? (has ? trh("next") : trh("measure")) : has ? trh("tap to redo") : "") + "</span></button>";
     }
     h += "</div>";
     if (n) {
@@ -71,17 +71,17 @@ var MeasureSheets = (function () {
       var pos = function (x) { return ((x - lo) / (hi - lo) * 100).toFixed(1) + "%"; };
       h += '<div class="ms-track" style="background:linear-gradient(90deg,' + swatch(lo) + "," + swatch((lo + hi) / 2) + "," + swatch(hi) + ')">' +
         r.map(function (x) { return '<i style="left:' + pos(x) + '"></i>'; }).join("") + '<b style="left:' + pos(m) + '"></b></div>' +
-        '<div class="ms-ends num"><span>' + lo + " darker</span><span>lighter " + hi + "</span></div>";
+        '<div class="ms-ends num"><span>' + trf("{0} darker", lo) + "</span><span>" + trf("lighter {0}", hi) + "</span></div>";
     }
     // Typed by hand, as a reading of the meter: no meter, or a meter that does not talk to the tablet
     h += '<div class="ms-type"><input class="ms-in num" type="number" inputmode="decimal" min="' + COLOUR_MIN + '" max="' + COLOUR_MAX +
-      '" placeholder="Type a reading"><button class="ms-btn" data-add="1">Add</button></div>';
+      '" placeholder="' + trh("Type a reading") + '"><button class="ms-btn" data-add="1">' + trh("Add") + '</button></div>';
     var l = n ? levelOf(m) : null;
-    h += '</div><div class="ms-right"><div class="ms-card"><span class="k">' + (n === 0 ? "Measure on the colour meter" : n === 1 ? "Reading" : "Average of " + n) +
+    h += '</div><div class="ms-right"><div class="ms-card"><span class="k">' + (n === 0 ? trh("Measure on the colour meter") : n === 1 ? trh("Reading") : trf("Average of {0}", n)) +
       '</span><span class="m num"' + (n ? "" : ' style="color:var(--line)"') + ">" + (n ? m.toFixed(1) : "—") + '</span><span class="ms-lvl">' +
-      (l ? '<i style="background:' + l[3] + '"></i>' + esc(l[0]) : "") + '</span><span class="k sp">Spread <b class="num">' +
-      (n > 1 ? "± " + ((mx - mn) / 2).toFixed(1) : "—") + '</b></span></div><button class="ms-save' + (full && basis ? " full" : "") + '" data-save="1"' + (n && basis ? "" : " disabled") +
-      ">" + (!n ? "Save" : !basis ? "Choose whole beans or ground" : "Save as " + (basis === "ground" ? "ground" : "whole beans") + (full ? "" : " (" + n + " of " + size + ")")) + "</button></div>";
+      (l ? '<i style="background:' + l[3] + '"></i>' + esc(l[0]) : "") + '</span><span class="k sp">' + trf("Spread {0}", '<b class="num">' + (n > 1 ? "± " + ((mx - mn) / 2).toFixed(1) : "—") + "</b>") + '</span></div><button class="ms-save' + (full && basis ? " full" : "") + '" data-save="1"' + (n && basis ? "" : " disabled") +
+      ">" + (!n ? trh("Save") : !basis ? trh("Choose whole beans or ground") : (basis === "ground" ? trh("Save as ground") : trh("Save as whole beans")) +
+        (full ? "" : " (" + trf("{0} of {1}", n, size) + ")")) + "</button></div>";
     el.innerHTML = h;
     el.querySelectorAll("[data-basis]").forEach(function (b) { b.onclick = function () { basis = b.dataset.basis; renderColour(); }; });
     el.querySelectorAll("[data-count]").forEach(function (b) {
@@ -97,7 +97,7 @@ var MeasureSheets = (function () {
     el.querySelector("[data-add]").onclick = function () {
       var v = Math.round(Number(el.querySelector(".ms-in").value) * 10) / 10;
       if (v >= COLOUR_MIN && v <= COLOUR_MAX) add(v);
-      else toast("A colour reading is between " + COLOUR_MIN + " and " + COLOUR_MAX);
+      else toast(trt("A colour reading is between {0} and {1}", COLOUR_MIN, COLOUR_MAX));
     };
     el.querySelector("[data-save]").onclick = function () {
       if (!basis) return;
@@ -123,17 +123,17 @@ var MeasureSheets = (function () {
   function scaleLive() { return !!sc && sc.ready && sc.weight_g != null; }
   function renderWeigh() {
     var live = o.configured && scaleLive(), g = live ? Math.round(sc.weight_g) : null, ok = live && sc.stable && g > 0;
-    var h = '<div class="ms-head"><i class="dot" style="background:var(--peach)"></i><span class="t">Roasted weight</span><span class="st" style="color:' +
-      (live ? "var(--green)" : "var(--muted)") + '">● ' + (live ? "Scale connected" : o.configured ? "Scale not answering" : "No scale") + "</span></div>";
+    var h = '<div class="ms-head"><i class="dot" style="background:var(--peach)"></i><span class="t">' + trh("Roasted weight") + '</span><span class="st" style="color:' +
+      (live ? "var(--green)" : "var(--muted)") + '">● ' + (live ? trh("Scale connected") : o.configured ? trh("Scale not answering") : trh("No scale")) + "</span></div>";
     if (live) {
       h += '<div class="ms-big"><b class="num" style="color:' + (sc.stable ? "var(--text)" : "var(--yellow)") + '">' + g + '</b><span class="u">g</span><span style="flex:1"></span>' +
-        '<span class="st" style="color:' + (sc.stable ? "var(--green)" : "var(--yellow)") + '">● ' + (sc.stable ? "Stable" : "Settling…") + "</span></div>" +
-        '<div class="ms-btns"><button class="ms-btn" data-tare="1">Tare</button><button class="ms-btn use" data-use="1"' + (ok ? "" : " disabled") + ">Use " + g + " g</button></div>";
+        '<span class="st" style="color:' + (sc.stable ? "var(--green)" : "var(--yellow)") + '">● ' + (sc.stable ? trh("Stable") : trh("Settling…")) + "</span></div>" +
+        '<div class="ms-btns"><button class="ms-btn" data-tare="1">' + trh("Tare") + '</button><button class="ms-btn use" data-use="1"' + (ok ? "" : " disabled") + ">" + trf("Use {0} g", g) + "</button></div>";
     }
     // By hand, typed on the number pad, scale or not
     h += '<div class="ms-type"><input class="ms-in num" type="number" inputmode="numeric" min="' + WEIGH_MIN + '" max="' + WEIGH_MAX +
-      '" placeholder="Type the weight in g"><button class="ms-btn' + (live ? "" : " use") + '" data-typed="1">Use</button></div>';
-    h += '<div class="ms-foot"><span>Saved: <b class="num">' + esc(o.saved || "—") + "</b></span></div>";
+      '" placeholder="' + trh("Type the weight in g") + '"><button class="ms-btn' + (live ? "" : " use") + '" data-typed="1">' + trh("Use") + '</button></div>';
+    h += '<div class="ms-foot"><span>' + trf("Saved: {0}", '<b class="num">' + esc(o.saved || "—") + "</b>") + "</span></div>";
     var typed = typing() ? el.querySelector(".ms-in").value : null; // a weight being typed stays through a scale reading
     el.innerHTML = h;
     var b, input = el.querySelector(".ms-in");
@@ -142,7 +142,7 @@ var MeasureSheets = (function () {
     if ((b = el.querySelector("[data-use]"))) b.onclick = function () { if (ok) use(g); };
     var byHand = function () {
       var v = typedGrams(input.value, WEIGH_MIN, WEIGH_MAX);
-      if (v == null) toast("A weight is between " + WEIGH_MIN + " and " + WEIGH_MAX + " g");
+      if (v == null) toast(trt("A weight is between {0} and {1} g", WEIGH_MIN, WEIGH_MAX));
       else use(v);
     };
     el.querySelector("[data-typed]").onclick = byHand;

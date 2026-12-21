@@ -10,15 +10,15 @@
 // the search picks 2 or 3 roasts, numbered in the list, and the panel beside it splits them.
 "use strict";
 var RoastsTab = (function () {
-  var SORTS = [["recent", "Most recent"], ["oldest", "Oldest first"], ["coffee", "Coffee A–Z"]];
+  var SORTS = [["recent", tr("Most recent")], ["oldest", tr("Oldest first")], ["coffee", tr("Coffee A–Z")]];
   var rows = [], sort = "recent", filter = null, query = "", selected = null, wanted = null, detail = null, box = null, onOpenCoffee = null;
   var labelPrinter = Label.printer(drawPrint, function (text) { toast(text); });
   var cardSharer = RoastCard.sharer(function (m, a) { send(m, a); }, function (text) { toast(text); }); // the roast card's icon, beside the share
 
   function plainText(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function key(r) { return r.origin + "/" + r.name; }
-  function day(epoch) { return new Date(epoch * 1000).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
-  function time(epoch) { return new Date(epoch * 1000).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }); }
+  function day(epoch) { return new Date(epoch * 1000).toLocaleDateString(LANG, { weekday: "short", day: "numeric", month: "short", year: "numeric" }); }
+  function time(epoch) { return new Date(epoch * 1000).toLocaleTimeString(LANG, { hour: "2-digit", minute: "2-digit" }); }
 
   function shown() {
     var q = plainText(query).trim();
@@ -34,10 +34,10 @@ var RoastsTab = (function () {
   }
 
   function tag(r) {
-    if (r.simulated) return '<span class="tag sim">simulated · not used by plans</span>';
-    if (r.origin === "shared") return '<span class="tag pc">shared</span>'; // outside learning by default: its origin is the news
-    if (r.excluded) return '<span class="tag exc">excluded from learning</span>';
-    return r.origin === "computer" ? '<span class="tag pc">from the computer</span>' : '<span class="tag">made here</span>';
+    if (r.simulated) return '<span class="tag sim">' + trh("simulated · not used by plans") + '</span>';
+    if (r.origin === "shared") return '<span class="tag pc">' + trh("shared") + '</span>'; // outside learning by default: its origin is the news
+    if (r.excluded) return '<span class="tag exc">' + trh("excluded from learning") + '</span>';
+    return r.origin === "computer" ? '<span class="tag pc">' + trh("from the computer") + '</span>' : '<span class="tag">' + trh("made here") + '</span>';
   }
   function dot(r) {
     if (!r.swatch) return '<span class="rdot ring" style="border-color:var(--muted)"></span>';
@@ -49,7 +49,7 @@ var RoastsTab = (function () {
     if (byCoffee && w && r.weight_out_g > 0) w += " → " + Math.round(r.weight_out_g) + " g";
     var first = byCoffee ? day(r.epoch) : r.title || r.coffee;
     var second = (byCoffee ? [r.process, w] : [r.process, r.crop || "", w]).filter(Boolean).join(" · ");
-    return '<div class="rlane"><button class="rbin" aria-label="Delete the roast">' + BIN + "</button>" +
+    return '<div class="rlane"><button class="rbin" aria-label="' + trh("Delete the roast") + '">' + BIN + "</button>" +
       '<button class="rr' + (!blend && key(r) === selected ? " sel" : "") + (r.simulated ? " rdim" : "") + (pick >= 0 ? " rpick" : "") +
       (blend && pick < 0 && blend.picked.length >= BLEND_MAX ? " roff" : "") + '" data-k="' + esc(key(r)) + '"' +
       (pick >= 0 ? ' style="outline:2px solid ' + HUES[pick] + ';outline-offset:-2px"' : "") + ">" + dot(r) +
@@ -93,11 +93,11 @@ var RoastsTab = (function () {
     if (!r) return;
     var el = document.createElement("div");
     el.className = "ce-scrim";
-    el.innerHTML = '<div class="ecard rdel"><div class="rdh"><span class="rdi">' + BIN + '</span><span><b>Delete this roast?</b><small>' +
+    el.innerHTML = '<div class="ecard rdel"><div class="rdh"><span class="rdi">' + BIN + '</span><span><b>' + trh("Delete this roast?") + '</b><small>' +
       esc((r.coffee || r.title) + " · " + day(r.epoch) + " · " + time(r.epoch)) + "</small></span></div>" +
-      "<p>The roast file is removed from this device. The green stock does not change.</p>" +
-      (r.origin === "computer" ? '<p class="rdn">For a roast from the computer: only this device\'s copy goes; the computer keeps its file.</p>' : "") +
-      '<div class="rda"><button class="rdgo" id="rdgo">' + BIN + "Delete</button></div></div>";
+      "<p>" + trh("The roast file is removed from this device. The green stock does not change.") + "</p>" +
+      (r.origin === "computer" ? '<p class="rdn">' + trh("For a roast from the computer: only this device's copy goes; the computer keeps its file.") + '</p>' : "") +
+      '<div class="rda"><button class="rdgo" id="rdgo">' + BIN + trh("Delete") + "</button></div></div>";
     el.onclick = function (e) { if (e.target === el) el.remove(); };
     document.body.appendChild(el);
     $("rdgo").onclick = function () {
@@ -116,13 +116,13 @@ var RoastsTab = (function () {
       if (h !== head) { head = h; html += '<div class="gh">' + esc(h) + (sort === "coffee" ? "<small>" + counts[h] + "</small>" : "") + "</div>"; }
       html += row(r);
     });
-    $("rlist").innerHTML = html || '<div class="none">' + (rows.length ? "No roast matches" : "No roast on this device yet. Roasts saved after a roast, and those imported from the computer in Settings › BeanCave, show here.") + "</div>";
+    $("rlist").innerHTML = html || '<div class="none">' + (rows.length ? trh("No roast matches") : trh("No roast on this device yet. Roasts saved after a roast, and those imported from the computer in Settings › BeanCave, show here.")) + "</div>";
     opened = null;
     $("rlist").querySelectorAll(".rr").forEach(function (b) { b.onclick = function () { if (blend) pickRoast(b.dataset.k); else select(b.dataset.k); }; });
     if (!blend) $("rlist").querySelectorAll(".rlane").forEach(swipe); // no bin while roasts are picked for a blend
-    $("rsorts").innerHTML = SORTS.map(function (s) { return '<button data-s="' + s[0] + '"' + (s[0] === sort ? ' class="on"' : "") + ">" + s[1] + (s[0] === sort ? " ↓" : "") + "</button>"; }).join("");
+    $("rsorts").innerHTML = SORTS.map(function (s) { return '<button data-s="' + s[0] + '"' + (s[0] === sort ? ' class="on"' : "") + ">" + esc(s[1]) + (s[0] === sort ? " ↓" : "") + "</button>"; }).join("");
     $("rsorts").querySelectorAll("button").forEach(function (b) { b.onclick = function () { sort = b.dataset.s; remember(); renderList(); }; });
-    $("rfilter").innerHTML = filter ? '<button class="filt" id="rclear">' + esc(filter.name) + ' ✕</button><span class="sb">' + list.length + " roasts</span>" : "";
+    $("rfilter").innerHTML = filter ? '<button class="filt" id="rclear">' + esc(filter.name) + ' ✕</button><span class="sb">' + (list.length === 1 ? trt("{0} roast", list.length) : trt("{0} roasts", list.length)) + "</span>" : "";
     if ($("rclear")) $("rclear").onclick = function () { filter = null; renderList(); };
     if (wanted) { // asked for by another tab: selected and brought into view
       var k = wanted, b = [].filter.call($("rlist").querySelectorAll(".rr"), function (x) { return x.dataset.k === k; })[0];
@@ -138,7 +138,7 @@ var RoastsTab = (function () {
     $("rlist").querySelectorAll(".rr").forEach(function (b) { b.classList.toggle("sel", b.dataset.k === k); });
     var i = k.indexOf("/");
     send("get_roast", JSON.stringify({ origin: k.slice(0, i), name: k.slice(i + 1) }));
-    $("rdetail").innerHTML = '<div class="none">Reading the roast…</div>';
+    $("rdetail").innerHTML = '<div class="none">' + trh("Reading the roast…") + '</div>';
   }
 
   // ---------- one roast ----------
@@ -150,12 +150,12 @@ var RoastsTab = (function () {
   function tiles(d, editable) {
     return '<div class="tiles">' + d.tiles.map(function (t) {
       var sw = t.swatch ? '<i class="' + (t.filled ? "" : "ring") + '" style="background:' + t.swatch + ";border-color:" + t.swatch + '"></i>' : "";
-      if (editable && MEASURED[t.caption])
-        return '<button class="tile mtap" data-m="' + MEASURED[t.caption] + '"><span class="cap">' + esc(t.caption) +
+      if (editable && MEASURED[t.key])
+        return '<button class="tile mtap" data-m="' + MEASURED[t.key] + '"><span class="cap">' + esc(t.caption) +
           '<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
           '<span class="val num">' + sw + esc(t.value) + '</span><span class="sub">' + glued(t.sub) + "</span></button>";
-      if (t.caption === "Energy" && t.value !== "—") // the roast's energy: the tile opens its sheet, as the desktop's ›
-        return '<button class="tile etap" aria-label="Energy of the roast"><span class="cap">' + esc(t.caption) +
+      if (t.key === "Energy" && t.value !== "—") // the roast's energy: the tile opens its sheet, as the desktop's ›
+        return '<button class="tile etap" aria-label="' + trh("Energy of the roast") + '"><span class="cap">' + esc(t.caption) +
           '<svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
           '<span class="val num">' + esc(t.value.replace(" kWh", "")) + '<small>kWh</small></span><span class="sub">' + glued(t.sub) + "</span></button>";
       return '<div class="tile' + (t.value === "—" ? " nr" : "") + '"><span class="cap">' + esc(t.caption) + '</span><span class="val num">' + sw + esc(t.value) +
@@ -245,13 +245,14 @@ var RoastsTab = (function () {
       seq.forEach(function (s, i) { var y = top + laneH - s[1] / 100 * laneH; path += (i ? " H" + X(s[0]).toFixed(1) + " V" : "M" + X(s[0]).toFixed(1) + " ") + y.toFixed(1); });
       if (seq.length) path += " H" + X(d.marks.drop != null ? d.marks.drop : end).toFixed(1);
       svg += '<rect x="' + L + '" y="' + top + '" width="' + pw + '" height="' + laneH + '" rx="6" fill="#1E1E2E"/><path d="' + path + '" fill="none" stroke="' + c.levers[k] + '" stroke-width="1.8"/>' +
-        '<text x="' + (L + 6) + '" y="' + (top + 11) + '" font-size="10" font-weight="700" fill="' + c.levers[k] + '">' + k.toUpperCase() + "</text>";
+        '<text x="' + (L + 6) + '" y="' + (top + 11) + '" font-size="10" font-weight="700" fill="' + c.levers[k] + '">' + caps(LEVER_NAMES[k] || k) + "</text>";
     });
     return '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">' + svg + "</svg>";
   }
   // As the desktop's curve: a dot where each milestone happened, and a chip naming it with its bean temperature
   // and time; chips that would overlap take the second row, then give up their time, then their temperature.
-  var MILESTONE_NAMES = { charge: "CHARGE", tp: "TP", dry_end: "DRY END", first_crack: "FIRST CRACK", drop: "DROP" };
+  var MILESTONE_NAMES = { charge: tr("CHARGE"), tp: tr("TP"), dry_end: tr("DRY END"), first_crack: tr("FIRST CRACK"), drop: tr("DROP") };
+  var LEVER_NAMES = { burner: tr("Burner"), air: tr("Air"), drum: tr("Drum"), extractor: tr("Extractor") };
   function milestoneChips(points, X, Y, left, right, T, c) {
     var svg = "", rows = [left - 1, left - 1];
     points.forEach(function (p) {
@@ -278,20 +279,20 @@ var RoastsTab = (function () {
   function when(d) { return d.epoch ? day(d.epoch) + " · " + time(d.epoch) : ""; }
   // The tasting, as the desktop recalls it above a roast; red when it found a defect.
   function tasted(d) {
-    return d.tasted ? ' · <span style="color:' + (d.defects.length ? "var(--red)" : "var(--green)") + '">Tasted: ' + esc(d.tasted) + "</span>" : "";
+    return d.tasted ? ' · <span style="color:' + (d.defects.length ? "var(--red)" : "var(--green)") + '">' + trf("Tasted: {0}", esc(d.tasted)) + "</span>" : "";
   }
   function actions(d) {
     var hasCoffee = d.bean_uuid && onOpenCoffee && onOpenCoffee(d.bean_uuid, true);
-    return '<div class="acts">' + (hasCoffee ? '<button class="btn" id="rcoffee">Open the coffee</button>' : "") +
-      (!d.tasting && d.roast_uuid ? '<button class="btn" id="rtaste">Taste</button>' : "") +
-      '<button class="rsim" id="rsim" aria-label="Replay as a simulation"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></button>' +
-      '<button class="rfollow" id="rfollow" aria-label="Follow this roast"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      (printable(d) ? '<button class="rprint" id="rprint" aria-label="Print label"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' +
+    return '<div class="acts">' + (hasCoffee ? '<button class="btn" id="rcoffee">' + trh("Open the coffee") + '</button>' : "") +
+      (!d.tasting && d.roast_uuid ? '<button class="btn" id="rtaste">' + trh("Taste") + '</button>' : "") +
+      '<button class="rsim" id="rsim" aria-label="' + trh("Replay as a simulation") + '"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></button>' +
+      '<button class="rfollow" id="rfollow" aria-label="' + trh("Follow this roast") + '"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      (printable(d) ? '<button class="rprint" id="rprint" aria-label="' + trh("Print label") + '"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' +
         '<path id="rprinticon" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : "") +
       // A roast this tablet recorded goes to the library from here; the computer's, from the computer (Tilau, 2026-11-24)
-      (d.origin === "tablet" ? '<button class="rpub" id="rpub" aria-label="Publish to the library">' + LibraryTab.ICON.cloud + "</button>" : "") +
-      '<button class="rcard" id="rcard" aria-label="Share the roast card">' + RoastCard.ICON + "</button>" +
-      '<button class="rshare" id="rshare" aria-label="Share the roast"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      (d.origin === "tablet" ? '<button class="rpub" id="rpub" aria-label="' + trh("Publish to the library") + '">' + LibraryTab.ICON.cloud + "</button>" : "") +
+      '<button class="rcard" id="rcard" aria-label="' + trh("Share the roast card") + '">' + RoastCard.ICON + "</button>" +
+      '<button class="rshare" id="rshare" aria-label="' + trh("Share the roast") + '"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/>' +
       '<circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/>' +
       '<path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>';
   }
@@ -361,18 +362,18 @@ var RoastsTab = (function () {
       var slots = [0, 1, 2].map(function (k) {
         return '<div class="bl-slot"' + (k < n ? ' style="border-style:solid;border-color:' + HUES[k] + ";background:" + HUES[k] + ';color:#11111B"' : "") + ">" + (k < n ? k + 1 : "+") + "</div>";
       }).join("");
-      $("rdetail").innerHTML = '<div class="bl"><div class="bl-wait"><div class="bl-slots">' + slots + "</div>Tap 2 or 3 roasts</div></div>";
+      $("rdetail").innerHTML = '<div class="bl"><div class="bl-wait"><div class="bl-slots">' + slots + "</div>" + trh("Tap 2 or 3 roasts") + "</div></div>";
       return;
     }
     var segs = blend.picked.map(function (k, i) {
       return '<div class="bl-seg' + (i === n - 1 ? " last" : "") + '" style="background:' + HUES[i] + '"><b></b><span>' + esc(blendName(k)) + "</span></div>";
     }).join("");
-    var handles = blend.picked.slice(1).map(function (k, h) { return '<button class="bl-h" data-h="' + h + '" aria-label="Move the split">' + GRIP + "</button>"; }).join("");
-    $("rdetail").innerHTML = '<div class="bl"><div class="bl-head">' + BEANS + "Blend</div>" +
+    var handles = blend.picked.slice(1).map(function (k, h) { return '<button class="bl-h" data-h="' + h + '" aria-label="' + trh("Move the split") + '">' + GRIP + "</button>"; }).join("");
+    $("rdetail").innerHTML = '<div class="bl"><div class="bl-head">' + BEANS + trh("Blend") + "</div>" +
       '<div class="bl-bar" id="bbar">' + segs + handles + "</div>" +
       '<div class="bl-pre">' + QUICK[n].map(function (q, i) { return '<button data-q="' + i + '">' + q.join("/") + "</button>"; }).join("") + "</div>" +
-      '<div class="bl-foot"><div class="bl-prev"><img id="bprev" alt="The blend label as it will print"' + (blend.url ? ' src="' + blend.url + '"' : "") + "></div>" +
-      '<button id="bprint">' + PRINTER + '<span><b>Print</b><small id="bmodel"></small></span></button></div></div>';
+      '<div class="bl-foot"><div class="bl-prev"><img id="bprev" alt="' + trh("The blend label as it will print") + '"' + (blend.url ? ' src="' + blend.url + '"' : "") + "></div>" +
+      '<button id="bprint">' + PRINTER + '<span><b>' + trh("Print") + '</b><small id="bmodel"></small></span></button></div></div>';
     $("rdetail").querySelectorAll("[data-q]").forEach(function (b) {
       b.onclick = function () { blend.shares = QUICK[n][+b.dataset.q].slice(); drawShares(); askPreview(); };
     });
@@ -431,7 +432,7 @@ var RoastsTab = (function () {
   /** The core's answer: a print goes to the printer, the latest layout (preview or print) to the panel. */
   function blendReply(reply) {
     if (!reply) { // the session refused: a roast file gone
-      if (blendPrinting) { blendPrinting = false; labelPrinter.print(null, "No blend label: a roast could not be read"); }
+      if (blendPrinting) { blendPrinting = false; labelPrinter.print(null, tr("No blend label: a roast could not be read")); }
       return;
     }
     if (reply.print) { blendPrinting = false; labelPrinter.print(reply.layout); } // the preview it overtook is drawn from it
@@ -446,8 +447,8 @@ var RoastsTab = (function () {
   function banner(d) {
     if (!d.tasting) return "";
     // The whole banner opens the tasting: a touch screen needs no Edit button.
-    return '<button class="tban" id="rtaste"><span>Tasted: <b style="color:' + (d.defects.length ? "var(--red)" : "var(--green)") + '">' + esc(d.tasted) +
-      '</b></span><span style="flex:1"></span>' + (d.is_reference ? '<span class="tstar">★ Reference</span>' : "") + '<span class="tchev">›</span></button>';
+    return '<button class="tban" id="rtaste"><span>' + trf("Tasted: {0}", '<b style="color:' + (d.defects.length ? "var(--red)" : "var(--green)") + '">' + esc(d.tasted) + "</b>") +
+      '</span><span style="flex:1"></span>' + (d.is_reference ? '<span class="tstar">★ ' + trh("Reference") + '</span>' : "") + '<span class="tchev">›</span></button>';
   }
   // The desktop's tasting form: verdict, what was off, notes, what the next roast changes; the reference star on a Yes.
   function tasteSheet(d) {
@@ -465,17 +466,17 @@ var RoastsTab = (function () {
     }
     function render() {
       var nx = next(), starShown = d.bean_uuid && (st.verdict === "yes" || d.is_reference);
-      el.innerHTML = '<div class="tsheet"><h3>Tasting</h3><span class="tsub">' + esc([d.coffee || d.title, d.epoch ? "Roasted " + day(d.epoch) : "",
-          d.rest_days != null ? d.rest_days + " days of rest" : ""].filter(Boolean).join(" · ")) + "</span>" +
-        '<span class="tq">Would you roast it the same way again?</span><div class="tvrow">' + w.verdicts.map(function (v) {
+      el.innerHTML = '<div class="tsheet"><h3>' + trh("Tasting") + '</h3><span class="tsub">' + esc([d.coffee || d.title, d.epoch ? trt("Roasted {0}", day(d.epoch)) : "",
+          d.rest_days != null ? (d.rest_days === 1 ? trt("{0} day of rest", d.rest_days) : trt("{0} days of rest", d.rest_days)) : ""].filter(Boolean).join(" · ")) + "</span>" +
+        '<span class="tq">' + trh("Would you roast it the same way again?") + '</span><div class="tvrow">' + w.verdicts.map(function (v) {
           return '<button class="tvb' + (st.verdict === v[0] ? " on" : "") + '" data-v="' + v[0] + '">' + esc(v[1]) + "</button>"; }).join("") +
-        (starShown ? '<button class="tstarb' + (st.star ? " on" : "") + '" id="tstar" aria-label="' + (st.star ? "Reference roast" : "Make it the reference roast") + '">' + (st.star ? "★" : "☆") + "</button>" : "") + "</div>" +
-        '<span class="tq">What was off?<small>optional</small></span><div class="tdgrid">' + w.defects.map(function (x) {
+        (starShown ? '<button class="tstarb' + (st.star ? " on" : "") + '" id="tstar" aria-label="' + esc(st.star ? tr("Reference roast") : tr("Make it the reference roast")) + '">' + (st.star ? "★" : "☆") + "</button>" : "") + "</div>" +
+        '<span class="tq">' + trh("What was off?") + '<small>' + trh("optional") + '</small></span><div class="tdgrid">' + w.defects.map(function (x) {
           return '<button class="tdb' + (st.defects.indexOf(x[0]) >= 0 ? " on" : "") + '" data-d="' + x[0] + '">' + esc(x[1]) + "</button>"; }).join("") + "</div>" +
-        '<textarea id="tnotes" class="tnotes" placeholder="Notes — e.g. lovely body, fruit fades fast">' + esc(t.notes) + "</textarea>" +
-        (nx ? '<div class="tnext"><span>NEXT TIME</span><b>' + esc(nx[0]) + "</b><small>" + esc(nx[1]) + "</small></div>" : "") +
-        (st.confirm ? '<div class="tconfirm">Replace the reference roast with this one?<span style="flex:1"></span><button class="btn" id="tno">Keep the ★ one</button><button class="btn pri" id="tyes">Replace</button></div>'
-          : '<div class="tacts"><button class="btn pri" id="tsave">✓ Save</button></div>') + "</div>";
+        '<textarea id="tnotes" class="tnotes" placeholder="' + trh("Notes — e.g. lovely body, fruit fades fast") + '">' + esc(t.notes) + "</textarea>" +
+        (nx ? '<div class="tnext"><span>' + esc(caps(tr("Next time"))) + '</span><b>' + esc(nx[0]) + "</b><small>" + esc(nx[1]) + "</small></div>" : "") +
+        (st.confirm ? '<div class="tconfirm">' + trh("Replace the reference roast with this one?") + '<span style="flex:1"></span><button class="btn" id="tno">' + trh("Keep the ★ one") + '</button><button class="btn pri" id="tyes">' + trh("Replace") + '</button></div>'
+          : '<div class="tacts"><button class="btn pri" id="tsave">✓ ' + trh("Save") + '</button></div>') + "</div>";
       el.querySelectorAll("[data-v]").forEach(function (b) { b.onclick = function () { keepNotes(); st.verdict = st.verdict === b.dataset.v ? "" : b.dataset.v; render(); }; });
       el.querySelectorAll("[data-d]").forEach(function (b) { b.onclick = function () {
         keepNotes(); var i = st.defects.indexOf(b.dataset.d); if (i >= 0) st.defects.splice(i, 1); else st.defects.push(b.dataset.d); render(); }; });
@@ -521,7 +522,7 @@ var RoastsTab = (function () {
   function full(d) {
     box = document.createElement("div");
     box.id = "rview";
-    box.innerHTML = '<header><button class="back" id="rback">‹ Roasts</button><span class="brand">' + esc(d.title) + '</span><span class="sb num">' + esc(when(d)) + tasted(d) +
+    box.innerHTML = '<header><button class="back" id="rback">‹ ' + trh("Roasts") + '</button><span class="brand">' + esc(d.title) + '</span><span class="sb num">' + esc(when(d)) + tasted(d) +
       '</span><span style="flex:1"></span></header><div class="rvbody"><div class="mini big">' + curve(d, 1160, 470) + "</div>" + tiles(d) + "</div>";
     document.body.appendChild(box);
     $("rback").onclick = closeFull;
@@ -564,6 +565,6 @@ var RoastsTab = (function () {
       }
       renderList();
     },
-    roast: function (d) { if (blend || !onScreen) return; if (d && d.origin + "/" + d.name === selected) showDetail(d); else if (!d) $("rdetail").innerHTML = '<div class="none">This roast could not be read.</div>'; }
+    roast: function (d) { if (blend || !onScreen) return; if (d && d.origin + "/" + d.name === selected) showDetail(d); else if (!d) $("rdetail").innerHTML = '<div class="none">' + trh("This roast could not be read.") + '</div>'; }
   };
 })();

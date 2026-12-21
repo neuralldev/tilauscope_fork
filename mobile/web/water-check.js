@@ -13,9 +13,9 @@ var WaterCheck = (function () {
   var TICK = '<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="10" fill="#A6E3A1"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#1E1E2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ALERT = '<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="none" stroke="#F38BA8" stroke-width="1.8"/><path d="M10 5.5v5.5" stroke="#F38BA8" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.2" fill="#F38BA8"/></svg>';
   var PROBLEMS = {
-    lost: ["The meter could not be reached", "Switch it on, keep it close by, then try again."],
-    bluetooth_off: ["Bluetooth is off", "Turn it on, then try again."],
-    denied: ["TilauScope needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
+    lost: [tr("The meter could not be reached"), tr("Switch it on, keep it close by, then try again.")],
+    bluetooth_off: [tr("Bluetooth is off"), tr("Turn it on, then try again.")],
+    denied: [tr("TilauScope needs permission to connect"), tr("Allow it to connect to Bluetooth devices, then try again.")]
   };
   // Storage zones of the desktop (storage_advisor.classify_aw, shared library): lower bound, name, colour.
   var ZONES = [];
@@ -24,17 +24,17 @@ var WaterCheck = (function () {
   function clock(s) { return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
 
   function pill() {
-    if (link.final) return '<div class="ck-pill ok">' + TICK + "<span><b>Check done</b><small>A full measurement came in.</small></span></div>";
-    if (link.state === "connected") return '<div class="ck-pill ok">' + TICK + "<span><b>Connected</b><small>TilauScope listens to the meter.</small></span></div>";
-    if (link.state === "connecting") return '<div class="ck-pill"><span class="ck-dot pulse"></span><span><b>Connecting…</b></span></div>';
+    if (link.final) return '<div class="ck-pill ok">' + TICK + "<span><b>" + trh("Check done") + "</b><small>" + trh("A full measurement came in.") + "</small></span></div>";
+    if (link.state === "connected") return '<div class="ck-pill ok">' + TICK + "<span><b>" + trh("Connected") + "</b><small>" + trh("TilauScope listens to the meter.") + "</small></span></div>";
+    if (link.state === "connecting") return '<div class="ck-pill"><span class="ck-dot pulse"></span><span><b>" + trh("Connecting…") + "</b></span></div>';
     return "";
   }
 
   function waiting() {
-    return '<div class="ck-card on"><b>Measure a sample</b><ol class="wc-steps"><li>Fill the meter\'s cup with green beans.</li>' +
-      "<li>Close it and start a measurement on the meter.</li><li>The result appears here when the meter has finished.</li></ol>" +
-      '<div class="wc-wait"><span class="ck-dot pulse" style="background:var(--blue)"></span>Waiting for the meter…</div></div>' +
-      '<div class="ck-card wait"><b style="color:var(--muted)">Reading</b><small>No measurement yet.</small></div>';
+    return '<div class="ck-card on"><b>' + trh("Measure a sample") + '</b><ol class="wc-steps"><li>' + trh("Fill the meter's cup with green beans.") + '</li>' +
+      "<li>" + trh("Close it and start a measurement on the meter.") + "</li><li>" + trh("The result appears here when the meter has finished.") + "</li></ol>" +
+      '<div class="wc-wait"><span class="ck-dot pulse" style="background:var(--blue)"></span>' + trh("Waiting for the meter…") + '</div></div>' +
+      '<div class="ck-card wait"><b style="color:var(--muted)">' + trh("Reading") + '</b><small>' + trh("No measurement yet.") + '</small></div>';
   }
 
   // The measurement so far: aw on the left axis, time below, the desktop's zone limits dashed.
@@ -71,28 +71,28 @@ var WaterCheck = (function () {
   function reading() {
     // The meter opens each measurement with a few 0.000 values while it settles.
     var live = link.measuring, has = link.aw > 0, z = has ? zone(link.aw) : null;
-    var head = live ? '<span class="wc-head"><span class="ck-dot pulse" style="background:var(--blue)"></span><span>Measuring · <span class="num">' +
-      clock(Math.round((Date.now() - startedAt) / 1000)) + "</span></span></span>" : '<span class="wc-head">Water activity</span>';
+    var head = live ? '<span class="wc-head"><span class="ck-dot pulse" style="background:var(--blue)"></span><span>' +
+      trf("Measuring · {0}", '<span class="num">' + clock(Math.round((Date.now() - startedAt) / 1000)) + "</span>") + "</span></span>" : '<span class="wc-head">' + trh("Water activity") + "</span>";
     return '<div class="ck-card' + (live ? " on" : "") + '"><div class="wc-top">' + head + (z ? '<span class="wc-zone" style="color:var(' + z[2] + ')">● ' + z[1] + "</span>" : "") + "</div>" +
       '<div class="wc-row"><div class="wc-big"><span class="v num" style="color:' + (live ? "var(--sub)" : "var(--text)") + '">' + (has ? link.aw.toFixed(2) : "—") +
       '</span><span class="u">aw</span></div>' + (live ? spark() : "") + "</div>" + (live || !has ? "" : scale(link.aw)) +
-      (live ? '<div class="wc-note">' + (has ? "Intermediate value. A measurement usually takes about 2 minutes." : "The meter is starting its measurement.") + "</div>" : "") + "</div>" +
-      (live ? "" : '<div class="wc-note">Not saved yet: the green coffee cave will keep it on the bean.</div>');
+      (live ? '<div class="wc-note">' + (has ? trh("Intermediate value. A measurement usually takes about 2 minutes.") : trh("The meter is starting its measurement.")) + "</div>" : "") + "</div>" +
+      (live ? "" : '<div class="wc-note">' + trh("Not saved yet: the green coffee cave will keep it on the bean.") + '</div>');
   }
 
   function problem() {
-    var p = link.state === "lost" && wasConnected ? ["The meter stopped answering",
-      "The measurement was interrupted. Switch the meter on and keep it close by: TilauScope reconnects by itself."] : PROBLEMS[link.state];
+    var p = link.state === "lost" && wasConnected ? [tr("The meter stopped answering"),
+      tr("The measurement was interrupted. Switch the meter on and keep it close by: TilauScope reconnects by itself.")] : PROBLEMS[link.state];
     if (!p) return "";
-    return '<div class="ck-card bad"><div style="display:flex;align-items:center;gap:12px">' + ALERT + "<b>" + p[0] + "</b></div><small>" + p[1] +
-      '</small><button class="ck-btn primary" id="wk-retry" style="align-self:flex-start">Try again</button></div>';
+    return '<div class="ck-card bad"><div style="display:flex;align-items:center;gap:12px">' + ALERT + "<b>" + esc(p[0]) + "</b></div><small>" + esc(p[1]) +
+      '</small><button class="ck-btn primary" id="wk-retry" style="align-self:flex-start">' + trh("Try again") + '</button></div>';
   }
 
   function draw() {
     if (!box) return;
     var right = problem() || (link.state === "connected" ? (link.aw == null ? waiting() : reading()) : "");
-    box.innerHTML = '<div class="ck"><div class="ck-left"><h1>Check the water activity meter</h1><div class="lede">TilauScope connects to ' + esc(name) +
-      " and shows each measurement it sends.</div>" + pill() + (link.final ? '<div class="ck-card"><small>Measure again on the meter to replace the reading.</small></div>' : "") +
+    box.innerHTML = '<div class="ck"><div class="ck-left"><h1>' + trh("Check the water activity meter") + '</h1><div class="lede">' +
+      trf("TilauScope connects to {0} and shows each measurement it sends.", esc(name)) + "</div>" + pill() + (link.final ? '<div class="ck-card"><small>' + trh("Measure again on the meter to replace the reading.") + '</small></div>' : "") +
       '</div><div class="ck-right">' + right + "</div></div>";
     var retry = document.getElementById("wk-retry");
     if (retry) retry.onclick = connect;
@@ -117,8 +117,8 @@ var WaterCheck = (function () {
   return {
     open: function (container, device) {
       var t = setup.catalogue.aw_zones;
-      ZONES = [[0, "Too dry", "--yellow"], [t.dry, "Optimal", "--green"], [t.warn, "Ages fast", "--peach"], [t.risk, "Mould risk", "--red"]];
-      box = container; address = device.address; name = device.name || "the meter"; connect(); },
+      ZONES = [[0, trh("Too dry"), "--yellow"], [t.dry, trh("Optimal"), "--green"], [t.warn, trh("Ages fast"), "--peach"], [t.risk, trh("Mould risk"), "--red"]];
+      box = container; address = device.address; name = device.name || tr("the meter"); connect(); },
     close: function () { clearInterval(timer); if (box) send("water_disconnect"); box = null; }
   };
 })();

@@ -29,6 +29,8 @@ from tilaucore.bean_text import beans_text, roast_title
 from tilaucore.beans import BeanCaveContainer, BrewLog, GreenBean, TastingLog, from_dict, from_json, to_json
 from tilaucore.storage_advisor import CONDITIONING_OPEN, CONDITIONING_SEALED
 
+from .i18n import translate
+
 FILE = "beancave.json"
 NOTE = "beancave.note.json"
 EMPTY = to_json(BeanCaveContainer()) # the desktop's empty container
@@ -80,7 +82,7 @@ def view(bean: GreenBean) -> dict:
     """A coffee as the BeanCave screen shows it, in the desktop's words."""
     def measure(kind: str, value: float) -> dict:
         word, level = physical_qualifier(kind, value)
-        return {"value": value if value > 0 else None, "word": word[1] if word else "", "level": level}
+        return {"value": value if value > 0 else None, "word": translate(*word) if word else "", "level": level}
     blend = None
     if bean.is_blend: # the record itself first; a ratio of 0 is unknown
         blend = [[bean.varieties or bean.name or "?", bean.bean1_ratio]]
@@ -93,10 +95,10 @@ def view(bean: GreenBean) -> dict:
         "flavours": [p.strip() for p in bean.flavour_notes.split(",") if p.strip()][:8],
         "memo": bean.tips.strip(), "species": bean.species,
         "varieties": "" if bean.is_blend else bean.varieties,
-        "screen_size": dict(SCREEN_SIZE_OPTIONS).get(bean.screen_size, ("", ""))[1] if bean.screen_size else "",
+        "screen_size": translate(*dict(SCREEN_SIZE_OPTIONS)[bean.screen_size]) if bean.screen_size and bean.screen_size in dict(SCREEN_SIZE_OPTIONS) else "",
         "density": measure("density", bean.density), "humidity": measure("humidity", bean.last_humidity),
         "aw": measure("aw", bean.water_activity),
-        "family": f"{family} — {words[1]}" if family else words[1],
+        "family": f"{family} — {translate(*words)}" if family else translate(*words),
         "farm": bean.farm, "altitude": bean.altitude, "price_per_kg": bean.price_per_kg,
         "edit": {key: getattr(bean, key) for zone in bean_edit.ZONES.values() for key in zone},
     }
@@ -108,7 +110,7 @@ def lists() -> dict:
     return {"countries": data["country"], "categories": data["category"],
             "processes": {c: data[c] for c in data["category"]},
             "species": data["varieties"], "varieties": {s: data[s] for s in data["varieties"]},
-            "screen_sizes": [[key, label[1]] for key, label in SCREEN_SIZE_OPTIONS]}
+            "screen_sizes": [[key, translate(*label)] for key, label in SCREEN_SIZE_OPTIONS]}
 
 
 def chosen(bean: GreenBean) -> dict:

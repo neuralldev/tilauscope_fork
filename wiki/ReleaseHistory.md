@@ -1,4 +1,20 @@
+## [5.1] 2026-12-21
+build 1
+* ⚡ [feat(tablet)] : the Android and iPad apps speak French, German, Japanese, Spanish, Italian, Korean, Dutch, Portuguese, Brazilian Portuguese and Chinese (simplified and traditional), chosen in Settings › General › Language or following the tablet's own language: the roast screen, the whole BeanCave (coffees, planning, library, storage, labels), Settings with its alarm lists, the roast setup, the roast list and the check screens are translated, and so are the recording notification and the permission requests, in the tablet's own language; French capitals carry no accent
+* ⚡ [feat(tablet)] : on the Android and iPad apps, New roast on an unsaved roast offers to save it without weight and colour or to throw it away, in place of the 5-second hold; a touch elsewhere keeps the roast on screen
+* 🐛 [fix(translations)] : in German the Storage tab reads Lagerung and a bean's moisture Feuchte; in Japanese a coffee's stock reads 在庫, Charge reads 投入 (no longer 充電, a battery charge), Drop 排出, and the Drying and Maillard phases 乾燥 and メイラード; a roast reads Branding in Dutch (no longer Gebraden), Tueste in Spanish and 로스팅 in Korean
 ## [5.0] 2026-11-28
+build 31
+* ⚡ [feat(tablet)] : the Android and iPad apps are ready to show their first setup and roaster link check in the tablet's language, from the computer's translations, once a language is translated; their dates follow the app's language
+build 30
+* 🐛 [fix(controls)] : while the link to the roaster is down, a one-touch guidance button (the ramp step, the quick ± adjust) no longer moves a greyed burner, air or drum slider nor records an event the roaster never received
+* 🐛 [fix(skywalker)] : after a reconnection during a roast, the burner, air and drum sliders come back once the roaster has confirmed its burner output, so a slider moved at that moment is no longer overwritten nor reported as a burner above its command
+* 🐛 [fix(remote_control)] : when the piloting phone does not come back within its ten-second hold, the other phones are told that control is free and offer Take control again
+* 🐛 [fix(remote_control)] : the phone-control server refuses to discard a roast while one is recording, including a roast started from Artisan's START or by an alarm
+* 🐛 [fix(labels)] : the blend label is refused, with the same explanation as the roast label, when the printer's roll was not recognised
+* 🐛 [fix(labels)] : on the Android and iPad apps, a roll with no labels left prints nothing and says so, as on the computer
+* 🐛 [fix(labels)] : a tasting note that starts with µ or ß keeps that letter on the 50 × 30 mm labels, instead of turning into a Greek capital or "SS"
+* 🐛 [fix(curve_fit)] : the ln curve fit of a profile without DROP is skipped instead of running on an empty range
 build 29
 * 🐛 [fix(labels)] : on the Android and iPad apps, a roast whose coffee is no longer in BeanCave goes on the blend label under the roast's title, as on the computer, instead of being refused
 * 🐛 [fix(labels)] : on the Android and iPad apps, leaving the blend or the Roasts tab while a label prints no longer cuts the print, and the app no longer reconnects to the label printer from another tab

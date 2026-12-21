@@ -222,6 +222,7 @@
         <translation>时间轴自动居中</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="78" />
         <location filename="../artisanlib/dialogs.py" line="1248" />
         <location filename="../artisanlib/dialogs.py" line="981" />
         <location filename="../artisanlib/dialogs.py" line="916" />
@@ -233,13 +234,14 @@
         <location filename="../artisanlib/comm.py" line="245" />
         <location filename="../artisanlib/pid_dialogs.py" line="3190" />
         <location filename="../plus/blend.py" line="165" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="78" />
         <location filename="../tilauscope/device_setup/dialog.py" line="905" />
         <location filename="../tilauscope/device_setup/dialog.py" line="847" />
         <location filename="../tilauscope/device_setup/dialog.py" line="681" />
         <location filename="../tilauscope/device_setup/dialog.py" line="223" />
         <location filename="../tilauscope/device_setup/dialog.py" line="139" />
         <location filename="../tilauscope/graph/milestone_edit.py" line="462" />
-        <location filename="../tilauscope/cave/printing.py" line="819" />
+        <location filename="../tilauscope/cave/printing.py" line="821" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1102" />
         <location filename="../tilauscope/cave/bean_tab.py" line="380" />
         <location filename="../tilauscope/cave/blend_dialog.py" line="291" />
@@ -249,7 +251,7 @@
         <location filename="../tilauscope/cave/viewer.py" line="1818" />
         <location filename="../tilauscope/backup_dialog.py" line="372" />
         <location filename="../tilauscope/backup_dialog.py" line="82" />
-        <location filename="../tilauscope/moisture_window.py" line="242" />
+        <location filename="../tilauscope/moisture_window.py" line="258" />
         <location filename="../tilauscope/devices.py" line="513" />
         <location filename="../tilauscope/alarms.py" line="2014" />
         <location filename="../tilauscope/tilau_updater.py" line="636" />
@@ -262,9 +264,9 @@
         <location filename="../tilauscope/alog_repair.py" line="737" />
         <location filename="../tilauscope/tilauscope_types.py" line="1150" />
         <location filename="../tilauscope/tilauscope_types.py" line="560" />
-        <location filename="../tilauscope/roast_properties.py" line="5940" />
-        <location filename="../tilauscope/roast_properties.py" line="4832" />
-        <location filename="../tilauscope/roast_properties.py" line="2888" />
+        <location filename="../tilauscope/roast_properties.py" line="5961" />
+        <location filename="../tilauscope/roast_properties.py" line="4851" />
+        <location filename="../tilauscope/roast_properties.py" line="2907" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="266" />
         <location filename="../tilauscope/brew_advisor_dialog.py" line="1858" />
         <location filename="../tilauscope/webclient.py" line="955" />
@@ -293,6 +295,7 @@
         <translation>应用</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="96" />
         <location filename="../artisanlib/cup_profile.py" line="129" />
         <location filename="../artisanlib/devices.py" line="341" />
         <location filename="../artisanlib/alarms.py" line="117" />
@@ -302,6 +305,7 @@
         <location filename="../artisanlib/events.py" line="740" />
         <location filename="../artisanlib/comparator.py" line="1012" />
         <location filename="../artisanlib/wheels.py" line="169" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="96" />
         <location filename="../tilauscope/device_setup/dialog.py" line="447" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1101" />
         <location filename="../tilauscope/devices.py" line="2293" />
@@ -338,19 +342,19 @@
         <location filename="../tilauscope/about_dialog.py" line="190" />
         <location filename="../tilauscope/alog_repair.py" line="994" />
         <location filename="../tilauscope/tilau_privacy_ui.py" line="342" />
-        <location filename="../tilauscope/roast_properties.py" line="6698" />
+        <location filename="../tilauscope/roast_properties.py" line="6719" />
         <location filename="../tilauscope/brew_advisor_dialog.py" line="1998" />
         <location filename="../tilauscope/qr_scan.py" line="324" />
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3143" />
         <location filename="../tilaucore/roast_plan.py" line="4997" />
+        <location filename="../artisanlib/main.py" line="3143" />
         <location filename="../tilauscope/window/build.py" line="1072" />
         <location filename="../tilauscope/config_controls_tab.py" line="234" />
         <location filename="../tilauscope/roast_plan_model.py" line="780" />
-        <location filename="../tilauscope/roast_properties.py" line="2164" />
+        <location filename="../tilauscope/roast_properties.py" line="2183" />
         <source>CHARGE</source>
         <translation>投豆</translation>
     </message>
@@ -363,9 +367,9 @@
         <location filename="../tilauscope/roast_plan_model.py" line="1113" />
         <location filename="../tilauscope/roast_plan_model.py" line="780" />
         <location filename="../tilauscope/roast_plan_model.py" line="653" />
-        <location filename="../tilauscope/roast_properties.py" line="2166" />
+        <location filename="../tilauscope/roast_properties.py" line="2185" />
         <source>DRY END</source>
-        <translation type="unfinished">脱水结束</translation>
+        <translation>脱水结束</translation>
     </message>
     <message>
         <location filename="../tilaucore/roast_plan.py" line="5000" />
@@ -377,17 +381,17 @@
         <location filename="../tilauscope/roast_plan_model.py" line="1114" />
         <location filename="../tilauscope/roast_plan_model.py" line="780" />
         <location filename="../tilauscope/roast_plan_model.py" line="654" />
-        <location filename="../tilauscope/roast_properties.py" line="2168" />
+        <location filename="../tilauscope/roast_properties.py" line="2187" />
         <source>FC START</source>
-        <translation type="unfinished">第一次爆裂</translation>
+        <translation>第一次爆裂</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3165" />
         <location filename="../tilaucore/roast_plan.py" line="5002" />
+        <location filename="../artisanlib/main.py" line="3165" />
         <location filename="../tilauscope/window/build.py" line="1078" />
         <location filename="../tilauscope/config_controls_tab.py" line="240" />
         <location filename="../tilauscope/roast_plan_model.py" line="780" />
-        <location filename="../tilauscope/roast_properties.py" line="2170" />
+        <location filename="../tilauscope/roast_properties.py" line="2189" />
         <source>DROP</source>
         <translation>排豆</translation>
     </message>
@@ -397,7 +401,7 @@
         <location filename="../artisanlib/colors.py" line="83" />
         <location filename="../artisanlib/colors.py" line="73" />
         <location filename="../tilauscope/roast_asssistant.py" line="1993" />
-        <location filename="../tilauscope/roast_properties.py" line="3562" />
+        <location filename="../tilauscope/roast_properties.py" line="3581" />
         <source>BT</source>
         <translation>BT</translation>
     </message>
@@ -407,17 +411,19 @@
         <location filename="../artisanlib/colors.py" line="78" />
         <location filename="../artisanlib/colors.py" line="68" />
         <location filename="../tilauscope/roast_asssistant.py" line="1994" />
-        <location filename="../tilauscope/roast_properties.py" line="3568" />
+        <location filename="../tilauscope/roast_properties.py" line="3587" />
         <source>ET</source>
         <translation>ET</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="55" />
         <location filename="../artisanlib/alarms.py" line="138" />
         <location filename="../artisanlib/dialogs.py" line="826" />
         <location filename="../artisanlib/dialogs.py" line="753" />
         <location filename="../artisanlib/events.py" line="808" />
         <location filename="../artisanlib/pid_dialogs.py" line="2918" />
         <location filename="../artisanlib/pid_dialogs.py" line="974" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="55" />
         <location filename="../tilauscope/alarms.py" line="1410" />
         <location filename="../tilauscope/tilauscope_types.py" line="563" />
         <source>Save</source>
@@ -446,6 +452,7 @@
         <translation>开始</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="54" />
         <location filename="../artisanlib/cup_profile.py" line="122" />
         <location filename="../artisanlib/devices.py" line="314" />
         <location filename="../artisanlib/alarms.py" line="102" />
@@ -455,6 +462,7 @@
         <location filename="../artisanlib/events.py" line="732" />
         <location filename="../artisanlib/comparator.py" line="1006" />
         <location filename="../artisanlib/wheels.py" line="162" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="54" />
         <location filename="../tilauscope/device_setup/dialog.py" line="623" />
         <location filename="../tilauscope/device_setup/dialog.py" line="439" />
         <location filename="../tilauscope/alarms.py" line="1702" />
@@ -485,10 +493,12 @@
         <translation type="unfinished">第二爆结束</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
         <location filename="../tilauscope/window/build.py" line="1079" />
         <location filename="../tilauscope/config_controls_tab.py" line="241" />
         <source>COOL END</source>
-        <translation type="unfinished">冷却结束</translation>
+        <translation>冷却结束</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="3106" />
@@ -515,8 +525,8 @@
     <message>
         <location filename="../artisanlib/devices.py" line="180" />
         <location filename="../artisanlib/devices.py" line="159" />
-        <location filename="../tilauscope/cave/printing.py" line="1222" />
-        <location filename="../tilauscope/cave/printing.py" line="1115" />
+        <location filename="../tilauscope/cave/printing.py" line="1224" />
+        <location filename="../tilauscope/cave/printing.py" line="1117" />
         <source>Select</source>
         <translation>选择</translation>
     </message>
@@ -562,11 +572,46 @@
         <translation>保持原样继续</translation>
     </message>
     <message>
-        <location filename="../plus/schedule.py" line="2012" />
-        <source>CREATE SCHEDULE</source>
-        <translation type="unfinished" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="23" />
+        <location filename="../artisanlib/dialogs.py" line="980" />
+        <location filename="../artisanlib/dialogs.py" line="912" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="23" />
+        <source>No</source>
+        <translation>否</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="26" />
+        <location filename="../artisanlib/ports.py" line="346" />
+        <location filename="../artisanlib/ports.py" line="173" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="26" />
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="40" />
+        <location filename="../artisanlib/devices.py" line="1779" />
+        <location filename="../artisanlib/devices.py" line="1694" />
+        <location filename="../artisanlib/roast_properties.py" line="1275" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="40" />
+        <source>Tare</source>
+        <translation>皮重</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="41" />
+        <location filename="../artisanlib/wheels.py" line="220" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="41" />
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="77" />
+        <location filename="../artisanlib/dashboard.py" line="356" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="77" />
+        <source>Create</source>
+        <translation>创建</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="81" />
         <location filename="../artisanlib/dialogs.py" line="1570" />
         <location filename="../artisanlib/dialogs.py" line="1247" />
         <location filename="../artisanlib/dialogs.py" line="655" />
@@ -578,8 +623,14 @@
         <location filename="../artisanlib/pid_dialogs.py" line="2038" />
         <location filename="../artisanlib/pid_dialogs.py" line="997" />
         <location filename="../plus/schedule.py" line="2390" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="81" />
         <source>OK</source>
         <translation>确认</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2012" />
+        <source>CREATE SCHEDULE</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../artisanlib/dashboard.py" line="321" />
@@ -620,11 +671,6 @@
         <location filename="../artisanlib/wheels.py" line="206" />
         <source>Save Image</source>
         <translation>保存图像</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/wheels.py" line="220" />
-        <source>Open</source>
-        <translation>打开</translation>
     </message>
     <message>
         <location filename="../artisanlib/dashboard.py" line="319" />
@@ -939,12 +985,6 @@
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="../artisanlib/ports.py" line="346" />
-        <location filename="../artisanlib/ports.py" line="173" />
-        <source>Stop</source>
-        <translation type="unfinished">停止</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/devices.py" line="1763" />
         <location filename="../artisanlib/devices.py" line="1678" />
         <location filename="../artisanlib/ports.py" line="1026" />
@@ -998,13 +1038,6 @@
         <translation>排序</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1779" />
-        <location filename="../artisanlib/devices.py" line="1694" />
-        <location filename="../artisanlib/roast_properties.py" line="1275" />
-        <source>Tare</source>
-        <translation>皮重</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/roast_properties.py" line="1818" />
         <location filename="../artisanlib/roast_properties.py" line="1312" />
         <source>defects</source>
@@ -1033,11 +1066,6 @@
         <location filename="../artisanlib/dashboard.py" line="318" />
         <source>Compare</source>
         <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/dashboard.py" line="356" />
-        <source>Create</source>
-        <translation type="unfinished">创建</translation>
     </message>
     <message>
         <location filename="../artisanlib/dashboard.py" line="368" />
@@ -1145,12 +1173,6 @@ Extra Device</source>
         <location filename="../artisanlib/dialogs.py" line="908" />
         <source>Yes</source>
         <translation type="unfinished">是的</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/dialogs.py" line="980" />
-        <location filename="../artisanlib/dialogs.py" line="912" />
-        <source>No</source>
-        <translation type="unfinished">否</translation>
     </message>
     <message>
         <location filename="../artisanlib/alarms.py" line="90" />
@@ -1477,7 +1499,9 @@ END</source>
 </context><context>
     <name>CheckBox</name>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="70" />
         <location filename="../artisanlib/statistics.py" line="73" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="70" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="247" />
         <location filename="../tilauscope/beancave_social_card.py" line="186" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="72" />
@@ -1512,6 +1536,14 @@ END</source>
         <location filename="../tilauscope/window/lifecycle.py" line="915" />
         <source>Playback DROP</source>
         <translation>回放 排豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="97" />
+        <location filename="../artisanlib/curves.py" line="1308" />
+        <location filename="../artisanlib/background.py" line="285" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="97" />
+        <source>Beep</source>
+        <translation>提示音</translation>
     </message>
     <message>
         <location filename="../artisanlib/curves.py" line="1121" />
@@ -1718,12 +1750,6 @@ END</source>
         <location filename="../artisanlib/background.py" line="81" />
         <source>Show Full</source>
         <translation>显示完全</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/curves.py" line="1308" />
-        <location filename="../artisanlib/background.py" line="285" />
-        <source>Beep</source>
-        <translation>提示音</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="311" />
@@ -2226,10 +2252,16 @@ END</source>
         <translation>重置画布颜色</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="20" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="99" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
         <location filename="../artisanlib/canvas.py" line="1498" />
         <location filename="../artisanlib/canvas.py" line="1491" />
         <location filename="../artisanlib/canvas.py" line="1484" />
         <location filename="../artisanlib/canvas.py" line="1240" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="20" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="99" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
         <location filename="../tilauscope/cave/standalone.py" line="160" />
         <location filename="../tilauscope/hibean.py" line="650" />
         <location filename="../tilauscope/hibean.py" line="649" />
@@ -2243,7 +2275,9 @@ END</source>
         <translation>加热器</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="99" />
         <location filename="../artisanlib/canvas.py" line="1497" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="99" />
         <location filename="../tilauscope/roast_plan_model.py" line="1014" />
         <source>Fan</source>
         <translation>风机</translation>
@@ -2433,18 +2467,30 @@ END</source>
         <translation>TilauScope 环境命令</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="36" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="98" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="27" />
         <location filename="../artisanlib/canvas.py" line="1493" />
         <location filename="../artisanlib/canvas.py" line="1486" />
         <location filename="../artisanlib/canvas.py" line="1242" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="36" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="98" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="27" />
         <location filename="../tilauscope/cave/standalone.py" line="162" />
         <location filename="../tilauscope/roast_asssistant.py" line="1948" />
         <source>Burner</source>
         <translation>火力</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="21" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="98" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="27" />
         <location filename="../artisanlib/canvas.py" line="1490" />
         <location filename="../artisanlib/canvas.py" line="1483" />
         <location filename="../artisanlib/canvas.py" line="1239" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="21" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="98" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="27" />
         <location filename="../tilauscope/graph/curve.py" line="2676" />
         <location filename="../tilauscope/graph/curve.py" line="452" />
         <location filename="../tilauscope/cave/standalone.py" line="159" />
@@ -2458,6 +2504,20 @@ END</source>
         <location filename="../tilauscope/cave/standalone.py" line="161" />
         <source>Damper</source>
         <translation>风门</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="61" />
+        <location filename="../artisanlib/axis.py" line="231" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="61" />
+        <source>1 day</source>
+        <translation>1天</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="62" />
+        <location filename="../artisanlib/wheels.py" line="623" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="62" />
+        <source>Flat</source>
+        <translation>平淡</translation>
     </message>
     <message>
         <location filename="../artisanlib/axis.py" line="146" />
@@ -2568,11 +2628,6 @@ END</source>
         <translation>1 小时</translation>
     </message>
     <message>
-        <location filename="../artisanlib/axis.py" line="231" />
-        <source>1 day</source>
-        <translation>1天</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/axis.py" line="297" />
         <source>solid</source>
         <translation>实线</translation>
@@ -2591,11 +2646,6 @@ END</source>
         <location filename="../artisanlib/axis.py" line="300" />
         <source>dotted</source>
         <translation>点线</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/wheels.py" line="623" />
-        <source>Flat</source>
-        <translation>平淡</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="624" />
@@ -2886,6 +2936,14 @@ END</source>
 </context><context>
     <name>Contextual Menu</name>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="25" />
+        <location filename="../artisanlib/canvas.py" line="19750" />
+        <location filename="../artisanlib/canvas.py" line="18942" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="25" />
+        <source>Exit</source>
+        <translation>退出</translation>
+    </message>
+    <message>
         <location filename="../plus/schedule.py" line="1579" />
         <source>All batches prepared</source>
         <translation>所有批次已准备好</translation>
@@ -2944,12 +3002,6 @@ END</source>
         <location filename="../artisanlib/canvas.py" line="18936" />
         <source>Config...</source>
         <translation>配置表...</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="19750" />
-        <location filename="../artisanlib/canvas.py" line="18942" />
-        <source>Exit</source>
-        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="19734" />
@@ -4343,11 +4395,11 @@ END</source>
         <location filename="../artisanlib/main.py" line="22311" />
         <location filename="../artisanlib/main.py" line="22300" />
         <location filename="../artisanlib/main.py" line="20641" />
-        <location filename="../tilauscope/cave/printing.py" line="1256" />
-        <location filename="../tilauscope/cave/printing.py" line="1104" />
-        <location filename="../tilauscope/cave/printing.py" line="1098" />
-        <location filename="../tilauscope/cave/printing.py" line="1060" />
-        <location filename="../tilauscope/cave/printing.py" line="716" />
+        <location filename="../tilauscope/cave/printing.py" line="1258" />
+        <location filename="../tilauscope/cave/printing.py" line="1106" />
+        <location filename="../tilauscope/cave/printing.py" line="1100" />
+        <location filename="../tilauscope/cave/printing.py" line="1062" />
+        <location filename="../tilauscope/cave/printing.py" line="714" />
         <location filename="../tilauscope/cave/printing.py" line="607" />
         <location filename="../tilauscope/cave/printing.py" line="135" />
         <location filename="../tilauscope/cave/printing.py" line="99" />
@@ -4367,7 +4419,7 @@ END</source>
         <location filename="../tilauscope/cave/viewer.py" line="794" />
         <location filename="../tilauscope/cave/viewer.py" line="759" />
         <location filename="../tilauscope/alog_repair.py" line="1308" />
-        <location filename="../tilauscope/roast_properties.py" line="2347" />
+        <location filename="../tilauscope/roast_properties.py" line="2366" />
         <location filename="../tilauscope/webclient.py" line="978" />
         <source>Error</source>
         <translation>错误</translation>
@@ -5042,6 +5094,13 @@ END</source>
 </context><context>
     <name>Form Caption</name>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="51" />
+        <location filename="../artisanlib/alarms.py" line="74" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="51" />
+        <source>Alarms</source>
+        <translation>警报</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/dashboard.py" line="977" />
         <location filename="../artisanlib/roast_properties.py" line="1861" />
         <location filename="../plus/blend.py" line="140" />
@@ -5290,11 +5349,6 @@ END</source>
         <translation>容器</translation>
     </message>
     <message>
-        <location filename="../artisanlib/alarms.py" line="74" />
-        <source>Alarms</source>
-        <translation>警报</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/alarms.py" line="1351" />
         <source>Alarms Help</source>
         <translation>警报帮助</translation>
@@ -5345,6 +5399,30 @@ END</source>
     </message>
 </context><context>
     <name>GroupBox</name>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="18" />
+        <location filename="../artisanlib/ports.py" line="1776" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="18" />
+        <source>Connection</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="44" />
+        <location filename="../artisanlib/canvas.py" line="16634" />
+        <location filename="../artisanlib/canvas.py" line="16568" />
+        <location filename="../artisanlib/roast_properties.py" line="3019" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="44" />
+        <source>Energy</source>
+        <translation>能源</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="90" />
+        <location filename="../artisanlib/devices.py" line="1081" />
+        <location filename="../artisanlib/devices.py" line="1039" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="90" />
+        <source>Network</source>
+        <translation>网络</translation>
+    </message>
     <message>
         <location filename="../artisanlib/axis.py" line="446" />
         <source>Time Axis</source>
@@ -5504,21 +5582,9 @@ END</source>
         <translation>凭据</translation>
     </message>
     <message>
-        <location filename="../artisanlib/ports.py" line="1776" />
-        <source>Connection</source>
-        <translation>连接</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/background.py" line="553" />
         <source>Playback</source>
         <translation>回放</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="16634" />
-        <location filename="../artisanlib/canvas.py" line="16568" />
-        <location filename="../artisanlib/roast_properties.py" line="3019" />
-        <source>Energy</source>
-        <translation>能源</translation>
     </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="16635" />
@@ -5709,12 +5775,6 @@ END</source>
         <translation>LCDs</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="1081" />
-        <location filename="../artisanlib/devices.py" line="1039" />
-        <source>Network</source>
-        <translation>网络</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/devices.py" line="1112" />
         <source>Async</source>
         <translation>异步</translation>
@@ -5808,9 +5868,11 @@ END</source>
 </context><context>
     <name>HTML Report Template</name>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="79" />
         <location filename="../artisanlib/main.py" line="24446" />
         <location filename="../artisanlib/main.py" line="23281" />
         <location filename="../artisanlib/main.py" line="23079" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="79" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="171" />
         <location filename="../tilauscope/label_printer.py" line="709" />
         <source>Loss</source>
@@ -6718,6 +6780,71 @@ END</source>
 </context><context>
     <name>HelpDlg</name>
     <message>
+        <location filename="../help/alarms_help.py" line="88" />
+        <location filename="../tilauscope/roast_review_panel.py" line="344" />
+        <source>DRY</source>
+        <translation>脱水</translation>
+    </message>
+    <message>
+        <location filename="../help/keyboardshortcuts_help.py" line="126" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="101" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="101" />
+        <location filename="../tilauscope/cave/printing.py" line="578" />
+        <location filename="../tilauscope/cave/printing.py" line="546" />
+        <location filename="../tilauscope/cave/widgets.py" line="528" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2366" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2329" />
+        <source>Print</source>
+        <translation>打印</translation>
+    </message>
+    <message>
+        <location filename="../help/alarms_help.py" line="94" />
+        <location filename="../tilauscope/graph/curve.py" line="382" />
+        <source>COOL END</source>
+        <translation>冷却结束</translation>
+    </message>
+    <message>
+        <location filename="../help/symbolic_help.py" line="140" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="209" />
+        <source>AMBIENT</source>
+        <translation>周围</translation>
+    </message>
+    <message>
+        <location filename="../help/energy_help.py" line="87" />
+        <location filename="../help/energy_help.py" line="61" />
+        <location filename="../help/energy_help.py" line="50" />
+        <location filename="../help/alarms_help.py" line="39" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="87" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="87" />
+        <source>Field</source>
+        <translation>字段</translation>
+    </message>
+    <message>
+        <location filename="../help/symbolic_help.py" line="66" />
+        <location filename="../help/symbolic_help.py" line="65" />
+        <location filename="../help/symbolic_help.py" line="64" />
+        <location filename="../help/symbolic_help.py" line="63" />
+        <location filename="../help/symbolic_help.py" line="51" />
+        <location filename="../help/symbolic_help.py" line="50" />
+        <location filename="../help/symbolic_help.py" line="49" />
+        <location filename="../help/symbolic_help.py" line="48" />
+        <location filename="../help/symbolic_help.py" line="47" />
+        <location filename="../help/symbolic_help.py" line="46" />
+        <location filename="../help/symbolic_help.py" line="45" />
+        <location filename="../help/symbolic_help.py" line="44" />
+        <location filename="../help/symbolic_help.py" line="43" />
+        <location filename="../help/symbolic_help.py" line="42" />
+        <location filename="../help/symbolic_help.py" line="41" />
+        <location filename="../help/symbolic_help.py" line="40" />
+        <location filename="../help/symbolic_help.py" line="39" />
+        <location filename="../help/symbolic_help.py" line="37" />
+        <location filename="../help/symbolic_help.py" line="36" />
+        <location filename="../tilaucore/tasting_log.py" line="111" />
+        <location filename="../tilaucore/tasting_log.py" line="93" />
+        <source>Yes</source>
+        <translation>是的</translation>
+    </message>
+    <message>
         <location filename="../help/alarms_help.py" line="32" />
         <source>ALARMS</source>
         <translation>警报</translation>
@@ -6728,14 +6855,6 @@ END</source>
 Alarms are scanned in order from the top of the table to the bottom.</source>
         <translation>每个警报仅触发一次
 警报从上至下按顺序发生.</translation>
-    </message>
-    <message>
-        <location filename="../help/energy_help.py" line="87" />
-        <location filename="../help/energy_help.py" line="61" />
-        <location filename="../help/energy_help.py" line="50" />
-        <location filename="../help/alarms_help.py" line="39" />
-        <source>Field</source>
-        <translation>字段</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="206" />
@@ -7164,12 +7283,6 @@ Alarms are scanned in order from the top of the table to the bottom.</source>
         <translation>触发开始</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_review_panel.py" line="344" />
-        <location filename="../help/alarms_help.py" line="88" />
-        <source>DRY</source>
-        <translation>脱水</translation>
-    </message>
-    <message>
         <location filename="../help/alarms_help.py" line="88" />
         <source>trigger the DRY event</source>
         <translation>触发 DRY 事件</translation>
@@ -7223,12 +7336,6 @@ Alarms are scanned in order from the top of the table to the bottom.</source>
         <location filename="../help/alarms_help.py" line="93" />
         <source>trigger the DROP event</source>
         <translation>触发 DROP 事件</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/graph/curve.py" line="382" />
-        <location filename="../help/alarms_help.py" line="94" />
-        <source>COOL END</source>
-        <translation>冷却结束</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="94" />
@@ -8268,16 +8375,6 @@ Hold Shift+Alt [Win]</source>
         <location filename="../help/keyboardshortcuts_help.py" line="124" />
         <source>Open</source>
         <translation>打开</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="578" />
-        <location filename="../tilauscope/cave/printing.py" line="546" />
-        <location filename="../tilauscope/cave/widgets.py" line="528" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2366" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2329" />
-        <location filename="../help/keyboardshortcuts_help.py" line="126" />
-        <source>Print</source>
-        <translation>打印</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="129" />
@@ -11427,31 +11524,6 @@ From Roast&gt;Properties&gt;Cupping Notes</source>
         <translation>从记录开始的绝对时间（秒）（不仅是 CHARGE 之后的时间！）</translation>
     </message>
     <message>
-        <location filename="../tilaucore/tasting_log.py" line="111" />
-        <location filename="../tilaucore/tasting_log.py" line="93" />
-        <location filename="../help/symbolic_help.py" line="66" />
-        <location filename="../help/symbolic_help.py" line="65" />
-        <location filename="../help/symbolic_help.py" line="64" />
-        <location filename="../help/symbolic_help.py" line="63" />
-        <location filename="../help/symbolic_help.py" line="51" />
-        <location filename="../help/symbolic_help.py" line="50" />
-        <location filename="../help/symbolic_help.py" line="49" />
-        <location filename="../help/symbolic_help.py" line="48" />
-        <location filename="../help/symbolic_help.py" line="47" />
-        <location filename="../help/symbolic_help.py" line="46" />
-        <location filename="../help/symbolic_help.py" line="45" />
-        <location filename="../help/symbolic_help.py" line="44" />
-        <location filename="../help/symbolic_help.py" line="43" />
-        <location filename="../help/symbolic_help.py" line="42" />
-        <location filename="../help/symbolic_help.py" line="41" />
-        <location filename="../help/symbolic_help.py" line="40" />
-        <location filename="../help/symbolic_help.py" line="39" />
-        <location filename="../help/symbolic_help.py" line="37" />
-        <location filename="../help/symbolic_help.py" line="36" />
-        <source>Yes</source>
-        <translation>是的</translation>
-    </message>
-    <message>
         <location filename="../help/symbolic_help.py" line="37" />
         <source>Absolute time (seconds) from begin of recording of the background profile</source>
         <translation>从背景曲线记录开端起的绝对时间(秒)</translation>
@@ -11759,12 +11831,6 @@ The prediction value is the calculated time in seconds to reach the DRY or FCs t
 预测值是达到 DRY 或 FCs 温度的计算时间（以秒为单位）。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/device_setup/dialog.py" line="209" />
-        <location filename="../help/symbolic_help.py" line="140" />
-        <source>AMBIENT</source>
-        <translation>周围</translation>
-    </message>
-    <message>
         <location filename="../help/symbolic_help.py" line="144" />
         <source>ambient temperature (default 0)</source>
         <translation>环境温度（默认 0）</translation>
@@ -11944,7 +12010,9 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
 </context><context>
     <name>Label</name>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="22" />
         <location filename="../artisanlib/statistics.py" line="208" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="22" />
         <location filename="../tilauscope/devices.py" line="2943" />
         <location filename="../tilauscope/devices.py" line="687" />
         <location filename="../tilauscope/roast_plan_model.py" line="1505" />
@@ -11952,11 +12020,13 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../tilauscope/energy_panel.py" line="309" />
         <location filename="../tilauscope/energy_panel.py" line="292" />
         <source>Roaster</source>
-        <translation type="unfinished">烘焙机</translation>
+        <translation>烘焙机</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="28" />
         <location filename="../artisanlib/roast_properties.py" line="3760" />
         <location filename="../artisanlib/roast_properties.py" line="3731" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="28" />
         <location filename="../tilauscope/graph/annotation_text.py" line="106" />
         <location filename="../tilauscope/webclient.py" line="990" />
         <location filename="../tilauscope/energy_panel.py" line="388" />
@@ -11964,8 +12034,12 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>预热</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="32" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="135" />
         <location filename="../artisanlib/roast_properties.py" line="6006" />
         <location filename="../artisanlib/roast_properties.py" line="3106" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="32" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="135" />
         <location filename="../tilauscope/graph/annotation_text.py" line="101" />
         <location filename="../tilauscope/webclient.py" line="994" />
         <location filename="../tilauscope/energy_panel.py" line="392" />
@@ -11973,9 +12047,15 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>冷却</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="29" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
         <location filename="../artisanlib/transposer.py" line="1072" />
         <location filename="../artisanlib/statistics.py" line="234" />
         <location filename="../artisanlib/phases.py" line="59" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="29" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
         <location filename="../tilauscope/graph/curve.py" line="2683" />
         <location filename="../tilauscope/cave/viewer_multi.py" line="409" />
         <location filename="../tilauscope/cave/analysis_view.py" line="726" />
@@ -11990,10 +12070,16 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>脱水</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="30" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="66" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
+        <location filename="../tilaucore/roast_plan.py" line="1454" />
         <location filename="../artisanlib/transposer.py" line="1073" />
         <location filename="../artisanlib/statistics.py" line="233" />
         <location filename="../artisanlib/phases.py" line="60" />
-        <location filename="../tilaucore/roast_plan.py" line="1454" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="30" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="66" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
         <location filename="../tilauscope/graph/curve.py" line="2685" />
         <location filename="../tilauscope/cave/viewer_multi.py" line="410" />
         <location filename="../tilauscope/cave/analysis_view.py" line="726" />
@@ -12012,7 +12098,13 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>梅纳反应</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="31" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
         <location filename="../tilaucore/roast_plan.py" line="1455" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="31" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
         <location filename="../tilauscope/graph/curve.py" line="2687" />
         <location filename="../tilauscope/cave/viewer_multi.py" line="411" />
         <location filename="../tilauscope/cave/analysis_view.py" line="726" />
@@ -12045,12 +12137,14 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>打开</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
         <location filename="../artisanlib/main.py" line="27794" />
         <location filename="../artisanlib/main.py" line="27793" />
         <location filename="../artisanlib/main.py" line="27791" />
         <location filename="../artisanlib/ports.py" line="1224" />
         <location filename="../artisanlib/ports.py" line="731" />
         <location filename="../artisanlib/events.py" line="1580" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
         <location filename="../tilauscope/alarms.py" line="619" />
         <location filename="../tilauscope/button_labels.py" line="94" />
         <source>OFF</source>
@@ -12092,12 +12186,14 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>打开</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
         <location filename="../artisanlib/main.py" line="27818" />
         <location filename="../artisanlib/main.py" line="27817" />
         <location filename="../artisanlib/main.py" line="27813" />
         <location filename="../artisanlib/events.py" line="1619" />
         <location filename="../artisanlib/events.py" line="622" />
         <location filename="../artisanlib/events.py" line="610" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
         <location filename="../tilauscope/alarms.py" line="611" />
         <location filename="../tilauscope/alarms.py" line="78" />
         <location filename="../tilauscope/button_labels.py" line="97" />
@@ -12163,6 +12259,9 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>发布</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="57" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="107" />
         <location filename="../artisanlib/canvas.py" line="19122" />
         <location filename="../artisanlib/canvas.py" line="14840" />
         <location filename="../artisanlib/canvas.py" line="14767" />
@@ -12194,6 +12293,9 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/events.py" line="600" />
         <location filename="../artisanlib/pid_dialogs.py" line="899" />
         <location filename="../artisanlib/comparator.py" line="1037" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="57" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="107" />
         <location filename="../tilauscope/window/sidebar.py" line="311" />
         <location filename="../tilauscope/graph/curve.py" line="369" />
         <location filename="../tilauscope/alarms.py" line="620" />
@@ -12206,6 +12308,9 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>投豆</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="49" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="109" />
         <location filename="../artisanlib/canvas.py" line="19125" />
         <location filename="../artisanlib/canvas.py" line="4100" />
         <location filename="../artisanlib/transposer.py" line="1255" />
@@ -12224,6 +12329,9 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/background.py" line="1100" />
         <location filename="../artisanlib/events.py" line="1459" />
         <location filename="../artisanlib/pid_dialogs.py" line="891" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="49" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="109" />
         <location filename="../tilauscope/window/sidebar.py" line="303" />
         <location filename="../tilauscope/graph/curve.py" line="371" />
         <location filename="../tilauscope/roast_asssistant.py" line="5056" />
@@ -12236,6 +12344,8 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>脱水结束</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="111" />
         <location filename="../artisanlib/canvas.py" line="19128" />
         <location filename="../artisanlib/canvas.py" line="4101" />
         <location filename="../artisanlib/transposer.py" line="1256" />
@@ -12252,6 +12362,8 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/background.py" line="1103" />
         <location filename="../artisanlib/events.py" line="1473" />
         <location filename="../artisanlib/pid_dialogs.py" line="892" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="111" />
         <location filename="../tilauscope/window/sidebar.py" line="304" />
         <location filename="../tilauscope/alarms.py" line="613" />
         <location filename="../tilauscope/alarms.py" line="82" />
@@ -12261,6 +12373,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>第一次爆裂</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
         <location filename="../artisanlib/canvas.py" line="19131" />
         <location filename="../artisanlib/canvas.py" line="4102" />
         <location filename="../artisanlib/alarms.py" line="1038" />
@@ -12274,6 +12387,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/background.py" line="1106" />
         <location filename="../artisanlib/events.py" line="1487" />
         <location filename="../artisanlib/pid_dialogs.py" line="893" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
         <location filename="../tilauscope/window/sidebar.py" line="305" />
         <location filename="../tilauscope/graph/curve.py" line="375" />
         <location filename="../tilauscope/alarms.py" line="614" />
@@ -12284,6 +12398,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>一爆结束</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
         <location filename="../artisanlib/canvas.py" line="19134" />
         <location filename="../artisanlib/canvas.py" line="4103" />
         <location filename="../artisanlib/transposer.py" line="1257" />
@@ -12299,6 +12414,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/background.py" line="1109" />
         <location filename="../artisanlib/events.py" line="1501" />
         <location filename="../artisanlib/pid_dialogs.py" line="894" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
         <location filename="../tilauscope/window/sidebar.py" line="306" />
         <location filename="../tilauscope/graph/annotation_text.py" line="97" />
         <location filename="../tilauscope/alarms.py" line="615" />
@@ -12309,6 +12425,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>第二次爆裂</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
         <location filename="../artisanlib/canvas.py" line="19137" />
         <location filename="../artisanlib/canvas.py" line="4104" />
         <location filename="../artisanlib/alarms.py" line="1040" />
@@ -12322,6 +12439,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/background.py" line="1112" />
         <location filename="../artisanlib/events.py" line="1515" />
         <location filename="../artisanlib/pid_dialogs.py" line="895" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
         <location filename="../tilauscope/window/sidebar.py" line="307" />
         <location filename="../tilauscope/graph/annotation_text.py" line="98" />
         <location filename="../tilauscope/graph/curve.py" line="379" />
@@ -12333,6 +12451,9 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>第二爆结束</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="48" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="113" />
         <location filename="../artisanlib/canvas.py" line="19140" />
         <location filename="../artisanlib/canvas.py" line="11652" />
         <location filename="../artisanlib/canvas.py" line="4105" />
@@ -12357,6 +12478,9 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/events.py" line="629" />
         <location filename="../artisanlib/pid_dialogs.py" line="896" />
         <location filename="../artisanlib/comparator.py" line="1044" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="48" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="113" />
         <location filename="../tilauscope/window/sidebar.py" line="308" />
         <location filename="../tilauscope/graph/annotation_text.py" line="100" />
         <location filename="../tilauscope/graph/curve.py" line="381" />
@@ -12386,11 +12510,13 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>动作</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="58" />
         <location filename="../artisanlib/canvas.py" line="11704" />
         <location filename="../artisanlib/roast_properties.py" line="1142" />
         <location filename="../plus/schedule.py" line="2164" />
-        <location filename="../tilauscope/roast_properties.py" line="3467" />
-        <location filename="../tilauscope/roast_properties.py" line="2598" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="58" />
+        <location filename="../tilauscope/roast_properties.py" line="3486" />
+        <location filename="../tilauscope/roast_properties.py" line="2617" />
         <location filename="../tilauscope/beancave_storage_tab.py" line="545" />
         <location filename="../tilauscope/roast_insights.py" line="144" />
         <location filename="../tilauscope/label_printer.py" line="920" />
@@ -12398,9 +12524,11 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>含水量</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="73" />
         <location filename="../artisanlib/canvas.py" line="11699" />
         <location filename="../artisanlib/roast_properties.py" line="1008" />
         <location filename="../plus/schedule.py" line="2142" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="73" />
         <location filename="../tilauscope/roast_plan_model.py" line="1508" />
         <location filename="../tilauscope/beancave_social_card.py" line="81" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="618" />
@@ -12409,7 +12537,9 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>密度</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="71" />
         <location filename="../artisanlib/roast_properties.py" line="1429" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="71" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="347" />
         <location filename="../tilauscope/beancave_storage_tab.py" line="433" />
         <source>Stock</source>
@@ -12423,6 +12553,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>热源</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="84" />
         <location filename="../artisanlib/devices.py" line="2452" />
         <location filename="../artisanlib/devices.py" line="2285" />
         <location filename="../artisanlib/devices.py" line="1907" />
@@ -12436,6 +12567,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/ports.py" line="1314" />
         <location filename="../artisanlib/ports.py" line="1005" />
         <location filename="../artisanlib/ports.py" line="631" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="84" />
         <location filename="../tilauscope/onboarding.py" line="1196" />
         <source>Port</source>
         <translation>端口</translation>
@@ -12447,7 +12579,9 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>重连</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="74" />
         <location filename="../artisanlib/devices.py" line="1179" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="74" />
         <location filename="../tilauscope/roast_asssistant.py" line="4511" />
         <location filename="../tilauscope/beancave_social_card.py" line="84" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="620" />
@@ -12474,39 +12608,45 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>产量</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="92" />
         <location filename="../artisanlib/statistics.py" line="132" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="92" />
         <location filename="../tilauscope/graph/annotation_text.py" line="94" />
         <location filename="../tilauscope/brew_advisor_dialog.py" line="3672" />
         <source>Target</source>
         <translation>目标</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="64" />
         <location filename="../artisanlib/roast_properties.py" line="3344" />
         <location filename="../artisanlib/roast_properties.py" line="857" />
-        <location filename="../tilauscope/roast_properties.py" line="5638" />
-        <location filename="../tilauscope/roast_properties.py" line="2800" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="64" />
+        <location filename="../tilauscope/roast_properties.py" line="5659" />
+        <location filename="../tilauscope/roast_properties.py" line="2819" />
         <source>Batch</source>
         <translation>批次</translation>
     </message>
     <message>
         <location filename="../artisanlib/roast_properties.py" line="242" />
         <location filename="../artisanlib/roast_properties.py" line="162" />
-        <location filename="../tilauscope/roast_properties.py" line="2822" />
+        <location filename="../tilauscope/roast_properties.py" line="2841" />
         <source>g</source>
         <translation>克</translation>
     </message>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1111" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="38" />
         <location filename="../tilaucore/roast_summary.py" line="112" />
-        <location filename="../tilauscope/roast_properties.py" line="5818" />
-        <location filename="../tilauscope/roast_properties.py" line="4964" />
-        <location filename="../tilauscope/roast_properties.py" line="4715" />
+        <location filename="../artisanlib/roast_properties.py" line="1111" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="38" />
+        <location filename="../tilauscope/roast_properties.py" line="5839" />
+        <location filename="../tilauscope/roast_properties.py" line="4983" />
+        <location filename="../tilauscope/roast_properties.py" line="4734" />
         <source>Ground</source>
         <translation>咖啡粉</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="182" />
-        <location filename="../tilauscope/roast_properties.py" line="6728" />
+        <location filename="../tilauscope/roast_properties.py" line="6749" />
         <source>Show</source>
         <translation>显示</translation>
     </message>
@@ -12514,11 +12654,14 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/main.py" line="937" />
         <location filename="../artisanlib/designer.py" line="78" />
         <location filename="../artisanlib/events.py" line="489" />
-        <location filename="../tilauscope/roast_properties.py" line="6810" />
+        <location filename="../tilauscope/roast_properties.py" line="6831" />
         <source>Marker</source>
         <translation>标记</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="50" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
+        <location filename="../tilaucore/roast_plan.py" line="4998" />
         <location filename="../artisanlib/main.py" line="8456" />
         <location filename="../artisanlib/main.py" line="8450" />
         <location filename="../artisanlib/main.py" line="8283" />
@@ -12528,7 +12671,8 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/events.py" line="660" />
         <location filename="../artisanlib/events.py" line="651" />
         <location filename="../artisanlib/comparator.py" line="1038" />
-        <location filename="../tilaucore/roast_plan.py" line="4998" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="50" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
         <location filename="../tilauscope/alarms.py" line="80" />
         <location filename="../tilauscope/roast_plan_model.py" line="780" />
         <location filename="../tilauscope/beancave_roast_card.py" line="354" />
@@ -12537,14 +12681,17 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>回温点</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="67" />
         <location filename="../artisanlib/main.py" line="1342" />
         <location filename="../artisanlib/designer.py" line="80" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="67" />
         <location filename="../tilauscope/graph/annotation_text.py" line="93" />
         <location filename="../tilauscope/beancave_roast_card.py" line="347" />
         <source>Time</source>
         <translation>时间</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="68" />
         <location filename="../artisanlib/main.py" line="6376" />
         <location filename="../artisanlib/main.py" line="6370" />
         <location filename="../artisanlib/main.py" line="6367" />
@@ -12552,6 +12699,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/ports.py" line="1527" />
         <location filename="../artisanlib/events.py" line="1155" />
         <location filename="../artisanlib/events.py" line="825" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="68" />
         <location filename="../tilauscope/beancave_roast_card.py" line="350" />
         <source>Event</source>
         <translation>事件</translation>
@@ -12638,15 +12786,19 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>脱水</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="80" />
         <location filename="../artisanlib/devices.py" line="128" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="80" />
         <location filename="../tilauscope/roast_plan_model.py" line="1609" />
         <location filename="../tilauscope/roast_plan_model.py" line="1390" />
         <source>Control</source>
         <translation>控制</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="47" />
         <location filename="../artisanlib/canvas.py" line="16517" />
         <location filename="../artisanlib/canvas.py" line="16508" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="47" />
         <location filename="../tilauscope/graph/annotation_text.py" line="96" />
         <location filename="../tilauscope/roast_plan_model.py" line="1557" />
         <source>FC</source>
@@ -12696,8 +12848,10 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>ID</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="86" />
         <location filename="../artisanlib/ports.py" line="1762" />
         <location filename="../artisanlib/ports.py" line="1700" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="86" />
         <location filename="../tilauscope/devices.py" line="2255" />
         <source>Topic</source>
         <translation>主题</translation>
@@ -12776,12 +12930,14 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished">差值</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="102" />
         <location filename="../artisanlib/devices.py" line="834" />
         <location filename="../artisanlib/ports.py" line="1704" />
         <location filename="../artisanlib/ports.py" line="1561" />
         <location filename="../artisanlib/ports.py" line="1048" />
         <location filename="../artisanlib/ports.py" line="540" />
         <location filename="../artisanlib/pid_dialogs.py" line="490" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="102" />
         <location filename="../tilauscope/graph/annotation_text.py" line="84" />
         <source>Mode</source>
         <translation>模式</translation>
@@ -12844,6 +13000,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>PV</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="46" />
         <location filename="../artisanlib/canvas.py" line="1010" />
         <location filename="../artisanlib/devices.py" line="1227" />
         <location filename="../artisanlib/main.py" line="8457" />
@@ -12855,6 +13012,7 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/background.py" line="116" />
         <location filename="../artisanlib/ports.py" line="1532" />
         <location filename="../artisanlib/comparator.py" line="1039" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="46" />
         <location filename="../tilauscope/graph/annotation_text.py" line="99" />
         <source>DRY</source>
         <translation>脱水</translation>
@@ -12877,9 +13035,11 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>蓝牙</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="59" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="59" />
         <location filename="../tilauscope/window/sidebar.py" line="113" />
         <source>None</source>
-        <translation type="unfinished">无</translation>
+        <translation>无</translation>
     </message>
     <message>
         <location filename="../tilauscope/window/sidebar.py" line="123" />
@@ -12892,23 +13052,188 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>警报</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
+        <location filename="../artisanlib/main.py" line="7617" />
+        <location filename="../artisanlib/curves.py" line="1127" />
+        <location filename="../artisanlib/ports.py" line="1046" />
+        <location filename="../artisanlib/ports.py" line="271" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
+        <source>Start</source>
+        <translation>开始</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
+        <location filename="../artisanlib/main.py" line="3319" />
+        <location filename="../artisanlib/large_lcds.py" line="621" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
+        <source>PID SV</source>
+        <translation>PID 设定值</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="17" />
+        <location filename="../artisanlib/roast_properties.py" line="4340" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="17" />
+        <source>Machine</source>
+        <translation>机器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="19" />
+        <location filename="../artisanlib/statistics.py" line="210" />
+        <location filename="../artisanlib/dashboard.py" line="322" />
+        <location filename="../artisanlib/roast_properties.py" line="1129" />
+        <location filename="../artisanlib/roast_properties.py" line="883" />
+        <location filename="../plus/blend.py" line="401" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="19" />
+        <source>Beans</source>
+        <translation>生豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="37" />
+        <location filename="../artisanlib/devices.py" line="258" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="37" />
+        <source>Filter</source>
+        <translation>筛选器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="39" />
+        <location filename="../artisanlib/canvas.py" line="11755" />
+        <location filename="../artisanlib/canvas.py" line="11704" />
+        <location filename="../artisanlib/canvas.py" line="11699" />
+        <location filename="../artisanlib/devices.py" line="2111" />
+        <location filename="../artisanlib/roast_properties.py" line="892" />
+        <location filename="../artisanlib/roast_properties.py" line="228" />
+        <location filename="../plus/schedule.py" line="4277" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="39" />
+        <source>Green</source>
+        <translation>生豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="42" />
+        <location filename="../artisanlib/main.py" line="7612" />
+        <location filename="../artisanlib/main.py" line="7608" />
+        <location filename="../artisanlib/main.py" line="7604" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="42" />
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="43" />
+        <location filename="../artisanlib/main.py" line="7610" />
+        <location filename="../artisanlib/main.py" line="7606" />
+        <location filename="../artisanlib/main.py" line="7602" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="43" />
+        <source>On</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="45" />
         <location filename="../artisanlib/canvas.py" line="11755" />
         <location filename="../artisanlib/roast_properties.py" line="894" />
         <location filename="../artisanlib/roast_properties.py" line="244" />
         <location filename="../artisanlib/roast_properties.py" line="164" />
         <location filename="../plus/schedule.py" line="2096" />
         <location filename="../plus/blend.py" line="210" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="45" />
         <source>Weight</source>
         <translation>重量</translation>
     </message>
     <message>
-        <location filename="../artisanlib/statistics.py" line="210" />
-        <location filename="../artisanlib/dashboard.py" line="322" />
-        <location filename="../artisanlib/roast_properties.py" line="1129" />
-        <location filename="../artisanlib/roast_properties.py" line="883" />
-        <location filename="../plus/blend.py" line="401" />
-        <source>Beans</source>
-        <translation>生豆</translation>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="56" />
+        <location filename="../artisanlib/canvas.py" line="16640" />
+        <location filename="../artisanlib/roast_properties.py" line="3769" />
+        <location filename="../artisanlib/roast_properties.py" line="3764" />
+        <location filename="../artisanlib/roast_properties.py" line="3740" />
+        <location filename="../artisanlib/roast_properties.py" line="3735" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="56" />
+        <source>Roast</source>
+        <translation>烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="72" />
+        <location filename="../artisanlib/devices.py" line="766" />
+        <location filename="../artisanlib/devices.py" line="760" />
+        <location filename="../artisanlib/devices.py" line="435" />
+        <location filename="../artisanlib/devices.py" line="200" />
+        <location filename="../artisanlib/roast_properties.py" line="3092" />
+        <location filename="../artisanlib/roast_properties.py" line="3091" />
+        <location filename="../artisanlib/roast_properties.py" line="3072" />
+        <location filename="../artisanlib/ports.py" line="1146" />
+        <location filename="../artisanlib/ports.py" line="1047" />
+        <location filename="../artisanlib/ports.py" line="613" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="72" />
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="75" />
+        <location filename="../artisanlib/dashboard.py" line="323" />
+        <location filename="../artisanlib/roast_properties.py" line="1433" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="75" />
+        <source>Blend</source>
+        <translation>混合物</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="82" />
+        <location filename="../artisanlib/devices.py" line="1180" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="82" />
+        <source>Pressure</source>
+        <translation>气压</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="83" />
+        <location filename="../artisanlib/devices.py" line="1308" />
+        <location filename="../artisanlib/devices.py" line="1301" />
+        <location filename="../artisanlib/devices.py" line="1288" />
+        <location filename="../artisanlib/devices.py" line="1261" />
+        <location filename="../artisanlib/devices.py" line="1210" />
+        <location filename="../artisanlib/devices.py" line="990" />
+        <location filename="../artisanlib/ports.py" line="1625" />
+        <location filename="../artisanlib/ports.py" line="1308" />
+        <location filename="../artisanlib/ports.py" line="999" />
+        <location filename="../artisanlib/ports.py" line="625" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="83" />
+        <source>Host</source>
+        <translation>主机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="85" />
+        <location filename="../artisanlib/devices.py" line="996" />
+        <location filename="../artisanlib/ports.py" line="1666" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="85" />
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="93" />
+        <location filename="../artisanlib/ports.py" line="1570" />
+        <location filename="../artisanlib/ports.py" line="1072" />
+        <location filename="../artisanlib/pid_dialogs.py" line="311" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="93" />
+        <source>Input</source>
+        <translation>输入</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="94" />
+        <location filename="../artisanlib/devices.py" line="1178" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="94" />
+        <source>Temperature</source>
+        <translation>温度</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="95" />
+        <location filename="../artisanlib/ports.py" line="1429" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="95" />
+        <source>Message</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="98" />
+        <location filename="../artisanlib/devices.py" line="833" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="98" />
+        <source>Power</source>
+        <translation>电源</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="221" />
@@ -12945,22 +13270,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../plus/schedule.py" line="2277" />
         <source>Roasted</source>
         <translation>熟豆</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="11755" />
-        <location filename="../artisanlib/canvas.py" line="11704" />
-        <location filename="../artisanlib/canvas.py" line="11699" />
-        <location filename="../artisanlib/devices.py" line="2111" />
-        <location filename="../artisanlib/roast_properties.py" line="892" />
-        <location filename="../artisanlib/roast_properties.py" line="228" />
-        <location filename="../plus/schedule.py" line="4277" />
-        <source>Green</source>
-        <translation>生豆</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5001" />
-        <source>Pre-Drop</source>
-        <translation>排豆前</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="4108" />
@@ -13130,13 +13439,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/pid_dialogs.py" line="269" />
         <source>Sync</source>
         <translation>同步</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/ports.py" line="1570" />
-        <location filename="../artisanlib/ports.py" line="1072" />
-        <location filename="../artisanlib/pid_dialogs.py" line="311" />
-        <source>Input</source>
-        <translation>输入</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="348" />
@@ -13603,14 +13905,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>DB#</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="7617" />
-        <location filename="../artisanlib/curves.py" line="1127" />
-        <location filename="../artisanlib/ports.py" line="1046" />
-        <location filename="../artisanlib/ports.py" line="271" />
-        <source>Start</source>
-        <translation>开始</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/ports.py" line="491" />
         <location filename="../artisanlib/ports.py" line="438" />
         <source>Comm Port</source>
@@ -13667,34 +13961,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/ports.py" line="607" />
         <source>little-endian</source>
         <translation>小端序</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="766" />
-        <location filename="../artisanlib/devices.py" line="760" />
-        <location filename="../artisanlib/devices.py" line="435" />
-        <location filename="../artisanlib/devices.py" line="200" />
-        <location filename="../artisanlib/roast_properties.py" line="3092" />
-        <location filename="../artisanlib/roast_properties.py" line="3091" />
-        <location filename="../artisanlib/roast_properties.py" line="3072" />
-        <location filename="../artisanlib/ports.py" line="1146" />
-        <location filename="../artisanlib/ports.py" line="1047" />
-        <location filename="../artisanlib/ports.py" line="613" />
-        <source>Type</source>
-        <translation>类型</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1308" />
-        <location filename="../artisanlib/devices.py" line="1301" />
-        <location filename="../artisanlib/devices.py" line="1288" />
-        <location filename="../artisanlib/devices.py" line="1261" />
-        <location filename="../artisanlib/devices.py" line="1210" />
-        <location filename="../artisanlib/devices.py" line="990" />
-        <location filename="../artisanlib/ports.py" line="1625" />
-        <location filename="../artisanlib/ports.py" line="1308" />
-        <location filename="../artisanlib/ports.py" line="999" />
-        <location filename="../artisanlib/ports.py" line="625" />
-        <source>Host</source>
-        <translation>主机</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1155" />
@@ -13761,11 +14027,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>数据</translation>
     </message>
     <message>
-        <location filename="../artisanlib/ports.py" line="1429" />
-        <source>Message</source>
-        <translation>信息</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/ports.py" line="1442" />
         <source>Data Request</source>
         <translation>请求数据</translation>
@@ -13791,12 +14052,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/ports.py" line="1659" />
         <source>Username</source>
         <translation>用户名</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="996" />
-        <location filename="../artisanlib/ports.py" line="1666" />
-        <source>Password</source>
-        <translation>密码</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1684" />
@@ -13913,12 +14168,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../artisanlib/dashboard.py" line="323" />
-        <location filename="../artisanlib/roast_properties.py" line="1433" />
-        <source>Blend</source>
-        <translation>混合物</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/roast_properties.py" line="2053" />
         <source>Choose beans</source>
         <translation>选择咖啡豆</translation>
@@ -14012,15 +14261,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished">批次间规程(BBP)</translation>
     </message>
     <message>
-        <location filename="../artisanlib/canvas.py" line="16640" />
-        <location filename="../artisanlib/roast_properties.py" line="3769" />
-        <location filename="../artisanlib/roast_properties.py" line="3764" />
-        <location filename="../artisanlib/roast_properties.py" line="3740" />
-        <location filename="../artisanlib/roast_properties.py" line="3735" />
-        <source>Roast</source>
-        <translation>烘焙</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/roast_properties.py" line="3778" />
         <location filename="../artisanlib/roast_properties.py" line="3749" />
         <source>per kg green coffee</source>
@@ -14040,11 +14280,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/roast_properties.py" line="4339" />
         <source>Operator</source>
         <translation>烘焙师</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="4340" />
-        <source>Machine</source>
-        <translation>机器</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="1751" />
@@ -14469,12 +14704,6 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>输入说明</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="3319" />
-        <location filename="../artisanlib/large_lcds.py" line="621" />
-        <source>PID SV</source>
-        <translation>PID 设定值</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/main.py" line="3323" />
         <location filename="../artisanlib/large_lcds.py" line="629" />
         <source>PID %</source>
@@ -14706,20 +14935,6 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>背景曲线</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="7610" />
-        <location filename="../artisanlib/main.py" line="7606" />
-        <location filename="../artisanlib/main.py" line="7602" />
-        <source>On</source>
-        <translation>打开</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="7612" />
-        <location filename="../artisanlib/main.py" line="7608" />
-        <location filename="../artisanlib/main.py" line="7604" />
-        <source>Off</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/main.py" line="7619" />
         <source>Max Delta</source>
         <translation>最大差值</translation>
@@ -14906,11 +15121,6 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>环境温度通道</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="258" />
-        <source>Filter</source>
-        <translation>筛选器</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/devices.py" line="971" />
         <location filename="../artisanlib/devices.py" line="768" />
         <location filename="../artisanlib/devices.py" line="762" />
@@ -14958,11 +15168,6 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>连线</translation>
     </message>
     <message>
-        <location filename="../artisanlib/devices.py" line="833" />
-        <source>Power</source>
-        <translation>电源</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/devices.py" line="975" />
         <source>Range</source>
         <translation>范围</translation>
@@ -14986,16 +15191,6 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/devices.py" line="1177" />
         <source>MASL</source>
         <translation>MASL</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1178" />
-        <source>Temperature</source>
-        <translation>温度</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1180" />
-        <source>Pressure</source>
-        <translation>气压</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="1181" />
@@ -15326,6 +15521,11 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>纵横比</translation>
     </message>
     <message>
+        <location filename="../tilaucore/roast_plan.py" line="5001" />
+        <source>Pre-Drop</source>
+        <translation>排豆前</translation>
+    </message>
+    <message>
         <source>Store</source>
         <translation type="vanished">商店</translation>
     </message>
@@ -15448,6 +15648,8 @@ Fewer nodes: simpler curve but may lose detail</source>
 </context><context>
     <name>Menu</name>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="91" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="91" />
         <location filename="../tilauscope/menu_extension.py" line="91" />
         <source>BeanCave</source>
         <translation>BeanCave</translation>
@@ -15562,6 +15764,27 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>温度单位</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="24" />
+        <location filename="../artisanlib/main.py" line="2695" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="24" />
+        <source>Language</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="65" />
+        <location filename="../artisanlib/main.py" line="2259" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="65" />
+        <source>Import</source>
+        <translation>导入</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="89" />
+        <location filename="../artisanlib/main.py" line="2838" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="89" />
+        <source>Controls</source>
+        <translation>控制按钮</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="2868" />
         <location filename="../plus/schedule.py" line="2530" />
         <source>Schedule</source>
@@ -15643,11 +15866,6 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/main.py" line="2249" />
         <source>Open Recent</source>
         <translation>最近打开</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2259" />
-        <source>Import</source>
-        <translation>导入</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="2346" />
@@ -15898,11 +16116,6 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>摄氏模式</translation>
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="2695" />
-        <source>Language</source>
-        <translation>语言</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/main.py" line="4524" />
         <location filename="../artisanlib/main.py" line="2738" />
         <source>Mode</source>
@@ -15975,11 +16188,6 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/main.py" line="2833" />
         <source>Calculator</source>
         <translation>烘焙计算器</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2838" />
-        <source>Controls</source>
-        <translation>控制按钮</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="2844" />
@@ -16279,6 +16487,13 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../tilauscope/widgets/dialogs.py" line="124" />
         <source>WARNING REPLAY AUTOMATISM ARE ACTIVE</source>
         <translation>警告：回放自动化功能已启用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="66" />
+        <location filename="../artisanlib/main.py" line="5856" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="66" />
+        <source>Ambient</source>
+        <translation>环境</translation>
     </message>
     <message>
         <location filename="../plus/schedule.py" line="1563" />
@@ -17391,11 +17606,6 @@ ATTENTION: Recorded data will get cleared without confirmation</source>
         <location filename="../artisanlib/main.py" line="5817" />
         <source>Adjust Settings</source>
         <translation>调整设置</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="5856" />
-        <source>Ambient</source>
-        <translation>环境</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="5857" />
@@ -18972,8 +19182,10 @@ To keep it free and current please support us with your donation and subscribe t
 </context><context>
     <name>Plus</name>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="60" />
         <location filename="../plus/schedule.py" line="1984" />
         <location filename="../plus/schedule.py" line="1433" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="60" />
         <location filename="../tilauscope/cave/roast_list.py" line="167" />
         <source>Today</source>
         <translation>今天</translation>
@@ -19450,6 +19662,14 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>PID打开</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="27" />
+        <location filename="../artisanlib/pid_dialogs.py" line="2858" />
+        <location filename="../artisanlib/pid_dialogs.py" line="2016" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="27" />
+        <source>Ready</source>
+        <translation>准备</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1859" />
         <source>Decimal position successfully set to 1</source>
         <translation>小数位置成功设置为1</translation>
@@ -19468,12 +19688,6 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/pid_dialogs.py" line="1919" />
         <source>Problem setting thermocouple type</source>
         <translation>设置热电偶类型时出现问题</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="2858" />
-        <location filename="../artisanlib/pid_dialogs.py" line="2016" />
-        <source>Ready</source>
-        <translation>准备</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4685" />
@@ -19828,12 +20042,14 @@ To keep it free and current please support us with your donation and subscribe t
     <message>
         <location filename="../artisanlib/roast_properties.py" line="1743" />
         <location filename="../artisanlib/background.py" line="595" />
-        <location filename="../tilauscope/roast_properties.py" line="6737" />
+        <location filename="../tilauscope/roast_properties.py" line="6758" />
         <source>Events</source>
         <translation>事件</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="44" />
         <location filename="../artisanlib/roast_properties.py" line="1750" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="44" />
         <location filename="../tilauscope/cave/viewer_detail.py" line="92" />
         <location filename="../tilauscope/beancave_roast_card.py" line="159" />
         <source>Energy</source>
@@ -19847,7 +20063,9 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>环境</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="52" />
         <location filename="../artisanlib/roast_properties.py" line="1753" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="52" />
         <location filename="../tilauscope/alarms.py" line="133" />
         <source>Setup</source>
         <translation>设定</translation>
@@ -19883,6 +20101,20 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>PID</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="63" />
+        <location filename="../artisanlib/roast_properties.py" line="3015" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="63" />
+        <source>Details</source>
+        <translation>详细</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="88" />
+        <location filename="../artisanlib/pid_dialogs.py" line="4908" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="88" />
+        <source>General</source>
+        <translation>常规</translation>
+    </message>
+    <message>
         <location filename="../plus/schedule.py" line="2423" />
         <source>To-Do</source>
         <translation>去做</translation>
@@ -19916,11 +20148,6 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/pid_dialogs.py" line="2291" />
         <source>Extra</source>
         <translation>额外</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="4908" />
-        <source>General</source>
-        <translation>常规</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="591" />
@@ -19959,11 +20186,6 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/roast_properties.py" line="1736" />
         <source>Roast</source>
         <translation>烘焙</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="3015" />
-        <source>Details</source>
-        <translation>详细</translation>
     </message>
     <message>
         <location filename="../artisanlib/roast_properties.py" line="3016" />
@@ -20069,7 +20291,7 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/background.py" line="939" />
         <location filename="../tilauscope/roast_plan_model.py" line="1204" />
         <location filename="../tilauscope/roast_plan_model.py" line="879" />
-        <location filename="../tilauscope/roast_properties.py" line="6808" />
+        <location filename="../tilauscope/roast_properties.py" line="6829" />
         <location filename="../tilauscope/brew_advisor_dialog.py" line="2348" />
         <location filename="../tilauscope/brew_advisor_dialog.py" line="1556" />
         <source>Time</source>
@@ -20105,6 +20327,15 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../tilauscope/graph/annotation_text.py" line="90" />
         <source>Soak</source>
         <translation>恒温</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="76" />
+        <location filename="../artisanlib/transposer.py" line="1261" />
+        <location filename="../artisanlib/transposer.py" line="1186" />
+        <location filename="../artisanlib/transposer.py" line="1077" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="76" />
+        <source>Result</source>
+        <translation>结果</translation>
     </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="269" />
@@ -20485,13 +20716,6 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>目标</translation>
     </message>
     <message>
-        <location filename="../artisanlib/transposer.py" line="1261" />
-        <location filename="../artisanlib/transposer.py" line="1186" />
-        <location filename="../artisanlib/transposer.py" line="1077" />
-        <source>Result</source>
-        <translation>结果</translation>
-    </message>
-    <message>
         <source>Delete Wheel</source>
         <translation type="vanished">删除轮</translation>
     </message>
@@ -20503,19 +20727,23 @@ To keep it free and current please support us with your donation and subscribe t
     <name>Textbox</name>
     <message>
         <location filename="../artisanlib/canvas.py" line="584" />
-        <location filename="../tilauscope/roast_properties.py" line="5727" />
+        <location filename="../tilauscope/roast_properties.py" line="5748" />
         <source>Defects</source>
         <translation>瑕疵</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="53" />
         <location filename="../artisanlib/canvas.py" line="575" />
         <location filename="../artisanlib/canvas.py" line="543" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="53" />
         <location filename="../tilauscope/alarms.py" line="137" />
         <source>Finish</source>
         <translation>结束</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="100" />
         <location filename="../artisanlib/canvas.py" line="551" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="100" />
         <location filename="../tilauscope/cave/viewer.py" line="1770" />
         <source>Taste</source>
         <translation>味道</translation>
@@ -20721,8 +20949,10 @@ To keep it free and current please support us with your donation and subscribe t
 </context><context>
     <name>Toolbar</name>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="69" />
         <location filename="../artisanlib/main.py" line="845" />
         <location filename="../artisanlib/main.py" line="802" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="69" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="344" />
         <location filename="../tilauscope/onboarding.py" line="385" />
         <source>Back</source>
@@ -20776,7 +21006,9 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>放大（Ctrl+向上滚动 / 捏合）</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="33" />
         <location filename="../artisanlib/main.py" line="3095" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="33" />
         <location filename="../tilauscope/window/lifecycle.py" line="1002" />
         <location filename="../tilauscope/window/build.py" line="582" />
         <location filename="../tilauscope/webclient.py" line="945" />
@@ -20784,23 +21016,31 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>开始记录</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="34" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
         <location filename="../artisanlib/main.py" line="3144" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="34" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
         <location filename="../tilauscope/roast_asssistant.py" line="1956" />
         <location filename="../tilauscope/beancave_roast_card.py" line="353" />
         <location filename="../tilauscope/beancave_roast_card.py" line="214" />
-        <location filename="../tilauscope/roast_properties.py" line="5474" />
+        <location filename="../tilauscope/roast_properties.py" line="5495" />
         <source>Charge</source>
         <translation>投豆</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="35" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
         <location filename="../artisanlib/main.py" line="3166" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="35" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
         <location filename="../tilauscope/cave/analysis_view.py" line="805" />
         <location filename="../tilauscope/roast_asssistant.py" line="2926" />
         <location filename="../tilauscope/roast_plan_model.py" line="1558" />
         <location filename="../tilauscope/roast_plan_model.py" line="413" />
         <location filename="../tilauscope/beancave_roast_card.py" line="357" />
         <location filename="../tilauscope/beancave_roast_card.py" line="220" />
-        <location filename="../tilauscope/roast_properties.py" line="5475" />
+        <location filename="../tilauscope/roast_properties.py" line="5496" />
         <source>Drop</source>
         <translation>排豆</translation>
     </message>
@@ -24296,7 +24536,7 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>暂无</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1189" />
+        <location filename="../tilauscope/cave/printing.py" line="1191" />
         <location filename="../tilauscope/coffee_share_dialog.py" line="180" />
         <source>TilauScope coffee</source>
         <translation>TilauScope 咖啡</translation>
@@ -24327,8 +24567,8 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>包已保存：{0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1182" />
-        <location filename="../tilauscope/cave/printing.py" line="1171" />
+        <location filename="../tilauscope/cave/printing.py" line="1184" />
+        <location filename="../tilauscope/cave/printing.py" line="1173" />
         <location filename="../tilauscope/coffee_share_dialog.py" line="214" />
         <source>Import coffee</source>
         <translation>导入咖啡</translation>
@@ -24887,7 +25127,9 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>无法检测位置。</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="45" />
         <location filename="../tilaucore/roast_summary.py" line="107" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="45" />
         <location filename="../tilauscope/cave/viewer_detail.py" line="57" />
         <source>Not recorded</source>
         <translation>未记录</translation>
@@ -24903,11 +25145,15 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>烘焙成本 {0} · {1}/公斤烘焙豆</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="58" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="58" />
         <location filename="../tilauscope/cave/viewer_detail.py" line="105" />
         <source>Charge → Drop</source>
         <translation>投豆 → 排豆</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="61" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="61" />
         <location filename="../tilauscope/cave/viewer_detail.py" line="108" />
         <source>rebuilt</source>
         <translation>重建</translation>
@@ -25559,7 +25805,7 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>请先选择一次烘烤。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1077" />
+        <location filename="../tilauscope/cave/printing.py" line="1079" />
         <location filename="../tilauscope/cave/viewer.py" line="2387" />
         <source>Missing Bean</source>
         <translation>缺少豆子</translation>
@@ -27443,7 +27689,7 @@ If the application just started, indexing may still be running — try again in 
         <translation>无法读取豆类库文件，因此不会保存任何内容。修复或恢复 beancave.json，然后重新打开 BeanCave。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1146" />
+        <location filename="../tilauscope/cave/printing.py" line="1148" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1340" />
         <source>Unable to save file</source>
         <translation>无法保存文件</translation>
@@ -27545,7 +27791,7 @@ If the application just started, indexing may still be running — try again in 
         <translation>文件错误</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1053" />
+        <location filename="../tilauscope/cave/printing.py" line="1055" />
         <location filename="../tilauscope/cave/printing.py" line="192" />
         <location filename="../tilauscope/cave/printing.py" line="154" />
         <source>File not found</source>
@@ -27568,19 +27814,19 @@ If the application just started, indexing may still be running — try again in 
         <translation>访问主 TilauScope 例程时出错。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1045" />
+        <location filename="../tilauscope/cave/printing.py" line="1047" />
         <location filename="../tilauscope/cave/printing.py" line="185" />
         <source>TilauScope load</source>
         <translation>TilauScope 加载</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1046" />
+        <location filename="../tilauscope/cave/printing.py" line="1048" />
         <location filename="../tilauscope/cave/printing.py" line="186" />
         <source>Please, select a roast fist from the list.</source>
         <translation>请从列表中选择一个烘焙。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1052" />
+        <location filename="../tilauscope/cave/printing.py" line="1054" />
         <location filename="../tilauscope/cave/printing.py" line="191" />
         <source>File Error</source>
         <translation>文件错误</translation>
@@ -27665,7 +27911,7 @@ If the application just started, indexing may still be running — try again in 
         <translation>打印机：盖打开</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1008" />
+        <location filename="../tilauscope/cave/printing.py" line="1010" />
         <location filename="../tilauscope/cave/printing.py" line="675" />
         <location filename="../tilauscope/cave/printing.py" line="547" />
         <source>A print is already in progress</source>
@@ -27682,113 +27928,119 @@ If the application just started, indexing may still be running — try again in 
         <translation>请选择 2 或 3 次烘焙以制作拼配标签。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="723" />
-        <location filename="../tilauscope/cave/printing.py" line="688" />
-        <source>There is no more labels on the roll, please load a new roll</source>
-        <translation>卷上没有更多标签，请加载新卷</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="691" />
+        <location filename="../tilauscope/cave/printing.py" line="689" />
         <source>The blend label needs 50 × 30 mm labels</source>
         <translation>拼配标签需要 50 × 30 mm 标签纸</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="698" />
+        <location filename="../tilauscope/cave/printing.py" line="696" />
         <source>Could not read</source>
         <translation>无法读取</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="731" />
+        <location filename="../tilauscope/cave/printing.py" line="721" />
+        <source>There is no more labels on the roll, please load a new roll</source>
+        <translation>卷上没有更多标签，请加载新卷</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="725" />
         <source>Label size or type of paper was not correctly detected, please close and retry to open bean cave</source>
         <translation>标签大小或纸张类型检测不正确，请关闭并重新打开豆库</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="735" />
+        <location filename="../tilauscope/cave/printing.py" line="737" />
         <source>unsupported paper size</source>
         <translation>不支持的纸张大小</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="788" />
-        <location filename="../tilauscope/cave/printing.py" line="759" />
+        <location filename="../tilauscope/cave/printing.py" line="790" />
+        <location filename="../tilauscope/cave/printing.py" line="761" />
         <source>Preview for {0}</source>
         <translation>{0} 的预览</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="818" />
+        <location filename="../tilauscope/cave/printing.py" line="820" />
         <source>Print now</source>
         <translation>立即打印</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="857" />
+        <location filename="../tilauscope/cave/printing.py" line="859" />
         <source>Copies</source>
         <translation>份数</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="945" />
+        <location filename="../tilauscope/cave/printing.py" line="947" />
         <source>{0} labels printed</source>
         <translation>{0} 个标签已打印</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="958" />
+        <location filename="../tilauscope/cave/printing.py" line="960" />
         <source>label(s) remaining on the roll, consider changing the roll.</source>
         <translation>卷上还有个标签，考虑更换卷。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1005" />
+        <location filename="../tilauscope/cave/printing.py" line="1007" />
         <source>Printer not ready</source>
         <translation>打印机未准备好</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1078" />
+        <location filename="../tilauscope/cave/printing.py" line="1080" />
         <source>This roast is linked to a bean that no longer exists in your cave.</source>
         <translation>此烘焙链接到豆库中不存在的豆子。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1141" />
-        <location filename="../tilauscope/cave/printing.py" line="1094" />
+        <location filename="../tilauscope/cave/printing.py" line="1143" />
+        <location filename="../tilauscope/cave/printing.py" line="1096" />
         <source>Label saved to</source>
         <translation>标签已保存到</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1223" />
-        <location filename="../tilauscope/cave/printing.py" line="1116" />
+        <location filename="../tilauscope/cave/printing.py" line="1225" />
+        <location filename="../tilauscope/cave/printing.py" line="1118" />
         <source>Please select a bean from the table first.</source>
         <translation>请先从表格中选择豆子。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1184" />
+        <location filename="../tilauscope/cave/printing.py" line="1186" />
         <source>Set the BeanCave and roast folders first, in Configuration › BEANCAVE.</source>
         <translation>请先在 配置 › BEANCAVE 中设置 BeanCave 和烘焙文件夹。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1196" />
+        <location filename="../tilauscope/cave/printing.py" line="1198" />
         <source>This coffee comes from a newer TilauScope ({0}). Update TilauScope, then import it. Nothing was changed.</source>
         <translation>此咖啡来自更新版本的 TilauScope（{0}）。请先更新 TilauScope，再导入。未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1198" />
+        <location filename="../tilauscope/cave/printing.py" line="1200" />
         <source>This file is damaged or incomplete. Nothing was changed.</source>
         <translation>此文件已损坏或不完整。未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1216" />
+        <location filename="../tilauscope/cave/printing.py" line="1218" />
         <source>Coffee imported: {0}</source>
         <translation>已导入咖啡：{0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1237" />
+        <location filename="../tilauscope/cave/printing.py" line="1239" />
         <source>Save Bean Card</source>
         <translation>保存豆子卡</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1252" />
+        <location filename="../tilauscope/cave/printing.py" line="1254" />
         <source>Bean card saved to</source>
         <translation>豆子卡已保存到</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1257" />
+        <location filename="../tilauscope/cave/printing.py" line="1259" />
         <source>The bean card could not be generated.</source>
         <translation>豆子卡无法生成。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="114" />
+        <location filename="../tilaucore/roast_summary.py" line="109" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="114" />
+        <source>Development {0}</source>
+        <translation>发展阶段{0}</translation>
     </message>
     <message>
         <location filename="../tilaucore/bean_qualifiers.py" line="44" />
@@ -27861,11 +28113,6 @@ If the application just started, indexing may still be running — try again in 
         <translation>从{1} g减少−{0} %</translation>
     </message>
     <message>
-        <location filename="../tilaucore/roast_summary.py" line="109" />
-        <source>Development {0}</source>
-        <translation>发展阶段{0}</translation>
-    </message>
-    <message>
         <location filename="../tilaucore/roast_summary.py" line="110" />
         <source>First crack at {0}</source>
         <translation>首裂于{0}</translation>
@@ -27933,12 +28180,12 @@ If the application just started, indexing may still be running — try again in 
     <message>
         <location filename="../tilaucore/tasting_log.py" line="62" />
         <source>Burner one notch higher before first crack</source>
-        <translation type="unfinished">一爆前将加热器调高一档</translation>
+        <translation>第一次爆裂前把火力调高一档</translation>
     </message>
     <message>
         <location filename="../tilaucore/tasting_log.py" line="63" />
         <source>Flat, papery usually means too little heat reaching first crack.</source>
-        <translation type="unfinished">平淡、纸张味通常意味着到一爆时热量不足。</translation>
+        <translation>扁平、干纸般的味道通常意味着传到第一次爆裂的热量不足。</translation>
     </message>
     <message>
         <location filename="../tilaucore/tasting_log.py" line="64" />
@@ -27998,12 +28245,12 @@ If the application just started, indexing may still be running — try again in 
     <message>
         <location filename="../tilaucore/tasting_log.py" line="102" />
         <source>Sweetness</source>
-        <translation type="unfinished">甜感</translation>
+        <translation>甜度</translation>
     </message>
     <message>
         <location filename="../tilaucore/tasting_log.py" line="103" />
         <source>Body</source>
-        <translation type="unfinished">醇厚度</translation>
+        <translation>醇厚度</translation>
     </message>
     <message>
         <location filename="../tilaucore/tasting_log.py" line="106" />
@@ -29864,6 +30111,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>达到目标</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="41" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
+        <location filename="../../mobile/i18n_pages/common.py" line="41" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
         <location filename="../tilauscope/graph/annotation_text.py" line="116" />
         <location filename="../tilauscope/energy_panel.py" line="103" />
         <source>Estimated</source>
@@ -29899,7 +30150,9 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">混合物</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="159" />
         <location filename="../tilaucore/bean_text.py" line="21" />
+        <location filename="../../mobile/i18n_pages/common.py" line="159" />
         <location filename="../tilauscope/roast_insights.py" line="209" />
         <location filename="../tilauscope/label_printer.py" line="917" />
         <location filename="../tilauscope/label_printer.py" line="678" />
@@ -29915,8 +30168,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>品种</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="156" />
+        <location filename="../../mobile/i18n_pages/common.py" line="156" />
         <location filename="../tilauscope/beancave_social_card.py" line="78" />
-        <location filename="../tilauscope/roast_properties.py" line="1366" />
+        <location filename="../tilauscope/roast_properties.py" line="1385" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="700" />
         <location filename="../tilauscope/label_printer.py" line="919" />
         <location filename="../tilauscope/label_printer.py" line="680" />
@@ -29924,8 +30179,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>海拔</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="188" />
+        <location filename="../../mobile/i18n_pages/common.py" line="188" />
         <location filename="../tilauscope/beancave_social_card.py" line="65" />
-        <location filename="../tilauscope/roast_properties.py" line="2956" />
+        <location filename="../tilauscope/roast_properties.py" line="2975" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="367" />
         <location filename="../tilauscope/label_printer.py" line="896" />
         <location filename="../tilauscope/label_printer.py" line="682" />
@@ -29933,6 +30190,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>产季</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="168" />
+        <location filename="../../mobile/i18n_pages/common.py" line="168" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1085" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="366" />
         <location filename="../tilauscope/label_printer.py" line="838" />
@@ -29940,6 +30199,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>单一产地</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="155" />
+        <location filename="../../mobile/i18n_pages/common.py" line="155" />
         <location filename="../tilauscope/beancave_social_card.py" line="90" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="701" />
         <location filename="../tilauscope/label_printer.py" line="889" />
@@ -29953,12 +30214,16 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>烤制</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="22" />
+        <location filename="../../mobile/i18n_pages/common.py" line="22" />
         <location filename="../tilauscope/graph/annotation_text.py" line="148" />
         <location filename="../tilauscope/roast_review_panel.py" line="346" />
         <source>DEV</source>
         <translation>开发</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="46" />
+        <location filename="../../mobile/i18n_pages/common.py" line="46" />
         <location filename="../tilauscope/graph/curve.py" line="373" />
         <location filename="../tilauscope/roast_asssistant.py" line="5057" />
         <location filename="../tilauscope/roast_review_panel.py" line="388" />
@@ -30005,6 +30270,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>正常</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="162" />
+        <location filename="../../mobile/i18n_pages/common.py" line="162" />
         <location filename="../tilauscope/beancave_social_card.py" line="117" />
         <location filename="../tilauscope/roast_insights.py" line="167" />
         <source>Water activity</source>
@@ -30017,6 +30284,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">清除</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="67" />
+        <location filename="../../mobile/i18n_pages/common.py" line="67" />
         <location filename="../tilauscope/cave/analysis.py" line="380" />
         <location filename="../tilauscope/beancave_storage_tab.py" line="90" />
         <source>Optimal</source>
@@ -30029,10 +30298,12 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>aw 未测量</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="146" />
+        <location filename="../../mobile/i18n_pages/common.py" line="146" />
         <location filename="../tilauscope/graph/curve.py" line="2669" />
         <location filename="../tilauscope/graph/curve.py" line="449" />
         <location filename="../tilauscope/beancave_roast_card.py" line="348" />
-        <location filename="../tilauscope/roast_properties.py" line="2751" />
+        <location filename="../tilauscope/roast_properties.py" line="2770" />
         <location filename="../tilauscope/beancave_storage_tab.py" line="433" />
         <source>Bean</source>
         <translation>咖啡豆</translation>
@@ -30072,6 +30343,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>⬥  保存</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="17" />
+        <location filename="../../mobile/i18n_pages/common.py" line="17" />
         <location filename="../tilauscope/tilau_updater.py" line="731" />
         <location filename="../tilauscope/tilau_updater.py" line="552" />
         <location filename="../tilauscope/routine_check.py" line="395" />
@@ -30079,9 +30352,9 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>稍后</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1251" />
-        <location filename="../tilauscope/cave/printing.py" line="1140" />
-        <location filename="../tilauscope/cave/printing.py" line="1093" />
+        <location filename="../tilauscope/cave/printing.py" line="1253" />
+        <location filename="../tilauscope/cave/printing.py" line="1142" />
+        <location filename="../tilauscope/cave/printing.py" line="1095" />
         <location filename="../tilauscope/cave/viewer.py" line="2478" />
         <location filename="../tilauscope/tilau_exceptions.py" line="265" />
         <location filename="../tilauscope/routine_check.py" line="522" />
@@ -30107,6 +30380,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>下一步</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="207" />
+        <location filename="../../mobile/i18n_pages/common.py" line="207" />
         <location filename="../tilauscope/devices.py" line="592" />
         <location filename="../tilauscope/onboarding.py" line="416" />
         <source>Your name</source>
@@ -30125,8 +30400,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>重新扫描</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="167" />
+        <location filename="../../mobile/i18n_pages/common.py" line="167" />
         <location filename="../tilauscope/devices.py" line="2962" />
-        <location filename="../tilauscope/roast_properties.py" line="3145" />
+        <location filename="../tilauscope/roast_properties.py" line="3164" />
         <location filename="../tilauscope/onboarding.py" line="1069" />
         <source>Choose…</source>
         <translation>选择……</translation>
@@ -30155,7 +30432,9 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>已识别 · 未配置</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="32" />
         <location filename="../tilaucore/roast_summary.py" line="106" />
+        <location filename="../../mobile/i18n_pages/common.py" line="32" />
         <location filename="../tilauscope/cave/viewer_detail.py" line="116" />
         <location filename="../tilauscope/devices.py" line="950" />
         <location filename="../tilauscope/beancave_roast_card.py" line="143" />
@@ -30164,6 +30443,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>颜色</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="149" />
+        <location filename="../../mobile/i18n_pages/common.py" line="149" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="244" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="70" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="321" />
@@ -30171,6 +30452,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>基础信息</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="189" />
+        <location filename="../../mobile/i18n_pages/common.py" line="189" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="373" />
         <source>SCA</source>
         <translation>SCA</translation>
@@ -30189,6 +30472,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>编辑类型、品类、处理方法、物种、品种、密度、湿度</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="150" />
+        <location filename="../../mobile/i18n_pages/common.py" line="150" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1050" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="246" />
         <location filename="../tilauscope/beancave_social_card.py" line="185" />
@@ -30198,6 +30483,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>产地</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="154" />
+        <location filename="../../mobile/i18n_pages/common.py" line="154" />
         <location filename="../tilauscope/beancave_social_card.py" line="89" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="698" />
         <source>Farm</source>
@@ -30211,9 +30498,11 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>新产季</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="31" />
+        <location filename="../../mobile/i18n_pages/common.py" line="31" />
         <location filename="../tilauscope/roast_asssistant.py" line="119" />
         <location filename="../tilauscope/roast_plan_model.py" line="1308" />
-        <location filename="../tilauscope/roast_properties.py" line="3374" />
+        <location filename="../tilauscope/roast_properties.py" line="3393" />
         <location filename="../tilauscope/brew_advisor_dialog.py" line="62" />
         <source>Espresso</source>
         <translation>浓缩咖啡</translation>
@@ -30224,7 +30513,7 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>标签无法构建，因此未发送任何内容到打印机。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="948" />
+        <location filename="../tilauscope/cave/printing.py" line="950" />
         <location filename="../tilauscope/brew_advisor_dialog.py" line="2387" />
         <source>Label printed</source>
         <translation>标签已打印</translation>
@@ -30237,6 +30526,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>未配置秤</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="151" />
+        <location filename="../../mobile/i18n_pages/common.py" line="151" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1233" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="248" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="73" />
@@ -30245,8 +30536,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
     </message>
     <message>
         <location filename="../tilauscope/cave/widgets.py" line="663" />
-        <location filename="../tilauscope/moisture_window.py" line="181" />
-        <location filename="../tilauscope/moisture_window.py" line="169" />
+        <location filename="../tilauscope/moisture_window.py" line="197" />
+        <location filename="../tilauscope/moisture_window.py" line="185" />
         <location filename="../tilauscope/roast_properties.py" line="536" />
         <location filename="../tilauscope/roast_properties.py" line="497" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="133" />
@@ -30282,7 +30573,7 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
     <message>
         <location filename="../tilaucore/bean_text.py" line="23" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1068" />
-        <location filename="../tilauscope/roast_properties.py" line="2954" />
+        <location filename="../tilauscope/roast_properties.py" line="2973" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="355" />
         <source>Altitude:</source>
         <translation>海拔：</translation>
@@ -30346,6 +30637,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>品种：</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="78" />
+        <location filename="../../mobile/i18n_pages/common.py" line="78" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1178" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="453" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="448" />
@@ -30363,8 +30656,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1187" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1185" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="828" />
-        <location filename="../tilauscope/roast_properties.py" line="3457" />
-        <location filename="../tilauscope/roast_properties.py" line="2595" />
+        <location filename="../tilauscope/roast_properties.py" line="3476" />
+        <location filename="../tilauscope/roast_properties.py" line="2614" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="857" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="462" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="460" />
@@ -30435,6 +30728,8 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>无法提取豆子数据</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="170" />
+        <location filename="../../mobile/i18n_pages/common.py" line="170" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1576" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="760" />
         <location filename="../tilauscope/beancave_zone_editors.py" line="740" />
@@ -30448,80 +30743,90 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>已分配</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1130" />
-        <location filename="../tilauscope/cave/printing.py" line="1085" />
-        <location filename="../tilauscope/roast_properties.py" line="2331" />
+        <location filename="../tilauscope/cave/printing.py" line="1132" />
+        <location filename="../tilauscope/cave/printing.py" line="1087" />
+        <location filename="../tilauscope/roast_properties.py" line="2350" />
         <source>PDF Files (*.pdf)</source>
         <translation>PDF 文件 (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3090" />
+        <location filename="../../mobile/i18n_pages/common.py" line="225" />
+        <location filename="../../mobile/i18n_pages/common.py" line="225" />
+        <location filename="../tilauscope/roast_properties.py" line="3109" />
         <source>Roast level</source>
         <translation>烘烤度</translation>
     </message>
     <message>
         <location filename="../tilaucore/bean_qualifiers.py" line="93" />
-        <location filename="../tilauscope/roast_properties.py" line="3212" />
+        <location filename="../tilauscope/roast_properties.py" line="3231" />
         <source>wants a faster roast</source>
         <translation>想要更快的烘焙</translation>
     </message>
     <message>
         <location filename="../tilaucore/bean_qualifiers.py" line="95" />
-        <location filename="../tilauscope/roast_properties.py" line="3214" />
+        <location filename="../tilauscope/roast_properties.py" line="3233" />
         <source>takes a slower roast</source>
         <translation>需要更慢的烘焙</translation>
     </message>
     <message>
         <location filename="../tilaucore/bean_qualifiers.py" line="96" />
-        <location filename="../tilauscope/roast_properties.py" line="3216" />
+        <location filename="../tilauscope/roast_properties.py" line="3235" />
         <source>keeps the standard pace</source>
         <translation>保持标准节奏</translation>
     </message>
     <message>
         <location filename="../tilaucore/roast_summary.py" line="116" />
-        <location filename="../tilauscope/roast_properties.py" line="5788" />
-        <location filename="../tilauscope/roast_properties.py" line="4963" />
-        <location filename="../tilauscope/roast_properties.py" line="4714" />
+        <location filename="../tilauscope/roast_properties.py" line="5809" />
+        <location filename="../tilauscope/roast_properties.py" line="4982" />
+        <location filename="../tilauscope/roast_properties.py" line="4733" />
         <source>Whole bean</source>
         <translation>整豆</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4890" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="136" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="136" />
+        <location filename="../tilauscope/roast_properties.py" line="4909" />
         <source>Medium Dark</source>
         <translation>中深度</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4892" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="138" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="138" />
+        <location filename="../tilauscope/roast_properties.py" line="4911" />
         <source>Medium Light</source>
         <translation>中浅度</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4894" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="140" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="140" />
+        <location filename="../tilauscope/roast_properties.py" line="4913" />
         <source>Very Light</source>
         <translation>很浅</translation>
     </message>
     <message>
         <location filename="../tilauscope/roast_asssistant.py" line="3368" />
-        <location filename="../tilauscope/roast_properties.py" line="5476" />
+        <location filename="../tilauscope/roast_properties.py" line="5497" />
         <source>Dev</source>
         <translation>偏差</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/viewer_multi.py" line="412" />
-        <location filename="../tilauscope/roast_properties.py" line="5477" />
+        <location filename="../tilauscope/roast_properties.py" line="5498" />
         <source>DTR</source>
         <translation>DTR</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="63" />
         <location filename="../tilaucore/roast_summary.py" line="103" />
+        <location filename="../../mobile/i18n_pages/common.py" line="63" />
         <location filename="../tilauscope/cave/analysis.py" line="522" />
         <location filename="../tilauscope/beancave_roast_card.py" line="154" />
-        <location filename="../tilauscope/roast_properties.py" line="5662" />
+        <location filename="../tilauscope/roast_properties.py" line="5683" />
         <source>Roasted weight</source>
         <translation>焙烤后重量</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1145" />
+        <location filename="../tilauscope/cave/printing.py" line="1147" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1345" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1339" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1311" />
@@ -30533,40 +30838,50 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <location filename="../tilauscope/alog_repair.py" line="1980" />
         <location filename="../tilauscope/alog_repair.py" line="1652" />
         <location filename="../tilauscope/alog_repair.py" line="1602" />
-        <location filename="../tilauscope/roast_properties.py" line="6411" />
-        <location filename="../tilauscope/roast_properties.py" line="6389" />
+        <location filename="../tilauscope/roast_properties.py" line="6432" />
+        <location filename="../tilauscope/roast_properties.py" line="6410" />
         <source>Save Error</source>
         <translation>保存错误</translation>
     </message>
     <message>
         <location filename="../tilauscope/alog_repair.py" line="752" />
-        <location filename="../tilauscope/roast_properties.py" line="6735" />
+        <location filename="../tilauscope/roast_properties.py" line="6756" />
         <source>All</source>
         <translation>全部</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="163" />
+        <location filename="../../mobile/i18n_pages/common.py" line="163" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1435" />
         <location filename="../tilauscope/beancave_social_card.py" line="75" />
         <source>SCA score</source>
         <translation>SCA评分</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="152" />
+        <location filename="../../mobile/i18n_pages/common.py" line="152" />
         <location filename="../tilauscope/beancave_social_card.py" line="89" />
         <source>Country</source>
         <translation>国家</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="160" />
+        <location filename="../../mobile/i18n_pages/common.py" line="160" />
         <location filename="../tilauscope/cave/bean_tab_build.py" line="521" />
         <location filename="../tilauscope/beancave_social_card.py" line="97" />
         <source>Species</source>
         <translation>种类</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="158" />
+        <location filename="../../mobile/i18n_pages/common.py" line="158" />
         <location filename="../tilauscope/beancave_social_card.py" line="114" />
         <source>Category</source>
         <translation>分类</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="262" />
+        <location filename="../../mobile/i18n_pages/common.py" line="262" />
         <location filename="../tilauscope/tilauscope_types.py" line="1243" />
         <source>Printing…</source>
         <translation>打印中…</translation>
@@ -30584,12 +30899,16 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>请先选择有效的 ALog 目录。</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="231" />
+        <location filename="../../mobile/i18n_pages/common.py" line="231" />
         <location filename="../tilauscope/graph/curve.py" line="718" />
         <location filename="../tilauscope/alog_repair.py" line="1805" />
         <source>Undo</source>
         <translation>撤销</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="243" />
+        <location filename="../../mobile/i18n_pages/common.py" line="243" />
         <location filename="../tilauscope/cave/tasting_dialog.py" line="201" />
         <location filename="../tilauscope/cave/tasting_dialog.py" line="185" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="407" />
@@ -30616,7 +30935,7 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>基于风味轮选择风味笔记。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1172" />
+        <location filename="../tilauscope/cave/printing.py" line="1174" />
         <location filename="../tilauscope/cave/bean_tab.py" line="1249" />
         <location filename="../tilauscope/cave/viewer.py" line="1829" />
         <location filename="../tilauscope/beancave_sack_wizard.py" line="1845" />
@@ -30624,11 +30943,15 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>发生意外错误</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="140" />
+        <location filename="../../mobile/i18n_pages/common.py" line="140" />
         <location filename="../tilauscope/beancave_roast_card.py" line="153" />
         <source>Green weight</source>
-        <translation type="unfinished">生豆重量</translation>
+        <translation>生豆重量</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="141" />
+        <location filename="../../mobile/i18n_pages/common.py" line="141" />
         <location filename="../tilauscope/cave/viewer_multi.py" line="414" />
         <location filename="../tilauscope/cave/analysis.py" line="685" />
         <location filename="../tilauscope/cave/analysis.py" line="520" />
@@ -30637,6 +30960,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>失重</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="26" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="57" />
+        <location filename="../../mobile/i18n_pages/common.py" line="26" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="57" />
         <location filename="../tilauscope/cave/analysis_view.py" line="809" />
         <location filename="../tilauscope/cave/analysis_view.py" line="239" />
         <location filename="../tilauscope/roast_asssistant.py" line="2199" />
@@ -30646,6 +30973,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>脱水结束</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="27" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="58" />
+        <location filename="../../mobile/i18n_pages/common.py" line="27" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="58" />
         <location filename="../tilauscope/cave/analysis_view.py" line="811" />
         <location filename="../tilauscope/beancave_roast_card.py" line="356" />
         <location filename="../tilauscope/beancave_roast_card.py" line="219" />
@@ -30653,11 +30984,15 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>一爆</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="143" />
+        <location filename="../../mobile/i18n_pages/common.py" line="143" />
         <location filename="../tilauscope/beancave_roast_card.py" line="335" />
         <source>Air temperature</source>
-        <translation type="unfinished">空气温度</translation>
+        <translation>进风温度</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="144" />
+        <location filename="../../mobile/i18n_pages/common.py" line="144" />
         <location filename="../tilauscope/graph/curve.py" line="3334" />
         <location filename="../tilauscope/cave/viewer.py" line="464" />
         <location filename="../tilauscope/beancave_roast_card.py" line="336" />
@@ -30665,18 +31000,20 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>升温速率</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="147" />
+        <location filename="../../mobile/i18n_pages/common.py" line="147" />
         <location filename="../tilauscope/beancave_roast_card.py" line="349" />
         <source>Rise</source>
-        <translation type="unfinished">上升</translation>
+        <translation>上升</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="942" />
+        <location filename="../tilauscope/cave/printing.py" line="944" />
         <location filename="../tilauscope/sack_manager.py" line="1117" />
         <source>Stopped after {0} of {1} labels</source>
         <translation>在 {0} / {1} 个标签后停止</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="971" />
+        <location filename="../tilauscope/cave/printing.py" line="973" />
         <location filename="../tilauscope/sack_manager.py" line="1177" />
         <source>Printing stopped — see the message</source>
         <translation>打印已停止 — 查看消息</translation>
@@ -30698,10 +31035,12 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>AirWave</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="25" />
+        <location filename="../../mobile/i18n_pages/common.py" line="25" />
         <location filename="../tilauscope/alarms.py" line="1186" />
         <location filename="../tilauscope/tilau_exceptions.py" line="240" />
         <source>Done</source>
-        <translation type="unfinished">完成</translation>
+        <translation>完成</translation>
     </message>
     <message>
         <location filename="../tilauscope/device_setup/extra_card.py" line="91" />
@@ -30716,14 +31055,18 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">电子秤</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="180" />
+        <location filename="../../mobile/i18n_pages/common.py" line="180" />
         <location filename="../tilauscope/moisture_window.py" line="85" />
         <source>MOISTURE &amp; DENSITY</source>
-        <translation type="unfinished">含水量与密度</translation>
+        <translation>水分与密度</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="179" />
+        <location filename="../../mobile/i18n_pages/common.py" line="179" />
         <location filename="../tilauscope/moisture_window.py" line="93" />
         <source>% moisture</source>
-        <translation type="unfinished">% 含水量</translation>
+        <translation>% 水分</translation>
     </message>
     <message>
         <location filename="../tilauscope/moisture_window.py" line="94" />
@@ -30746,29 +31089,33 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">Config › Sensors 中没有测量仪</translation>
     </message>
     <message>
-        <location filename="../tilauscope/moisture_window.py" line="166" />
+        <location filename="../tilauscope/moisture_window.py" line="182" />
         <source>Fill the cup and press the button</source>
         <translation type="unfinished">装满样品杯后按下按钮</translation>
     </message>
     <message>
-        <location filename="../tilauscope/moisture_window.py" line="175" />
+        <location filename="../../mobile/i18n_pages/common.py" line="178" />
+        <location filename="../../mobile/i18n_pages/common.py" line="178" />
+        <location filename="../tilauscope/moisture_window.py" line="191" />
         <source>Meter disconnected</source>
-        <translation type="unfinished">测量仪已断开</translation>
+        <translation>称重仪已断开</translation>
     </message>
     <message>
-        <location filename="../tilauscope/moisture_window.py" line="230" />
+        <location filename="../tilauscope/moisture_window.py" line="246" />
         <source>Outside the field's range</source>
         <translation type="unfinished">超出字段范围</translation>
     </message>
     <message>
-        <location filename="../tilauscope/moisture_window.py" line="231" />
+        <location filename="../tilauscope/moisture_window.py" line="247" />
         <source>Not used:&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</source>
         <translation type="unfinished">未使用：&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../tilauscope/moisture_window.py" line="239" />
+        <location filename="../../mobile/i18n_pages/common.py" line="181" />
+        <location filename="../../mobile/i18n_pages/common.py" line="181" />
+        <location filename="../tilauscope/moisture_window.py" line="255" />
         <source>Replace values?</source>
-        <translation type="unfinished">替换数值？</translation>
+        <translation>替换数值？</translation>
     </message>
     <message>
         <location filename="../tilauscope/graph/annotation_text.py" line="110" />
@@ -30787,7 +31134,7 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>打印标签</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="975" />
+        <location filename="../tilauscope/cave/printing.py" line="977" />
         <source>The label did not print: {0}
 
 Check the printer is on and the roll is loaded, then try again.</source>
@@ -30796,17 +31143,1317 @@ Check the printer is on and the roll is loaded, then try again.</source>
 检查打印机是否打开且纸卷已装入，然后重试。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1105" />
-        <location filename="../tilauscope/cave/printing.py" line="1099" />
-        <location filename="../tilauscope/cave/printing.py" line="1061" />
+        <location filename="../tilauscope/cave/printing.py" line="1107" />
+        <location filename="../tilauscope/cave/printing.py" line="1101" />
+        <location filename="../tilauscope/cave/printing.py" line="1063" />
         <source>PDF file was not generated.</source>
         <translation>PDF 文件未生成。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/printing.py" line="1129" />
-        <location filename="../tilauscope/cave/printing.py" line="1085" />
+        <location filename="../tilauscope/cave/printing.py" line="1131" />
+        <location filename="../tilauscope/cave/printing.py" line="1087" />
         <source>Save Label PDF</source>
         <translation>保存标签 PDF</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="29" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="99" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
+        <location filename="../../mobile/i18n_pages/common.py" line="29" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="99" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
+        <source>Extractor</source>
+        <translation type="unfinished">提取器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="125" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="125" />
+        <source>Burner {0} %</source>
+        <translation type="unfinished">火力 {0} %</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="79" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="211" />
+        <location filename="../../mobile/i18n_pages/common.py" line="79" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="211" />
+        <source>Now</source>
+        <translation type="unfinished">现在</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="215" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="215" />
+        <source>Next: {0} at {1}°</source>
+        <translation type="unfinished">下一步：{1}° 时 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="222" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="222" />
+        <source>First crack in about {0}</source>
+        <translation type="unfinished">约 {0} 后一爆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="237" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="226" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="237" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="226" />
+        <source>In about {0}</source>
+        <translation type="unfinished">约 {0} 后</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="230" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="230" />
+        <source>Drop at {0}°</source>
+        <translation type="unfinished">{0}° 下豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="133" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="133" />
+        <source>Extremely Dark</source>
+        <translation type="unfinished">极深</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="134" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="134" />
+        <source>Very Dark</source>
+        <translation type="unfinished">很深</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="135" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="135" />
+        <source>Dark</source>
+        <translation type="unfinished">深</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="137" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="137" />
+        <source>Medium</source>
+        <translation type="unfinished">中度</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="139" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="139" />
+        <source>Light</source>
+        <translation type="unfinished">浅度</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
+        <source>Cool end</source>
+        <translation type="unfinished">冷却末端</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="50" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="65" />
+        <location filename="../../mobile/i18n_pages/common.py" line="50" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="65" />
+        <source>Conditional</source>
+        <translation type="unfinished">条件性</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="18" />
+        <location filename="../../mobile/i18n_pages/common.py" line="18" />
+        <source>Try again</source>
+        <translation type="unfinished">重试</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="19" />
+        <location filename="../../mobile/i18n_pages/common.py" line="19" />
+        <source>Starting…</source>
+        <translation>正在启动…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="20" />
+        <location filename="../../mobile/i18n_pages/common.py" line="20" />
+        <source>Room</source>
+        <translation>室温</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="21" />
+        <location filename="../../mobile/i18n_pages/common.py" line="21" />
+        <source>Roast complete</source>
+        <translation type="unfinished">烘焙完成</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="23" />
+        <location filename="../../mobile/i18n_pages/common.py" line="23" />
+        <source>BEANS</source>
+        <translation type="unfinished">豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="24" />
+        <location filename="../../mobile/i18n_pages/common.py" line="24" />
+        <source>ROR</source>
+        <translation type="unfinished">ROR</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="28" />
+        <location filename="../../mobile/i18n_pages/common.py" line="28" />
+        <source>Plan</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="30" />
+        <location filename="../../mobile/i18n_pages/common.py" line="30" />
+        <source>Omni</source>
+        <translation type="unfinished">Omni</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="33" />
+        <location filename="../../mobile/i18n_pages/common.py" line="33" />
+        <source>Roasted weight must be below the green weight ({0} g)</source>
+        <translation type="unfinished">熟豆重量必须小于生豆重量（{0} g）</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="34" />
+        <location filename="../../mobile/i18n_pages/common.py" line="34" />
+        <source>low</source>
+        <translation type="unfinished">低</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="35" />
+        <location filename="../../mobile/i18n_pages/common.py" line="35" />
+        <source>high</source>
+        <translation type="unfinished">高</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="36" />
+        <location filename="../../mobile/i18n_pages/common.py" line="36" />
+        <source>in range</source>
+        <translation type="unfinished">在范围内</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="37" />
+        <location filename="../../mobile/i18n_pages/common.py" line="37" />
+        <source>planned {0}</source>
+        <translation type="unfinished">计划 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="38" />
+        <location filename="../../mobile/i18n_pages/common.py" line="38" />
+        <source>Last roast</source>
+        <translation type="unfinished">最后烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="39" />
+        <location filename="../../mobile/i18n_pages/common.py" line="39" />
+        <source>No reading</source>
+        <translation>无读数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="40" />
+        <location filename="../../mobile/i18n_pages/common.py" line="40" />
+        <source>Closed</source>
+        <translation type="unfinished">已关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="42" />
+        <location filename="../../mobile/i18n_pages/common.py" line="42" />
+        <source>Learning</source>
+        <translation type="unfinished">学习中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="43" />
+        <location filename="../../mobile/i18n_pages/common.py" line="43" />
+        <source>TARGET</source>
+        <translation type="unfinished">目标</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="44" />
+        <location filename="../../mobile/i18n_pages/common.py" line="44" />
+        <source>Total time</source>
+        <translation type="unfinished">总时间</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="45" />
+        <location filename="../../mobile/i18n_pages/common.py" line="45" />
+        <source>CHARGE NOW</source>
+        <translation type="unfinished">现在投豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="47" />
+        <location filename="../../mobile/i18n_pages/common.py" line="47" />
+        <source>FIRST CRACKS</source>
+        <translation type="unfinished">一爆开始</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="48" />
+        <location filename="../../mobile/i18n_pages/common.py" line="48" />
+        <source>ROLLING</source>
+        <translation type="unfinished">滚动</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="49" />
+        <location filename="../../mobile/i18n_pages/common.py" line="49" />
+        <source>SETTLING</source>
+        <translation type="unfinished">稳定</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="51" />
+        <location filename="../../mobile/i18n_pages/common.py" line="51" />
+        <source>NO.{0}</source>
+        <translation type="unfinished">NO.{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="52" />
+        <location filename="../../mobile/i18n_pages/common.py" line="52" />
+        <source>next</source>
+        <translation type="unfinished">下一个</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="53" />
+        <location filename="../../mobile/i18n_pages/common.py" line="53" />
+        <source>measure</source>
+        <translation type="unfinished">测量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="54" />
+        <location filename="../../mobile/i18n_pages/common.py" line="54" />
+        <source>tap to redo</source>
+        <translation type="unfinished">点击重测</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="55" />
+        <location filename="../../mobile/i18n_pages/common.py" line="55" />
+        <source>{0} darker</source>
+        <translation type="unfinished">比{0}更深</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="56" />
+        <location filename="../../mobile/i18n_pages/common.py" line="56" />
+        <source>lighter {0}</source>
+        <translation type="unfinished">比{0}更浅</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="57" />
+        <location filename="../../mobile/i18n_pages/common.py" line="57" />
+        <source>Measure on the colour meter</source>
+        <translation type="unfinished">在色度计上测量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="58" />
+        <location filename="../../mobile/i18n_pages/common.py" line="58" />
+        <source>Reading</source>
+        <translation type="unfinished">读数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="59" />
+        <location filename="../../mobile/i18n_pages/common.py" line="59" />
+        <source>Average of {0}</source>
+        <translation type="unfinished">{0} 的平均值</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="60" />
+        <location filename="../../mobile/i18n_pages/common.py" line="60" />
+        <source>Spread {0}</source>
+        <translation type="unfinished">分布{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="61" />
+        <location filename="../../mobile/i18n_pages/common.py" line="61" />
+        <source>Save as ground</source>
+        <translation type="unfinished">保存为研磨粉</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="62" />
+        <location filename="../../mobile/i18n_pages/common.py" line="62" />
+        <source>{0} of {1}</source>
+        <translation>第 {0} 个，共 {1} 个</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="64" />
+        <location filename="../../mobile/i18n_pages/common.py" line="64" />
+        <source>Mould risk</source>
+        <translation type="unfinished">霉菌风险</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="65" />
+        <location filename="../../mobile/i18n_pages/common.py" line="65" />
+        <source>Ages fast</source>
+        <translation>老化快</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="66" />
+        <location filename="../../mobile/i18n_pages/common.py" line="66" />
+        <source>Too dry</source>
+        <translation type="unfinished">过干</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="68" />
+        <location filename="../../mobile/i18n_pages/common.py" line="68" />
+        <source>Not measured</source>
+        <translation type="unfinished">未测量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="69" />
+        <location filename="../../mobile/i18n_pages/common.py" line="69" />
+        <source>Well kept. Nothing to do.</source>
+        <translation>保存良好，无需操作。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="70" />
+        <location filename="../../mobile/i18n_pages/common.py" line="70" />
+        <source>Vacuum-sealed</source>
+        <translation type="unfinished">真空密封</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="71" />
+        <location filename="../../mobile/i18n_pages/common.py" line="71" />
+        <source>GrainPro (valve)</source>
+        <translation type="unfinished">GrainPro（带阀）</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="72" />
+        <location filename="../../mobile/i18n_pages/common.py" line="72" />
+        <source>Ecotact bag</source>
+        <translation type="unfinished">Ecotact 麻袋</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="73" />
+        <location filename="../../mobile/i18n_pages/common.py" line="73" />
+        <source>Sealed jar</source>
+        <translation type="unfinished">密封罐</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="74" />
+        <location filename="../../mobile/i18n_pages/common.py" line="74" />
+        <source>Open cloth bag</source>
+        <translation type="unfinished">开口布袋</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="75" />
+        <location filename="../../mobile/i18n_pages/common.py" line="75" />
+        <source>Not set</source>
+        <translation type="unfinished">未设置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="76" />
+        <location filename="../../mobile/i18n_pages/common.py" line="76" />
+        <source>Water activity is in range.</source>
+        <translation>水分活度在范围内。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="77" />
+        <location filename="../../mobile/i18n_pages/common.py" line="77" />
+        <source>WATER ACTIVITY</source>
+        <translation type="unfinished">水活性</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="80" />
+        <location filename="../../mobile/i18n_pages/common.py" line="80" />
+        <source>Best day</source>
+        <translation type="unfinished">最佳日期</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="81" />
+        <location filename="../../mobile/i18n_pages/common.py" line="81" />
+        <source>Omni · filter and espresso</source>
+        <translation type="unfinished">Omni · 手冲和意式浓缩</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="82" />
+        <location filename="../../mobile/i18n_pages/common.py" line="82" />
+        <source>Windows assume an opened bag at room temperature. Frozen coffee and unopened valve bags age far more slowly.</source>
+        <translation>假定开封的袋子在室温下存放。冷冻的咖啡和未开封的阀门袋老化要慢得多。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="83" />
+        <location filename="../../mobile/i18n_pages/common.py" line="83" />
+        <source>Liked it · would roast it the same way</source>
+        <translation type="unfinished">喜欢 · 下次照此烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="84" />
+        <location filename="../../mobile/i18n_pages/common.py" line="84" />
+        <source>Almost · would change a little</source>
+        <translation type="unfinished">接近 · 会稍作调整</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="85" />
+        <location filename="../../mobile/i18n_pages/common.py" line="85" />
+        <source>Did not like it · would roast it differently</source>
+        <translation type="unfinished">不喜欢 · 下次会换一种烘焙方式</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="86" />
+        <location filename="../../mobile/i18n_pages/common.py" line="86" />
+        <source>This roast was shared by another roaster: it is theirs to publish.</source>
+        <translation type="unfinished">这次烘焙由另一位烘焙者分享：发布权属于他们。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="87" />
+        <location filename="../../mobile/i18n_pages/common.py" line="87" />
+        <source>Only a real roast of a coffee of your BeanCave can be published: the library lists a roast under its coffee.</source>
+        <translation type="unfinished">只有你 BeanCave 中某款咖啡的真实烘焙才能发布：资料库将烘焙归于其咖啡之下。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="88" />
+        <location filename="../../mobile/i18n_pages/common.py" line="88" />
+        <source>The library takes a crop year between 1990 and 2100. Correct the crop year in the coffee's BeanCave record, or leave it empty, then publish again.</source>
+        <translation type="unfinished">图书馆只接受收获年份在 1990 至 2100 之间的咖啡。请更正该咖啡在 BeanCave 记录中的收获年份，或将其留空，然后重新发布。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="89" />
+        <location filename="../../mobile/i18n_pages/common.py" line="89" />
+        <source>The library cannot be reached. Check the internet connection, then try again.</source>
+        <translation type="unfinished">无法连接资料库。请检查网络连接，然后重试。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="90" />
+        <location filename="../../mobile/i18n_pages/common.py" line="90" />
+        <source>This roast is too large for the library and cannot be published.</source>
+        <translation type="unfinished">这次烘焙过大，无法发布到资料库。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="91" />
+        <location filename="../../mobile/i18n_pages/common.py" line="91" />
+        <source>Roasted on a {0}. Use it as a curve to read, not to copy.</source>
+        <translation type="unfinished">在 {0} 上烘焙。用作可读取的曲线，而非照搬。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="92" />
+        <location filename="../../mobile/i18n_pages/common.py" line="92" />
+        <source>Roasted on a {0}, like yours</source>
+        <translation type="unfinished">与你一样，使用 {0} 烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="93" />
+        <location filename="../../mobile/i18n_pages/common.py" line="93" />
+        <source>Roasted on a {0}</source>
+        <translation type="unfinished">使用 {0} 烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="94" />
+        <location filename="../../mobile/i18n_pages/common.py" line="94" />
+        <source>1 roast</source>
+        <translation type="unfinished">1条烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="95" />
+        <location filename="../../mobile/i18n_pages/common.py" line="95" />
+        <source>{0} roasts</source>
+        <translation type="unfinished">{0}条烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="96" />
+        <location filename="../../mobile/i18n_pages/common.py" line="96" />
+        <source>Its tasting</source>
+        <translation type="unfinished">它的品鉴</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="97" />
+        <location filename="../../mobile/i18n_pages/common.py" line="97" />
+        <source>The roast card could not be loaded: the library cannot be reached. Check the internet connection, then select the roast again.</source>
+        <translation type="unfinished">无法加载烘焙卡片：无法连接资料库。请检查网络连接，然后重新选择该烘焙。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="98" />
+        <location filename="../../mobile/i18n_pages/common.py" line="98" />
+        <source>The roast card could not be loaded: its author withdrew this roast from the library.</source>
+        <translation type="unfinished">无法加载烘焙卡片：作者已将此烘焙从资料库中撤回。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="99" />
+        <location filename="../../mobile/i18n_pages/common.py" line="99" />
+        <source>The roast card could not be loaded. Select the roast again to try once more.</source>
+        <translation type="unfinished">无法加载烘焙卡片。请重新选择该烘焙再试一次。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="100" />
+        <location filename="../../mobile/i18n_pages/common.py" line="100" />
+        <source>MINE</source>
+        <translation type="unfinished">我的</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="101" />
+        <location filename="../../mobile/i18n_pages/common.py" line="101" />
+        <source>Loading the roast card…</source>
+        <translation type="unfinished">正在加载烘焙卡片…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="102" />
+        <location filename="../../mobile/i18n_pages/common.py" line="102" />
+        <source>THEIR TASTING</source>
+        <translation type="unfinished">他们的品鉴</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="103" />
+        <location filename="../../mobile/i18n_pages/common.py" line="103" />
+        <source>Not tasted</source>
+        <translation type="unfinished">未品鉴</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="104" />
+        <location filename="../../mobile/i18n_pages/common.py" line="104" />
+        <source>Withdraw from the library</source>
+        <translation type="unfinished">从资料库撤回</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="105" />
+        <location filename="../../mobile/i18n_pages/common.py" line="105" />
+        <source>Published {0} · other roasters can import it now.</source>
+        <translation type="unfinished">已于 {0} 发布 · 其他烘焙者现在可以导入。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="106" />
+        <location filename="../../mobile/i18n_pages/common.py" line="106" />
+        <source>Import this coffee</source>
+        <translation type="unfinished">导入这款咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="107" />
+        <location filename="../../mobile/i18n_pages/common.py" line="107" />
+        <source>Loading the library…</source>
+        <translation type="unfinished">正在加载资料库…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="108" />
+        <location filename="../../mobile/i18n_pages/common.py" line="108" />
+        <source>The library cannot be reached</source>
+        <translation type="unfinished">无法连接资料库</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="109" />
+        <location filename="../../mobile/i18n_pages/common.py" line="109" />
+        <source>Check the internet connection. Your own coffees and roasts are not affected.</source>
+        <translation type="unfinished">请检查网络连接。你自己的咖啡和烘焙不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="110" />
+        <location filename="../../mobile/i18n_pages/common.py" line="110" />
+        <source>Mine · {0}</source>
+        <translation type="unfinished">我的 · {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="111" />
+        <location filename="../../mobile/i18n_pages/common.py" line="111" />
+        <source>1 roast · newest first</source>
+        <translation type="unfinished">1 次烘焙 · 最新在前</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="112" />
+        <location filename="../../mobile/i18n_pages/common.py" line="112" />
+        <source>{0} roasts · newest first</source>
+        <translation type="unfinished">{0} 次烘焙 · 最新在前</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="113" />
+        <location filename="../../mobile/i18n_pages/common.py" line="113" />
+        <source>You have not published a roast yet</source>
+        <translation type="unfinished">你还没有发布过烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="114" />
+        <location filename="../../mobile/i18n_pages/common.py" line="114" />
+        <source>No coffee matches</source>
+        <translation type="unfinished">没有匹配的咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="115" />
+        <location filename="../../mobile/i18n_pages/common.py" line="115" />
+        <source>Clear the search, or turn off My machine.</source>
+        <translation type="unfinished">清除搜索，或关闭“我的机器”。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="116" />
+        <location filename="../../mobile/i18n_pages/common.py" line="116" />
+        <source>No roast in the library yet</source>
+        <translation type="unfinished">资料库中还没有烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="117" />
+        <location filename="../../mobile/i18n_pages/common.py" line="117" />
+        <source>Loading more…</source>
+        <translation type="unfinished">正在加载更多…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="118" />
+        <location filename="../../mobile/i18n_pages/common.py" line="118" />
+        <source>Published: {0}</source>
+        <translation type="unfinished">已发布：{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="119" />
+        <location filename="../../mobile/i18n_pages/common.py" line="119" />
+        <source>Withdrawn: {0}</source>
+        <translation type="unfinished">已撤回：{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="120" />
+        <location filename="../../mobile/i18n_pages/common.py" line="120" />
+        <source>This roast holds a value the library does not accept, so it cannot be published.</source>
+        <translation type="unfinished">本次烘焙包含图书馆不接受的数值，因此无法发布。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="121" />
+        <location filename="../../mobile/i18n_pages/common.py" line="121" />
+        <source>The coffee: origin, process, flavours</source>
+        <translation type="unfinished">咖啡：产地、处理法、风味</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="122" />
+        <location filename="../../mobile/i18n_pages/common.py" line="122" />
+        <source>This roast and its curve</source>
+        <translation type="unfinished">这次烘焙及其曲线</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="123" />
+        <location filename="../../mobile/i18n_pages/common.py" line="123" />
+        <source>Your tasting</source>
+        <translation type="unfinished">你的品鉴</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="124" />
+        <location filename="../../mobile/i18n_pages/common.py" line="124" />
+        <source>Brew settings</source>
+        <translation type="unfinished">冲煮参数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="125" />
+        <location filename="../../mobile/i18n_pages/common.py" line="125" />
+        <source>Your name and organisation</source>
+        <translation type="unfinished">你的姓名和机构</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="126" />
+        <location filename="../../mobile/i18n_pages/common.py" line="126" />
+        <source>Stock, sacks, price</source>
+        <translation type="unfinished">库存、袋数、价格</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="127" />
+        <location filename="../../mobile/i18n_pages/common.py" line="127" />
+        <source>Room conditions, altitude</source>
+        <translation type="unfinished">室内环境、海拔</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="128" />
+        <location filename="../../mobile/i18n_pages/common.py" line="128" />
+        <source>File locations, alarms</source>
+        <translation type="unfinished">文件位置、提醒</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="129" />
+        <location filename="../../mobile/i18n_pages/common.py" line="129" />
+        <source>GOES TO THE LIBRARY</source>
+        <translation type="unfinished">发往资料库</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="130" />
+        <location filename="../../mobile/i18n_pages/common.py" line="130" />
+        <source>Withdrawing it later removes it from the library, not from the roasters who already imported it.</source>
+        <translation type="unfinished">之后撤回它，只会将其从资料库中移除，不会影响已导入它的烘焙机。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="131" />
+        <location filename="../../mobile/i18n_pages/common.py" line="131" />
+        <source>Any roaster may use this coffee and adapt it.</source>
+        <translation type="unfinished">任何烘焙者都可以使用这款咖啡并加以调整。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="132" />
+        <location filename="../../mobile/i18n_pages/common.py" line="132" />
+        <source>Publish</source>
+        <translation type="unfinished">发布</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="133" />
+        <location filename="../../mobile/i18n_pages/common.py" line="133" />
+        <source>Publishing {0}…</source>
+        <translation type="unfinished">正在发布 {0}…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="134" />
+        <location filename="../../mobile/i18n_pages/common.py" line="134" />
+        <source>Withdraw</source>
+        <translation type="unfinished">撤回</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="135" />
+        <location filename="../../mobile/i18n_pages/common.py" line="135" />
+        <source>Colour · ground</source>
+        <translation type="unfinished">颜色 · 研磨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="136" />
+        <location filename="../../mobile/i18n_pages/common.py" line="136" />
+        <source>Colour · ground (est.)</source>
+        <translation type="unfinished">颜色 · 研磨（估算）</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="137" />
+        <location filename="../../mobile/i18n_pages/common.py" line="137" />
+        <source>Colour · whole bean</source>
+        <translation type="unfinished">颜色 · 整粒豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="138" />
+        <location filename="../../mobile/i18n_pages/common.py" line="138" />
+        <source>Total duration</source>
+        <translation type="unfinished">总持续时间</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="139" />
+        <location filename="../../mobile/i18n_pages/common.py" line="139" />
+        <source>Development rise</source>
+        <translation type="unfinished">发展升温</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="142" />
+        <location filename="../../mobile/i18n_pages/common.py" line="142" />
+        <source>Bean temperature</source>
+        <translation type="unfinished">豆温</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="145" />
+        <location filename="../../mobile/i18n_pages/common.py" line="145" />
+        <source>Key moments</source>
+        <translation type="unfinished">关键时刻</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="148" />
+        <location filename="../../mobile/i18n_pages/common.py" line="148" />
+        <source>Charge or drop not marked</source>
+        <translation type="unfinished">CHARGE 或 DROP 未标记</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="153" />
+        <location filename="../../mobile/i18n_pages/common.py" line="153" />
+        <source>Crop year</source>
+        <translation type="unfinished">收获年份</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="157" />
+        <location filename="../../mobile/i18n_pages/common.py" line="157" />
+        <source>Price</source>
+        <translation type="unfinished">价格</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="161" />
+        <location filename="../../mobile/i18n_pages/common.py" line="161" />
+        <source>Varieties</source>
+        <translation type="unfinished">品种</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="164" />
+        <location filename="../../mobile/i18n_pages/common.py" line="164" />
+        <source>Flavour notes</source>
+        <translation type="unfinished">风味特征</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="165" />
+        <location filename="../../mobile/i18n_pages/common.py" line="165" />
+        <source>Roasting tips / memo</source>
+        <translation type="unfinished">烘焙提示/备忘</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="166" />
+        <location filename="../../mobile/i18n_pages/common.py" line="166" />
+        <source>Unknown</source>
+        <translation type="unfinished">未知</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="169" />
+        <location filename="../../mobile/i18n_pages/common.py" line="169" />
+        <source>Flavours</source>
+        <translation type="unfinished">风味</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="171" />
+        <location filename="../../mobile/i18n_pages/common.py" line="171" />
+        <source>connected</source>
+        <translation type="unfinished">已连接</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="172" />
+        <location filename="../../mobile/i18n_pages/common.py" line="172" />
+        <source>Only this section is changed. Save writes the record immediately.</source>
+        <translation type="unfinished">只有此部分已更改。保存会立即写入记录。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="173" />
+        <location filename="../../mobile/i18n_pages/common.py" line="173" />
+        <source>Fill what you know — everything can be refined later from the sheet.</source>
+        <translation type="unfinished">填写你知道的内容——一切都可以稍后从表格中进行细化。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="174" />
+        <location filename="../../mobile/i18n_pages/common.py" line="174" />
+        <source>Connecting…</source>
+        <translation type="unfinished">连接中…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="175" />
+        <location filename="../../mobile/i18n_pages/common.py" line="175" />
+        <source>DENSITY</source>
+        <translation type="unfinished">密度</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="176" />
+        <location filename="../../mobile/i18n_pages/common.py" line="176" />
+        <source>net {0} g</source>
+        <translation type="unfinished">净重 {0} g</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="177" />
+        <location filename="../../mobile/i18n_pages/common.py" line="177" />
+        <source>TARE</source>
+        <translation type="unfinished">去皮</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="182" />
+        <location filename="../../mobile/i18n_pages/common.py" line="182" />
+        <source>Replace</source>
+        <translation type="unfinished">替换</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="183" />
+        <location filename="../../mobile/i18n_pages/common.py" line="183" />
+        <source>Open BeanCave</source>
+        <translation type="unfinished">打开 BeanCave</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="184" />
+        <location filename="../../mobile/i18n_pages/common.py" line="184" />
+        <source>My machine</source>
+        <translation type="unfinished">我的机器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="185" />
+        <location filename="../../mobile/i18n_pages/common.py" line="185" />
+        <source>Blend label</source>
+        <translation type="unfinished">拼配标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="186" />
+        <location filename="../../mobile/i18n_pages/common.py" line="186" />
+        <source>Coffee imported: {0}</source>
+        <translation type="unfinished">已导入咖啡：{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="187" />
+        <location filename="../../mobile/i18n_pages/common.py" line="187" />
+        <source>BLEND</source>
+        <translation type="unfinished">BLEND</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="190" />
+        <location filename="../../mobile/i18n_pages/common.py" line="190" />
+        <source>Roasts</source>
+        <translation type="unfinished">烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="191" />
+        <location filename="../../mobile/i18n_pages/common.py" line="191" />
+        <source>No flavour notes yet</source>
+        <translation type="unfinished">尚无风味笔记</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="192" />
+        <location filename="../../mobile/i18n_pages/common.py" line="192" />
+        <source>Bean family</source>
+        <translation type="unfinished">豆类家族</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="193" />
+        <location filename="../../mobile/i18n_pages/common.py" line="193" />
+        <source>Farm, altitude and supplier not entered</source>
+        <translation type="unfinished">未输入农场、海拔和供应商</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="194" />
+        <location filename="../../mobile/i18n_pages/common.py" line="194" />
+        <source>Roast this coffee</source>
+        <translation type="unfinished">烘焙此咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="195" />
+        <location filename="../../mobile/i18n_pages/common.py" line="195" />
+        <source>Not roasted yet</source>
+        <translation type="unfinished">尚未烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="196" />
+        <location filename="../../mobile/i18n_pages/common.py" line="196" />
+        <source>ground</source>
+        <translation type="unfinished">研磨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="197" />
+        <location filename="../../mobile/i18n_pages/common.py" line="197" />
+        <source>ground (est.)</source>
+        <translation type="unfinished">研磨（估算）</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="198" />
+        <location filename="../../mobile/i18n_pages/common.py" line="198" />
+        <source>whole</source>
+        <translation type="unfinished">整粒</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="199" />
+        <location filename="../../mobile/i18n_pages/common.py" line="199" />
+        <source>Tasted {0}:</source>
+        <translation type="unfinished">品尝过 {0}：</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="200" />
+        <location filename="../../mobile/i18n_pages/common.py" line="200" />
+        <source>Tasted:</source>
+        <translation type="unfinished">品尝过：</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="201" />
+        <location filename="../../mobile/i18n_pages/common.py" line="201" />
+        <source>All {0} roasts →</source>
+        <translation type="unfinished">所有 {0} 烘焙 →</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="202" />
+        <location filename="../../mobile/i18n_pages/common.py" line="202" />
+        <source>LAST ROAST</source>
+        <translation type="unfinished">上次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="203" />
+        <location filename="../../mobile/i18n_pages/common.py" line="203" />
+        <source>Coffees</source>
+        <translation type="unfinished">咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="204" />
+        <location filename="../../mobile/i18n_pages/common.py" line="204" />
+        <source>Planning</source>
+        <translation type="unfinished">计划</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="205" />
+        <location filename="../../mobile/i18n_pages/common.py" line="205" />
+        <source>Library</source>
+        <translation type="unfinished">资料库</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="206" />
+        <location filename="../../mobile/i18n_pages/common.py" line="206" />
+        <source>Storage</source>
+        <translation type="unfinished">储存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="208" />
+        <location filename="../../mobile/i18n_pages/common.py" line="208" />
+        <source>Devices</source>
+        <translation type="unfinished">设备</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="209" />
+        <location filename="../../mobile/i18n_pages/common.py" line="209" />
+        <source>TilauScope needs permission to look for Bluetooth devices.</source>
+        <translation>TilauScope 需要搜索蓝牙设备的权限。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="210" />
+        <location filename="../../mobile/i18n_pages/common.py" line="210" />
+        <source>Allow</source>
+        <translation type="unfinished">允许</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="211" />
+        <location filename="../../mobile/i18n_pages/common.py" line="211" />
+        <source>Bluetooth is off. Turn it on, then try again.</source>
+        <translation>蓝牙已关闭。请打开后再试一次。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="212" />
+        <location filename="../../mobile/i18n_pages/common.py" line="212" />
+        <source>Test</source>
+        <translation type="unfinished">测试</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="213" />
+        <location filename="../../mobile/i18n_pages/common.py" line="213" />
+        <source>Found nearby</source>
+        <translation type="unfinished">在附近找到</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="214" />
+        <location filename="../../mobile/i18n_pages/common.py" line="214" />
+        <source>Saved · not heard right now</source>
+        <translation>已保存 · 当前未收到</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="215" />
+        <location filename="../../mobile/i18n_pages/common.py" line="215" />
+        <source>Use {0}</source>
+        <translation>使用 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="216" />
+        <location filename="../../mobile/i18n_pages/common.py" line="216" />
+        <source>Tastings</source>
+        <translation type="unfinished">品鉴记录</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="217" />
+        <location filename="../../mobile/i18n_pages/common.py" line="217" />
+        <source>Currency of the green-bean prices and of the roast and stock costs shown in BeanCave.</source>
+        <translation type="unfinished">BeanCave中显示的生豆价格和烘焙、库存成本的货币。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="218" />
+        <location filename="../../mobile/i18n_pages/common.py" line="218" />
+        <source>Currency</source>
+        <translation type="unfinished">货币</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="219" />
+        <location filename="../../mobile/i18n_pages/common.py" line="219" />
+        <source>Purchase prices</source>
+        <translation type="unfinished">采购价格</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="220" />
+        <location filename="../../mobile/i18n_pages/common.py" line="220" />
+        <source>BeanCave files</source>
+        <translation type="unfinished">BeanCave 文件</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="221" />
+        <location filename="../../mobile/i18n_pages/common.py" line="221" />
+        <source>Room temperature</source>
+        <translation type="unfinished">室温</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="222" />
+        <location filename="../../mobile/i18n_pages/common.py" line="222" />
+        <source>Room humidity</source>
+        <translation type="unfinished">室内湿度</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="223" />
+        <location filename="../../mobile/i18n_pages/common.py" line="223" />
+        <source>Roast title</source>
+        <translation type="unfinished">烘焙标题</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="224" />
+        <location filename="../../mobile/i18n_pages/common.py" line="224" />
+        <source>Planned RoR</source>
+        <translation type="unfinished">计划 RoR</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="226" />
+        <location filename="../../mobile/i18n_pages/common.py" line="226" />
+        <source>What is this coffee for?</source>
+        <translation type="unfinished">这咖啡用于什么？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="227" />
+        <location filename="../../mobile/i18n_pages/common.py" line="227" />
+        <source>Choose a roast level above to see the roadmap.</source>
+        <translation type="unfinished">选择上方的烘焙级别以查看路线图。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="228" />
+        <location filename="../../mobile/i18n_pages/common.py" line="228" />
+        <source>live</source>
+        <translation type="unfinished">实时</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="229" />
+        <location filename="../../mobile/i18n_pages/common.py" line="229" />
+        <source>no sensor</source>
+        <translation type="unfinished">无传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="230" />
+        <location filename="../../mobile/i18n_pages/common.py" line="230" />
+        <source>Normal</source>
+        <translation type="unfinished">正常</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="232" />
+        <location filename="../../mobile/i18n_pages/common.py" line="232" />
+        <source>Most recent</source>
+        <translation type="unfinished">最近的</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="233" />
+        <location filename="../../mobile/i18n_pages/common.py" line="233" />
+        <source>Oldest first</source>
+        <translation type="unfinished">最旧的优先</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="234" />
+        <location filename="../../mobile/i18n_pages/common.py" line="234" />
+        <source>Coffee A–Z</source>
+        <translation type="unfinished">咖啡A–Z</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="235" />
+        <location filename="../../mobile/i18n_pages/common.py" line="235" />
+        <source>Tasted: {0}</source>
+        <translation type="unfinished">品鉴结果：{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="236" />
+        <location filename="../../mobile/i18n_pages/common.py" line="236" />
+        <source>Print label</source>
+        <translation type="unfinished">打印标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="237" />
+        <location filename="../../mobile/i18n_pages/common.py" line="237" />
+        <source>Reference</source>
+        <translation type="unfinished">参考值</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="238" />
+        <location filename="../../mobile/i18n_pages/common.py" line="238" />
+        <source>Tasting</source>
+        <translation type="unfinished">品鉴</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="239" />
+        <location filename="../../mobile/i18n_pages/common.py" line="239" />
+        <source>Would you roast it the same way again?</source>
+        <translation type="unfinished">下次会用同样的方式烘焙吗？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="240" />
+        <location filename="../../mobile/i18n_pages/common.py" line="240" />
+        <source>Reference roast</source>
+        <translation type="unfinished">参考烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="241" />
+        <location filename="../../mobile/i18n_pages/common.py" line="241" />
+        <source>Make it the reference roast</source>
+        <translation type="unfinished">设为参考烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="242" />
+        <location filename="../../mobile/i18n_pages/common.py" line="242" />
+        <source>What was off?</source>
+        <translation type="unfinished">哪里出问题了？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="244" />
+        <location filename="../../mobile/i18n_pages/common.py" line="244" />
+        <source>Notes — e.g. lovely body, fruit fades fast</source>
+        <translation type="unfinished">备注 — 例如：丰满的body、果香消退快</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="245" />
+        <location filename="../../mobile/i18n_pages/common.py" line="245" />
+        <source>Next time</source>
+        <translation type="unfinished">下一次</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="246" />
+        <location filename="../../mobile/i18n_pages/common.py" line="246" />
+        <source>Replace the reference roast with this one?</source>
+        <translation type="unfinished">要用此烘焙替换参考烘焙吗？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="247" />
+        <location filename="../../mobile/i18n_pages/common.py" line="247" />
+        <source>This roast could not be read.</source>
+        <translation type="unfinished">无法读取此烤制。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="248" />
+        <location filename="../../mobile/i18n_pages/common.py" line="248" />
+        <source>Switch it on, keep it close by, then try again.</source>
+        <translation>请打开电源，放在附近，然后再试一次。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="249" />
+        <location filename="../../mobile/i18n_pages/common.py" line="249" />
+        <source>Bluetooth is off</source>
+        <translation>蓝牙已关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="250" />
+        <location filename="../../mobile/i18n_pages/common.py" line="250" />
+        <source>Turn it on, then try again.</source>
+        <translation>请打开电源，然后再试一次。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="251" />
+        <location filename="../../mobile/i18n_pages/common.py" line="251" />
+        <source>TilauScope needs permission to connect</source>
+        <translation>TilauScope 需要连接权限</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="252" />
+        <location filename="../../mobile/i18n_pages/common.py" line="252" />
+        <source>Allow it to connect to Bluetooth devices, then try again.</source>
+        <translation>允许它连接蓝牙设备，然后再试一次。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="253" />
+        <location filename="../../mobile/i18n_pages/common.py" line="253" />
+        <source>Heard by you.</source>
+        <translation>你已听到。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="254" />
+        <location filename="../../mobile/i18n_pages/common.py" line="254" />
+        <source>Confirmed</source>
+        <translation>已确认</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="255" />
+        <location filename="../../mobile/i18n_pages/common.py" line="255" />
+        <source>Test again</source>
+        <translation>再测一次</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="256" />
+        <location filename="../../mobile/i18n_pages/common.py" line="256" />
+        <source>Sent</source>
+        <translation>已发送</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="257" />
+        <location filename="../../mobile/i18n_pages/common.py" line="257" />
+        <source>{0} s left</source>
+        <translation>剩余 {0} 秒</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="258" />
+        <location filename="../../mobile/i18n_pages/common.py" line="258" />
+        <source>waiting</source>
+        <translation>等待中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="259" />
+        <location filename="../../mobile/i18n_pages/common.py" line="259" />
+        <source>Yes, I hear it</source>
+        <translation>是，我听到了</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="260" />
+        <location filename="../../mobile/i18n_pages/common.py" line="260" />
+        <source>Yes, I heard it</source>
+        <translation>是，我已听到</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="261" />
+        <location filename="../../mobile/i18n_pages/common.py" line="261" />
+        <source>Green beans</source>
+        <translation>生豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="263" />
+        <location filename="../../mobile/i18n_pages/common.py" line="263" />
+        <source>Not confirmed — check the label</source>
+        <translation type="unfinished">未确认 — 检查标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="264" />
+        <location filename="../../mobile/i18n_pages/common.py" line="264" />
+        <source>Check the label before printing it again — the printer did not confirm it, so it may have come out correctly or blank.</source>
+        <translation type="unfinished">再次打印前检查标签 — 打印机未确认，所以可能输出正确或为空白。</translation>
     </message>
     <message>
         <location filename="../tilaucore/bean_text.py" line="24" />
@@ -31944,7 +33591,7 @@ The sensor is kept: a topic that is silent right now may still be valid.</source
         <translation>稍后</translation>
     </message>
     <message>
-        <location filename="../tilauscope/moisture_window.py" line="241" />
+        <location filename="../tilauscope/moisture_window.py" line="257" />
         <source>Replace</source>
         <translation>替换</translation>
     </message>
@@ -32196,9 +33843,11 @@ The sensor is kept: a topic that is silent right now may still be valid.</source
         <translation>更改设备</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="46" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="46" />
         <location filename="../tilauscope/device_setup/dialog.py" line="645" />
         <source>Change</source>
-        <translation type="unfinished">改变</translation>
+        <translation>更改</translation>
     </message>
     <message>
         <location filename="../tilauscope/device_setup/dialog.py" line="675" />
@@ -32467,6 +34116,257 @@ The sensor is kept: a topic that is silent right now may still be valid.</source
         <location filename="../tilauscope/device_setup/catalogue.py" line="162" />
         <source>Calculated channels</source>
         <translation>计算的通道</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="40" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="40" />
+        <source>Bluetooth name not known yet</source>
+        <translation>蓝牙名称尚未获取</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="41" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="41" />
+        <source>network · later</source>
+        <translation>网络 · 稍后</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="42" />
+        <location filename="../../mobile/tests/test_i18n.py" line="106" />
+        <location filename="../../mobile/tests/test_i18n.py" line="81" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="42" />
+        <source>USB only</source>
+        <translation>仅 USB</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="43" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="43" />
+        <source>not supported yet</source>
+        <translation>尚不支持</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="57" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="57" />
+        <source>AirWave extractor</source>
+        <translation>AirWave 抽风机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="59" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="59" />
+        <source>TilauAmbient</source>
+        <translation>TilauAmbient</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="60" />
+        <location filename="../../mobile/tests/test_i18n.py" line="83" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="60" />
+        <source>Scale</source>
+        <translation>秤</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="63" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="63" />
+        <source>Colour meter</source>
+        <translation>色度计</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="65" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="65" />
+        <source>Water activity meter</source>
+        <translation>水分活度仪</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="67" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="67" />
+        <source>Moisture &amp; density meter</source>
+        <translation>水分与密度仪</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="69" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="69" />
+        <source>Label printer</source>
+        <translation>标签打印机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="17" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="17" />
+        <source>The burner could not be confirmed off</source>
+        <translation>无法确认火力已关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="18" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="18" />
+        <source>The roaster did not answer in time, so TilauScope let go of it and sent nothing else. Switch the roaster off and on again, keep it close by, then try again.</source>
+        <translation>烘焙机未在规定时间内响应，因此 TilauScope 放弃了连接，且未再发送任何指令。请关闭并重新开启烘焙机，放在附近，然后再试一次。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="19" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="19" />
+        <source>The roaster could not be reached</source>
+        <translation>无法连接烘焙机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="20" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="20" />
+        <source>The roaster stopped answering</source>
+        <translation>烘焙机停止响应</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="21" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="21" />
+        <source>TilauScope let go of it. Keep it close by, then try again.</source>
+        <translation>TilauScope 已放弃连接。请保持设备在附近，然后再试一次。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="22" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="22" />
+        <source>Roaster stopped</source>
+        <translation>烘焙机已停止</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="23" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="23" />
+        <source>The test is over: burner, air and drum are off, the link is closed.</source>
+        <translation>测试结束：火力、风量和滚筒均已关闭，连接已断开。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="24" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="24" />
+        <source>Cooling the last roast</source>
+        <translation>正在冷却上一锅</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="25" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="25" />
+        <source>Burner off. The roaster cools the beans, then stops by itself.</source>
+        <translation>火力已关闭。烘焙机会先降温，然后自行停止。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="26" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="26" />
+        <source>Burner off</source>
+        <translation>火力关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="27" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="27" />
+        <source>Confirmed by the roaster. It stays off during the check.</source>
+        <translation>已由烘焙机确认。检查期间保持关闭。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="28" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="28" />
+        <source>Making sure the burner is off…</source>
+        <translation>正在确认火力已关闭…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="29" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="29" />
+        <source>Nothing else is sent before the burner is confirmed off.</source>
+        <translation>确认火力关闭之前，不再发送其他任何指令。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="30" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="30" />
+        <source>Live from the roaster</source>
+        <translation>烘焙机实时数据</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="31" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="31" />
+        <source>Last reading before the stop</source>
+        <translation>停止前的最后一次读数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="32" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="32" />
+        <source>TilauScope raises the air from {0} % to {1} % for {2} seconds, then stops the roaster.</source>
+        <translation>TilauScope 将风量从 {0} % 提高到 {1} %，持续 {2} 秒，然后停止烘焙机。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="33" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="33" />
+        <source>TilauScope raises the air to {0} % for {1} seconds, then stops the roaster.</source>
+        <translation>TilauScope 将风量提高到 {0} %，持续 {1} 秒，然后停止烘焙机。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="34" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="34" />
+        <source>Received by the roaster, heard by you.</source>
+        <translation>烘焙机已接收，你也已听到。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="35" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="35" />
+        <source>Not heard. Check that the roaster is switched on, then test again.</source>
+        <translation>未听到。请确认烘焙机已开机，然后再测一次。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="36" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="36" />
+        <source>does not report the air</source>
+        <translation>不报告风量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="37" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="37" />
+        <source>received</source>
+        <translation>已接收</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="38" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="38" />
+        <source>Do you hear the fan speed up?</source>
+        <translation>你现在听得到风扇转速加快吗？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="39" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="39" />
+        <source>Did you hear the fan speed up?</source>
+        <translation>你听到风扇转速加快了吗？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="40" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="40" />
+        <source>The roaster is still cooling the last roast</source>
+        <translation>烘焙机仍在冷却上一锅</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="41" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="41" />
+        <source>To roast back to back, start the next roast from the roast screen: the preheat starts from where the roaster is. Otherwise the check starts by itself once the roaster has stopped.</source>
+        <translation>要连续烘焙，请在烘焙界面开始下一锅：预热会从烘焙机当前的状态开始。否则，烘焙机停止后检查会自动开始。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="42" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="42" />
+        <source>The roaster answers</source>
+        <translation>烘焙机已响应</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="43" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="43" />
+        <source>Check the link</source>
+        <translation>检查连接</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="44" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="44" />
+        <source>Temperatures arrive and the commands reach the machine. The roaster is stopped.</source>
+        <translation>温度正在传入，指令也能到达机器。烘焙机已停止。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="45" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="45" />
+        <source>TilauScope reads the temperatures, moves the air for {0} seconds, then stops the roaster.</source>
+        <translation>TilauScope 读取温度，风量运行 {0} 秒，然后停止烘焙机。</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation type="vanished">测试</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation type="vanished">连接中…</translation>
     </message>
 </context><context>
     <name>tilauscope_diagnostics</name>
@@ -33327,16 +35227,22 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
         <translation>未跟踪</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
         <location filename="../tilauscope/energy_panel.py" line="102" />
         <source>Measured</source>
         <translation>已测量</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="56" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="56" />
         <location filename="../tilauscope/energy_panel.py" line="104" />
         <source>Mixed</source>
         <translation>混合</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="59" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="59" />
         <location filename="../tilauscope/energy_panel.py" line="107" />
         <source>{0} · incomplete</source>
         <translation>{0} · 不完整</translation>
@@ -34110,7 +36016,7 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="43" />
         <source>Roaster</source>
-        <translation type="unfinished">烘焙机</translation>
+        <translation>烘焙机</translation>
     </message>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="46" />
@@ -34140,17 +36046,17 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="54" />
         <source>Extremely Dark</source>
-        <translation type="unfinished">极深</translation>
+        <translation>极深</translation>
     </message>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="55" />
         <source>Very Dark</source>
-        <translation type="unfinished">很深</translation>
+        <translation>很深</translation>
     </message>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="56" />
         <source>Dark</source>
-        <translation type="unfinished">深</translation>
+        <translation>深</translation>
     </message>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="57" />
@@ -34160,7 +36066,7 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="58" />
         <source>Medium</source>
-        <translation type="unfinished">中度</translation>
+        <translation>中</translation>
     </message>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="59" />
@@ -34170,7 +36076,7 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="60" />
         <source>Light</source>
-        <translation type="unfinished">浅度</translation>
+        <translation>浅</translation>
     </message>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="61" />
@@ -34205,17 +36111,17 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="68" />
         <source>Time</source>
-        <translation type="unfinished">时间</translation>
+        <translation>时间</translation>
     </message>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="69" />
         <source>Development</source>
-        <translation type="unfinished">发展</translation>
+        <translation>发展</translation>
     </message>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="70" />
         <source>Loss</source>
-        <translation type="unfinished">损失</translation>
+        <translation>损耗</translation>
     </message>
     <message>
         <location filename="../tilaucore/label_30mm.py" line="71" />
@@ -34228,7 +36134,7 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
         <translation>梅纳反应 {0}</translation>
     </message>
     <message>
-        <location filename="../tilaucore/label_30mm.py" line="419" />
+        <location filename="../tilaucore/label_30mm.py" line="429" />
         <source>ready {0}</source>
         <translation>可用 {0}</translation>
     </message>
@@ -34414,6 +36320,8 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
         <translation>由 {0} 烘焙</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="23" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="23" />
         <location filename="../tilauscope/onboarding.py" line="473" />
         <source>Which roaster do you use?</source>
         <translation>你使用哪台烘豆机？</translation>
@@ -34831,6 +36739,169 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
         <location filename="../tilauscope/onboarding.py" line="1344" />
         <source>Turn monitoring off, then press Finish again. The roaster setup cannot change while it is being read.</source>
         <translation>关闭监控，然后再次按下完成。监控读取数据时，烘焙机设置无法更改。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="17" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="17" />
+        <source>First setup</source>
+        <translation>首次设置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="18" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="18" />
+        <source>Check</source>
+        <translation>检查</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="19" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="19" />
+        <source>Signal</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="20" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="20" />
+        <source>strong signal</source>
+        <translation>信号强</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="21" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="21" />
+        <source>medium signal</source>
+        <translation>信号中等</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="22" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="22" />
+        <source>weak signal</source>
+        <translation>信号弱</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="24" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="24" />
+        <source>TilauScope talks to it over Bluetooth.</source>
+        <translation>TilauScope 通过蓝牙与它通信。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="25" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="25" />
+        <source>NOT AVAILABLE HERE YET</source>
+        <translation>此处暂不可用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="26" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="26" />
+        <source>Nothing is changed before the last step.</source>
+        <translation>最后一步之前不会更改任何内容。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="27" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="27" />
+        <source>Next ›</source>
+        <translation>下一步 ›</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="28" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="28" />
+        <source>Switch on your {0}</source>
+        <translation>打开你的 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="29" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="29" />
+        <source>Keep it close by. It appears here as soon as it is found.</source>
+        <translation>请保持在附近。一旦找到，就会显示在这里。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="30" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="30" />
+        <source>FOUND NEARBY</source>
+        <translation>附近已找到</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="31" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="31" />
+        <source>Still looking…</source>
+        <translation>仍在搜索…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="32" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="32" />
+        <source>Next connects to the roaster. Before anything else, TilauScope makes sure the burner is off.</source>
+        <translation>接下来将连接烘焙机。在其他步骤之前，TilauScope 会确认火力已关闭。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="33" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="33" />
+        <source>‹ Back</source>
+        <translation>‹ 返回</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="34" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="34" />
+        <source>You can link it later in Settings.</source>
+        <translation>你可以稍后在设置中连接它。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="35" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="35" />
+        <source>Skip the check</source>
+        <translation>跳过检查</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="36" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="36" />
+        <source>Your other devices</source>
+        <translation>你的其他设备</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="37" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="37" />
+        <source>Switch on the ones you use. Each one found nearby can be added.</source>
+        <translation>打开你使用的设备。附近找到的每一台都可以添加。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="38" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="38" />
+        <source>Found · {0}</source>
+        <translation>已找到 · {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="39" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="39" />
+        <source>Not found · switch it on to add it</source>
+        <translation>未找到 · 打开电源即可添加</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="40" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="40" />
+        <source>ALSO NEARBY · RECOGNISED, NOT USED BY TILAUSCOPE</source>
+        <translation>附近同时发现 · TilauScope 识别但不使用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="41" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="41" />
+        <source>You can add the others later in Settings.</source>
+        <translation>其他设备稍后可在设置中添加。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="42" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="42" />
+        <source>✓ Finish</source>
+        <translation>✓ 完成</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/tests/test_i18n.py" line="82" />
+        <source>Later</source>
+        <translation type="unfinished">稍后</translation>
+    </message>
+    <message>
+        <source>Devices</source>
+        <translation type="vanished">设备</translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation type="vanished">允许</translation>
     </message>
 </context><context>
     <name>tilauscope_pid</name>
@@ -39617,7 +41688,7 @@ FC START</translation>
         <translation>已断开</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4692" />
+        <location filename="../tilauscope/roast_properties.py" line="4711" />
         <location filename="../tilauscope/roast_properties.py" line="532" />
         <source>connecting…</source>
         <translation>正在连接…</translation>
@@ -39661,13 +41732,13 @@ FC START</translation>
         <translation>已连接</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5030" />
+        <location filename="../tilauscope/roast_properties.py" line="5049" />
         <location filename="../tilauscope/roast_properties.py" line="1052" />
         <source>offline</source>
         <translation>离线</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5022" />
+        <location filename="../tilauscope/roast_properties.py" line="5041" />
         <location filename="../tilauscope/roast_properties.py" line="1079" />
         <source>live</source>
         <translation>实时</translation>
@@ -39678,893 +41749,899 @@ FC START</translation>
         <translation>无传感器</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1306" />
+        <location filename="../tilauscope/roast_properties.py" line="1325" />
         <source>WEATHER</source>
         <translation>天气</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1348" />
+        <location filename="../tilauscope/roast_properties.py" line="1367" />
         <source>Refresh</source>
         <translation>刷新</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1362" />
+        <location filename="../tilauscope/roast_properties.py" line="1381" />
         <source>Room temperature</source>
         <translation>室温</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1364" />
+        <location filename="../tilauscope/roast_properties.py" line="1383" />
         <source>Room humidity</source>
         <translation>室内湿度</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1367" />
+        <location filename="../tilauscope/roast_properties.py" line="1386" />
         <source>typed · altitude remembered</source>
         <translation>输入的 · 海拔已记住</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1371" />
+        <location filename="../tilauscope/roast_properties.py" line="1390" />
         <source>Use online weather</source>
         <translation>使用在线天气</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1436" />
+        <location filename="../tilauscope/roast_properties.py" line="1455" />
         <source>Tap for local weather</source>
         <translation>点击获取本地天气</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1457" />
+        <location filename="../tilauscope/roast_properties.py" line="1476" />
         <source>locating…</source>
         <translation>定位中…</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1506" />
+        <location filename="../tilauscope/roast_properties.py" line="1525" />
         <source>tap to retry</source>
         <translation>点击重试</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1507" />
+        <location filename="../tilauscope/roast_properties.py" line="1526" />
         <source>Weather unavailable</source>
         <translation>天气不可用</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1672" />
-        <location filename="../tilauscope/roast_properties.py" line="1629" />
+        <location filename="../tilauscope/roast_properties.py" line="1691" />
+        <location filename="../tilauscope/roast_properties.py" line="1648" />
         <source>Computing…</source>
         <translation>正在计算…</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1666" />
+        <location filename="../tilauscope/roast_properties.py" line="1685" />
         <source>Enter a green weight to generate insights</source>
         <translation>输入生豆重量以生成见解</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1774" />
+        <location filename="../tilauscope/roast_properties.py" line="1793" />
         <source>Insights unavailable</source>
         <translation>见解不可用</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1915" />
+        <location filename="../tilauscope/roast_properties.py" line="1934" />
         <source>Green signals</source>
         <translation>生豆信息</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1923" />
+        <location filename="../tilauscope/roast_properties.py" line="1942" />
         <source>Load &amp; setup</source>
         <translation>负荷与设置</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1960" />
+        <location filename="../tilauscope/roast_properties.py" line="1979" />
         <source>Phase cheat-sheet (RoR)</source>
         <translation>阶段速记表（RoR）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1977" />
+        <location filename="../tilauscope/roast_properties.py" line="1996" />
         <source>STRATEGY</source>
         <translation>策略</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="1995" />
+        <location filename="../tilauscope/roast_properties.py" line="2014" />
         <source>Roadmap</source>
         <translation>路线图</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2000" />
+        <location filename="../tilauscope/roast_properties.py" line="2019" />
         <source>Keep this plan aside, then change the weight, the use or the level to compare.</source>
         <translation>将此计划放在一旁，然后更改重量、用途或级别以进行比较。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2005" />
+        <location filename="../tilauscope/roast_properties.py" line="2024" />
         <source>PDF</source>
         <translation>PDF</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2008" />
+        <location filename="../tilauscope/roast_properties.py" line="2027" />
         <source>Save the plan as a PDF to keep at hand — with a comparison page when a plan is pinned.</source>
         <translation>将计划保存为 PDF 以方便使用 — 当计划被固定时带有比较页面。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2093" />
+        <location filename="../tilauscope/roast_properties.py" line="2112" />
         <source>Unpin</source>
         <translation>取消固定</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2094" />
+        <location filename="../tilauscope/roast_properties.py" line="2113" />
         <source>Pin</source>
         <translation>固定</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2100" />
+        <location filename="../tilauscope/roast_properties.py" line="2119" />
         <source>Choose a roast level above to see the roadmap.</source>
         <translation>选择上方的烘焙级别以查看路线图。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2105" />
+        <location filename="../tilauscope/roast_properties.py" line="2124" />
         <source>Plan unavailable — see log for details.</source>
         <translation>计划不可用 — 查看日志了解详情。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2107" />
+        <location filename="../tilauscope/roast_properties.py" line="2126" />
         <source>Building the roadmap…</source>
         <translation>正在构建路线图…</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2133" />
+        <location filename="../tilauscope/roast_properties.py" line="2152" />
         <source>Load the plan's alarms at start — replaces your current alarms</source>
         <translation>在启动时加载计划的警报 — 替换您当前的警报</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2148" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="67" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="67" />
+        <location filename="../tilauscope/roast_properties.py" line="2167" />
         <source>Burner {0} %</source>
         <translation>火力 {0} %</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2149" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="67" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="67" />
+        <location filename="../tilauscope/roast_properties.py" line="2168" />
         <source>Air {0} %</source>
         <translation>气流 {0} %</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2155" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="74" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="74" />
+        <location filename="../tilauscope/roast_properties.py" line="2174" />
         <source>Drum {0} %</source>
         <translation>鼓 {0} %</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2172" />
+        <location filename="../tilauscope/roast_properties.py" line="2191" />
         <source>Development {0} ({1} %)</source>
         <translation>开发 {0}（{1} %）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2224" />
+        <location filename="../tilauscope/roast_properties.py" line="2243" />
         <source>After cooling, aim for {0}  ·  ≈ {1} g on the scale</source>
         <translation>冷却后，目标 {0}  ·  ≈ 秤上 {1} g</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2260" />
+        <location filename="../tilauscope/roast_properties.py" line="2279" />
         <source>Change</source>
         <translation type="unfinished">改变</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2276" />
+        <location filename="../tilauscope/roast_properties.py" line="2295" />
         <source>Change the weight, the use or the level to see what moves.</source>
         <translation>更改重量、用途或级别以查看变化。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2330" />
+        <location filename="../tilauscope/roast_properties.py" line="2349" />
         <source>Save the roast plan</source>
         <translation>保存烘焙计划</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2348" />
+        <location filename="../tilauscope/roast_properties.py" line="2367" />
         <source>Could not generate the roast plan:&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</source>
         <translation>无法生成烘焙计划：&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5290" />
-        <location filename="../tilauscope/roast_properties.py" line="2573" />
+        <location filename="../tilauscope/roast_properties.py" line="5311" />
+        <location filename="../tilauscope/roast_properties.py" line="2592" />
         <source>Replace Weight?</source>
         <translation>替换重量？</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5291" />
-        <location filename="../tilauscope/roast_properties.py" line="2574" />
+        <location filename="../tilauscope/roast_properties.py" line="5312" />
+        <location filename="../tilauscope/roast_properties.py" line="2593" />
         <source>Current weight is &lt;b&gt;{0} g&lt;/b&gt;.&lt;br&gt;Replace with scale reading &lt;b&gt;{1} g&lt;/b&gt;?</source>
         <translation>当前重量为 &lt;b&gt;{0} g&lt;/b&gt;。&lt;br&gt;用量秤读数 &lt;b&gt;{1} g&lt;/b&gt; 替换？</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3477" />
-        <location filename="../tilauscope/roast_properties.py" line="2601" />
+        <location filename="../tilauscope/roast_properties.py" line="3496" />
+        <location filename="../tilauscope/roast_properties.py" line="2620" />
         <source>Bean temp (°{0})</source>
         <translation>豆温（°{0}）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2661" />
+        <location filename="../tilauscope/roast_properties.py" line="2680" />
         <source>ROAST SETUP</source>
         <translation>烘焙设置</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2748" />
+        <location filename="../tilauscope/roast_properties.py" line="2767" />
         <source>⬥  ROAST</source>
         <translation>⬥  烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2787" />
+        <location filename="../tilauscope/roast_properties.py" line="2806" />
         <source>Roast title</source>
         <translation>烘焙标题</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3061" />
-        <location filename="../tilauscope/roast_properties.py" line="2809" />
+        <location filename="../tilauscope/roast_properties.py" line="3080" />
+        <location filename="../tilauscope/roast_properties.py" line="2828" />
         <source>Green weight</source>
         <translation type="unfinished">生豆重量</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2833" />
+        <location filename="../tilauscope/roast_properties.py" line="2852" />
         <source>Last batch of this coffee — weigh it or type it to confirm.</source>
         <translation>此咖啡的最后一批 — 称重或输入以确认。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2839" />
+        <location filename="../tilauscope/roast_properties.py" line="2858" />
         <source>Decrease bean stock by this weight after OK</source>
         <translation>确定后按此重量减少豆库存</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2849" />
+        <location filename="../tilauscope/roast_properties.py" line="2868" />
         <source>Bean info injected into Artisan …</source>
         <translation>豆信息已注入 Artisan…</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2854" />
+        <location filename="../tilauscope/roast_properties.py" line="2873" />
         <source>↺  Rebuild from bean</source>
         <translation>↺  从豆重建</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2863" />
+        <location filename="../tilauscope/roast_properties.py" line="2882" />
         <source>⚙  OPTIONS</source>
         <translation>⚙  选项</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2868" />
+        <location filename="../tilauscope/roast_properties.py" line="2887" />
         <source>⚙  MORE OPTIONS</source>
         <translation>⚙  更多选项</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2875" />
+        <location filename="../tilauscope/roast_properties.py" line="2894" />
         <source>ⓘ  PLAN</source>
         <translation>ⓘ  计划</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4332" />
-        <location filename="../tilauscope/roast_properties.py" line="2893" />
+        <location filename="../tilauscope/roast_properties.py" line="4351" />
+        <location filename="../tilauscope/roast_properties.py" line="2912" />
         <source>Prepare in Artisan</source>
         <translation>在 Artisan 中准备</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2895" />
+        <location filename="../tilauscope/roast_properties.py" line="2914" />
         <source>⬥  Start Roast</source>
         <translation>⬥  开始烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2902" />
+        <location filename="../tilauscope/roast_properties.py" line="2921" />
         <source>Weigh the batch to prepare it</source>
         <translation>称量批次后即可准备</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2904" />
+        <location filename="../tilauscope/roast_properties.py" line="2923" />
         <source>Weigh the batch to start the roast</source>
         <translation>称重批次以开始烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2940" />
+        <location filename="../tilauscope/roast_properties.py" line="2959" />
         <source>(no name)</source>
         <translation>（无名称）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2968" />
-        <location filename="../tilauscope/roast_properties.py" line="2958" />
+        <location filename="../tilauscope/roast_properties.py" line="2987" />
+        <location filename="../tilauscope/roast_properties.py" line="2977" />
         <source>SCA {0}</source>
         <translation>SCA {0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="2980" />
+        <location filename="../tilauscope/roast_properties.py" line="2999" />
         <source>Stock: {0} g</source>
         <translation>库存：{0} g</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3356" />
-        <location filename="../tilauscope/roast_properties.py" line="3083" />
+        <location filename="../tilauscope/roast_properties.py" line="3375" />
+        <location filename="../tilauscope/roast_properties.py" line="3102" />
         <source>What is this coffee for?</source>
         <translation>这咖啡用于什么？</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3098" />
+        <location filename="../tilauscope/roast_properties.py" line="3117" />
         <source>tap to weigh</source>
         <translation>点击称重</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3101" />
+        <location filename="../tilauscope/roast_properties.py" line="3120" />
         <source>last batch — tap to weigh</source>
         <translation>最后一批 — 点击称重</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3104" />
+        <location filename="../tilauscope/roast_properties.py" line="3123" />
         <source>weighed on the scale</source>
         <translation>在秤上称重</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3107" />
+        <location filename="../tilauscope/roast_properties.py" line="3126" />
         <source>entered by hand</source>
         <translation>手动输入</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3208" />
+        <location filename="../tilauscope/roast_properties.py" line="3227" />
         <source>Bean family: not known — using the standard pace</source>
         <translation>豆科：未知 — 使用标准节奏</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3217" />
+        <location filename="../tilauscope/roast_properties.py" line="3236" />
         <source>Bean family: {0} — {1} ({2} °{3} on the charge)</source>
         <translation>豆科: {0} — {1} ({2} °{3} 在装料时)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3327" />
+        <location filename="../tilauscope/roast_properties.py" line="3346" />
         <source>Plan recommends {0} °{1}</source>
         <translation>计划建议 {0} °{1}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3346" />
+        <location filename="../tilauscope/roast_properties.py" line="3365" />
         <source>Roast intent</source>
         <translation>烘焙意图</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3372" />
+        <location filename="../tilauscope/roast_properties.py" line="3391" />
         <source>Filter</source>
         <translation>筛选器</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3373" />
+        <location filename="../tilauscope/roast_properties.py" line="3392" />
         <source>Omni</source>
         <translation>Omni</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3414" />
+        <location filename="../tilauscope/roast_properties.py" line="3433" />
         <source>Target roast profile</source>
         <translation>目标烘焙曲线</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3425" />
+        <location filename="../tilauscope/roast_properties.py" line="3444" />
         <source>Link a roast plan profile to guide this session.</source>
         <translation>关联一个烘焙计划曲线以指导本次烘焙。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3451" />
+        <location filename="../tilauscope/roast_properties.py" line="3470" />
         <source>Physical properties</source>
         <translation>物理属性</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3496" />
+        <location filename="../tilauscope/roast_properties.py" line="3515" />
         <source>TilauPID on START</source>
         <translation>在开始时启动 TilauPID</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3508" />
+        <location filename="../tilauscope/roast_properties.py" line="3527" />
         <source>Activates TilauPID automatically at roast start by injecting
 an IOCommand on the START event.</source>
         <translation>在烘焙开始时通过在 START 事件上注入 IOCommand 来自动激活 TilauPID。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3515" />
+        <location filename="../tilauscope/roast_properties.py" line="3534" />
         <source>Enable TilauPID at start of roast</source>
         <translation>在烘焙开始时启用 TilauPID</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3528" />
+        <location filename="../tilauscope/roast_properties.py" line="3547" />
         <source>Target temp</source>
         <translation>目标温度</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3531" />
+        <location filename="../tilauscope/roast_properties.py" line="3550" />
         <source>e.g. 200</source>
         <translation>例如 200</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3542" />
+        <location filename="../tilauscope/roast_properties.py" line="3561" />
         <source>°{0}</source>
         <translation>°{0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3552" />
+        <location filename="../tilauscope/roast_properties.py" line="3571" />
         <source>Input</source>
         <translation type="unfinished">输入</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3601" />
+        <location filename="../tilauscope/roast_properties.py" line="3620" />
         <source>use</source>
         <translation>用途</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3628" />
+        <location filename="../tilauscope/roast_properties.py" line="3647" />
         <source>Roast automation</source>
         <translation>烘焙自动化</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3641" />
+        <location filename="../tilauscope/roast_properties.py" line="3660" />
         <source>For this roast only — the defaults are in Configuration › Detection; back to them when the roast ends.</source>
         <translation>仅用于本次烘焙 — 默认值位于 配置 › 检测；烘焙结束后恢复默认。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3650" />
+        <location filename="../tilauscope/roast_properties.py" line="3669" />
         <source>changed</source>
         <translation>已更改</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3653" />
+        <location filename="../tilauscope/roast_properties.py" line="3672" />
         <source>Differs from the default, for this roast</source>
         <translation>与默认值不同，仅用于本次烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3676" />
+        <location filename="../tilauscope/roast_properties.py" line="3695" />
         <source>Auto Charge</source>
         <translation>自动 CHARGE</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3677" />
+        <location filename="../tilauscope/roast_properties.py" line="3696" />
         <source>Automatically detect and mark the CHARGE event</source>
         <translation>自动检测并标记投豆事件</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3681" />
+        <location filename="../tilauscope/roast_properties.py" line="3700" />
         <source>Auto Drop</source>
         <translation>自动 DROP</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3682" />
+        <location filename="../tilauscope/roast_properties.py" line="3701" />
         <source>Automatically detect and mark the DROP event</source>
         <translation>自动检测并标记排豆事件</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4247" />
-        <location filename="../tilauscope/roast_properties.py" line="3694" />
+        <location filename="../tilauscope/roast_properties.py" line="4266" />
+        <location filename="../tilauscope/roast_properties.py" line="3713" />
         <source>Auto Dry End</source>
         <translation>自动 DRY END</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3695" />
+        <location filename="../tilauscope/roast_properties.py" line="3714" />
         <source>Detect DRY END from the thermodynamic model (requires a Dry phase BT target in Artisan Phases)</source>
         <translation>从热力学模型检测脱水结束（需要在 Artisan 阶段中设置脱水阶段 BT 目标）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3699" />
+        <location filename="../tilauscope/roast_properties.py" line="3718" />
         <source>Auto First Crack</source>
         <translation>自动 FIRST CRACK</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3700" />
+        <location filename="../tilauscope/roast_properties.py" line="3719" />
         <source>Detect FIRST CRACK from the crack counter</source>
         <translation>从裂纹计数器检测第一次爆裂</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3919" />
-        <location filename="../tilauscope/roast_properties.py" line="3714" />
+        <location filename="../tilauscope/roast_properties.py" line="3938" />
+        <location filename="../tilauscope/roast_properties.py" line="3733" />
         <source>Roast Replay</source>
         <translation>Roast Replay</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3725" />
+        <location filename="../tilauscope/roast_properties.py" line="3744" />
         <source>Enable roast replay</source>
         <translation>启用 Roast Replay</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3759" />
+        <location filename="../tilauscope/roast_properties.py" line="3778" />
         <source>Loads your reference roast as the background curve, so it can be replayed.</source>
         <translation>将你的参考烘焙加载为背景曲线，以便重放。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3784" />
+        <location filename="../tilauscope/roast_properties.py" line="3803" />
         <source>— No profile —</source>
         <translation>— 无曲线 —</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3863" />
+        <location filename="../tilauscope/roast_properties.py" line="3882" />
         <source>Not supported by this roaster</source>
         <translation>此烤机不支持</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3866" />
+        <location filename="../tilauscope/roast_properties.py" line="3885" />
         <source>Load a background curve first (Roast &gt; Background)</source>
         <translation>首先加载背景曲线（烤制 &gt; 背景）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3870" />
+        <location filename="../tilauscope/roast_properties.py" line="3889" />
         <source>Replays the loaded background curve during this roast — disables Guided.</source>
         <translation>在此烤制期间重放已加载的背景曲线 — 禁用引导。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3879" />
+        <location filename="../tilauscope/roast_properties.py" line="3898" />
         <source>Load {0}</source>
         <translation>加载 {0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="3920" />
+        <location filename="../tilauscope/roast_properties.py" line="3939" />
         <source>The reference roast could not be loaded as the background curve.</source>
         <translation>无法将参考烘焙加载为背景曲线。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4133" />
+        <location filename="../tilauscope/roast_properties.py" line="4152" />
         <source>Injection Error</source>
         <translation>注入错误</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4134" />
+        <location filename="../tilauscope/roast_properties.py" line="4153" />
         <source>Could not update Artisan properties:&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</source>
         <translation>无法更新 Artisan 属性：&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4248" />
+        <location filename="../tilauscope/roast_properties.py" line="4267" />
         <source>Set a Dry-phase BT target in Artisan Phases first.&lt;br&gt;Auto Dry End was left disabled.</source>
         <translation>首先在 Artisan Phases 中设置干燥阶段 BT 目标。&lt;br&gt;自动 DRY END 已保持禁用。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4280" />
+        <location filename="../tilauscope/roast_properties.py" line="4299" />
         <source>Your '%s' green bean is ready for a new roast. Switch Tilauscope monitor ON, then press on START when you are ready to begin the magic!</source>
         <translation>你的「%s」生豆已准备好烘焙。打开 TilauScope 监控，准备好后按 START 开始魔法！</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4304" />
+        <location filename="../tilauscope/roast_properties.py" line="4323" />
         <source>Start a new roast</source>
         <translation>开始新烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4333" />
+        <location filename="../tilauscope/roast_properties.py" line="4352" />
         <source>Artisan could not be opened. Check that it is installed, then try again.</source>
         <translation>无法打开 Artisan。请确认已安装，然后重试。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4640" />
+        <location filename="../tilauscope/roast_properties.py" line="4659" />
         <source>no device configured</source>
         <translation>未配置设备</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4657" />
+        <location filename="../tilauscope/roast_properties.py" line="4676" />
         <source>device error</source>
         <translation>设备错误</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4688" />
+        <location filename="../tilauscope/roast_properties.py" line="4707" />
         <source>◉  COLOR</source>
         <translation>◉  颜色</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4729" />
+        <location filename="../tilauscope/roast_properties.py" line="4748" />
         <source>Readings</source>
         <translation type="unfinished">显示仪表</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4760" />
+        <location filename="../tilauscope/roast_properties.py" line="4779" />
         <source>NO.{0}</source>
         <translation>NO.{0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4817" />
+        <location filename="../tilauscope/roast_properties.py" line="4836" />
         <source>Spread</source>
         <translation>离散度</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4859" />
+        <location filename="../tilauscope/roast_properties.py" line="4878" />
         <source>Measure again</source>
         <translation>重新测量</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4887" />
+        <location filename="../tilauscope/roast_properties.py" line="4906" />
         <source>Extremely Dark</source>
         <translation>极深</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4888" />
+        <location filename="../tilauscope/roast_properties.py" line="4907" />
         <source>Very Dark</source>
         <translation>很深</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4889" />
+        <location filename="../tilauscope/roast_properties.py" line="4908" />
         <source>Dark</source>
         <translation>深</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4891" />
+        <location filename="../tilauscope/roast_properties.py" line="4910" />
         <source>Medium</source>
         <translation>中度</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4893" />
+        <location filename="../tilauscope/roast_properties.py" line="4912" />
         <source>Light</source>
         <translation>浅度</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4929" />
+        <location filename="../tilauscope/roast_properties.py" line="4948" />
         <source>next</source>
         <translation>下一个</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4930" />
+        <location filename="../tilauscope/roast_properties.py" line="4949" />
         <source>measure</source>
         <translation>测量</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4932" />
+        <location filename="../tilauscope/roast_properties.py" line="4951" />
         <source>tap to redo</source>
         <translation>点击重测</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4942" />
+        <location filename="../tilauscope/roast_properties.py" line="4961" />
         <source>{0} darker</source>
         <translation>比{0}更深</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4943" />
+        <location filename="../tilauscope/roast_properties.py" line="4962" />
         <source>lighter {0}</source>
         <translation>比{0}更浅</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4946" />
+        <location filename="../tilauscope/roast_properties.py" line="4965" />
         <source>Measure on the colour meter</source>
         <translation>在色度计上测量</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4948" />
+        <location filename="../tilauscope/roast_properties.py" line="4967" />
         <source>Reading</source>
         <translation>读数</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4950" />
+        <location filename="../tilauscope/roast_properties.py" line="4969" />
         <source>Average of {0}</source>
         <translation>{0} 的平均值</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4971" />
+        <location filename="../tilauscope/roast_properties.py" line="4990" />
         <source>Choose whole bean or ground</source>
         <translation type="unfinished">请选择整豆或研磨粉</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4973" />
+        <location filename="../tilauscope/roast_properties.py" line="4992" />
         <source>Save as whole bean</source>
         <translation>保存为整豆</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="4975" />
+        <location filename="../tilauscope/roast_properties.py" line="4994" />
         <source>Save as ground</source>
         <translation>保存为研磨粉</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5190" />
+        <location filename="../tilauscope/roast_properties.py" line="5211" />
         <source>Roast Summary</source>
         <translation>烘焙总结</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5473" />
+        <location filename="../tilauscope/roast_properties.py" line="5494" />
         <source>Total</source>
         <translation>总计</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5539" />
+        <location filename="../tilauscope/roast_properties.py" line="5560" />
         <source>POST-ROAST</source>
         <translation>烘焙后</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5594" />
+        <location filename="../tilauscope/roast_properties.py" line="5615" />
         <source>(unknown bean)</source>
         <translation>（未知豆种）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5620" />
+        <location filename="../tilauscope/roast_properties.py" line="5641" />
         <source>g green</source>
         <translation>克 生豆</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5708" />
+        <location filename="../tilauscope/roast_properties.py" line="5729" />
         <source>ESTIMATE</source>
         <translation>估算</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5714" />
+        <location filename="../tilauscope/roast_properties.py" line="5735" />
         <source>Weigh your beans and type the real weight.</source>
         <translation>请称量豆子并输入实际重量。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5758" />
+        <location filename="../tilauscope/roast_properties.py" line="5779" />
         <source>Colour (Agtron)</source>
         <translation>颜色（Agtron）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5764" />
+        <location filename="../tilauscope/roast_properties.py" line="5785" />
         <source>◉  Colour meter</source>
         <translation>◉  颜色计</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5771" />
+        <location filename="../tilauscope/roast_properties.py" line="5792" />
         <source>Open the colour meter card</source>
         <translation>打开颜色计卡</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5805" />
+        <location filename="../tilauscope/roast_properties.py" line="5826" />
         <source>Agtron reading on whole roasted beans.
 You can tap the colour meter card to populate this field automatically.</source>
         <translation>整体烘焙豆子上的 Agtron 读数。
 您可以点击颜色计卡以自动填充此字段。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5835" />
+        <location filename="../tilauscope/roast_properties.py" line="5856" />
         <source>Agtron reading on ground beans.
 You can tap the colour meter card to populate this field automatically.</source>
         <translation>研磨豆子上的 Agtron 读数。
 您可以点击颜色计卡以自动填充此字段。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5854" />
+        <location filename="../tilauscope/roast_properties.py" line="5875" />
         <source>Difference: whole − ground</source>
         <translation>差异：整豆 − 研磨</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5871" />
+        <location filename="../tilauscope/roast_properties.py" line="5892" />
         <source>How did it go?</source>
         <translation>效果如何？</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5877" />
+        <location filename="../tilauscope/roast_properties.py" line="5898" />
         <source>How was the development? Any surprises with this bean? Cracking point, smell, colour progression…</source>
         <translation>发展如何？这个豆种有什么惊喜吗？裂纹点、香气、颜色变化……</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5895" />
+        <location filename="../tilauscope/roast_properties.py" line="5916" />
         <source>Seen on the beans</source>
         <translation>在豆子上看到</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5902" />
+        <location filename="../tilauscope/roast_properties.py" line="5923" />
         <source>Tipping</source>
         <translation type="unfinished">尖端焦黑</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5903" />
+        <location filename="../tilauscope/roast_properties.py" line="5924" />
         <source>Tipping — the ends of the beans are burnt dark. Usually too much heat early in the roast.</source>
         <translation>烧尖 — 豆子的末端被烧成深色。通常是烘烤早期热量过多。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5910" />
+        <location filename="../tilauscope/roast_properties.py" line="5931" />
         <source>Scorching</source>
         <translation type="unfinished">表面烫伤</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5911" />
+        <location filename="../tilauscope/roast_properties.py" line="5932" />
         <source>Scorching — dark burnt patches on the flat side of the beans. Usually a charge that was too hot for this batch.</source>
         <translation>焦黑 — 豆子平面上有深色烧焦斑点。通常是这批豆子加热温度过高。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5920" />
+        <location filename="../tilauscope/roast_properties.py" line="5941" />
         <source>free notes → roast log</source>
         <translation>自由注释 → 烘焙日志</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5944" />
+        <location filename="../tilauscope/roast_properties.py" line="5965" />
         <source>⬥  Save roast</source>
         <translation>⬥  保存烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="5953" />
+        <location filename="../tilauscope/roast_properties.py" line="5974" />
         <source>✦  AI Summary</source>
         <translation>✦  AI 总结</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6071" />
+        <location filename="../tilauscope/roast_properties.py" line="6092" />
         <source>≈ {0:.1f} % loss, from the estimate  (green: {1:.0f} g)</source>
         <translation>≈ 损耗 {0:.1f} %，基于估算  （生豆：{1:.0f} g）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6075" />
+        <location filename="../tilauscope/roast_properties.py" line="6096" />
         <source>{0:.1f} % loss  (green: {1:.0f} g)</source>
         <translation>{0:.1f} % 损失（生豆：{1:.0f} g）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6080" />
+        <location filename="../tilauscope/roast_properties.py" line="6101" />
         <source>{0:.1f} % loss · aim {1:.1f} % ({2:.1f}–{3:.1f} %)  (green: {4:.0f} g)</source>
         <translation type="unfinished">{0:.1f} % 损失 · 目标 {1:.1f} %（{2:.1f}–{3:.1f} %）（生豆：{4:.0f} g）</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6087" />
+        <location filename="../tilauscope/roast_properties.py" line="6108" />
         <source>green: {0:.0f} g</source>
         <translation>生豆：{0:.0f} g</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6125" />
+        <location filename="../tilauscope/roast_properties.py" line="6146" />
         <source>Very light roast</source>
         <translation>极浅烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6126" />
+        <location filename="../tilauscope/roast_properties.py" line="6147" />
         <source>Light roast</source>
         <translation>浅烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6127" />
+        <location filename="../tilauscope/roast_properties.py" line="6148" />
         <source>Medium-light roast</source>
         <translation>中浅烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6128" />
+        <location filename="../tilauscope/roast_properties.py" line="6149" />
         <source>Medium roast</source>
         <translation>中烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6129" />
+        <location filename="../tilauscope/roast_properties.py" line="6150" />
         <source>Medium-dark roast</source>
         <translation>中深烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6130" />
+        <location filename="../tilauscope/roast_properties.py" line="6151" />
         <source>Dark roast</source>
         <translation>深烘焙</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6390" />
+        <location filename="../tilauscope/roast_properties.py" line="6411" />
         <source>Could not save roast result:&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</source>
         <translation>无法保存烘焙结果：&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6412" />
+        <location filename="../tilauscope/roast_properties.py" line="6433" />
         <source>The roast could not be saved. Your data is still in this window; choose Save roast to try again.</source>
         <translation>烘焙无法保存。你的数据仍在此窗口中；选择「保存烘焙」重试。</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6612" />
-        <location filename="../tilauscope/roast_properties.py" line="6610" />
+        <location filename="../tilauscope/roast_properties.py" line="6633" />
+        <location filename="../tilauscope/roast_properties.py" line="6631" />
         <source>event</source>
         <translation>事件</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6657" />
+        <location filename="../tilauscope/roast_properties.py" line="6678" />
         <source>↑/↓ milestone  ·  click to jump  ·  double-click = center row</source>
         <translation>↑/↓ 里程碑  ·  点击跳转  ·  双击 = 居中行</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6684" />
+        <location filename="../tilauscope/roast_properties.py" line="6705" />
         <source>DATA READER</source>
         <translation>数据阅读器</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6736" />
+        <location filename="../tilauscope/roast_properties.py" line="6757" />
         <source>Milestones</source>
         <translation>里程碑</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6760" />
+        <location filename="../tilauscope/roast_properties.py" line="6781" />
         <source>Charge {0}°</source>
         <translation>CHARGE {0}°</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6764" />
+        <location filename="../tilauscope/roast_properties.py" line="6785" />
         <source>Drop {0}</source>
         <translation>DROP {0}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6776" />
+        <location filename="../tilauscope/roast_properties.py" line="6797" />
         <source>Journey</source>
         <translation>旅程</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6913" />
+        <location filename="../tilauscope/roast_properties.py" line="6934" />
         <source>START</source>
         <translation type="unfinished">开始</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6915" />
+        <location filename="../tilauscope/roast_properties.py" line="6936" />
         <source>preheat</source>
         <translation>预热</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6920" />
+        <location filename="../tilauscope/roast_properties.py" line="6941" />
         <source>TURNING POINT</source>
         <translation>TURNING POINT</translation>
     </message>
     <message>
-        <location filename="../tilauscope/roast_properties.py" line="6946" />
+        <location filename="../tilauscope/roast_properties.py" line="6967" />
         <source>EVENTS ({0})</source>
         <translation>事件（{0}）</translation>
     </message>
@@ -41670,6 +43747,4606 @@ You can tap the colour meter card to populate this field automatically.</source>
     <message>
         <source>🌡 Room at {0} °C: warmth ages green coffee, even in a sealed bag. Below 20 °C it keeps longer.</source>
         <translation type="vanished">🌡 房间 {0} °C：温度高会让生豆老化，即使密封也一样。低于 20 °C 能保存更久。</translation>
+    </message>
+</context><context>
+    <name>tilauscope_tablet</name>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="19" />
+        <source>Recording session</source>
+        <translation>记录会话</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="20" />
+        <source>Session in progress</source>
+        <translation>会话进行中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="21" />
+        <source>This file cannot be opened as a coffee</source>
+        <translation>此文件无法作为咖啡打开</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="22" />
+        <source>The coffee file opens when the roast is over</source>
+        <translation>烘焙结束后才会打开咖啡文件</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="27" />
+        <source>TilauScope connects to your roaster and its accessories over Bluetooth.</source>
+        <translation>TilauScope 通过蓝牙连接您的烘焙机及其配件。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="29" />
+        <source>TilauScope reads network roasters and your MQTT broker on the local network.</source>
+        <translation>TilauScope 在本地网络上读取网络烘焙机和您的 MQTT 代理。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="128" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="55" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="128" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="55" />
+        <source>The roast is losing speed</source>
+        <translation>烘焙正在减速</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="57" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="57" />
+        <source>Air and burner up one step</source>
+        <translation>风量与火力各提高一档</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="59" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="59" />
+        <source>Air up one step · leave the burner</source>
+        <translation>风量提高一档 · 火力保持不变</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="60" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="60" />
+        <source>Air up one step, then the burner if it does not pick up</source>
+        <translation>风量提高一档，若无反应再提高火力</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="127" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="127" />
+        <source>Air +{0} %</source>
+        <translation>风量 +{0} %</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="130" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="130" />
+        <source>Dry end marked</source>
+        <translation>已标记脱水结束</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="131" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="131" />
+        <source>First crack marked</source>
+        <translation>已标记第一次爆裂</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="133" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="133" />
+        <source>Drop marked</source>
+        <translation>已标记排豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="138" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="138" />
+        <source>Paused: the levers are yours</source>
+        <translation>已暂停：控制权在你手上</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="139" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="139" />
+        <source>Paused: the roast is losing speed</source>
+        <translation>已暂停：烘焙正在失速</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="141" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="141" />
+        <source>Back on the levers</source>
+        <translation>回到拨杆操作</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="225" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="225" />
+        <source>Listen: first crack soon</source>
+        <translation>请留意：即将第一次爆裂</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="59" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="59" />
+        <source>First crack end</source>
+        <translation>一爆结束</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="60" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="60" />
+        <source>Second crack</source>
+        <translation>第二次爆裂</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="61" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="61" />
+        <source>Second crack end</source>
+        <translation>第二爆结束</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
+        <source>Setup</source>
+        <translation>设定</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
+        <source>Finish</source>
+        <translation>完成</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
+        <source>below</source>
+        <translation>以下</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
+        <source>above</source>
+        <translation>以上</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
+        <source>at</source>
+        <translation>在</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
+        <source>not at</source>
+        <translation>不在</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
+        <source>Call program</source>
+        <translation>调用程序</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
+        <source>Ramp/soak on</source>
+        <translation>升温/保温开启</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
+        <source>Ramp/soak off</source>
+        <translation>升温/保温关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
+        <source>PID on</source>
+        <translation>PID 开</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
+        <source>PID off</source>
+        <translation>PID 关</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
+        <source>Playback on</source>
+        <translation>回放开启</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
+        <source>Playback off</source>
+        <translation>回放关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="82" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="82" />
+        <source>Canvas colour</source>
+        <translation>画布颜色</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="83" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="83" />
+        <source>Canvas colour reset</source>
+        <translation>重置画布颜色</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="84" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="84" />
+        <source>Kernel command</source>
+        <translation>内核命令</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="307" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="307" />
+        <source>then</source>
+        <translation>然后</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="317" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="317" />
+        <source>{0} and {1}</source>
+        <translation>{0} 和 {1}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="321" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="321" />
+        <source>Off in this list</source>
+        <translation>此列表中已关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="323" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="323" />
+        <source>This milestone is not marked here</source>
+        <translation>此里程碑未在此处标记</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="330" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="330" />
+        <source>Extra probe {0}</source>
+        <translation>额外探头 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="331" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="331" />
+        <source>The computer's extra devices are not known yet: import its roasts</source>
+        <translation>尚未识别电脑的额外设备：请导入其烘焙记录</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="337" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="337" />
+        <source>This device of the computer is not read here</source>
+        <translation>此处无法读取电脑的该设备</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="345" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="345" />
+        <source>No {0} on this roaster</source>
+        <translation>此烘焙机没有 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="353" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="353" />
+        <source>This button is not in the roaster setup here</source>
+        <translation>此按钮不在此处的烘焙机设定中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="354" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="354" />
+        <source>Button {0}</source>
+        <translation>按钮 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="356" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="356" />
+        <source>Message “{0}”</source>
+        <translation>消息“{0}”</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="359" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="359" />
+        <source>No extractor in the setup here</source>
+        <translation>此处的设置中没有萃取器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="361" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="361" />
+        <source>Only FAN, MODE and POWER run here</source>
+        <translation>这里仅运行 FAN、MODE 和 POWER</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="365" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="365" />
+        <source>No TilauAmbient in the setup here</source>
+        <translation>此处的设置中没有 TilauAmbient</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="367" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="367" />
+        <source>Unknown TilauAmbient command</source>
+        <translation>未知的 TilauAmbient 命令</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="371" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="371" />
+        <source>The preheat is set in Roast Setup</source>
+        <translation>预热在烘焙设定中设置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="372" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="372" />
+        <source>Not run here</source>
+        <translation>此处不运行</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="1793" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="1793" />
+        <source>After another alarm</source>
+        <translation>另一个提醒之后</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="17" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="17" />
+        <source>Starting</source>
+        <translation>启动中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="18" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="18" />
+        <source>Getting the roaster ready…</source>
+        <translation>正在准备烘焙机…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="19" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="19" />
+        <source>Lab · 0.1.0 prototype</source>
+        <translation>实验室 · 0.1.0 原型</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="20" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="20" />
+        <source>Language: {0}</source>
+        <translation>语言：{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="21" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="21" />
+        <source>Labels print in English in this language</source>
+        <translation>该语言下标签以英文打印</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="22" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="22" />
+        <source>Chosen here. Pick “System language” to follow the tablet</source>
+        <translation>在此选择。选择“系统语言”即可跟随平板设置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="23" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="23" />
+        <source>Follows the tablet's language until you choose one</source>
+        <translation>在你选择之前跟随平板的语言</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="24" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="24" />
+        <source>Screens, messages and labels</source>
+        <translation>界面、消息和标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="25" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="25" />
+        <source>SYSTEM</source>
+        <translation>系统</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="26" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="26" />
+        <source>The tablet's screens, messages and labels. Roast files and the computer are not changed.</source>
+        <translation>平板的界面、消息和标签。烘焙文件和电脑不会更改。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="27" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="27" />
+        <source>System language</source>
+        <translation>系统语言</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="28" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="28" />
+        <source>New version</source>
+        <translation>新版本</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="29" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="29" />
+        <source>Door</source>
+        <translation>门</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="30" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="30" />
+        <source>By hand</source>
+        <translation>手动</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="31" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="31" />
+        <source>The plan</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="32" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="32" />
+        <source>A roast</source>
+        <translation>一锅烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="33" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="33" />
+        <source>No signal from the sensor</source>
+        <translation>传感器无信号</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="34" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="34" />
+        <source>Check that it is on and close by.</source>
+        <translation>请确认它已开机并在附近。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="35" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="35" />
+        <source>Recording resumes by itself when the signal returns.</source>
+        <translation>信号恢复后，记录会自动继续。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="36" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="36" />
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="37" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="37" />
+        <source>Saved without weight and colour</source>
+        <translation>已在不带重量和颜色的情况下保存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="38" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="38" />
+        <source>Going back to back: add them while the next one heats</source>
+        <translation>连续烘焙：在下一批预热时添加</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="39" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="39" />
+        <source>This roast was interrupted</source>
+        <translation>此次烘焙已中断</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="40" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="40" />
+        <source>Link back — the burner is at 0</source>
+        <translation>连接已恢复 — 燃烧器为 0</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="41" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="41" />
+        <source>Wait</source>
+        <translation>等待</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="42" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="42" />
+        <source>New roast</source>
+        <translation>新烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="43" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="43" />
+        <source>Tap outside to close</source>
+        <translation>点击外部关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="44" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="44" />
+        <source>New test version</source>
+        <translation>新测试版</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="45" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="45" />
+        <source>Available</source>
+        <translation>可用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="46" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="46" />
+        <source>On this tablet</source>
+        <translation>在此平板上</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="47" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="47" />
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="48" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="48" />
+        <source>Open the downloaded file to install it. Your roasts, coffees and settings stay.</source>
+        <translation>打开下载的文件以安装。你的烘焙、咖啡和设置都会保留。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="49" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="49" />
+        <source>Then mark Charge when beans go in</source>
+        <translation>然后在豆子下锅时标记投豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="50" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="50" />
+        <source>Tap as the beans go in</source>
+        <translation>豆子下锅时点击</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="51" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="51" />
+        <source>Tap when the beans turn yellow</source>
+        <translation>豆子变黄时点击</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="52" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="52" />
+        <source>Tap at the first pops</source>
+        <translation>听到第一声爆裂时点击</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="53" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="53" />
+        <source>Tap as the beans leave the drum</source>
+        <translation>豆子离开滚筒时点击</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="54" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="54" />
+        <source>End roast</source>
+        <translation>结束烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="55" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="55" />
+        <source>Cooling is recorded until then</source>
+        <translation>冷却记录持续到此时</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="56" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="56" />
+        <source>Start by hand</source>
+        <translation>手动开始</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="57" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="57" />
+        <source>Follow the plan</source>
+        <translation>跟随计划</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="58" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="58" />
+        <source>Start on AUTO</source>
+        <translation>以 AUTO 模式开始</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="59" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="59" />
+        <source>Follow a roast</source>
+        <translation>跟随一次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="60" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="60" />
+        <source>Burner and air on AUTO · alarms off</source>
+        <translation>燃烧器和风门为自动 · 警报已关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="61" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="61" />
+        <source>Auto {0}</source>
+        <translation>自动 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="62" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="62" />
+        <source>No auto milestone</source>
+        <translation>没有自动里程碑</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="63" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="63" />
+        <source>alarms off</source>
+        <translation>报警已关闭</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="64" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="64" />
+        <source>Levers as on {0}</source>
+        <translation>拉杆设置同 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="65" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="65" />
+        <source>Levers as recorded</source>
+        <translation>拉杆设置按记录</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="66" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="66" />
+        <source>the milestones are yours</source>
+        <translation>节点由你决定</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="67" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="67" />
+        <source>Your alarm list runs · the milestones are yours</source>
+        <translation>你的报警列表在运行 · 节点由你决定</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="68" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="68" />
+        <source>The milestones are yours</source>
+        <translation>里程碑由您自行设定</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="69" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="69" />
+        <source>Following</source>
+        <translation>跟随中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="70" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="70" />
+        <source>Set at charge</source>
+        <translation>投豆时设定</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="71" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="71" />
+        <source>Lower {0}</source>
+        <translation>降低 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="72" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="72" />
+        <source>Raise {0}</source>
+        <translation>升温 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="73" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="73" />
+        <source>Choose the {0} value</source>
+        <translation>选择 {0} 的值</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="74" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="74" />
+        <source>Adjust {0}</source>
+        <translation>调整 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="75" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="75" />
+        <source>Sending…</source>
+        <translation>发送中…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="76" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="76" />
+        <source>Colour meter connected</source>
+        <translation>色度计已连接</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="77" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="77" />
+        <source>Colour meter not answering</source>
+        <translation>色度计无响应</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="78" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="78" />
+        <source>No colour meter</source>
+        <translation>没有色度计</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="79" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="79" />
+        <source>Whole beans</source>
+        <translation>整豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="80" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="80" />
+        <source>Enter by hand</source>
+        <translation>手动输入</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="81" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="81" />
+        <source>Green coffee</source>
+        <translation>生豆咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="82" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="82" />
+        <source>Roasted coffee</source>
+        <translation>熟豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="83" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="83" />
+        <source>Weigh the green coffee</source>
+        <translation>称量生豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="84" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="84" />
+        <source>Tap to weigh</source>
+        <translation>点击称重</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="85" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="85" />
+        <source>{0} % lost</source>
+        <translation>{0} % 损失</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="86" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="86" />
+        <source>Tap to add</source>
+        <translation>点击添加</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="87" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="87" />
+        <source>Weigh it and add its colour while this one heats</source>
+        <translation>现在称重并添加其颜色，趁它加热时进行</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="88" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="88" />
+        <source>Roasted weight of the last roast</source>
+        <translation>上次烘焙的熟豆重量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="89" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="89" />
+        <source>Whole-bean colour of the last roast</source>
+        <translation>上一次烘焙的整豆颜色</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="90" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="90" />
+        <source>Weight in g</source>
+        <translation>重量（g）</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="91" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="91" />
+        <source>Use</source>
+        <translation>使用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="92" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="92" />
+        <source>A weight is between {0} and {1} g</source>
+        <translation>重量在 {0} 至 {1} g 之间</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="93" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="93" />
+        <source>Scale connected</source>
+        <translation>电子秤已连接</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="94" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="94" />
+        <source>Saved: {0}</source>
+        <translation>已保存：{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="95" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="95" />
+        <source>Stable</source>
+        <translation>稳定</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="96" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="96" />
+        <source>Settling…</source>
+        <translation>稳定中…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="97" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="97" />
+        <source>Use {0} g</source>
+        <translation>使用 {0} g</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="98" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="98" />
+        <source>MODE</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="99" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="99" />
+        <source>Inlet</source>
+        <translation>进风</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="100" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="100" />
+        <source>Catalyst</source>
+        <translation>催化剂</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="101" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="101" />
+        <source>Connected</source>
+        <translation>已连接</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="102" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="102" />
+        <source>Looking for it…</source>
+        <translation>正在查找…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="103" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="103" />
+        <source>{0} is not answering. Switch it on and keep it close by; it reconnects by itself.</source>
+        <translation>{0} 没有响应。请开机并放在附近；它会自动重新连接。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="104" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="104" />
+        <source>The extractor is not answering. Switch it on and keep it close by; it reconnects by itself.</source>
+        <translation>排风机无响应。请打开并放在近旁；它会自动重新连接。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="105" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="105" />
+        <source>Starts again at {0} % when you turn it on</source>
+        <translation>开启时将再次从 {0} % 开始</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="106" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="106" />
+        <source>The roast could not be saved</source>
+        <translation>无法保存此次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="107" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="107" />
+        <source>The last roast could not be changed</source>
+        <translation>无法更改上一次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="108" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="108" />
+        <source>Not possible right now</source>
+        <translation>目前无法执行</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="109" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="109" />
+        <source>no reading from the probe</source>
+        <translation>探头无读数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="110" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="110" />
+        <source>the probe reading is invalid</source>
+        <translation>探头读数无效</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="111" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="111" />
+        <source>the probe reading froze</source>
+        <translation>探头读数已冻结</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="112" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="112" />
+        <source>{0} preheats learned</source>
+        <translation>已学习 {0} 次预热</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="113" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="113" />
+        <source>1 preheat learned</source>
+        <translation>1 次已学习的预热</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="114" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="114" />
+        <source>Estimated from {0} preheats</source>
+        <translation>根据 {0} 次预热估算</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="115" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="115" />
+        <source>Estimated from 1 preheat</source>
+        <translation>根据 1 次预热估算</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="116" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="116" />
+        <source>AT TARGET</source>
+        <translation>已达目标</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="117" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="117" />
+        <source>PREHEAT STOPPED</source>
+        <translation>预热已停止</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="118" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="118" />
+        <source>You have the burner</source>
+        <translation>由你掌控火力</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="119" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="119" />
+        <source>Charge now</source>
+        <translation>立即投豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="120" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="120" />
+        <source>a safety stop</source>
+        <translation>安全停止</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="121" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="121" />
+        <source>burner at 0</source>
+        <translation>火力为 0</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="122" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="122" />
+        <source>{0} projected</source>
+        <translation>预计 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="123" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="123" />
+        <source>Paused</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="124" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="124" />
+        <source>Resume preheat</source>
+        <translation>恢复预热</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="125" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="125" />
+        <source>Cooling the roaster…</source>
+        <translation>正在冷却烘焙机…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="126" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="126" />
+        <source>Reconnecting</source>
+        <translation>正在重新连接</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="127" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="127" />
+        <source>Connecting to {0}…</source>
+        <translation>正在连接 {0}…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="128" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="128" />
+        <source>The link to the roaster dropped</source>
+        <translation>与烘焙机的连接已断开</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="129" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="129" />
+        <source>The roaster cut its burner by itself.</source>
+        <translation>烘焙机自行切断了火力。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="130" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="130" />
+        <source>TilauScope reconnects on its own; recording goes on.</source>
+        <translation>TilauScope 会自动重新连接；记录继续进行。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="131" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="131" />
+        <source>Not connected</source>
+        <translation>未连接</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="132" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="132" />
+        <source>No signal</source>
+        <translation>无信号</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="133" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="133" />
+        <source>Simulation</source>
+        <translation>模拟</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="134" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="134" />
+        <source>Bluetooth not allowed</source>
+        <translation>未允许蓝牙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="135" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="135" />
+        <source>sampling late {0} s</source>
+        <translation>取样延迟 {0} 秒</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="136" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="136" />
+        <source>The roaster cut the burner when the link dropped. Following is paused: resume it, or take the levers yourself.</source>
+        <translation>连接断开时烘焙机切断了火力。跟随已暂停：请恢复跟随，或自行操作调节杆。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="137" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="137" />
+        <source>The roaster cut the burner when the link dropped. Raise it again to go on.</source>
+        <translation>连接断开时烘焙机切断了火力。请重新提高火力以继续。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="138" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="138" />
+        <source>Choose the coffee</source>
+        <translation>选择咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="139" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="139" />
+        <source>only {0} left for {1} g</source>
+        <translation>{1} g 仅剩 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="140" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="140" />
+        <source>{0} left after</source>
+        <translation>之后剩余 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="141" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="141" />
+        <source>{0} left</source>
+        <translation>剩余 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="142" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="142" />
+        <source>The computer could not be reached: its stock is not decreased. Transfer the files again after roasting.</source>
+        <translation>无法连接电脑：其库存未减少。烘焙后请重新传输文件。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="143" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="143" />
+        <source>The stock could not be decreased: check it in the BeanCave.</source>
+        <translation>无法减少库存：请在 BeanCave 中检查。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="144" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="144" />
+        <source>Interrupted</source>
+        <translation>已中断</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="145" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="145" />
+        <source>{0} in phase</source>
+        <translation>{0} 处于本阶段</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="146" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="146" />
+        <source>Last {0}</source>
+        <translation>上次 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="147" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="147" />
+        <source>{0} over the last minute</source>
+        <translation>最近一分钟 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="148" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="148" />
+        <source>Waiting for signal</source>
+        <translation>等待信号</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="149" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="149" />
+        <source>Marks are possible once it returns</source>
+        <translation>连接恢复后即可进行标记</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="150" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="150" />
+        <source>AUTO marks it</source>
+        <translation>AUTO 标记</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="151" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="151" />
+        <source>Dropping in {0}</source>
+        <translation>{0} 后排豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="152" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="152" />
+        <source>Tap to drop now</source>
+        <translation>点击立即排豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="153" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="153" />
+        <source>Saved</source>
+        <translation>已保存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="154" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="154" />
+        <source>Save roast</source>
+        <translation>保存烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="155" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="155" />
+        <source>Touch to share it again</source>
+        <translation>触摸以再次分享</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="156" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="156" />
+        <source>Opens in TilauScope</source>
+        <translation>在 TilauScope 中打开</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="157" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="157" />
+        <source>Bluetooth is not allowed</source>
+        <translation>不允许使用蓝牙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="158" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="158" />
+        <source>TilauScope cannot reach the roaster or the accessories.</source>
+        <translation>TilauScope 无法连接烘焙机或配件。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="159" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="159" />
+        <source>Allow Bluetooth for TilauScope in Settings; they connect as soon as you come back.</source>
+        <translation>请在设置中允许 TilauScope 使用蓝牙；回来后它们会立即连接。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="160" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="160" />
+        <source>Last reading {0}</source>
+        <translation>上次读数 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="161" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="161" />
+        <source>{0} s ago</source>
+        <translation>{0} 秒前</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="162" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="162" />
+        <source>Shown as recorded, up to {0}. It cannot continue.</source>
+        <translation>按记录显示，直到 {0}。无法继续。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="163" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="163" />
+        <source>Roast stopped</source>
+        <translation>烘焙已停止</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="164" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="164" />
+        <source>charge to drop</source>
+        <translation>投豆到排豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="165" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="165" />
+        <source>charge to stop</source>
+        <translation>投豆到停止</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="166" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="166" />
+        <source>{0} % of the roast</source>
+        <translation>占烘焙的 {0} %</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="167" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="167" />
+        <source>bean temperature</source>
+        <translation>豆温</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="168" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="168" />
+        <source>Room at charge</source>
+        <translation>投豆时的室温</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="169" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="169" />
+        <source>the room as the beans went in</source>
+        <translation>豆子下锅时的室温</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="170" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="170" />
+        <source>no room reading at charge</source>
+        <translation>投豆时无室温读数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="171" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="171" />
+        <source>since start</source>
+        <translation>自开始以来</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="172" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="172" />
+        <source>{0} kWh/kg green</source>
+        <translation>{0} kWh/kg 生豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="173" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="173" />
+        <source>Sampling late</source>
+        <translation>采样延迟</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="174" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="174" />
+        <source>longest gap {0} s</source>
+        <translation>最长间隔 {0} 秒</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="175" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="175" />
+        <source>{0} g green</source>
+        <translation>{0} g 生豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="176" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="176" />
+        <source>{0} g roasted</source>
+        <translation>{0} g 烘后</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="177" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="177" />
+        <source>roasted weight not taken yet</source>
+        <translation>尚未称量烘后重量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="178" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="178" />
+        <source>Energy of the roast</source>
+        <translation>烘焙能量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="179" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="179" />
+        <source>Weigh again</source>
+        <translation>重新称重</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="180" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="180" />
+        <source>Weigh roasted</source>
+        <translation>称量烘后重量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="181" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="181" />
+        <source>TARGET {0}</source>
+        <translation>目标 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="182" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="182" />
+        <source>marked automatically</source>
+        <translation>自动标记</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="183" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="183" />
+        <source>Following off</source>
+        <translation>关闭跟随</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="184" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="184" />
+        <source>the levers are yours</source>
+        <translation>火力和风门由你掌控</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="185" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="185" />
+        <source>Auto milestones off</source>
+        <translation>已关闭自动里程碑</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="186" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="186" />
+        <source>you mark them</source>
+        <translation>由你标记</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="187" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="187" />
+        <source>Resume AUTO</source>
+        <translation>恢复 AUTO</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="188" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="188" />
+        <source>AUTO drives the levers</source>
+        <translation>AUTO 控制拨杆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="189" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="189" />
+        <source>LISTENING</source>
+        <translation>监听中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="190" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="190" />
+        <source>Crack counter</source>
+        <translation>爆裂计数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="191" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="191" />
+        <source>empty drum</source>
+        <translation>空滚筒</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="192" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="192" />
+        <source>beans</source>
+        <translation>豆子</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="193" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="193" />
+        <source>Cracks</source>
+        <translation>爆裂</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="194" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="194" />
+        <source>not run here</source>
+        <translation>未在此运行</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="195" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="195" />
+        <source>Alarm {0}</source>
+        <translation>提醒 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="196" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="196" />
+        <source>{0} of {1} fired</source>
+        <translation>已烘 {0} / {1}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="197" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="197" />
+        <source>now</source>
+        <translation>现在</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="198" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="198" />
+        <source>This roast could not be saved</source>
+        <translation>无法保存此次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="199" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="199" />
+        <source>The label needs Dry end, First crack and Drop marked</source>
+        <translation>标签需要标记脱水结束、一爆和排豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="200" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="200" />
+        <source>Link dropped for the test — the roaster stops its burner</source>
+        <translation>为测试断开连接 — 烘焙机关闭燃烧器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="201" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="201" />
+        <source>The burner went above its command: it was set back</source>
+        <translation>火力超出了指令值：已调回</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="202" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="202" />
+        <source>The roaster did not confirm its burner at 0: TilauScope tries again</source>
+        <translation>烘焙机未确认火力为 0：TilauScope 正在重试</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="203" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="203" />
+        <source>Type a reading</source>
+        <translation>输入读数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="204" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="204" />
+        <source>Choose whole beans or ground</source>
+        <translation>选择整豆或研磨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="205" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="205" />
+        <source>Save as whole beans</source>
+        <translation>保存为整豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="206" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="206" />
+        <source>A colour reading is between {0} and {1}</source>
+        <translation>色度读数在 {0} 与 {1} 之间</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="207" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="207" />
+        <source>Scale not answering</source>
+        <translation>电子秤无响应</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="208" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="208" />
+        <source>No scale</source>
+        <translation>没有电子秤</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="209" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="209" />
+        <source>Type the weight in g</source>
+        <translation>输入重量（g）</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="210" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="210" />
+        <source>measured</source>
+        <translation>已测量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="211" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="211" />
+        <source>estimated</source>
+        <translation>估算</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="212" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="212" />
+        <source>measured and estimated</source>
+        <translation>已测量与估算</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="213" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="213" />
+        <source>not tracked</source>
+        <translation>未跟踪</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="214" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="214" />
+        <source>Power in watts over the roast</source>
+        <translation>烘焙过程中的功率（瓦）</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="215" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="215" />
+        <source>Total since Start</source>
+        <translation>自启动以来的总计</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="216" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="216" />
+        <source>Known consumption</source>
+        <translation>已知消耗量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="217" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="217" />
+        <source>This roast is not saved</source>
+        <translation>此次烘焙未保存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="218" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="218" />
+        <source>Save without weight and colour</source>
+        <translation>不带重量和颜色保存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="219" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="219" />
+        <source>To complete during the next preheat</source>
+        <translation>在下一次预热期间完成</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="220" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="220" />
+        <source>Throw this roast away</source>
+        <translation>丢弃此次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="221" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="221" />
+        <source>Nothing is saved</source>
+        <translation>未保存任何内容</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="222" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="222" />
+        <source>Touch anywhere else to go back</source>
+        <translation>触摸其他任意位置返回</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="223" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="223" />
+        <source>Label printer not found: turn it on, TilauScope finds it by itself</source>
+        <translation>未找到标签打印机：开机即可，TilauScope 会自动查找</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="224" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="224" />
+        <source>No labels left on the roll: load a new roll</source>
+        <translation>卷筒上没有标签了：请装入新卷</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="225" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="225" />
+        <source>The printer cover is open: close it, then touch the printer again</source>
+        <translation>打印机盖已打开：请合上，然后再次点击打印机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="226" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="226" />
+        <source>The printer did not answer, nothing was printed: touch the printer again</source>
+        <translation>打印机无响应，未打印任何内容：请再次点击打印机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="227" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="227" />
+        <source>Check the label, it may be blank: touch the printer to print again</source>
+        <translation>检查标签，可能是空白的：点击打印机重新打印</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="228" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="228" />
+        <source>No label for this roast: it needs its coffee in the BeanCave and Dry end, First crack and Drop marked</source>
+        <translation>这次烘焙没有标签：需要在 BeanCave 中有对应咖啡，并已标记脱水结束、一爆和排豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="229" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="229" />
+        <source>The label could not be drawn</source>
+        <translation>无法绘制标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="230" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="230" />
+        <source>Roast it first, or move it into a sealed bag in a room below 60 % humidity.</source>
+        <translation>请先烘焙，或将其放入密封袋，并存放在湿度低于 60 % 的房间。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="231" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="231" />
+        <source>Woody, papery notes are likely within a few months. Roast it soon and keep it sealed and cool.</source>
+        <translation>几个月内可能出现木质、纸板味。尽快烘焙，并密封、阴凉保存。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="232" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="232" />
+        <source>It can taste flat. Roast it soon and keep it sealed so it dries no further.</source>
+        <translation>可能口感平淡。尽快烘焙，并密封保存以防继续失水。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="233" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="233" />
+        <source>Sealed</source>
+        <translation>已密封</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="234" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="234" />
+        <source>The room barely reaches it: its water activity holds.</source>
+        <translation>室内几乎达到该值：其水活度保持稳定。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="235" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="235" />
+        <source>Gaining moisture</source>
+        <translation>吸湿中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="236" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="236" />
+        <source>The room ({0} %) is damper than the bean.</source>
+        <translation>室内（{0} %）比豆子更潮湿。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="237" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="237" />
+        <source>Slowly drying</source>
+        <translation>缓慢脱水</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="238" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="238" />
+        <source>The room ({0} %) is drier than the bean.</source>
+        <translation>室内（{0} %）比豆子更干燥。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="239" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="239" />
+        <source>The bean and the room ({0} %) are in balance.</source>
+        <translation>豆子与室内（{0} %）保持平衡。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="240" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="240" />
+        <source>Not known yet</source>
+        <translation>尚不明确</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="241" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="241" />
+        <source>Measure its water activity to see where it is heading.</source>
+        <translation>测量其水分活度，看它的走势。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="242" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="242" />
+        <source>Room not known</source>
+        <translation>室温未知</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="243" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="243" />
+        <source>Pick the storage room's sensor at the top.</source>
+        <translation>请在顶部选择储存室的传感器。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="244" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="244" />
+        <source>Waiting for the room</source>
+        <translation>正在等待室温</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="245" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="245" />
+        <source>No reading from {0} yet.</source>
+        <translation>尚未收到来自 {0} 的读数。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="246" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="246" />
+        <source>Mould</source>
+        <translation>霉变</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="247" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="247" />
+        <source>OVER TIME</source>
+        <translation>超时</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="248" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="248" />
+        <source>Water activity over time</source>
+        <translation>水活度随时间变化</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="249" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="249" />
+        <source>Moisture over time</source>
+        <translation>水分随时间变化</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="250" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="250" />
+        <source>No coffee in stock</source>
+        <translation>没有库存咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="251" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="251" />
+        <source>Coffees with green beans left show here, the one to look after first at the top.</source>
+        <translation>剩余生豆的咖啡显示在此处，最需优先处理的排在最上面。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="252" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="252" />
+        <source>New coffee</source>
+        <translation>新咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="253" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="253" />
+        <source>Tap to measure it with the AquaGauge, or type it.</source>
+        <translation>点击用 AquaGauge 测量，或直接输入。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="254" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="254" />
+        <source>Not measured yet.</source>
+        <translation>尚未测量。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="255" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="255" />
+        <source>measured {0}</source>
+        <translation>已测量 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="256" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="256" />
+        <source>The room is warm ({0}): below {1} the coffee keeps longer, sealed or not.</source>
+        <translation>室内温度较高（{0}）：低于 {1} 时，咖啡无论是否密封都能保存更久。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="257" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="257" />
+        <source>A cloth bag follows the room: beyond two months, a sealed bag keeps it better. A desiccant only helps inside a sealed bag.</source>
+        <translation>布袋会随室温变化：超过两个月后，密封袋保存效果更好。干燥剂只在密封袋内有效。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="258" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="258" />
+        <source>KEPT IN</source>
+        <translation>留存中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="259" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="259" />
+        <source>The computer keeps these coffees: change how this one is kept there.</source>
+        <translation>电脑保存着这些咖啡：请更改此咖啡在电脑上的保管方式。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="260" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="260" />
+        <source>HEADING</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="261" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="261" />
+        <source>No trend without the room</source>
+        <translation>没有室内数据就无法显示趋势</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="262" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="262" />
+        <source>Storage room</source>
+        <translation>储存间</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="263" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="263" />
+        <source>Add a sensor in Settings › Network</source>
+        <translation>在设置 › 网络中添加传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="264" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="264" />
+        <source>No humidity sensor yet: add one in Settings › Network, feeding the room humidity.</source>
+        <translation>还没有湿度传感器：请在 设置 › 网络 中添加一个，用于提供室内湿度。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="265" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="265" />
+        <source>An open bag kept here settles near {0} % moisture.</source>
+        <translation>此处保存的开封咖啡水分将接近 {0} %。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="266" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="266" />
+        <source>This could not be saved</source>
+        <translation>无法保存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="267" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="267" />
+        <source>Resting</source>
+        <translation>静置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="268" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="268" />
+        <source>Drink soon</source>
+        <translation>尽快饮用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="269" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="269" />
+        <source>Past its best</source>
+        <translation>已过最佳期</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="270" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="270" />
+        <source>Freeze by</source>
+        <translation>冷冻截止</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="271" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="271" />
+        <source>About these windows</source>
+        <translation>关于这些窗口</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="272" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="272" />
+        <source>No roasts to plan yet</source>
+        <translation>还没有可规划的烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="273" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="273" />
+        <source>Each roast shows up here with the day it is ready to brew, its best days, and when to freeze what you won't drink in time.</source>
+        <translation>每次烘焙都会在此显示：可以冲泡的日期、最佳饮用期，以及何时把来不及喝的部分冷冻。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="274" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="274" />
+        <source>Go to Roast</source>
+        <translation>前往烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="275" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="275" />
+        <source>Ready on</source>
+        <translation>就绪于</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="276" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="276" />
+        <source>Last good day</source>
+        <translation>最后适饮日</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="277" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="277" />
+        <source>{0} days</source>
+        <translation>{0} 天</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="278" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="278" />
+        <source>Left to enjoy it</source>
+        <translation>尚可享用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="279" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="279" />
+        <source>Drink it soon</source>
+        <translation>尽快饮用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="280" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="280" />
+        <source>Won't finish it by {0}? Freeze it</source>
+        <translation>{0} 前吃不完？冷冻它</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="281" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="281" />
+        <source>Freeze what's left now</source>
+        <translation>立即冷冻剩余部分</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="282" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="282" />
+        <source>Next time, freeze it sooner</source>
+        <translation>下次更早冷冻它</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="283" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="283" />
+        <source>Destination not set</source>
+        <translation>未设置目标</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="284" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="284" />
+        <source>Roasted {0}</source>
+        <translation>已烘焙 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="285" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="285" />
+        <source>Colour not measured yet</source>
+        <translation>尚未测量颜色</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="286" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="286" />
+        <source>Destination taken from the coffee: this roast did not record one.</source>
+        <translation>目标取自咖啡：本次烘焙未记录目标。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="287" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="287" />
+        <source>DAY</source>
+        <translation>天</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="288" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="288" />
+        <source>Brew</source>
+        <translation>冲煮</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="289" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="289" />
+        <source>{0} marks the day to freeze, in sealed portions, what you won't drink in time.</source>
+        <translation>{0} 标出需要冷冻的日子：把当下喝不完的部分密封分装后冷冻。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="290" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="290" />
+        <source>This roast was recorded on the computer: publish it from the computer.</source>
+        <translation>此次烘焙记录在电脑上：请从电脑发布。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="291" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="291" />
+        <source>This roast file cannot be read now. Open the roast again, then try once more.</source>
+        <translation>目前无法读取此烘焙文件。请重新打开此次烘焙，然后再试一次。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="292" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="292" />
+        <source>This roast has no Charge or no Drop marked, so the library cannot show its curve.</source>
+        <translation>此次烘焙未标记投豆或排豆，因此库无法显示其曲线。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="293" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="293" />
+        <source>The library takes batches up to 5 kg, so this roast cannot be published.</source>
+        <translation>库仅接收最多 5 kg 的批次，因此无法发布此次烘焙。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="294" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="294" />
+        <source>From Charge to Drop, this roast lasts less than a minute or more than an hour, so it cannot be published.</source>
+        <translation>从投豆到排豆，本次烘焙时长不足一分钟或超过一小时，因此无法发布。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="295" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="295" />
+        <source>First crack is marked after Drop, or more than 30 minutes before it, so this roast cannot be published.</source>
+        <translation>第一次爆裂标记在排豆之后，或早于排豆 30 分钟以上，因此本次烘焙无法发布。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="296" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="296" />
+        <source>The bean temperature at Drop must be between 100 and 300 °C for the library, so this roast cannot be published.</source>
+        <translation>排豆时的豆温必须在 100 至 300 °C 之间才能入库，因此无法发布此次烘焙。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="297" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="297" />
+        <source>The library takes a limited number of coffees from each device per day. Try again tomorrow.</source>
+        <translation>库每天限制每台设备提交的咖啡数量。请明天再试。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="298" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="298" />
+        <source>TilauScope could not write the coffee on this device. Check the free space, then try again.</source>
+        <translation>TilauScope 无法在本设备上写入此咖啡。请检查可用空间，然后重试。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="299" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="299" />
+        <source>This device has no record of publishing this coffee, so it cannot withdraw it. Withdraw it from the device that published it.</source>
+        <translation>本设备没有发布此咖啡的记录，因此无法撤回。请从发布它的设备上撤回。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="300" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="300" />
+        <source>The library did not accept the request. Check that this device's date and time are correct, then try again.</source>
+        <translation>库未接受请求。请检查本设备的日期和时间是否正确，然后重试。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="301" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="301" />
+        <source>Roast curve of {0}</source>
+        <translation>{0} 的烘焙曲线</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="302" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="302" />
+        <source>After first crack</source>
+        <translation>第一次爆裂之后</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="303" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="303" />
+        <source>crop {0}</source>
+        <translation>产地 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="304" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="304" />
+        <source>This file needs a newer TilauScope</source>
+        <translation>此文件需要更新版本的 TilauScope</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="305" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="305" />
+        <source>This file cannot be read</source>
+        <translation>无法读取此文件</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="306" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="306" />
+        <source>Update the app, then open the file again.</source>
+        <translation>请更新应用，然后再次打开文件。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="307" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="307" />
+        <source>It is damaged or incomplete. Nothing was changed.</source>
+        <translation>文件已损坏或不完整。未做任何更改。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="308" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="308" />
+        <source>Ask the roaster to send it again.</source>
+        <translation>请让烘焙机重新发送。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="309" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="309" />
+        <source>{0} tastings</source>
+        <translation>{0} 次品鉴</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="310" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="310" />
+        <source>1 brew setting</source>
+        <translation>1 个冲煮设置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="311" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="311" />
+        <source>{0} brew settings</source>
+        <translation>{0} 冲泡设置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="312" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="312" />
+        <source>MOVED</source>
+        <translation>已移动</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="313" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="313" />
+        <source>SHARED</source>
+        <translation>共享</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="314" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="314" />
+        <source>On this device only: the next exchange with your computer removes it.</source>
+        <translation>仅在此设备上：下一次与电脑同步时会将其删除。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="315" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="315" />
+        <source>Send the file to the computer</source>
+        <translation>将文件发送到电脑</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="316" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="316" />
+        <source>Nothing here is replaced.</source>
+        <translation>这里没有任何内容被替换。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="317" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="317" />
+        <source>THEIR ROAST</source>
+        <translation>对方的烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="318" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="318" />
+        <source>Their roast cannot be read</source>
+        <translation>无法读取其烘焙记录</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="319" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="319" />
+        <source>Reading their roast…</source>
+        <translation>正在读取他们的烘焙…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="320" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="320" />
+        <source>Published from this device: only this device can withdraw it.</source>
+        <translation>已从此设备发布：只有此设备可以撤回。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="321" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="321" />
+        <source>The library cannot answer now</source>
+        <translation>库暂时无法响应</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="322" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="322" />
+        <source>Try again in a few minutes. Your own coffees and roasts are not affected.</source>
+        <translation>几分钟后再试。你自己的咖啡和烘焙记录不受影响。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="323" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="323" />
+        <source>Newest first</source>
+        <translation>最新的在前</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="324" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="324" />
+        <source>Open one of your roasts in the Roasts tab, then touch the cloud.</source>
+        <translation>在“烘焙记录”标签中打开一个烘焙，然后点按云图标。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="325" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="325" />
+        <source>Clear the search, or turn off My machine and Mine.</source>
+        <translation>清除搜索，或关闭“我的机器”和“我的”。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="326" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="326" />
+        <source>Could not load more. Touch to try again.</source>
+        <translation>无法加载更多。点击重试。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="327" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="327" />
+        <source>Withdrawn</source>
+        <translation>已移除</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="328" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="328" />
+        <source>This coffee could not be downloaded</source>
+        <translation>无法下载此咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="329" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="329" />
+        <source>No connection: the coffee was not downloaded</source>
+        <translation>无连接：咖啡未下载</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="330" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="330" />
+        <source>This coffee is no longer in the library</source>
+        <translation>此咖啡已不在库中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="331" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="331" />
+        <source>This roast cannot be published</source>
+        <translation>无法发布此次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="332" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="332" />
+        <source>This roast cannot be read now. Try again.</source>
+        <translation>目前无法读取此次烘焙。请重试。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="333" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="333" />
+        <source>Publish to the library</source>
+        <translation>发布到库</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="334" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="334" />
+        <source>Publish this roast of {0}</source>
+        <translation>发布这次 {0} 的烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="335" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="335" />
+        <source>STAYS ON THIS DEVICE</source>
+        <translation>保留在此设备上</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="336" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="336" />
+        <source>Touch outside to cancel</source>
+        <translation>触摸外部以取消</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="337" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="337" />
+        <source>Withdraw {0} from the library?</source>
+        <translation>要从库中移除 {0} 吗？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="338" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="338" />
+        <source>Roasters who already imported it keep their copy.</source>
+        <translation>已导入的烘焙机保留其副本。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="339" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="339" />
+        <source>The roast card could not be made</source>
+        <translation>无法生成烘焙卡片</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="340" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="340" />
+        <source>CHOSEN · {0}</source>
+        <translation>已选 · {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="341" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="341" />
+        <source>Tap a note on the dial</source>
+        <translation>点击旋钮上的风味标注</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="342" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="342" />
+        <source>KEPT · NOT ON THE WHEEL</source>
+        <translation>留存 · 不在转盘中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="343" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="343" />
+        <source>FLAVOUR NOTES — {0}</source>
+        <translation>风味描述 — {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="344" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="344" />
+        <source>Turn the dial with a family or by dragging, tap a note</source>
+        <translation>转动旋钮或拖动调节，点按备注</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="345" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="345" />
+        <source>Use these notes</source>
+        <translation>使用这些备注</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="346" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="346" />
+        <source>Bean name</source>
+        <translation>豆子名称</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="347" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="347" />
+        <source>This bean</source>
+        <translation>此豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="348" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="348" />
+        <source>Component 2</source>
+        <translation>组件 2</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="349" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="349" />
+        <source>Component 3</source>
+        <translation>组件 3</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="350" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="350" />
+        <source>Screen size</source>
+        <translation>屏幕尺寸</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="351" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="351" />
+        <source>from the scale</source>
+        <translation>来自电子秤</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="352" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="352" />
+        <source>Fill the required fields (*): {0}.</source>
+        <translation>填写必填项（*）：{0}。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="353" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="353" />
+        <source>Search…</source>
+        <translation>搜索…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="354" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="354" />
+        <source>Use as stock</source>
+        <translation>用作库存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="355" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="355" />
+        <source>Weigh the whole stock, bag removed or tared.</source>
+        <translation>称量全部库存，去掉袋子或已去皮。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="356" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="356" />
+        <source>No scale in Settings › Devices. Type the stock, or pair the scale there.</source>
+        <translation>设置 › 设备中没有电子秤。请输入库存，或在那里配对电子秤。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="357" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="357" />
+        <source>You can type the stock meanwhile.</source>
+        <translation>同时，你可以手动输入库存。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="358" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="358" />
+        <source>No AquaGauge in Settings › Devices. Touch the aw to set it, or pair the probe there.</source>
+        <translation>设置 › 设备中没有 AquaGauge。点按 aw 进行设置，或在那里配对探头。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="359" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="359" />
+        <source>Switch the AquaGauge on. Touch the aw to set it meanwhile.</source>
+        <translation>打开 AquaGauge。同时可点击 aw 进行设置。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="360" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="360" />
+        <source>Measuring · {0}</source>
+        <translation>测量中 · {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="361" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="361" />
+        <source>Use · when the measurement ends</source>
+        <translation>使用 · 测量结束时</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="362" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="362" />
+        <source>Use as aw</source>
+        <translation>用作 aw</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="363" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="363" />
+        <source>Probe connected — measure to read.</source>
+        <translation>探头已连接 — 测量即可读取。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="364" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="364" />
+        <source>{0} is between {1} and {2}</source>
+        <translation>{0} 在 {1} 和 {2} 之间</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="365" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="365" />
+        <source>The coffee could not be saved</source>
+        <translation>无法保存此咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="366" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="366" />
+        <source>SCALE</source>
+        <translation>电子秤</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="367" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="367" />
+        <source>Switch the scale on.</source>
+        <translation>打开秤。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="368" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="368" />
+        <source>stable</source>
+        <translation>稳定</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="369" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="369" />
+        <source>settling</source>
+        <translation>稳定中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="370" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="370" />
+        <source>No scale in Settings › Devices: pair it there to measure density.</source>
+        <translation>设置 › 设备中没有电子秤：请在那里配对以测量密度。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="371" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="371" />
+        <source>Tare the empty container, then fill it to the line.</source>
+        <translation>先去皮空容器，然后加注到刻线。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="372" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="372" />
+        <source>Use as density</source>
+        <translation>用作密度</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="373" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="373" />
+        <source>{0} bean</source>
+        <translation>{0} 款豆子</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="374" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="374" />
+        <source>Use these values</source>
+        <translation>使用这些数值</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="375" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="375" />
+        <source>Fill the cup and press the button on the meter.</source>
+        <translation>装满杯子，然后按下仪器上的按钮。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="376" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="376" />
+        <source>Switch the meter on. You can type the values meanwhile.</source>
+        <translation>打开测量仪。同时可以输入数值。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="377" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="377" />
+        <source>Not used, outside the field's range: {0}</source>
+        <translation>未使用，超出范围：{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="378" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="378" />
+        <source>Which coffee are you roasting?</source>
+        <translation>你在烘焙哪种咖啡？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="379" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="379" />
+        <source>No coffee</source>
+        <translation>没有咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="380" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="380" />
+        <source>No coffee in the cave yet</source>
+        <translation>咖啡库中还没有咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="381" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="381" />
+        <source>Coffees are added in BeanCave when they arrive.</source>
+        <translation>咖啡到货后在 BeanCave 中添加。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="382" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="382" />
+        <source>Roast without a coffee</source>
+        <translation>无咖啡烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="383" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="383" />
+        <source>Back to the roast</source>
+        <translation>返回烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="384" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="384" />
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="385" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="385" />
+        <source>Search a coffee</source>
+        <translation>搜索咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="386" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="386" />
+        <source>The coffee is chosen between roasts</source>
+        <translation>咖啡在两次烘焙之间选择</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="387" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="387" />
+        <source>OUT OF STOCK</source>
+        <translation>缺货</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="388" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="388" />
+        <source>ONE BATCH LEFT</source>
+        <translation>仅剩一批</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="389" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="389" />
+        <source>NEVER ROASTED</source>
+        <translation>从未烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="390" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="390" />
+        <source>IN USE</source>
+        <translation>使用中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="391" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="391" />
+        <source>LAST ROASTED</source>
+        <translation>上次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="392" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="392" />
+        <source>Last roast {0}</source>
+        <translation>上次烘焙 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="393" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="393" />
+        <source>No roast yet: the plan starts from its bean family</source>
+        <translation>还没有烘焙：计划从其豆子家族开始</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="394" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="394" />
+        <source>in stock</source>
+        <translation>在库</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="395" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="395" />
+        <source>+ New coffee</source>
+        <translation>+ 新咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="396" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="396" />
+        <source>Mine</source>
+        <translation>我的</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="397" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="397" />
+        <source>Storage room sensor</source>
+        <translation>储存间传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="398" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="398" />
+        <source>Search a name, a country, a process…</source>
+        <translation>搜索名称、产地、处理法…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="399" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="399" />
+        <source>Search a coffee, a country, a process…</source>
+        <translation>搜索咖啡、产地、处理法…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="400" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="400" />
+        <source>Search a coffee, a title…</source>
+        <translation>搜索咖啡、标题…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="401" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="401" />
+        <source>This roast cannot be deleted now: finish the roast on screen first</source>
+        <translation>目前无法删除此次烘焙：请先在屏幕上完成烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="402" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="402" />
+        <source>This roast could not be deleted</source>
+        <translation>无法删除此次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="403" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="403" />
+        <source>This roast has no energy</source>
+        <translation>此次烘焙没有能量数据</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="404" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="404" />
+        <source>This roast could not be changed</source>
+        <translation>无法更改此次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="405" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="405" />
+        <source>The tasting could not be saved</source>
+        <translation>无法保存杯测记录</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="406" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="406" />
+        <source>This coffee could not be prepared to send</source>
+        <translation>无法准备发送此咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="407" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="407" />
+        <source>This coffee could not be imported</source>
+        <translation>无法导入此咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="408" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="408" />
+        <source>This roast cannot be followed now: finish the roast on screen first</source>
+        <translation>目前无法跟随此次烘焙：请先在屏幕上完成烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="409" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="409" />
+        <source>Picked to follow: choose the coffee to roast</source>
+        <translation>已选定跟随：选择要烘焙的咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="410" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="410" />
+        <source>This roast cannot be replayed now: finish the roast on screen first</source>
+        <translation>目前无法重放此次烘焙：请先在屏幕上完成烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="411" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="411" />
+        <source>In stock · {0}</source>
+        <translation>有库存 · {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="412" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="412" />
+        <source>All · {0}</source>
+        <translation>全部 · {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="413" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="413" />
+        <source>Choose a coffee in the list.</source>
+        <translation>请在列表中选择一款咖啡。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="414" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="414" />
+        <source>No coffee here yet</source>
+        <translation>这里还没有咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="415" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="415" />
+        <source>Your BeanCave is empty. Add a coffee with + New coffee, or import the BeanCave folder of TilauScope desktop in Settings › BeanCave.</source>
+        <translation>你的 BeanCave 是空的。点击 + 新建咖啡 添加一款咖啡，或在设置 › BeanCave 中导入 TilauScope 桌面版的 BeanCave 文件夹。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="416" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="416" />
+        <source>Your BeanCave is empty. Import the BeanCave folder of TilauScope desktop in Settings › BeanCave.</source>
+        <translation>你的 BeanCave 是空的。请在设置 › BeanCave 中导入 TilauScope 桌面版的 BeanCave 文件夹。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="417" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="417" />
+        <source>Import the BeanCave folder of TilauScope desktop, or start an empty BeanCave, in Settings › BeanCave.</source>
+        <translation>导入 TilauScope 桌面版的 BeanCave 文件夹，或在设置 › BeanCave 中新建空白 BeanCave。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="418" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="418" />
+        <source>Open Settings › BeanCave</source>
+        <translation>打开 设置 › BeanCave</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="419" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="419" />
+        <source>ESSENTIALS</source>
+        <translation>基础</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="420" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="420" />
+        <source>Send this coffee and its roasts to the computer</source>
+        <translation>将此咖啡及其烘焙记录发送到电脑</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="421" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="421" />
+        <source>CHARACTERISTICS</source>
+        <translation>特性</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="422" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="422" />
+        <source>PROVENANCE</source>
+        <translation>产地</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="423" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="423" />
+        <source>A roast is recording: choose the next coffee once it is over</source>
+        <translation>正在记录一锅烘焙：结束后再选择下一款咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="424" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="424" />
+        <source>Already the coffee of the next roast</source>
+        <translation>已是下一锅的咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="425" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="425" />
+        <source>Its name and link go with the next roast</source>
+        <translation>其名称和链接随下一次烘焙一起保存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="426" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="426" />
+        <source>ROAST MEMORY</source>
+        <translation>烘焙记忆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="427" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="427" />
+        <source>Always on screen</source>
+        <translation>始终显示在屏幕上</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="428" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="428" />
+        <source>Opened on demand</source>
+        <translation>按需打开</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="429" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="429" />
+        <source>The BeanCave could not be imported</source>
+        <translation>无法导入 BeanCave</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="430" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="430" />
+        <source>Settings change only between roasts</source>
+        <translation>设置只能在两次烘焙之间更改</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="431" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="431" />
+        <source>Roasts from the computer</source>
+        <translation>来自电脑的烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="432" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="432" />
+        <source>{0} files in “{1}”.</source>
+        <translation>“{1}” 中有 {0} 个文件。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="433" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="433" />
+        <source>To import</source>
+        <translation>待导入</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="434" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="434" />
+        <source>Already here</source>
+        <translation>已在此处</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="435" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="435" />
+        <source>Not a roast file</source>
+        <translation>不是烘焙文件</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="436" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="436" />
+        <source>Import {0} roasts</source>
+        <translation>导入 {0} 次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="437" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="437" />
+        <source>Imported</source>
+        <translation>已导入</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="438" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="438" />
+        <source>They show in BeanCave › Roasts, marked from the computer.</source>
+        <translation>它们显示在 BeanCave › 烘焙中，由电脑标记。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="439" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="439" />
+        <source>“{0}” is used for every roast</source>
+        <translation>“{0}” 用于每次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="440" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="440" />
+        <source>Your machine, the name on your roasts, the temperature unit and the language.</source>
+        <translation>你的烘焙机、烘焙记录上的名称、温度单位和语言。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="441" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="441" />
+        <source>From the first setup</source>
+        <translation>自首次设置起</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="442" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="442" />
+        <source>Not chosen yet</source>
+        <translation>尚未选择</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="443" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="443" />
+        <source>Shown on roast records</source>
+        <translation>显示在烘焙记录中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="444" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="444" />
+        <source>Temperature unit</source>
+        <translation>温度单位</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="445" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="445" />
+        <source>Readings, curves, targets and alarms. Roast files stay in °C</source>
+        <translation>读数、曲线、目标和提醒。烘焙文件保持 °C</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="446" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="446" />
+        <source>ΔET curve</source>
+        <translation>ΔET 曲线</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="447" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="447" />
+        <source>How fast the drum air heats, on the RoR scale</source>
+        <translation>滚筒热风升温速度（RoR 刻度）</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="448" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="448" />
+        <source>Charge detection</source>
+        <translation>投豆检测</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="449" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="449" />
+        <source>Marks Charge from the bean probe, by hand or following a roast</source>
+        <translation>通过豆温探头标记投豆，可手动或跟随烘焙进行</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="450" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="450" />
+        <source>Dry end detection</source>
+        <translation>脱水结束检测</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="451" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="451" />
+        <source>Marks Dry end from the bean probe when you roast without a plan</source>
+        <translation>不使用计划烘焙时，通过豆温探头标记脱水结束</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="452" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="452" />
+        <source>Crack detection</source>
+        <translation>爆裂检测</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="453" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="453" />
+        <source>TilauAmbient listens to the cracks: CAL1, CAL2, then counting to Drop</source>
+        <translation>TilauAmbient 监听爆裂声：CAL1、CAL2，然后计时至排豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="454" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="454" />
+        <source>Diagnostic log</source>
+        <translation>诊断日志</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="455" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="455" />
+        <source>What the app did lately, to send with a problem</source>
+        <translation>应用最近做了什么，发送问题时附上</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="456" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="456" />
+        <source>since {0}</source>
+        <translation>自 {0} 起</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="457" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="457" />
+        <source>Share the diagnostic log</source>
+        <translation>分享诊断日志</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="458" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="458" />
+        <source>Names and steps used on the roast screen. Colours follow the theme.</source>
+        <translation>烘焙界面上使用的名称与步骤。颜色跟随主题。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="459" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="459" />
+        <source>Name on screen</source>
+        <translation>屏幕上的名称</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="460" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="460" />
+        <source>Step per tap</source>
+        <translation>每次点击的步长</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="461" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="461" />
+        <source>Smaller step</source>
+        <translation>更小步长</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="462" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="462" />
+        <source>Larger step</source>
+        <translation>较大步长</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="463" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="463" />
+        <source>The extractor is a separate device: rename it as you call it. Changes apply when you go back to the roast screen, never during a roast.</source>
+        <translation>排风机是独立设备：请按您的叫法重命名。更改在返回烘焙界面时生效，烘焙过程中绝不生效。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="464" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="464" />
+        <source>TilauScope looks for them while this page is open. Nothing is sent to them here.</source>
+        <translation>TilauScope 在此页面打开期间会查找它们。此处不会向它们发送任何内容。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="465" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="465" />
+        <source>No machine chosen</source>
+        <translation>未选择机器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="466" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="466" />
+        <source>Not linked</source>
+        <translation>未关联</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="467" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="467" />
+        <source>Forget</source>
+        <translation>忘记</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="468" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="468" />
+        <source>Saved · heard now</source>
+        <translation>已保存 · 现已接收</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="469" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="469" />
+        <source>Not found</source>
+        <translation>未找到</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="470" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="470" />
+        <source>Roast label</source>
+        <translation>烘焙标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="471" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="471" />
+        <source>What the 30 mm label says</source>
+        <translation>30 mm 标签上写的内容</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="472" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="472" />
+        <source>In stock</source>
+        <translation>有库存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="473" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="473" />
+        <source>Green stock</source>
+        <translation>生豆库存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="474" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="474" />
+        <source>{0} made here · {1} from the computer</source>
+        <translation>{0} 在此制作 · {1} 来自电脑</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="475" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="475" />
+        <source>Import from the computer…</source>
+        <translation>从电脑导入…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="476" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="476" />
+        <source>Send the roasts made here…</source>
+        <translation>发送此处的烘焙记录…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="477" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="477" />
+        <source>Your green coffees and their tastings, in the same files as TilauScope on a computer.</source>
+        <translation>你的生豆及其品鉴记录，与电脑版 TilauScope 使用同一文件。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="478" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="478" />
+        <source>Stock kept by</source>
+        <translation>库存由以下设备保管</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="479" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="479" />
+        <source>Who decreases the stock at each roast</source>
+        <translation>每次烘焙由谁减少库存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="480" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="480" />
+        <source>This device</source>
+        <translation>此设备</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="481" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="481" />
+        <source>Coffees edited here</source>
+        <translation>在此编辑的咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="482" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="482" />
+        <source>A computer</source>
+        <translation>一台电脑</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="483" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="483" />
+        <source>TilauScope desktop</source>
+        <translation>TilauScope 桌面版</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="484" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="484" />
+        <source>On this device</source>
+        <translation>在此设备上</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="485" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="485" />
+        <source>Copy from the computer</source>
+        <translation>从电脑复制</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="486" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="486" />
+        <source>Imported from {0} on {1}</source>
+        <translation>于 {1} 从 {0} 导入</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="487" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="487" />
+        <source>Started empty {0}</source>
+        <translation>已空载开始 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="488" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="488" />
+        <source>read only</source>
+        <translation>只读</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="489" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="489" />
+        <source>To send back</source>
+        <translation>待送回</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="490" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="490" />
+        <source>Applied once by the computer</source>
+        <translation>由电脑应用一次</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="491" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="491" />
+        <source>Nothing waiting. Roasts and measurements made on this device will wait here.</source>
+        <translation>没有待处理项。在此设备上做的烘焙和测量会在这里等待。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="492" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="492" />
+        <source>Import the BeanCave…</source>
+        <translation>导入 BeanCave…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="493" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="493" />
+        <source>Send the BeanCave…</source>
+        <translation>发送到 BeanCave…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="494" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="494" />
+        <source>Import: choose the BeanCave folder of TilauScope; the coffees and their tastings are read together. Send: put the files in the BeanCave folder of TilauScope on the computer, replacing the ones there.</source>
+        <translation>导入：选择 TilauScope 的 BeanCave 文件夹，咖啡及其品鉴记录会一并读取。发送：将文件放入电脑上 TilauScope 的 BeanCave 文件夹，替换其中的同名文件。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="495" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="495" />
+        <source>Import the BeanCave folder of TilauScope desktop, or start an empty BeanCave and add your coffees here.</source>
+        <translation>导入 TilauScope 桌面版的 BeanCave 文件夹，或新建空白 BeanCave 并在此添加咖啡。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="496" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="496" />
+        <source>Import the BeanCave folder of TilauScope desktop: TilauScope keeps a read-only copy.</source>
+        <translation>导入 TilauScope 桌面版的 BeanCave 文件夹：TilauScope 保留只读副本。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="497" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="497" />
+        <source>Start empty</source>
+        <translation>空载开始</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="498" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="498" />
+        <source>Folder “{0}”. Nothing was changed here.</source>
+        <translation>文件夹“{0}”。此处未做任何更改。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="499" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="499" />
+        <source>Replace the BeanCave on this device?</source>
+        <translation>要替换此设备上的 BeanCave 吗？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="500" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="500" />
+        <source>{0} coffees</source>
+        <translation>{0} 款咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="501" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="501" />
+        <source>{0} in stock · {1} tastings · since {2}</source>
+        <translation>在库 {0} · 品鉴 {1} 次 · 自 {2}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="502" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="502" />
+        <source>In the folder</source>
+        <translation>文件夹中</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="503" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="503" />
+        <source>{0} in stock · {1} tastings · {2}</source>
+        <translation>在库 {0} · 品鉴 {1} 次 · {2}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="504" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="504" />
+        <source>Files in the folder: {0}.</source>
+        <translation>文件夹中的文件：{0}。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="505" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="505" />
+        <source>The folder replaces the coffees, tastings and brews held here. Send them first to keep a copy of them.</source>
+        <translation>该文件夹将替换此处保存的咖啡、杯测和冲泡记录。请先发送以保留副本。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="506" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="506" />
+        <source>Send first…</source>
+        <translation>先发送…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="507" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="507" />
+        <source>Roaster power</source>
+        <translation>烘焙机功率</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="508" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="508" />
+        <source>Extractor power</source>
+        <translation>排风机功率</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="509" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="509" />
+        <source>not heard</source>
+        <translation>未听到</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="510" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="510" />
+        <source>no number</source>
+        <translation>无数值</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="511" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="511" />
+        <source>Refused: check the user and password</source>
+        <translation>已拒绝：请检查用户名和密码</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="512" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="512" />
+        <source>Not reachable: check the host and port, and the Wi-Fi</source>
+        <translation>无法连接：请检查主机、端口和 Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="513" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="513" />
+        <source>Sensors read over MQTT: room conditions and power. TilauAmbient wins over them when it reads.</source>
+        <translation>通过 MQTT 读取的传感器：室内环境和功率。TilauAmbient 可读取时优先于它们。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="514" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="514" />
+        <source>Broker</source>
+        <translation>经销商</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="515" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="515" />
+        <source>Encrypted connection</source>
+        <translation>加密连接</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="516" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="516" />
+        <source>User</source>
+        <translation>用户</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="517" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="517" />
+        <source>Sensor</source>
+        <translation>传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="518" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="518" />
+        <source>Feeds</source>
+        <translation>测量值</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="519" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="519" />
+        <source>Add a sensor</source>
+        <translation>添加传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="520" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="520" />
+        <source>New sensor</source>
+        <translation>新传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="521" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="521" />
+        <source>Delete the sensor</source>
+        <translation>删除传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="522" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="522" />
+        <source>Keep</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="523" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="523" />
+        <source>Multiply by</source>
+        <translation>乘以</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="524" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="524" />
+        <source>Divide by</source>
+        <translation>除以</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="525" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="525" />
+        <source>A sensor needs a name and a topic</source>
+        <translation>传感器需要名称和主题</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="526" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="526" />
+        <source>A sensor reads one topic, without + or #</source>
+        <translation>传感器只读取一个主题，不能包含 + 或 #</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="527" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="527" />
+        <source>Multiply and divide by a number other than 0</source>
+        <translation>乘以或除以非 0 的数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="528" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="528" />
+        <source>Type the topic to listen</source>
+        <translation>输入要收听的主题</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="529" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="529" />
+        <source>nothing on this topic yet</source>
+        <translation>该主题暂无内容</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="530" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="530" />
+        <source>heard {0} s ago</source>
+        <translation>{0} 秒前听到</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="531" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="531" />
+        <source>No roast saved here yet</source>
+        <translation>这里还没有保存的烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="532" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="532" />
+        <source>Machine, your name</source>
+        <translation>机器、你的名称</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="533" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="533" />
+        <source>Names and steps</source>
+        <translation>名称与步骤</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="534" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="534" />
+        <source>Roaster link, sensors</source>
+        <translation>烘焙机连接、传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="535" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="535" />
+        <source>MQTT broker, sensors</source>
+        <translation>MQTT 代理、传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="536" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="536" />
+        <source>For every roast</source>
+        <translation>适用于所有烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="537" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="537" />
+        <source>Your green coffees</source>
+        <translation>你的生豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="538" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="538" />
+        <source>The broker needs a host, or delete its sensors</source>
+        <translation>代理需要主机，或删除其传感器</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="539" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="539" />
+        <source>The engine that runs the roast</source>
+        <translation>运行烘焙的引擎</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="540" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="540" />
+        <source>Python on Android</source>
+        <translation>Android 上的 Python</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="541" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="541" />
+        <source>The Android app itself</source>
+        <translation>Android 应用本身</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="542" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="542" />
+        <source>Secure connections to the community library</source>
+        <translation>保障与社区库的连接安全</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="543" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="543" />
+        <source>Trusted sites for the community library</source>
+        <translation>社区库的可信站点</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="544" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="544" />
+        <source>Part of Python on Android</source>
+        <translation>Android 上的 Python 组件</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="545" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="545" />
+        <source>The roast label's font</source>
+        <translation>烘焙标签的字体</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="546" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="546" />
+        <source>The roast card's figures</source>
+        <translation>烘焙卡片的数据</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="547" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="547" />
+        <source>Part of Python</source>
+        <translation>Python 组件</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="548" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="548" />
+        <source>Part of Python: decimal numbers</source>
+        <translation>Python 组件：小数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="549" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="549" />
+        <source>Part of Python: compression</source>
+        <translation>Python 组件：压缩</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="550" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="550" />
+        <source>Version {0}</source>
+        <translation>版本 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="551" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="551" />
+        <source>About TilauScope</source>
+        <translation>关于 TilauScope</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="552" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="552" />
+        <source>{0} available</source>
+        <translation>可用 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="553" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="553" />
+        <source>free software · the parts it is built with</source>
+        <translation>自由软件 · 所用组件</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="554" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="554" />
+        <source>Free software</source>
+        <translation>免费软件</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="555" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="555" />
+        <source>You may use, study, share and change TilauScope under the GNU Affero General Public License, version 3 or later. It comes with no warranty.</source>
+        <translation>你可以依据 GNU Affero 通用公共许可证第 3 版或更高版本，使用、研究、分享和修改 TilauScope。本软件不提供任何担保。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="556" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="556" />
+        <source>Read the licence</source>
+        <translation>阅读许可证</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="557" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="557" />
+        <source>Source code ↗</source>
+        <translation>源代码 ↗</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="558" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="558" />
+        <source>Download {0}</source>
+        <translation>下载 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="559" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="559" />
+        <source>© 2026 Tilau · Roast files use the format of Artisan Roaster Scope, so roasts move between this app and the desktop.</source>
+        <translation>© 2026 Tilau · 烘焙文件采用 Artisan Roaster Scope 的格式，因此烘焙记录可在本应用与桌面版之间迁移。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="560" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="560" />
+        <source>Built with</source>
+        <translation>构建于</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="561" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="561" />
+        <source>Each part keeps its own licence. Tap one to read it.</source>
+        <translation>每个部分保留各自的许可证。点击即可阅读。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="562" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="562" />
+        <source>Tap outside to close.</source>
+        <translation>点击外部关闭。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="563" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="563" />
+        <source>This licence text is missing from the app.</source>
+        <translation>应用中缺少此许可证文本。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="564" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="564" />
+        <source>What goes with this roast, and its plan</source>
+        <translation>此次烘焙搭配的内容及其计划</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="565" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="565" />
+        <source>Ready to roast ›</source>
+        <translation>准备烘焙 ›</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="566" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="566" />
+        <source>Preheat · TilauPID</source>
+        <translation>预热 · TilauPID</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="567" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="567" />
+        <source>Before the roast</source>
+        <translation>烘焙前</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="568" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="568" />
+        <source>Roast setup</source>
+        <translation>烘焙设置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="569" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="569" />
+        <source>The plan could not be built</source>
+        <translation>无法生成计划</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="570" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="570" />
+        <source>Roast Setup could not be applied</source>
+        <translation>无法应用烘焙设置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="571" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="571" />
+        <source>Planned BT</source>
+        <translation>计划 BT</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="572" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="572" />
+        <source>Past roasts, min–max and mean</source>
+        <translation>过往烘焙，最小–最大值与平均值</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="573" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="573" />
+        <source>⟳ Building the roadmap…</source>
+        <translation>⟳ 正在生成路线图…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="574" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="574" />
+        <source>Choose the coffee first.</source>
+        <translation>请先选择咖啡。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="575" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="575" />
+        <source>Choose your machine in Settings › General to see the plan.</source>
+        <translation>在设置 › 通用中选择你的机器，即可查看计划。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="576" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="576" />
+        <source>Weigh the batch to compute the plan, before starting the roast.</source>
+        <translation>开始烘焙前请称量批次，以计算计划。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="577" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="577" />
+        <source>After cooling, aim for {0} · ≈ {1} g on the scale</source>
+        <translation>冷却后目标约为 {0} · 秤上约 {1} g</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="578" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="578" />
+        <source>Roast setup — {0}</source>
+        <translation>烘焙设置 — {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="579" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="579" />
+        <source>the plan's charge</source>
+        <translation>计划的投豆</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="580" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="580" />
+        <source>plan: {0} {1}</source>
+        <translation>计划：{0} {1}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="581" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="581" />
+        <source>The coffee</source>
+        <translation>咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="582" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="582" />
+        <source>Change coffee</source>
+        <translation>更换咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="583" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="583" />
+        <source>🌱 Bean family {0}</source>
+        <translation>🌱 豆子家族 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="584" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="584" />
+        <source>Room · Probe</source>
+        <translation>室温 · 探头</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="585" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="585" />
+        <source>Kept with the roast at Charge.</source>
+        <translation>与烘焙记录一起在投豆时保留。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="586" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="586" />
+        <source>No room probe in Settings › Devices.</source>
+        <translation>设置 › 设备中没有室内探头。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="587" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="587" />
+        <source>The computer keeps this stock: it takes the green weight off when it receives this roast. If TilauScope cannot reach it when the roast starts, it tells you, and the computer's stock stays as it is.</source>
+        <translation>此库存由电脑保管：收到此次烘焙时将扣除生豆重量。若烘焙开始时 TilauScope 无法连接，会提示您，电脑上的库存保持不变。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="588" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="588" />
+        <source>Decrease the stock by this weight</source>
+        <translation>按此重量减少库存</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="589" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="589" />
+        <source>{0} The roast is not blocked; the stock goes to 0 g. Check the weight, or the stock in the BeanCave.</source>
+        <translation>{0} 烘焙不会被阻止；库存降为 0 g。请检查重量，或 BeanCave 中的库存。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="590" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="590" />
+        <source>Only {0} g in stock for {1} g.</source>
+        <translation>库存仅有 {0} g，所需 {1} g。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="591" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="591" />
+        <source>Left after this roast: {0} · taken off when the recording starts</source>
+        <translation>本次烘焙后剩余：{0} · 录制开始时扣除</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="592" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="592" />
+        <source>Use as green weight</source>
+        <translation>用作生豆重量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="593" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="593" />
+        <source>No scale in Settings › Devices. Touch the weight to set it, or pair the scale there.</source>
+        <translation>设置 › 设备中没有电子秤。点按重量进行设置，或在那里配对电子秤。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="594" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="594" />
+        <source>You can set the weight by hand meanwhile.</source>
+        <translation>同时，你可以手动设置重量。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="595" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="595" />
+        <source>A roast is recording: Roast Setup is for the next one.</source>
+        <translation>正在记录一锅烘焙：烘焙设置用于下一锅。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="596" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="596" />
+        <source>Start a new roast on the roast screen first (New roast).</source>
+        <translation>请先在烘焙界面开始新烘焙（新建烘焙）。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="597" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="597" />
+        <source>Name, link to the bean, weight, density, moisture and bean temperature go into the roast file, as from the desktop.</source>
+        <translation>名称、与豆子的关联、重量、密度、水分和豆温会像在电脑上一样写入烘焙文件。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="598" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="598" />
+        <source>from the coffee</source>
+        <translation>来自咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="599" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="599" />
+        <source>The green weight is a whole number of grams</source>
+        <translation>生豆重量须为整数克</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="600" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="600" />
+        <source>The bean temperature is a number</source>
+        <translation>豆温为数字</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="601" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="601" />
+        <source>A preheat target is between 122 and 572 °F</source>
+        <translation>预热目标在 122 至 572 °F 之间</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="602" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="602" />
+        <source>A preheat target is between 50 and 300 °C</source>
+        <translation>预热目标在 50 至 300 °C 之间</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="603" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="603" />
+        <source>This roaster takes {0} to {1} g</source>
+        <translation>此烘焙机可处理 {0} 至 {1} g</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="604" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="604" />
+        <source>Button</source>
+        <translation>按钮</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="605" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="605" />
+        <source>Strong</source>
+        <translation>强</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="606" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="606" />
+        <source>for every roast</source>
+        <translation>每次烘焙都适用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="607" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="607" />
+        <source>New list</source>
+        <translation>新建列表</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="608" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="608" />
+        <source>Import a list</source>
+        <translation>导入列表</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="609" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="609" />
+        <source>no alarm</source>
+        <translation>无报警</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="610" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="610" />
+        <source>Probe {0}</source>
+        <translation>探头 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="611" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="611" />
+        <source>only #{0}</source>
+        <translation>仅 #{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="612" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="612" />
+        <source>not #{0}</source>
+        <translation>非 #{0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="613" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="613" />
+        <source>Action {0}</source>
+        <translation>动作 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="614" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="614" />
+        <source>New alarm</source>
+        <translation>新建提醒</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="615" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="615" />
+        <source>Send the list</source>
+        <translation>发送列表</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="616" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="616" />
+        <source>On or off</source>
+        <translation>开/关</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="617" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="617" />
+        <source>Alarm {0} deleted</source>
+        <translation>已删除提醒 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="618" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="618" />
+        <source>only</source>
+        <translation>仅</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="619" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="619" />
+        <source>not</source>
+        <translation>未</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="620" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="620" />
+        <source>Unchanged</source>
+        <translation>未更改</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="621" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="621" />
+        <source>simulated · not used by plans</source>
+        <translation>模拟 · 计划不使用</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="622" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="622" />
+        <source>shared</source>
+        <translation>已共享</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="623" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="623" />
+        <source>excluded from learning</source>
+        <translation>不参与学习</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="624" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="624" />
+        <source>from the computer</source>
+        <translation>来自电脑</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="625" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="625" />
+        <source>made here</source>
+        <translation>在此制作</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="626" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="626" />
+        <source>Delete the roast</source>
+        <translation>删除烘焙记录</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="627" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="627" />
+        <source>Delete this roast?</source>
+        <translation>删除此烘焙记录？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="628" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="628" />
+        <source>The roast file is removed from this device. The green stock does not change.</source>
+        <translation>此烘焙文件将从本设备中移除。生豆库存不变。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="629" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="629" />
+        <source>For a roast from the computer: only this device's copy goes; the computer keeps its file.</source>
+        <translation>对于来自电脑的烘焙：仅删除本设备上的副本，电脑上的文件保留。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="630" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="630" />
+        <source>No roast matches</source>
+        <translation>没有匹配的烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="631" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="631" />
+        <source>No roast on this device yet. Roasts saved after a roast, and those imported from the computer in Settings › BeanCave, show here.</source>
+        <translation>此设备上还没有烘焙记录。烘焙后保存的记录，以及在 设置 › BeanCave 中从电脑导入的记录，会显示在这里。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="632" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="632" />
+        <source>{0} roast</source>
+        <translation>{0} 次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="633" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="633" />
+        <source>Reading the roast…</source>
+        <translation>正在读取烘焙…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="634" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="634" />
+        <source>Open the coffee</source>
+        <translation>打开咖啡</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="635" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="635" />
+        <source>Replay as a simulation</source>
+        <translation>以模拟方式回放</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="636" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="636" />
+        <source>Follow this roast</source>
+        <translation>跟随此次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="637" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="637" />
+        <source>Share the roast card</source>
+        <translation>分享烘焙卡片</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="638" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="638" />
+        <source>Share the roast</source>
+        <translation>分享此次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="639" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="639" />
+        <source>Tap 2 or 3 roasts</source>
+        <translation>点击 2 或 3 次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="640" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="640" />
+        <source>Move the split</source>
+        <translation>移动分割线</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="641" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="641" />
+        <source>The blend label as it will print</source>
+        <translation>拼配标签的打印效果</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="642" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="642" />
+        <source>No blend label: a roast could not be read</source>
+        <translation>没有拼配标签：无法读取烘焙记录</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="643" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="643" />
+        <source>{0} day of rest</source>
+        <translation>{0} 天静置</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="644" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="644" />
+        <source>{0} days of rest</source>
+        <translation>{0} 天静置期</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="645" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="645" />
+        <source>Keep the ★ one</source>
+        <translation>保留 ★ 的那个</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="646" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="646" />
+        <source>The extractor could not be reached</source>
+        <translation>无法连接排风机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="647" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="647" />
+        <source>The extractor stopped answering</source>
+        <translation>排风机停止响应</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="648" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="648" />
+        <source>Keep it close by, then try again.</source>
+        <translation>请保持在附近，然后重试。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="649" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="649" />
+        <source>Check done</source>
+        <translation>检查完成</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="650" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="650" />
+        <source>Speed and power are back as they were; the link is closed.</source>
+        <translation>转速和功率已恢复原样；连接已关闭。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="651" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="651" />
+        <source>The extractor accepted this device as TilauScope.</source>
+        <translation>排风机已将此设备识别为 TilauScope。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="652" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="652" />
+        <source>Live from the extractor</source>
+        <translation>来自排风机的实时数据</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="653" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="653" />
+        <source>Last reading</source>
+        <translation>上次读数</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="654" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="654" />
+        <source>TilauScope changes the speed from {0} % to {1} % for {2} seconds, then puts it back. It is switched on for the check and off again after.</source>
+        <translation>TilauScope 将转速从 {0} % 改为 {1} %，持续 {2} 秒后恢复。为检查而开启，之后再次关闭。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="655" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="655" />
+        <source>TilauScope changes the speed from {0} % to {1} % for {2} seconds, then puts it back.</source>
+        <translation>TilauScope 将转速从 {0} % 改为 {1} %，持续 {2} 秒后恢复。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="656" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="656" />
+        <source>TilauScope changes the speed for 10 seconds, then puts it back. The mode does not change.</source>
+        <translation>TilauScope 将转速改变 10 秒后恢复。模式不变。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="657" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="657" />
+        <source>Speed</source>
+        <translation>转速</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="658" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="658" />
+        <source>Confirmed by the extractor, heard by you.</source>
+        <translation>由排风机确认，你也听到了。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="659" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="659" />
+        <source>Not heard. Check that the extractor is switched on, then test again.</source>
+        <translation>没有检测到声音。请确认萃取器已开启，然后重新测试。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="660" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="660" />
+        <source>confirmed</source>
+        <translation>已确认</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="661" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="661" />
+        <source>Do you hear the extractor speed change?</source>
+        <translation>你听到排风机转速变化了吗？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="662" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="662" />
+        <source>Did you hear the extractor speed change?</source>
+        <translation>你听到排风机转速变化了吗？</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="663" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="663" />
+        <source>Check the extractor</source>
+        <translation>检查排风机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="664" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="664" />
+        <source>TilauScope connects to {0}, reads its temperatures, and changes its speed for 10 seconds.</source>
+        <translation>TilauScope 连接 {0}，读取其温度，并将转速改变 10 秒。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="665" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="665" />
+        <source>the extractor</source>
+        <translation>抽风机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="666" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="666" />
+        <source>The meter could not be reached</source>
+        <translation>无法连接测量仪</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="667" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="667" />
+        <source>A full measurement came in.</source>
+        <translation>已收到一次完整测量。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="668" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="668" />
+        <source>TilauScope listens to the meter.</source>
+        <translation>TilauScope 监听测量仪。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="669" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="669" />
+        <source>Measure a sample</source>
+        <translation>测量样品</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="670" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="670" />
+        <source>Fill the meter's cup with green beans.</source>
+        <translation>用生豆装满仪器的杯子。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="671" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="671" />
+        <source>Start a measurement on the meter.</source>
+        <translation>在测量仪上开始测量。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="672" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="672" />
+        <source>The result appears here when the meter sends it.</source>
+        <translation>测量仪发送后，结果会显示在此处。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="673" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="673" />
+        <source>Waiting for the meter…</source>
+        <translation>正在等待仪表…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="674" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="674" />
+        <source>No measurement yet.</source>
+        <translation>还没有测量值。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="675" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="675" />
+        <source>Not saved yet: the green coffee cave will keep it on the bean.</source>
+        <translation>尚未保存：生豆库会将其保存在豆子上。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="676" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="676" />
+        <source>The meter stopped answering</source>
+        <translation>测量仪停止响应</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="677" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="677" />
+        <source>Switch the meter on and keep it close by: TilauScope reconnects by itself.</source>
+        <translation>打开测量仪并放在近旁：TilauScope 会自动重新连接。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="678" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="678" />
+        <source>Check the moisture &amp; density meter</source>
+        <translation>检查水分与密度仪</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="679" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="679" />
+        <source>TilauScope connects to {0} and shows each measurement it sends.</source>
+        <translation>TilauScope 连接 {0}，并显示其发送的每次测量结果。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="680" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="680" />
+        <source>Measure again on the meter to replace the reading.</source>
+        <translation>再次用仪表测量以替换读数。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="681" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="681" />
+        <source>the meter</source>
+        <translation>仪表</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="682" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="682" />
+        <source>The printer could not be reached</source>
+        <translation>无法连接打印机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="683" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="683" />
+        <source>The printer did not answer</source>
+        <translation>打印机无响应</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="684" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="684" />
+        <source>Nothing was printed. Keep it close by, then print again.</source>
+        <translation>没有打印任何内容。请保持靠近，然后再次打印。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="685" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="685" />
+        <source>The cover is open</source>
+        <translation>防护盖已打开</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="686" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="686" />
+        <source>Close the printer cover, then print again. Nothing was printed.</source>
+        <translation>合上打印机盖，然后重新打印。尚未打印任何内容。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="687" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="687" />
+        <source>Labels with gaps</source>
+        <translation>有间隙的标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="688" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="688" />
+        <source>Black</source>
+        <translation>黑</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="689" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="689" />
+        <source>Continuous</source>
+        <translation>连续</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="690" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="690" />
+        <source>Perforated</source>
+        <translation>穿孔</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="691" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="691" />
+        <source>Transparent</source>
+        <translation>透明</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="692" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="692" />
+        <source>PVC tag</source>
+        <translation>PVC 标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="693" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="693" />
+        <source>Black mark gap</source>
+        <translation>黑色标记间隔</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="694" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="694" />
+        <source>Heat shrink tube</source>
+        <translation>热缩管</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="695" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="695" />
+        <source>Test label · 30 mm</source>
+        <translation>测试标签 · 30 mm</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="696" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="696" />
+        <source>If this text is sharp and the frame complete, the printer is ready.</source>
+        <translation>如果文字清晰、边框完整，打印机即已就绪。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="697" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="697" />
+        <source>The printer confirmed the label.</source>
+        <translation>打印机已确认标签。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="698" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="698" />
+        <source>The printer answers.</source>
+        <translation>打印机已响应。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="699" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="699" />
+        <source>No paper</source>
+        <translation>没有纸</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="700" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="700" />
+        <source>Battery</source>
+        <translation>电量</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="701" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="701" />
+        <source>Cover</source>
+        <translation>盖子</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="702" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="702" />
+        <source>Roll</source>
+        <translation>卷</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="703" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="703" />
+        <source>No tag read</source>
+        <translation>未读取到标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="704" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="704" />
+        <source>Type {0}</source>
+        <translation>输入 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="705" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="705" />
+        <source>Labels left</source>
+        <translation>剩余标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="706" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="706" />
+        <source>Test label</source>
+        <translation>测试标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="707" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="707" />
+        <source>Sending the label to the printer</source>
+        <translation>正在将标签发送到打印机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="708" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="708" />
+        <source>The printer is printing the label</source>
+        <translation>打印机正在打印标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="709" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="709" />
+        <source>Keep this device close until the label is out.</source>
+        <translation>标签打印完成前，请让此设备保持在附近。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="710" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="710" />
+        <source>The label is out</source>
+        <translation>标签已出纸</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="711" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="711" />
+        <source>Check that the text is sharp and the frame complete.</source>
+        <translation>请确认文字清晰、边框完整。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="712" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="712" />
+        <source>Print again</source>
+        <translation>再次打印</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="713" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="713" />
+        <source>Load a 30 mm roll and close the cover. One label is used.</source>
+        <translation>装入 30 mm 卷纸并合上盖子。将使用一张标签。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="714" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="714" />
+        <source>Print test label</source>
+        <translation>打印测试标签</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="715" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="715" />
+        <source>The printer stopped answering</source>
+        <translation>打印机停止响应</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="716" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="716" />
+        <source>The label may have come out correctly or blank. Switch the printer on and keep it close by: TilauScope reconnects by itself.</source>
+        <translation>标签可能已正常打印出来，也可能是空白。请打开打印机并放在近旁：TilauScope 会自动重新连接。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="717" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="717" />
+        <source>Switch the printer on and keep it close by: TilauScope reconnects by itself.</source>
+        <translation>打开打印机并放在近旁：TilauScope 会自动重新连接。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="718" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="718" />
+        <source>Check the label printer</source>
+        <translation>检查标签打印机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="719" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="719" />
+        <source>TilauScope connects to {0}, reads its state and prints one test label.</source>
+        <translation>TilauScope 连接 {0}，读取其状态并打印一张测试标签。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="720" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="720" />
+        <source>the printer</source>
+        <translation>打印机</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="721" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="721" />
+        <source>Close it and start a measurement on the meter.</source>
+        <translation>合上它，然后在仪器上开始测量。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="722" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="722" />
+        <source>The result appears here when the meter has finished.</source>
+        <translation>测量仪完成后，结果会显示在此处。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="723" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="723" />
+        <source>Intermediate value. A measurement usually takes about 2 minutes.</source>
+        <translation>中间值。测量通常约需 2 分钟。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="724" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="724" />
+        <source>The meter is starting its measurement.</source>
+        <translation>测量仪正在开始测量。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="725" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="725" />
+        <source>The measurement was interrupted. Switch the meter on and keep it close by: TilauScope reconnects by itself.</source>
+        <translation>测量已中断。请打开测量仪并放在近旁：TilauScope 会自动重新连接。</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="726" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="726" />
+        <source>Check the water activity meter</source>
+        <translation>检查水分活度仪</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="727" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="727" />
+        <source>Import 1 roast</source>
+        <translation>导入 1 次烘焙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="728" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="728" />
+        <source>1 coffee</source>
+        <translation>1 种咖啡</translation>
     </message>
 </context><context>
     <name>tilauscope_ticker</name>

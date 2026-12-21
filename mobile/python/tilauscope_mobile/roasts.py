@@ -22,12 +22,15 @@ from tilaucore.energy_model import ESTIMATED, MEASURED, MIXED, NONE
 from tilaucore import roast_card as rc
 from tilaucore.roast_colour import agtron_text, get_agtron_color
 from tilaucore.roast_edit import edit_roast_file
-from tilaucore.roast_summary import english, roast_facts, roast_tiles
+from tilaucore.roast_summary import roast_facts, roast_tiles
 from tilaucore.roasters import canonical_roaster_name
 from tilaucore.ror import RoRSettings, rate_of_rise
 
+from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
+
 from .alog import EVENT_TYPE, curves_c
 from .energy import bill
+from .i18n import level_name, translate
 
 FOLDERS = {"tablet": "roasts", "computer": "roasts-computer", "shared": "roasts-shared"}
 _LEVER_OF = {kind: lever for lever, kind in EVENT_TYPE.items()}
@@ -37,7 +40,9 @@ CURVE_STEP_S = 2.0 # enough to draw a curve, small enough to send to the screen
 def energy_tile(profile: dict) -> dict:
     """The desktop's Energy tile (cave/viewer_detail.energy_tile): the roast's kWh, CHARGE to DROP, then where
     it comes from; from the roast's own energy bill, else rebuilt from its saved power curve."""
-    tile = {"caption": "Energy", "value": "—", "sub": "Not recorded", "swatch": "", "filled": False}
+    # key: the English caption the pages compare; caption and sub: in the app's language, as the desktop words them
+    tile = {"key": "Energy", "caption": translate("Tab", "Energy"), "value": "—",
+            "sub": translate("tilauscope_beancave", "Not recorded"), "swatch": "", "filled": False}
     saved = bill(profile)
     if saved is None:
         return tile
@@ -47,12 +52,19 @@ def energy_tile(profile: dict) -> dict:
     roast = summary.total(summary.roast.per_channel)
     if roast.provenance == NONE:
         return tile
-    word = {MEASURED: "Measured", ESTIMATED: "Estimated", MIXED: "Mixed"}[roast.provenance]
-    bits = ["Charge → Drop"]
-    bits.append(f"◐ {word} · incomplete" if roast.incomplete else f"● {word}")
+    word = {MEASURED: QT_TRANSLATE_NOOP("tilauscope_energy", "Measured"), ESTIMATED: QT_TRANSLATE_NOOP("tilauscope_common", "Estimated"),
+            MIXED: QT_TRANSLATE_NOOP("tilauscope_energy", "Mixed")}[roast.provenance]
+    word = translate(*word)
+    bits = [translate("tilauscope_beancave", "Charge → Drop")]
+    bits.append("◐ " + translate("tilauscope_energy", "{0} · incomplete").format(word) if roast.incomplete else f"● {word}")
     if session.rebuilt:
-        bits.append("rebuilt")
+        bits.append(translate("tilauscope_beancave", "rebuilt"))
     return {**tile, "value": f"{roast.wh / 1000:.3f} kWh", "sub": " · ".join(bits)}
+
+
+def _said(part) -> str:
+    """A tile's text part in the app's language; a roast level among its values too."""
+    return translate(*part[0]).format(*(level_name(v) for v in part[1]))
 
 
 def profile_detail(profile: dict, unit: str = "C") -> dict:
@@ -63,7 +75,7 @@ def profile_detail(profile: dict, unit: str = "C") -> dict:
         to = fromFtoCstrict if unit == "C" else fromCtoFstrict
         facts = replace(facts, unit=unit, drop_bt=to(facts.drop_bt) if facts.drop_bt else 0.0,
                         first_crack_bt=to(facts.first_crack_bt) if facts.first_crack_bt else 0.0)
-    tiles = [{"caption": t.caption[1], "value": t.value, "sub": " · ".join(english(p) for p in t.sub),
+    tiles = [{"key": t.caption[1], "caption": translate(*t.caption), "value": t.value, "sub": " · ".join(_said(p) for p in t.sub),
               "swatch": t.swatch, "filled": t.swatch_filled} for t in roast_tiles(facts)] + [energy_tile(profile)]
     timex, (bt, et) = profile.get("timex") or [], curves_c(profile)
     ti = list(profile.get("timeindex") or [-1])

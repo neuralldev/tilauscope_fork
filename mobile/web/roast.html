@@ -145,14 +145,18 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 #newroast{width:96px;flex:none;border-radius:24px;border:1px solid var(--line);
  font-size:16px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 #save{padding:0 14px}#save .glyph{width:48px;height:48px;flex:none}
-#save .t{white-space:pre-line;line-height:1.1}#save.ask .t{font-size:22px} /* "Save, then / new roast": two lines beside New roast */
-#save.ask{background:rgba(166,227,161,.2)!important;animation:glow 1.8s ease-out infinite}
-@keyframes glow{0%{box-shadow:0 0 0 0 rgba(166,227,161,.45)}70%{box-shadow:0 0 0 10px rgba(166,227,161,0)}100%{box-shadow:0 0 0 0 rgba(166,227,161,0)}}
-#newroast{position:relative;touch-action:none}#newroast.hold{border-color:var(--peach);color:var(--peach)}
-#newring{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);pointer-events:none}
-#skiphint{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(250,179,135,.10);
- border:1px solid rgba(250,179,135,.35);font-size:13.5px;color:var(--peach)}
-#skiphint .s2{color:var(--sub)}
+#save .t{white-space:pre-line;line-height:1.1}
+#newroast.on{border-color:var(--peach);color:var(--peach);background:rgba(250,179,135,.14)}
+/* New roast on an unsaved roast: keep it without weight and colour, or throw it away (Tilau, 2026-12-21) */
+#choice{display:flex;flex-direction:column;gap:10px}
+#choice .ck{font-size:14px;color:var(--sub)}#choice .ck.fail{color:var(--peach)}
+#choice button{min-height:60px;border-radius:18px;border:2px solid;font-size:17px;font-weight:600;display:flex;flex-direction:column;
+ align-items:flex-start;justify-content:center;gap:2px;padding:6px 18px;text-align:left}
+#choice button small{font-size:13px;font-weight:400;color:var(--sub)}
+#keepquiet{border-color:var(--green)!important;background:rgba(166,227,161,.12);color:var(--green)}
+#discard{border-color:var(--red)!important;background:rgba(243,139,168,.10);color:var(--red)}
+#choice .back{font-size:12px;color:var(--muted);text-align:center}
+html:not(.phone) #aside.choosing #mainlevers,html:not(.phone) #aside.choosing #rare{display:none!important} /* the roast is over: the choice takes the levers' place, a tablet's height does not hold both */
 #skipcard{max-width:340px;border-color:var(--peach);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 #skipbar{width:100%;height:4px;border-radius:2px;background:var(--overlay);overflow:hidden}
 #skipbar i{display:block;height:100%;width:0;background:var(--peach);transition:width 2.5s linear}
@@ -369,8 +373,9 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  .stp{gap:1px}.stp .node{width:10px;height:10px;border-width:2px}.track .rail{top:4px}
  .stp .name,.stp .time{font-size:10px;line-height:12px}
  .actions{height:42px}
- #save{padding:0 10px;gap:8px}#save .glyph{width:30px;height:30px}#save .t{font-size:18px}#save.ask .t{font-size:15px}
- #skiphint{padding:3px 10px;gap:8px;font-size:11.5px;line-height:1.15;border-radius:10px}#skiphint svg{width:16px;height:16px} /* the save hint takes the milestones' height, so New roast and Save stay in place */
+ #save{padding:0 10px;gap:8px}#save .glyph{width:30px;height:30px}#save .t{font-size:18px}
+ #choice{flex-direction:row;gap:6px}#choice .ck,#choice .back,#choice button small{display:none} /* the two choices on one row, in the milestones' height */
+ #choice button{flex:1;min-height:34px;border-radius:12px;font-size:13px;padding:2px 10px;align-items:center;text-align:center}
  /* The end card: what is left to do (weigh, colour) still shows whole on the lowest phone */
  #endcard{padding:8px 10px;gap:4px}#endcard>div:first-child svg{width:24px;height:24px}
  #printlabel,#cardshare{width:30px;height:30px}
@@ -392,9 +397,9 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 <div id="app">
  <header>
   <span class="brand" id="brand">TilauScope</span>
-  <button id="link" aria-label="Sensor link"><span class="dot" id="linkdot"></span><svg id="linkbt" class="hidden" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17" fill="none" stroke="#F38BA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="#F38BA8" stroke-width="2.2" stroke-linecap="round"/></svg><svg id="linklate" class="hidden" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FAB387" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="#FAB387" stroke-width="2.2" stroke-linecap="round"/></svg><span id="linktext">Starting…</span></button>
-  <button id="updchip" class="hidden" aria-label="New version"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg><span>New version</span></button>
-  <span id="room" class="hidden" aria-label="Room conditions"><span class="dot" id="roomdot"></span><span style="color:var(--sub);font-weight:400">Room</span><span class="num" id="roomtext">—</span><span id="door" class="hidden" aria-label="Drop door"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect id="doorframe" x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path id="doorleaf" fill="currentColor"/></svg><span id="doortext">Door</span></span></span>
+  <button id="link" aria-label="Sensor link"><span class="dot" id="linkdot"></span><svg id="linkbt" class="hidden" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17" fill="none" stroke="#F38BA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="#F38BA8" stroke-width="2.2" stroke-linecap="round"/></svg><svg id="linklate" class="hidden" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FAB387" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="#FAB387" stroke-width="2.2" stroke-linecap="round"/></svg><span id="linktext" data-i18n>Starting…</span></button>
+  <button id="updchip" class="hidden" aria-label="New version"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg><span data-i18n>New version</span></button>
+  <span id="room" class="hidden" aria-label="Room conditions"><span class="dot" id="roomdot"></span><span style="color:var(--sub);font-weight:400" data-i18n>Room</span><span class="num" id="roomtext">—</span><span id="door" class="hidden" aria-label="Drop door"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect id="doorframe" x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path id="doorleaf" fill="currentColor"/></svg><span id="doortext" data-i18n>Door</span></span></span>
   <button id="alarmchip" class="hidden" aria-label="Alarms"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="alarmtext"></span></button>
   <span id="crackchip" class="hidden" aria-label="Crack counter"><i></i><span id="cracktext"></span></span>
   <button id="coffee" class="hidden" aria-label="Coffee of the roast"><span class="dot" id="coffeedot"></span><span id="coffeename"></span><span class="num" id="coffeestock"></span></button>
@@ -403,17 +408,17 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
   <button id="cavebtn" class="hidden" aria-label="BeanCave"><svg width="22" height="22" viewBox="0 0 512 512" aria-hidden="true"><g transform="rotate(-28 256 256)"><path fill="currentColor" d="M 256,51 C 338.8,51 406,142.8 406,256 C 406,369.2 338.8,461 256,461 C 173.2,461 106,369.2 106,256 C 106,142.8 173.2,51 256,51 Z"/></g></svg></button>
   <button id="gear" class="hidden" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00-1.2-2.9H3a2 2 0 110-4h.1a1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 002.9-1.2V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 001.2 2.9H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" fill="none" stroke="#A6ADC8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <span id="replay" class="hidden"><span class="num" id="replayat"></span><span id="replaytrack"><i id="replaybar"></i></span><span class="num" id="replaylen"></span><span id="speeds"><button data-s="0" aria-label="Pause"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor"/></svg></button><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="8">8×</button></span></span>
-  <button id="exitsim" class="hidden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit</button>
-  <button id="stop" class="hidden"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="2" fill="#F38BA8"/></svg>Stop</button>
+  <button id="exitsim" class="hidden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n>Exit</span></button>
+  <button id="stop" class="hidden"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="2" fill="#F38BA8"/></svg><span data-i18n>Stop</span></button>
  </header>
  <main>
   <section id="chart" aria-label="Roast curve">
    <div id="lastroast" class="hidden"></div>
    <div class="hidden" id="modes" role="group" aria-label="What the roast follows">
-    <button data-mode="hand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 14a1.5 1.5 0 0 1 2.3-1.9L8 14"/></svg>By hand</button>
-    <button data-mode="plan"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c4 0 5-9 9-11s5 1 9-5"/><circle cx="3" cy="20" r="1.5"/><circle cx="21" cy="4" r="1.5"/></svg>The plan</button>
+    <button data-mode="hand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 14a1.5 1.5 0 0 1 2.3-1.9L8 14"/></svg><span data-i18n>By hand</span></button>
+    <button data-mode="plan"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c4 0 5-9 9-11s5 1 9-5"/><circle cx="3" cy="20" r="1.5"/><circle cx="21" cy="4" r="1.5"/></svg><span data-i18n>The plan</span></button>
     <button data-mode="auto"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 14.6V21M9.6 11.2L3.4 9.4M14.4 11.2l6.2-1.8"/></svg>AUTO</button>
-    <button data-mode="roast"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/><path d="M10 9l5 3-5 3z"/></svg>A roast</button>
+    <button data-mode="roast"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/><path d="M10 9l5 3-5 3z"/></svg><span data-i18n>A roast</span></button>
    </div>
    <div id="bands"></div>
    <svg id="svg" aria-hidden="true">
@@ -441,17 +446,17 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
     <div class="card" id="lostcard">
      <svg id="bticon" class="hidden" width="48" height="48" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="rgba(243,139,168,.12)"/><path d="M21 21l14 14-7 7V14l7 7-14 14" fill="none" stroke="#F38BA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 14l28 28" stroke="#F38BA8" stroke-width="3" stroke-linecap="round"/></svg>
      <svg id="losticon" width="48" height="48" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="rgba(243,139,168,.12)"/><path d="M18 34c5.5-5.5 14.5-5.5 20 0M13 28c8.3-8.3 21.7-8.3 30 0" fill="none" stroke="#F38BA8" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="39" r="3" fill="#F38BA8"/><path d="M14 14l28 28" stroke="#F38BA8" stroke-width="3" stroke-linecap="round"/></svg>
-     <div style="font-size:22px;font-weight:600" id="lostt">No signal from the sensor</div>
-     <div style="font-size:15px;color:var(--sub);line-height:1.45" id="lostb">Check that it is on and close by.<br>Recording resumes by itself when the signal returns.</div>
+     <div style="font-size:22px;font-weight:600" id="lostt" data-i18n>No signal from the sensor</div>
+     <div style="font-size:15px;color:var(--sub);line-height:1.45" id="lostb"><span data-i18n>Check that it is on and close by.</span><br><span data-i18n>Recording resumes by itself when the signal returns.</span></div>
      <div class="num" style="margin-top:4px;font-size:13px;color:var(--muted)" id="lastread"></div>
-     <button id="btsettings" class="hidden"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Settings</button>
+     <button id="btsettings" class="hidden"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n>Settings</span></button>
     </div>
    </div>
    <div class="scrim" id="skipped" style="z-index:6">
     <div class="card" id="skipcard">
      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="rgba(250,179,135,.15)"/><path d="M17 24h11M24 19l5 5-5 5" fill="none" stroke="#FAB387" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 18v12" stroke="#FAB387" stroke-width="2.4" stroke-linecap="round"/></svg>
-     <span style="font-size:18px;font-weight:700">Saved without weight and colour</span>
-     <span style="font-size:14px;color:var(--sub)">Going back to back: add them while the next one heats</span>
+     <span style="font-size:18px;font-weight:700" data-i18n>Saved without weight and colour</span>
+     <span style="font-size:14px;color:var(--sub)" data-i18n>Going back to back: add them while the next one heats</span>
      <span id="skipbar"><i></i></span>
     </div>
    </div>
@@ -459,7 +464,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
     <div class="card" id="endcard">
      <div style="display:flex;align-items:center;gap:12px">
       <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="rgba(166,227,161,.16)"/><path d="M12 20.5l5.5 5.5L28.5 15" fill="none" stroke="#A6E3A1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span style="font-size:24px;font-weight:600" id="endtitle">Roast complete</span>
+      <span style="font-size:24px;font-weight:600" id="endtitle" data-i18n>Roast complete</span>
       <button class="hidden" id="printlabel" aria-label="Print label"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path id="labelicon" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="hidden" id="cardshare" aria-label="Share the roast card"></button>
      </div>
@@ -469,14 +474,14 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
    <div id="banner">
     <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="rgba(249,226,175,.14)"/><path d="M20 11v11" stroke="#F9E2AF" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="28.5" r="2.2" fill="#F9E2AF"/></svg>
     <div style="display:flex;flex-direction:column;gap:2px">
-     <span style="font-size:17px;font-weight:600">This roast was interrupted</span>
+     <span style="font-size:17px;font-weight:600" data-i18n>This roast was interrupted</span>
      <span style="font-size:14px;color:var(--sub)" id="bannersub"></span>
     </div>
    </div>
    <div id="recovered">
     <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="rgba(250,179,135,.16)"/><path d="M20 11v11" stroke="#FAB387" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="28.5" r="2.2" fill="#FAB387"/></svg>
     <div style="flex:1;display:flex;flex-direction:column;gap:2px">
-     <span style="font-size:17px;font-weight:600">Link back — the burner is at 0</span>
+     <span style="font-size:17px;font-weight:600" data-i18n>Link back — the burner is at 0</span>
      <span style="font-size:14px;color:var(--sub)" id="recoveredsub"></span>
     </div>
     <button id="resumefollow" class="hidden" aria-label="Resume following"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#1E1E2E"/></svg></button>
@@ -492,7 +497,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
    <div class="status">
     <span id="phase"><span class="dot" id="phasedot"></span><span id="phasename">—</span></span>
     <span class="num" style="font-size:13px;color:var(--sub)" id="phasetime"></span>
-    <span id="devcap" class="hidden" aria-label="Time in development"><span class="k">DEV</span><b class="num" id="devtime"></b><span class="pct num" id="devpct"></span></span>
+    <span id="devcap" class="hidden" aria-label="Time in development"><span class="k" data-i18n>DEV</span><b class="num" id="devtime"></b><span class="pct num" id="devpct"></span></span>
     <span style="flex:1"></span>
     <button id="autochip" class="hidden" aria-label="AUTO"></button>
     <span class="num" id="clock">0:00</span>
@@ -501,12 +506,12 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 
    <div class="panel" id="readings">
     <div class="reading">
-     <span class="rk">BEANS</span>
+     <span class="rk" data-i18n>BEANS</span>
      <span class="rv"><b class="num" id="bt" style="color:var(--blue)">—</b><span class="deg">°C</span></span>
      <span class="rn num" id="btnote"></span>
     </div>
     <div class="reading">
-     <span class="rk" id="rork">ROR</span>
+     <span class="rk" id="rork" data-i18n>ROR</span>
      <span class="rv"><b class="num" id="ror" style="color:var(--ror)">—</b><span id="rorunit">°C/min</span></span>
      <span class="rn num" id="rornote"></span>
     </div>
@@ -522,14 +527,16 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
     <div class="track"><div class="rail"></div><div id="steps" style="display:contents"></div></div>
     <div class="actions" id="primary">
      <button id="undo" aria-label="Undo last mark"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 7L4 12l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 12h11a6 6 0 010 12h-3" fill="none" stroke="#A6ADC8" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-     <button id="wait" class="hidden"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 14a1.5 1.5 0 0 1 2.3-1.9L8 14"/></svg>Wait</button>
+     <button id="wait" class="hidden"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.6-2.2L3.5 14a1.5 1.5 0 0 1 2.3-1.9L8 14"/></svg><span data-i18n>Wait</span></button>
      <button class="big" id="act"><i id="actfill"></i><span class="glyph" id="actglyphbg"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path id="actglyph" fill="none" stroke="#1E1E2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span class="t" id="actlabel"></span><span class="s" id="actsub"></span></span></button>
     </div>
-    <div class="hidden" id="skiphint"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#FAB387" stroke-width="2"/><path d="M12 8v5M12 16.5v.5" stroke="#FAB387" stroke-width="2.4" stroke-linecap="round"/></svg>
-     <span><span id="hint1"></span><br><span class="s2" id="hint2"></span></span></div>
+    <div class="hidden" id="choice"><span class="ck" id="choicek" data-i18n>This roast is not saved</span>
+     <button id="keepquiet"><span data-i18n>Save without weight and colour</span><small data-i18n>To complete during the next preheat</small></button>
+     <button id="discard"><span data-i18n>Throw this roast away</span><small data-i18n>Nothing is saved</small></button>
+     <span class="back" data-i18n>Touch anywhere else to go back</span></div>
     <div class="actions hidden" id="closing">
-     <button id="newroast"><svg id="newring" class="hidden" viewBox="0 0 104 104" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="100" height="100" rx="26" fill="none" stroke="#FAB387" stroke-width="3" pathLength="100" stroke-dasharray="0 100" id="newringpath"/></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#CDD6F4" stroke-width="2.6" stroke-linecap="round" id="newplus"/></svg><span id="newlabel">New roast</span></button>
+     <button id="newroast"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-i18n>New roast</span></button>
      <button class="big" id="save" style="border-color:var(--green);color:var(--green)"><span class="glyph" style="background:var(--green)"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path id="saveglyph" fill="none" stroke="#1E1E2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span class="t" id="savelabel"></span><span class="s" id="savesub"></span></span></button>
     </div>
@@ -551,7 +558,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
       <span id="sheetnote" style="font-size:12px;color:var(--muted)"></span>
      </div>
      <div id="sheetlever"></div>
-     <span style="font-size:12px;color:var(--muted);text-align:center">Tap outside to close</span>
+     <span style="font-size:12px;color:var(--muted);text-align:center" data-i18n>Tap outside to close</span>
     </div>
    </div>
 
@@ -562,71 +569,78 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 </div>
 <div class="hidden" id="updsheet">
  <div id="updcard">
-  <b>New test version</b>
-  <dl><dt>Available</dt><dd class="num" id="updavail"></dd><dt>On this tablet</dt><dd class="num" id="updhere"></dd></dl>
-  <button id="upddl"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>Download</button>
-  <small>Open the downloaded file to install it. Your roasts, coffees and settings stay.</small>
+  <b data-i18n>New test version</b>
+  <dl><dt data-i18n>Available</dt><dd class="num" id="updavail"></dd><dt data-i18n>On this tablet</dt><dd class="num" id="updhere"></dd></dl>
+  <button id="upddl"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg><span data-i18n>Download</span></button>
+  <small data-i18n>Open the downloaded file to install it. Your roasts, coffees and settings stay.</small>
  </div>
 </div>
 <script>
 "use strict";
 
-var PHASES = [["Ready", "#6C7086"], ["Preheat", "#F9E2AF"], ["Drying", "#89DCEB"], ["Maillard", "#F9E2AF"],
-  ["Development", "#F38BA8"], ["Cooling", "#A6E3A1"], ["Done", "#A6E3A1"]];
+var PHASES = [[tr("Ready"), "#6C7086"], [tr("Preheat"), "#F9E2AF"], [tr("Drying"), "#89DCEB"], [tr("Maillard"), "#F9E2AF"],
+  [tr("Development"), "#F38BA8"], [tr("Cooling"), "#A6E3A1"], [tr("Done"), "#A6E3A1"]];
 var CHECK = "M6 13.5l4.5 4.5L20 8", DOWN = "M13 5v14M7 13l6 6 6-6";
 var btDenied = false; // the system refused Bluetooth: nothing can connect until it is allowed
 var roaster = null, endRoast = [], LONG_PRESS_MS = 1500; // the roaster declared in Settings, if any
 var ACTIONS = [
-  { label: "Start recording", sub: "Then mark Charge when beans go in", color: "#89B4FA", glyph: "M9 6.5v13l11-6.5z", run: function () {
+  { label: tr("Start recording"), sub: tr("Then mark Charge when beans go in"), color: "#89B4FA", glyph: "M9 6.5v13l11-6.5z", run: function () {
     send("start", startMode); // the real roaster's link opens once the session has started (onSnapshot)
   } },
-  { label: "Charge", sub: "Tap as the beans go in", color: "#89DCEB", glyph: DOWN, run: function () { send("mark", "charge"); } },
-  { label: "Dry end", sub: "Tap when the beans turn yellow", color: "#F9E2AF", glyph: CHECK, run: function () { send("mark", "dry_end"); } },
-  { label: "First crack", sub: "Tap at the first pops", color: "#F38BA8", glyph: CHECK, run: function () { send("mark", "first_crack"); } },
-  { label: "Drop", sub: "Tap as the beans leave the drum", color: "#A6E3A1", glyph: DOWN, run: function () { send("mark", "drop"); } },
-  { label: "End roast", sub: "Cooling is recorded until then", color: "#CDD6F4", glyph: "M7 7h12v12H7z", run: function () { send("stop"); } }
+  { label: tr("Charge"), sub: tr("Tap as the beans go in"), color: "#89DCEB", glyph: DOWN, run: function () { send("mark", "charge"); } },
+  { label: tr("Dry end"), sub: tr("Tap when the beans turn yellow"), color: "#F9E2AF", glyph: CHECK, run: function () { send("mark", "dry_end"); } },
+  { label: tr("First crack"), sub: tr("Tap at the first pops"), color: "#F38BA8", glyph: CHECK, run: function () { send("mark", "first_crack"); } },
+  { label: tr("Drop"), sub: tr("Tap as the beans leave the drum"), color: "#A6E3A1", glyph: DOWN, run: function () { send("mark", "drop"); } },
+  { label: tr("End roast"), sub: tr("Cooling is recorded until then"), color: "#CDD6F4", glyph: "M7 7h12v12H7z", run: function () { send("stop"); } }
 ];
 // START's three faces; each roast starts by hand until another is chosen (no choice kept across roasts)
-var MODES = { hand: { label: "Start by hand", color: "#89B4FA" }, plan: { label: "Follow the plan", color: "#CBA6F7" },
-  auto: { label: "Start on AUTO", color: "#CBA6F7" },
-  roast: { label: "Follow a roast", color: "#FAB387" } };
-var AUTO_WORDS = { charge: "Charge", dry_end: "Dry end", first_crack: "First crack", drop: "Drop" };
+var MODES = { hand: { label: tr("Start by hand"), color: "#89B4FA" }, plan: { label: tr("Follow the plan"), color: "#CBA6F7" },
+  auto: { label: tr("Start on AUTO"), color: "#CBA6F7" },
+  roast: { label: tr("Follow a roast"), color: "#FAB387" } };
+var AUTO_WORDS = { charge: tr("Charge"), dry_end: tr("Dry end"), first_crack: tr("First crack"), drop: tr("Drop") };
 var startMode = "hand", lastStage = null, planReply = null, alarmList = null;
 function modeSub(mode) {
-  if (mode === "auto") return "Burner and air on AUTO · alarms off";
+  if (mode === "auto") return tr("Burner and air on AUTO · alarms off");
   if (mode === "plan") {
     var auto = planReply.auto;
-    return (auto.length ? "Auto " + auto.map(function (m) { return AUTO_WORDS[m]; }).join(", ") : "No auto milestone") + " · alarms off";
+    return (auto.length ? trt("Auto {0}", auto.map(function (m) { return AUTO_WORDS[m]; }).join(", ")) : tr("No auto milestone")) +
+      " · " + tr("alarms off");
   }
   if (mode === "roast") {
     var r = planReply.follow.roast;
-    var day = r.epoch ? "as on " + new Date(r.epoch * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "as recorded";
-    return "Levers " + day + (r.reference ? " ★" : "") + " · the milestones are yours";
+    var levers = r.epoch ? trt("Levers as on {0}", new Date(r.epoch * 1000).toLocaleDateString(LANG, { day: "numeric", month: "short" })) :
+      tr("Levers as recorded");
+    return levers + (r.reference ? " ★" : "") + " · " + tr("the milestones are yours");
   }
-  return alarmList ? "Your alarm list runs · the milestones are yours" : "The milestones are yours";
+  return alarmList ? tr("Your alarm list runs · the milestones are yours") : tr("The milestones are yours");
 }
 // The curve behind the roast: the plan or the roast it follows (the choice before Start), none by hand
 function followed(d) {
   var mode = d.state === "idle" ? startMode : d.follow, r = planReply && planReply.follow.roast;
   if ((mode === "plan" || mode === "auto") && plan)
-    return { curve: plan.curve, marks: plan.marks, steps: plan.steps, chip: "Plan · " + plan.level + " · " + (USES[plan.destination] || plan.destination) };
-  if (mode === "roast" && r) return { curve: r.curve, marks: r.marks, steps: r.lanes, chip: "Following · " + r.title };
+    return { curve: plan.curve, marks: plan.marks, steps: plan.steps, chip: tr("Plan") + " · " + levelName(plan.level) + " · " + (USES[plan.destination] || plan.destination) };
+  if (mode === "roast" && r) return { curve: r.curve, marks: r.marks, steps: r.lanes, chip: tr("Following") + " · " + r.title };
   return null;
+}
+// A level the plan names (English, the core's key) as the colour row writes it
+function levelName(english) {
+  var l = (snap && snap.colour_levels || []).filter(function (x) { return x[4] === english; })[0];
+  return l ? l[0] : english;
 }
 function modeOpen(mode) {
   return mode === "hand" || ((mode === "plan" || mode === "auto") && !!plan) || (mode === "roast" && !!(planReply && planReply.follow.roast));
 }
-var STEPS = [["charge", "Charge", 2], ["dry_end", "Dry end", 3], ["first_crack", "First crack", 4], ["drop", "Drop", 5]];
+var STEPS = [["charge", tr("Charge"), 2], ["dry_end", tr("Dry end"), 3], ["first_crack", tr("First crack"), 4], ["drop", tr("Drop"), 5]];
 var STALE_GAP_S = 3;
 
 // Burner and air are adjusted all along the roast; drum and extractor rarely,
 // so they wait behind a chip that opens their controls.
 // Colours: the desktop's TilauScope theme, from tilaucore (get_setup); grey until it answers.
 var LEVERS = {
-  burner: { name: "Burner", color: "#6C7086", big: true },
-  air: { name: "Air", color: "#6C7086" },
-  drum: { name: "Drum", color: "#6C7086", note: "Set at charge" },
-  extractor: { name: "Extractor", color: "#6C7086", note: "" }
+  burner: { name: tr("Burner"), color: "#6C7086", big: true },
+  air: { name: tr("Air"), color: "#6C7086" },
+  drum: { name: tr("Drum"), color: "#6C7086", note: tr("Set at charge") },
+  extractor: { name: tr("Extractor"), color: "#6C7086", note: "" }
 };
 function applyColours(c) {
   Object.keys(c.levers).forEach(function (k) { if (LEVERS[k]) LEVERS[k].color = c.levers[k]; });
@@ -643,7 +657,7 @@ var MILESTONE_ROWS = { tablet: { top: [8, 36], h: 22, char: 6.1, pad: 24 }, phon
 
 var snap = null, samples = [], toastTimer = null;
 var plan = null; // the plan chosen in Roast Setup, drawn behind the roast; null without a level
-var USES = { filter: "Filter", omni: "Omni", espresso: "Espresso" };
+var USES = { filter: tr("Filter"), omni: tr("Omni"), espresso: tr("Espresso") };
 var rows = {}, chips = {}, leverKeys = "", sheetKey = null, rollerKey = null, leversOff = false, linkAway = false;
 // While the roaster is unreachable its own levers are locked; the extractor is another machine.
 function locked(key) { return leversOff || (linkAway && key !== "extractor"); }
@@ -700,9 +714,9 @@ function leverRow(key, height, size) {
   el.querySelector(".val i").style.background = lv.color;
   plus.style.background = lv.big ? lv.color : "#45475A";
   plus.style.color = lv.big ? "#1E1E2E" : "";
-  el.querySelector(".minus").setAttribute("aria-label", "Lower " + lv.name);
-  plus.setAttribute("aria-label", "Raise " + lv.name);
-  el.querySelector(".val").setAttribute("aria-label", "Choose " + lv.name + " value");
+  el.querySelector(".minus").setAttribute("aria-label", trt("Lower {0}", lv.name));
+  plus.setAttribute("aria-label", trt("Raise {0}", lv.name));
+  el.querySelector(".val").setAttribute("aria-label", trt("Choose the {0} value", lv.name));
   el.querySelector(".minus").onclick = function () { stepLever(key, -1); };
   plus.onclick = function () { stepLever(key, 1); };
   el.querySelector(".val").onclick = function () { openRoller(key); };
@@ -724,7 +738,7 @@ function buildLevers() {
     if (!snap.levers[key]) return;
     var lv = LEVERS[key], chip = document.createElement("button");
     chip.className = "chip";
-    chip.setAttribute("aria-label", "Adjust " + snap.levers[key].name);
+    chip.setAttribute("aria-label", trt("Adjust {0}", snap.levers[key].name));
     chip.innerHTML = '<span class="ldot"></span><span class="k"></span>' + (key === "extractor" && airwave ? '<span class="sdot"></span>' : "") +
       '<span style="flex:1"></span><b class="num"></b><small>%</small>' +
       '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3l4 4-4 4" fill="none" stroke="#6C7086" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -737,7 +751,7 @@ function buildLevers() {
   });
 }
 
-function echoText(lv) { return lv.pending ? "Sending…" : "✓ " + lv.echo + " %"; }
+function echoText(lv) { return lv.pending ? tr("Sending…") : "✓ " + lv.echo + " %"; }
 
 function renderLevers(stage, restored) {
   var keys = Object.keys(snap.levers).map(function (k) { return k + snap.levers[k].name; }).join();
@@ -860,14 +874,14 @@ function colourRow() {
   var el = document.createElement("div"), live = cm && cm.state === "connected", c = snap.colours;
   el.className = "sum wide";
   el.style.gap = "8px";
-  el.innerHTML = '<div style="display:flex;align-items:center;gap:8px"><span class="k" style="flex:1">Colour</span><span style="font-size:12px;color:' +
-    (live ? "var(--green)" : "var(--muted)") + '">● ' + (live ? "Colour meter connected" : colourDevice ? "Colour meter not answering" : "No colour meter") + "</span></div>" +
+  el.innerHTML = '<div style="display:flex;align-items:center;gap:8px"><span class="k" style="flex:1">' + trh("Colour") + '</span><span style="font-size:12px;color:' +
+    (live ? "var(--green)" : "var(--muted)") + '">● ' + (live ? trh("Colour meter connected") : colourDevice ? trh("Colour meter not answering") : trh("No colour meter")) + "</span></div>" +
     '<div class="ccells">' + ["whole", "ground"].map(function (k) {
       // A ground reading names the roast level; the whole-bean one then shows its value only.
       var v = c[k], named = v != null && !(k === "whole" && c.ground != null);
-      return '<button class="ccell" data-hand="' + k + '"><span class="ck">' + (k === "whole" ? "Whole beans" : "Ground") + '</span><span class="cv num"' +
+      return '<button class="ccell" data-hand="' + k + '"><span class="ck">' + (k === "whole" ? trh("Whole beans") : trh("Ground")) + '</span><span class="cv num"' +
         (v == null ? ' style="color:var(--muted)"' : "") + ">" + (v == null ? "—" : v.toFixed(1)) + "</span>" + (named ? levelHtml(v) : "") +
-        '<span class="ch">' + (v == null ? "Enter by hand" : "Change") + "</span></button>";
+        '<span class="ch">' + (v == null ? trh("Enter by hand") : trh("Change")) + "</span></button>";
     }).join("") + "</div>";
   el.querySelectorAll("[data-hand]").forEach(function (b) {
     b.onclick = function () {
@@ -886,7 +900,7 @@ function colourRow() {
 // Green before the roast, roasted in the summary, whole grams everywhere; by hand
 // on the wheel when no scale answers.
 var scaleDevice = null, sc = null, weighKind = null, weighTarget = null, WEIGH_MIN = 50, WEIGH_MAX = 1000;
-var WEIGH = { green: ["Green coffee", "#A6E3A1"], roasted: ["Roasted coffee", "#FAB387"] };
+var WEIGH = { green: [tr("Green coffee"), "#A6E3A1"], roasted: [tr("Roasted coffee"), "#FAB387"] };
 
 window.onScale = function (d) {
   sc = d;
@@ -914,7 +928,7 @@ function renderWeights() {
       '<b class="num" style="color:' + (kept ? "#A6E3A1" : "var(--sub)") + '">' + live + "</b>"
     : (scaleDevice ? '<span style="opacity:.5;display:flex">' + scaleIcon("#6C7086") + "</span>" : "") +
       (g != null ? tick + '<b class="num" style="color:#A6E3A1">' + g + "</b>" : '<b class="num" style="color:var(--muted)">—</b>');
-  $("weights").innerHTML = '<button class="chip" id="greenchip" aria-label="Weigh the green coffee"><span class="ldot" style="background:#A6E3A1"></span><span class="k">Green</span>' +
+  $("weights").innerHTML = '<button class="chip" id="greenchip" aria-label="' + trh("Weigh the green coffee") + '"><span class="ldot" style="background:#A6E3A1"></span><span class="k">' + trh("Green") + '</span>' +
     '<span style="flex:1"></span>' + value + '<small>g</small>' +
     '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3l4 4-4 4" fill="none" stroke="#6C7086" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   $("greenchip").onclick = function () { openWeigh("green"); };
@@ -928,7 +942,7 @@ function renderWeights() {
 function editLastRoast(field, value) {
   var last = snap && snap.last_roast;
   if (last && field === "roasted" && last.green_g && value >= last.green_g) { // a roast only loses weight: a slipped digit, not saved
-    toast("Roasted weight must be below the green weight (" + Math.round(last.green_g) + " g)");
+    toast(trt("Roasted weight must be below the green weight ({0} g)", Math.round(last.green_g)));
     return;
   }
   if (last) send("edit_roast", JSON.stringify({ origin: "tablet", name: last.name, field: field, value: value }));
@@ -943,14 +957,15 @@ function renderLastRoast(m) {
   if (key === lastRoastShown || heldWhilePressed($("lastroast"), function () { renderLastRoast(m); })) return;
   lastRoastShown = key;
   var level = last.level_agtron != null ? colourLevel(last.level_agtron) : null; // its estimated ground colour, as the desktop
-  var weightNote = last.loss_pct == null ? "Tap to weigh" : last.loss_pct.toFixed(1) + " % lost" + (last.loss_word ? " · " + last.loss_word : "");
-  var colourNote = [last.whole != null ? (level ? level[0] : "") : "Tap to add", last.planned != null ? "planned " + last.planned : ""]
+  var LOSS = { low: tr("low"), high: tr("high"), "in range": tr("in range") };
+  var weightNote = last.loss_pct == null ? tr("Tap to weigh") : trt("{0} % lost", last.loss_pct.toFixed(1)) + (last.loss_word ? " · " + LOSS[last.loss_word] : "");
+  var colourNote = [last.whole != null ? (level ? level[0] : "") : tr("Tap to add"), last.planned != null ? trt("planned {0}", last.planned) : ""]
     .filter(Boolean).join(" · ");
   $("lastroast").innerHTML = '<span style="display:flex;flex-direction:column;gap:2px"><span class="lrt"></span>' +
-    '<span class="lrs">Weigh it and add its colour while this one heats</span></span>' +
-    '<div class="lrcells"><button class="lrcell" id="lrweight" aria-label="Roasted weight of the last roast"><span class="lrv num"></span><span class="lrd"></span></button>' +
-    '<button class="lrcell" id="lrcolour" aria-label="Whole-bean colour of the last roast"><span class="lrv num"></span><span class="lrd"></span></button></div>';
-  $("lastroast").querySelector(".lrt").textContent = "Last roast" + (last.label ? " · " + last.label : "");
+    '<span class="lrs">' + trh("Weigh it and add its colour while this one heats") + '</span></span>' +
+    '<div class="lrcells"><button class="lrcell" id="lrweight" aria-label="' + trh("Roasted weight of the last roast") + '"><span class="lrv num"></span><span class="lrd"></span></button>' +
+    '<button class="lrcell" id="lrcolour" aria-label="' + trh("Whole-bean colour of the last roast") + '"><span class="lrv num"></span><span class="lrd"></span></button></div>';
+  $("lastroast").querySelector(".lrt").textContent = tr("Last roast") + (last.label ? " · " + last.label : "");
   var w = $("lrweight"), c = $("lrcolour");
   w.children[0].textContent = last.roasted == null ? "— g" : last.roasted + " g";
   w.children[1].textContent = weightNote;
@@ -976,11 +991,11 @@ function weighByHand(kind, target) {
   $("sheetname").textContent = WEIGH[kind][0];
   $("sheetnote").textContent = "";
   $("sheetlever").innerHTML = '<div class="ms-type"><input class="ms-in num" id="wtyped" type="number" inputmode="numeric" min="' + WEIGH_MIN +
-    '" max="' + WEIGH_MAX + '" placeholder="Weight in g" value="' + (now != null ? now : "") + '"><button class="ms-btn use" id="wtypeduse">Use</button></div>';
+    '" max="' + WEIGH_MAX + '" placeholder="' + trh("Weight in g") + '" value="' + (now != null ? now : "") + '"><button class="ms-btn use" id="wtypeduse">' + trh("Use") + '</button></div>';
   var input = $("wtyped");
   var use = function () {
     var g = typedGrams(input.value, WEIGH_MIN, WEIGH_MAX);
-    if (g == null) { toast("A weight is between " + WEIGH_MIN + " and " + WEIGH_MAX + " g"); return; }
+    if (g == null) { toast(trt("A weight is between {0} and {1} g", WEIGH_MIN, WEIGH_MAX)); return; }
     closeSheet();
     pick(g);
   };
@@ -996,12 +1011,12 @@ function openWeigh(kind, target) {
   weighKind = kind; weighTarget = target || null; sheetKey = null; sheetRow = null;
   $("sheetdot").style.background = WEIGH[kind][1];
   $("sheetname").textContent = WEIGH[kind][0];
-  $("sheetnote").innerHTML = '<span style="color:var(--green)">● Scale connected</span>';
+  $("sheetnote").innerHTML = '<span style="color:var(--green)">● ' + trh("Scale connected") + '</span>';
   $("sheetlever").innerHTML = '<div style="display:flex;flex-direction:column;gap:12px">' +
     '<div class="weigh"><b class="num" id="wnum"></b><span class="u">g</span><span class="st" id="wst"></span></div>' +
-    '<div class="wrow"><button class="wbtn" id="wtare">Tare</button><button class="wbtn use" id="wuse"></button></div>' +
-    '<div class="wrow"><span style="font-size:13px;color:var(--muted)">Saved: <b class="num" id="wsaved"></b></span><span style="flex:1"></span>' +
-    '<button class="wlink" id="whand">Enter by hand</button></div></div>';
+    '<div class="wrow"><button class="wbtn" id="wtare">' + trh("Tare") + '</button><button class="wbtn use" id="wuse"></button></div>' +
+    '<div class="wrow"><span style="font-size:13px;color:var(--muted)">' + trf("Saved: {0}", '<b class="num" id="wsaved"></b>') + '</span><span style="flex:1"></span>' +
+    '<button class="wlink" id="whand">' + trh("Enter by hand") + '</button></div></div>';
   $("wtare").onclick = function () { send("scale_tare"); };
   $("wuse").onclick = function () {
     if (!(scaleLive() && sc.stable)) return;
@@ -1018,9 +1033,9 @@ function renderWeighSheet() {
   var live = scaleLive(), grams = live ? Math.round(sc.weight_g) : null, ok = live && sc.stable && grams > 0;
   $("wnum").textContent = grams == null ? "—" : grams;
   $("wnum").style.color = !live ? "var(--muted)" : sc.stable ? "var(--text)" : "var(--yellow)";
-  $("wst").textContent = !live ? "● No reading" : sc.stable ? "● Stable" : "● Settling…";
+  $("wst").textContent = "● " + (!live ? tr("No reading") : sc.stable ? tr("Stable") : tr("Settling…"));
   $("wst").style.color = !live ? "var(--muted)" : sc.stable ? "var(--green)" : "var(--yellow)";
-  $("wuse").textContent = "Use " + (grams == null ? "—" : grams) + " g";
+  $("wuse").textContent = trt("Use {0} g", grams == null ? "—" : grams);
   $("wuse").disabled = !ok;
   $("wtare").disabled = !live;
   var saved = weighTarget ? weighTarget.saved() : snap.weights_g[weighKind];
@@ -1045,7 +1060,7 @@ function renderDoor(state) {
   $("doorframe").setAttribute("stroke-dasharray", state ? "" : "2.5 2");
   $("doorleaf").setAttribute("d", state === "closed" ? "M5.5 6h5a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"
     : state === "open" ? "M4.5 12.5 L4.5 6 L10.5 4 L10.5 10.5 Z" : "");
-  $("doortext").textContent = state === "closed" ? "Closed" : state === "open" ? "Open" : "Door";
+  $("doortext").textContent = state === "closed" ? tr("Closed") : state === "open" ? tr("Open") : tr("Door");
 }
 
 /* ---------- AirWave extractor ---------- */
@@ -1068,7 +1083,7 @@ function renderAirwaveChip() {
   var c = chips.extractor;
   if (!airwave || !c) return;
   var live = awLive(), speed = awSpeed();
-  var text = !live || aw.power == null ? "—" : aw.power ? (speed == null ? "—" : speed) : "Off";
+  var text = !live || aw.power == null ? "—" : aw.power ? (speed == null ? "—" : speed) : tr("Off");
   c.dot.style.background = live ? "var(--green)" : "var(--muted)";
   c.num.textContent = text;
   c.num.style.fontSize = typeof text === "number" ? "" : "15px";
@@ -1082,15 +1097,15 @@ function openAirwaveSheet() {
   $("sheetname").textContent = snap.levers.extractor.name;
   $("sheetlever").innerHTML = '<div style="display:flex;flex-direction:column;gap:10px">' +
     '<div class="awnote hidden" id="awnote"></div>' +
-    '<div class="seg" id="awpower"><button data-v="on">On</button><button data-v="off">Off</button></div>' +
+    '<div class="seg" id="awpower"><button data-v="on">' + trh("On") + '</button><button data-v="off">' + trh("Off") + '</button></div>' +
     '<div class="lrow" style="height:76px"><button class="step" id="awminus"></button>' +
     '<button class="val" id="awval" style="flex-direction:column;gap:0"><span style="display:flex;align-items:baseline;gap:2px;margin:0;color:inherit;font-size:inherit">' +
     '<b class="num" id="awnum" style="font-size:38px"></b><span>%</span></span><small style="font-size:11px;color:var(--muted)">30 – 100</small></button>' +
     '<button class="step" id="awplus" style="background:#45475A"></button></div>' +
     '<span id="awoff" style="font-size:12px;color:var(--muted);text-align:center"></span>' +
-    '<span style="font-size:12px;color:var(--muted);letter-spacing:.3px">MODE</span>' +
+    '<span style="font-size:12px;color:var(--muted);letter-spacing:.3px">' + trh("MODE") + '</span>' +
     '<div class="seg" id="awmode"><button data-v="STD">STD</button><button data-v="EXT">EXT</button><button data-v="FAN">FAN</button></div>' +
-    '<div class="awread"><div><small>Inlet</small><b class="num" id="awinlet"></b></div><div><small>Catalyst</small><b class="num" id="awcat"></b></div></div></div>';
+    '<div class="awread"><div><small>' + trh("Inlet") + '</small><b class="num" id="awinlet"></b></div><div><small>' + trh("Catalyst") + '</small><b class="num" id="awcat"></b></div></div></div>';
   $("awpower").querySelectorAll("button").forEach(function (b) { b.onclick = function () { send("extractor_power", b.dataset.v); }; });
   $("awmode").querySelectorAll("button").forEach(function (b) { b.onclick = function () { send("extractor_mode", b.dataset.v); }; });
   var nudge = function (sign) {
@@ -1106,9 +1121,10 @@ function openAirwaveSheet() {
 
 function renderAirwaveSheet() {
   var live = awLive(), powered = live && aw.power === true, speed = awSpeed(), step = snap.levers.extractor.step;
-  $("sheetnote").innerHTML = live ? '<span style="color:var(--green)">● Connected</span>' : '<span style="color:var(--yellow)">● Looking for it…</span>';
+  $("sheetnote").innerHTML = live ? '<span style="color:var(--green)">● ' + trh("Connected") + '</span>' : '<span style="color:var(--yellow)">● ' + trh("Looking for it…") + '</span>';
   $("awnote").classList.toggle("hidden", live);
-  $("awnote").textContent = (airwave.name || "The extractor") + " is not answering. Switch it on and keep it close by; it reconnects by itself.";
+  $("awnote").textContent = airwave.name ? trt("{0} is not answering. Switch it on and keep it close by; it reconnects by itself.", airwave.name) :
+    tr("The extractor is not answering. Switch it on and keep it close by; it reconnects by itself.");
   $("awpower").querySelectorAll("button").forEach(function (b) {
     b.disabled = !live;
     b.classList.toggle("on", live && aw.power === (b.dataset.v === "on"));
@@ -1117,7 +1133,7 @@ function renderAirwaveSheet() {
   $("awnum").style.color = !powered ? "#45475A" : aw.want_speed != null ? "#F9E2AF" : LEVERS.extractor.color;
   $("awminus").textContent = "− " + step; $("awplus").textContent = "+ " + step;
   $("awminus").disabled = $("awplus").disabled = $("awval").disabled = !powered;
-  $("awoff").textContent = live && aw.power === false && aw.speed != null ? "Starts again at " + aw.speed + " % when you turn it on" : "";
+  $("awoff").textContent = live && aw.power === false && aw.speed != null ? trt("Starts again at {0} % when you turn it on", aw.speed) : "";
   $("awoff").classList.toggle("hidden", !$("awoff").textContent);
   $("awmode").querySelectorAll("button").forEach(function (b) {
     b.disabled = !powered;
@@ -1161,18 +1177,17 @@ window.onSnapshot = function (method, d) {
   if (method === "exit_simulation") { if (d) go("roast.html"); return; } // the page again, with the real devices
   if (method === "export_alog") { // the next snapshot says it is saved
     // A failed save keeps the roast on screen, held New roast or Save: never dropped unsaved.
-    var held = holdThenNew, asked = saveThenNew;
-    holdThenNew = saveThenNew = false;
+    var held = quietThenNew;
+    quietThenNew = false;
     if (!d || !d.reply) {
-      toast("The roast could not be saved");
-      if (held || asked) { saveFailed = askedSave = true; newLabel(); if (snap) render(); } // New roast offers to discard it
+      toast(tr("The roast could not be saved"));
+      if (held) { saveFailed = choosing = true; if (snap) render(); } // the choice again, Throw away included
       return;
     }
     if (held) send("next_batch"); // back to back: its card waits on the next preheat
-    else if (asked) send("reset");
     return;
   }
-  if (method === "edit_roast") { if (!d || !d.reply) toast("The last roast could not be changed"); return; } // the next snapshot shows it
+  if (method === "edit_roast") { if (!d || !d.reply) toast(tr("The last roast could not be changed")); return; } // the next snapshot shows it
   if (method === "roast_label") { labelPrinter.print(d && d.reply); return; }
   if (method === "roast_card") { cardSharer.reply(d && d.reply); return; }
   if (method === "get_energy") { if (d && d.reply) EnergySheet.show(d.reply); return; }
@@ -1185,7 +1200,7 @@ window.onSnapshot = function (method, d) {
   // A page reloaded during a roast does not recompute the plan on the session's worker (the PID and AUTO
   // share it): the roast draws its plan from the snapshot, and the plan is asked again once it is over.
   if (!askedSetup) { askedSetup = true; send("get_setup"); if (!(d && d.state === "recording")) send("get_plan", "{}"); }
-  if (!d) { if (method !== "tick") toast("Not possible right now"); return; }
+  if (!d) { if (method !== "tick") toast(tr("Not possible right now")); return; }
   // Before Start the plan follows the green weight: asked again when it changes, and for each new roast.
   var planFor = d.state === "idle" ? "idle:" + d.weights_g.green : d.state;
   if (planAskedFor !== null && planFor !== planAskedFor && d.state === "idle") send("get_plan", "{}");
@@ -1215,34 +1230,34 @@ function renderLabel() {
 }
 
 // TilauPID (PREHEAT-SPEC P2): until Charge, the RoR slot shows the target the preheat drives to.
-var PREHEAT_FAULTS = { sensor_timeout: "no reading from the probe", sensor_out_of_range: "the probe reading is invalid",
-  sensor_frozen: "the probe reading froze" };
+var PREHEAT_FAULTS = { sensor_timeout: tr("no reading from the probe"), sensor_out_of_range: tr("the probe reading is invalid"),
+  sensor_frozen: tr("the probe reading froze") };
 function preheatColour(p) {
   return p.state === "paused" ? "#FAB387" : p.state === "arrived" ? "#A6E3A1" : p.state === "fault" ? "#F38BA8" : p.near ? "#F9E2AF" : "#89B4FA";
 }
 function learnedText(b) {
   if (!b) return "";
-  if (b.level === "Calibrated" || b.level === "Tuned") return b.n_updates + (b.n_updates > 1 ? " preheats" : " preheat") + " learned";
-  if (b.level === "Estimated") return b.n_roasts ? "Estimated from " + b.n_roasts + (b.n_roasts > 1 ? " preheats" : " preheat") : "Estimated";
-  return "Learning";
+  if (b.level === "Calibrated" || b.level === "Tuned") return b.n_updates > 1 ? trt("{0} preheats learned", b.n_updates) : tr("1 preheat learned");
+  if (b.level === "Estimated") return !b.n_roasts ? tr("Estimated") : b.n_roasts > 1 ? trt("Estimated from {0} preheats", b.n_roasts) : tr("Estimated from 1 preheat");
+  return tr("Learning");
 }
 function renderPreheat(d, m) {
   var p = m.charge == null && d.state === "recording" ? d.preheat : null, chip = $("prechip");
   var burner = rows.burner && rows.burner.el.querySelector(".pidtag");
   if (burner) burner.classList.toggle("hidden", !(p && (p.state === "climb" || p.state === "arrived")));
   chip.classList.toggle("hidden", !p || p.state === "done");
-  $("rork").style.color = ""; $("rorunit").textContent = deg() + "/min"; $("ror").style.color = "var(--ror)"; $("rork").textContent = "ROR";
+  $("rork").style.color = ""; $("rorunit").textContent = deg() + "/min"; $("ror").style.color = "var(--ror)"; $("rork").textContent = tr("ROR");
   if (!p || p.state === "done") return;
   var col = preheatColour(p);
-  $("rork").textContent = p.state === "arrived" ? "AT TARGET" : p.state === "fault" ? "PREHEAT STOPPED" : "TARGET";
+  $("rork").textContent = p.state === "arrived" ? tr("AT TARGET") : p.state === "fault" ? tr("PREHEAT STOPPED") : tr("TARGET");
   $("rork").style.color = col;
   $("ror").textContent = Math.round(shownT(p.target)); $("ror").style.color = col; $("rorunit").textContent = deg();
-  $("rornote").textContent = p.state === "paused" ? "You have the burner" : p.state === "arrived" ? "Charge now"
-    : p.state === "fault" ? (PREHEAT_FAULTS[p.fault] || "a safety stop") + " · burner at 0"
-    : (p.projected != null ? Math.round(shownT(p.projected)) + " " + deg() + " projected" : "") + (p.eta_s != null ? " · ~" + fmt(p.eta_s) : "");
-  if (p.state === "paused") $("phasename").textContent = "Paused";
+  $("rornote").textContent = p.state === "paused" ? tr("You have the burner") : p.state === "arrived" ? tr("Charge now")
+    : p.state === "fault" ? (PREHEAT_FAULTS[p.fault] || tr("a safety stop")) + " · " + tr("burner at 0")
+    : (p.projected != null ? trt("{0} projected", Math.round(shownT(p.projected)) + " " + deg()) : "") + (p.eta_s != null ? " · ~" + fmt(p.eta_s) : "");
+  if (p.state === "paused") $("phasename").textContent = tr("Paused");
   chip.className = p.state === "paused" ? "resume" : "";
-  chip.textContent = p.state === "paused" ? "Resume preheat" : p.state === "fault" ? "" : learnedText(p.badge);
+  chip.textContent = p.state === "paused" ? tr("Resume preheat") : p.state === "fault" ? "" : learnedText(p.badge);
   chip.classList.toggle("hidden", p.state === "fault" || !chip.textContent);
 }
 
@@ -1307,24 +1322,24 @@ function render() {
   var link = d.link, cooling = link && link.state === "cooling", linking = link && link.state !== "connected" && !cooling;
   if (link) {
     $("linkdot").style.background = cooling ? "#FAB387" : lost || link.state === "reconnecting" ? "#F38BA8" : linking ? "#F9E2AF" : "#A6E3A1";
-    $("linktext").textContent = cooling ? "Cooling the roaster…" : link.state === "reconnecting" ? "Reconnecting" + (lost ? " · " + Math.round(now - lastT) + " s" : "")
-      : linking ? "Connecting to " + link.name + "…" : lost ? "Reconnecting · " + Math.round(now - lastT) + " s" : link.name;
-    $("lostt").textContent = "The link to the roaster dropped";
-    $("lostb").innerHTML = "The roaster cut its burner by itself.<br>TilauScope reconnects on its own; recording goes on.";
+    $("linktext").textContent = cooling ? tr("Cooling the roaster…") : link.state === "reconnecting" ? tr("Reconnecting") + (lost ? " · " + Math.round(now - lastT) + " s" : "")
+      : linking ? trt("Connecting to {0}…", link.name) : lost ? tr("Reconnecting") + " · " + Math.round(now - lastT) + " s" : link.name;
+    $("lostt").textContent = tr("The link to the roaster dropped");
+    $("lostb").innerHTML = trh("The roaster cut its burner by itself.") + "<br>" + trh("TilauScope reconnects on its own; recording goes on.");
   } else {
-    $("linktext").textContent = restored ? "Not connected" : lost ? "No signal · " + Math.round(now - lastT) + " s" : roaster ? roaster.label || roaster.name : "Simulation";
+    $("linktext").textContent = restored ? tr("Not connected") : lost ? tr("No signal") + " · " + Math.round(now - lastT) + " s" : roaster ? roaster.label || roaster.name : tr("Simulation");
     if (roaster && !restored && !lost) $("linkdot").style.background = "#6C7086"; // connected with the roast, not before
   }
   // The tablet fell behind its clock: peach with a clock, 30 s after the last late tick; a lost link wins
   // Bluetooth refused: red, a crossed Bluetooth; it wins over every other state of the link
   var denied = btDenied && !restored;
-  if (denied) { $("link").classList.add("lost"); $("linktext").textContent = "Bluetooth not allowed"; }
+  if (denied) { $("link").classList.add("lost"); $("linktext").textContent = tr("Bluetooth not allowed"); }
   $("linkbt").classList.toggle("hidden", !denied);
   var late = !denied && d.late_s != null && !lost && !restored && (!link || link.state === "connected");
   $("link").classList.toggle("late", late);
   $("linkdot").classList.toggle("hidden", late || denied);
   $("linklate").classList.toggle("hidden", !late);
-  if (late) $("linktext").textContent += " · sampling late " + d.late_s + " s";
+  if (late) $("linktext").textContent += " · " + trt("sampling late {0} s", d.late_s);
   var sim = d.simulation;
   $("link").classList.toggle("sim", !!sim && !lost);
   if (sim && !lost) $("linkdot").style.background = "var(--accent)";
@@ -1338,8 +1353,8 @@ function render() {
     $("replay").classList.toggle("paused", sim.speed === 0);
   }
   $("recovered").style.display = link && link.recovered ? "flex" : "none";
-  $("recoveredsub").textContent = d.follow_paused ? "The roaster cut the burner when the link dropped. Following is paused: resume it, or take the levers yourself."
-    : "The roaster cut the burner when the link dropped. Raise it again to go on.";
+  $("recoveredsub").textContent = d.follow_paused ? tr("The roaster cut the burner when the link dropped. Following is paused: resume it, or take the levers yourself.")
+    : tr("The roaster cut the burner when the link dropped. Raise it again to go on.");
   $("resumefollow").classList.toggle("hidden", !d.follow_paused);
   $("stop").classList.toggle("hidden", !(stage >= 1 && stage <= 4) || !!sim);
   // While recording the page never changes: what leads away is not shown, and the name gives its room to the roast
@@ -1355,33 +1370,33 @@ function render() {
   $("coffee").classList.toggle("hidden", !cf && !askCoffee);
   $("coffee").classList.toggle("ask", askCoffee);
   $("coffee").disabled = recording;
-  if (askCoffee) { $("coffee").classList.remove("short"); $("coffeename").textContent = "Choose the coffee ›"; $("coffeestock").textContent = ""; }
+  if (askCoffee) { $("coffee").classList.remove("short"); $("coffeename").textContent = tr("Choose the coffee") + " ›"; $("coffeestock").textContent = ""; }
   if (cf) {
     var short = green != null ? cf.stock_g < green : cf.stock_g <= 0;
     $("coffee").classList.toggle("short", short);
     $("coffeedot").style.background = short ? "var(--peach)" : "var(--green)";
     $("coffeename").textContent = cf.name;
     $("coffeestock").style.color = short ? "var(--peach)" : "var(--muted)";
-    $("coffeestock").textContent = green != null && short ? "· only " + kgs(cf.stock_g) + " left for " + green + " g" :
-      ahead ? "· " + green + " g · " + kgs(cf.stock_g - green) + " left after" : "· " + kgs(cf.stock_g) + " left";
+    $("coffeestock").textContent = "· " + (green != null && short ? trt("only {0} left for {1} g", kgs(cf.stock_g), green) :
+      ahead ? green + " g · " + trt("{0} left after", kgs(cf.stock_g - green)) : trt("{0} left", kgs(cf.stock_g)));
   }
   // The stock taken at the start, said once
   var mv = d.stock_move;
   if (mv && !stockSaid) {
     stockSaid = true;
-    if (mv.owner === "computer") toast("The computer could not be reached: its stock is not decreased. Transfer the files again after roasting.");
-    else if (!mv.done) toast("The stock could not be decreased: check it in the BeanCave.");
+    if (mv.owner === "computer") toast(tr("The computer could not be reached: its stock is not decreased. Transfer the files again after roasting."));
+    else if (!mv.done) toast(tr("The stock could not be decreased: check it in the BeanCave."));
   }
   if (!mv) stockSaid = false;
 
   // Phase, clock
-  var ph = restored ? ["Interrupted", "#A6ADC8"] : PHASES[stage];
+  var ph = restored ? [tr("Interrupted"), "#A6ADC8"] : PHASES[stage];
   $("phasename").textContent = ph[0];
   $("phasedot").style.background = ph[1];
   $("phase").style.color = ph[1];
   $("phase").style.background = ph[1] + "22";
   var starts = { 2: m.charge, 3: m.dry_end, 4: m.first_crack, 5: m.drop };
-  $("phasetime").textContent = stage >= 2 && stage <= 5 ? fmt(now - starts[stage]) + " in phase" : "";
+  $("phasetime").textContent = stage >= 2 && stage <= 5 ? trt("{0} in phase", fmt(now - starts[stage])) : "";
   var developing = stage === 4 && !restored && charge != null;
   $("phase").classList.toggle("hidden", developing);
   $("phasetime").classList.toggle("hidden", developing);
@@ -1397,14 +1412,14 @@ function render() {
   $("bt").style.color = lost ? "#6C7086" : "var(--blue)";
   $("btnote").innerHTML = "";
   var win = rorWindow(m);
-  if (lost && d.bt_c != null) $("btnote").textContent = "Last " + Math.round(shownT(d.bt_c)) + " " + deg();
+  if (lost && d.bt_c != null) $("btnote").textContent = trt("Last {0}", Math.round(shownT(d.bt_c)) + " " + deg());
   else if (!lost && d.has_et !== false) // the machine's ET, "—" until it reads; none on a roaster without the probe
     $("btnote").innerHTML = 'ET <span style="color:var(--peach);font-weight:600">' + (d.et_c != null ? shownT(d.et_c).toFixed(1) + " " + deg() : "—") + "</span>" + detNote(d, win);
   var ror = d.ror_c_per_min;
   var showRor = win != null && stage >= 2 && stage <= 4 && ror != null;
   $("ror").textContent = showRor ? shownD(ror).toFixed(1) : "—";
   var change = showRor && !lost ? rorChange(win) : null;
-  $("rornote").textContent = change == null ? "" : (change >= 0 ? "+" : "−") + Math.abs(shownD(change)).toFixed(1) + " over the last minute";
+  $("rornote").textContent = change == null ? "" : trt("{0} over the last minute", (change >= 0 ? "+" : "−") + Math.abs(shownD(change)).toFixed(1));
   $("readings").style.opacity = restored ? ".55" : "1";
   renderPreheat(d, m);
 
@@ -1450,15 +1465,15 @@ function render() {
   $("act").style.background = col + "1f";
   $("actglyphbg").style.background = col;
   $("actglyph").setAttribute("d", a.glyph);
-  $("actlabel").textContent = lost ? "Waiting for signal" : a.label;
+  $("actlabel").textContent = lost ? tr("Waiting for signal") : a.label;
   $("actlabel").style.color = col;
-  $("actsub").textContent = lost ? "Marks are possible once it returns" : a.sub;
+  $("actsub").textContent = lost ? tr("Marks are possible once it returns") : a.sub;
   var pilot = d.pilot, driving = !!pilot && pilot.state === "armed" && stage >= 2 && stage <= 4; // AUTO acts from CHARGE
   var countdown = driving && pilot.drop_in != null && !lost;
-  if (driving && !lost) $("actsub").textContent = "AUTO marks it"; // the button is only a fallback
+  if (driving && !lost) $("actsub").textContent = tr("AUTO marks it"); // the button is only a fallback
   if (countdown) {
-    $("actlabel").textContent = "Dropping in " + pilot.drop_in;
-    $("actsub").textContent = "Tap to drop now";
+    $("actlabel").textContent = trt("Dropping in {0}", pilot.drop_in);
+    $("actsub").textContent = tr("Tap to drop now");
   }
   var gauge = !lost && stage === 4 && d.drop_gauge != null ? d.drop_gauge : 0;
   $("actfill").style.width = Math.round(100 * gauge) + "%";
@@ -1466,14 +1481,10 @@ function render() {
   $("wait").classList.toggle("hidden", !countdown);
   $("undo").classList.toggle("hidden", !(stage >= 2 && stage <= 5) || lost || countdown);
   var saved = !!d.exported; // kept with the roast, so it survives a restart
-  var asking = stage === 6 && askedSave && needsSave(d);
-  if (!asking) askedSave = false;
-  if (!(closing && needsSave(d))) saveFailed = false; // saved, or the roast is gone: New roast again
-  if (!holding) newLabel();
-  $("save").classList.toggle("ask", asking);
-  $("savelabel").textContent = saved ? "Saved" : asking ? "Save, then\nnew roast" : "Save roast";
-  $("savesub").textContent = saved ? "Touch to share it again" : asking ? "One touch: saved, then the next roast" : "Opens in TilauScope";
-  renderHint();
+  if (!(closing && needsSave(d))) choosing = saveFailed = false; // saved, or the roast is gone: nothing to choose
+  $("savelabel").textContent = saved ? tr("Saved") : tr("Save roast");
+  $("savesub").textContent = saved ? tr("Touch to share it again") : tr("Opens in TilauScope");
+  renderChoice();
   $("saveglyph").setAttribute("d", saved ? CHECK : "M13 5v12M7 11l6 6 6-6M6 21h14");
   $("save").style.background = saved ? "rgba(166,227,161,.22)" : "rgba(166,227,161,.12)";
   renderLabel();
@@ -1485,16 +1496,16 @@ function render() {
   $("bticon").classList.toggle("hidden", !denied);
   $("btsettings").classList.toggle("hidden", !denied);
   if (denied) {
-    $("lostt").textContent = "Bluetooth is not allowed";
-    $("lostb").innerHTML = "TilauScope cannot reach the roaster or the accessories.<br>Allow Bluetooth for TilauScope in Settings; they connect as soon as you come back.";
+    $("lostt").textContent = tr("Bluetooth is not allowed");
+    $("lostb").innerHTML = trh("TilauScope cannot reach the roaster or the accessories.") + "<br>" + trh("Allow Bluetooth for TilauScope in Settings; they connect as soon as you come back.");
     $("lastread").textContent = "";
   }
-  if (lost) $("lastread").textContent = "Last reading " + (d.bt_c != null ? Math.round(shownT(d.bt_c)) + " " + deg() + " · " : "") + Math.round(now - lastT) + " s ago";
+  if (lost) $("lastread").textContent = trt("Last reading {0}", (d.bt_c != null ? Math.round(shownT(d.bt_c)) + " " + deg() + " · " : "") + trt("{0} s ago", Math.round(now - lastT)));
   $("ended").style.display = stage === 6 && !restored ? "flex" : "none";
   if (stage !== 6 || restored) EnergySheet.hide();
   if (stage === 6 && !restored) renderSummary(m);
   $("banner").style.display = restored ? "flex" : "none";
-  if (restored) $("bannersub").textContent = "Shown as recorded, up to " + fmt(charge != null ? now - charge : now) + ". It cannot continue.";
+  if (restored) $("bannersub").textContent = trt("Shown as recorded, up to {0}. It cannot continue.", fmt(charge != null ? now - charge : now));
 
   renderLevers(stage, restored);
   renderWeights();
@@ -1508,27 +1519,27 @@ function renderSummary(m) {
   var c = m.charge, end = m.drop != null ? m.drop : snap.elapsed_s;
   var fc = m.first_crack, dev = fc != null && m.drop != null ? m.drop - fc : null;
   var total = c != null ? end - c : null;
-  $("endtitle").textContent = m.drop != null ? "Roast complete" : "Roast stopped";
+  $("endtitle").textContent = m.drop != null ? tr("Roast complete") : tr("Roast stopped");
   var items = [
-    ["Total time", total != null ? fmt(total) : "—", m.drop != null ? "charge to drop" : "charge to stop"],
-    ["First crack", fc != null && c != null ? fmt(fc - c) : "—", fc != null ? Math.round(shownT(sampleAt(fc)[1])) + " " + deg() : ""],
-    ["Development", dev != null ? fmt(dev) : "—", dev != null && total ? (dev / total * 100).toFixed(1) + " % of the roast" : ""],
-    ["Drop", m.drop != null ? Math.round(shownT(sampleAt(m.drop)[1])) + " " + deg() : "—", m.drop != null ? "bean temperature" : ""]
+    [tr("Total time"), total != null ? fmt(total) : "—", m.drop != null ? tr("charge to drop") : tr("charge to stop")],
+    [tr("First crack"), fc != null && c != null ? fmt(fc - c) : "—", fc != null ? Math.round(shownT(sampleAt(fc)[1])) + " " + deg() : ""],
+    [tr("Development"), dev != null ? fmt(dev) : "—", dev != null && total ? trt("{0} % of the roast", (dev / total * 100).toFixed(1)) : ""],
+    [tr("Drop"), m.drop != null ? Math.round(shownT(sampleAt(m.drop)[1])) + " " + deg() : "—", m.drop != null ? tr("bean temperature") : ""]
   ];
   if ($("room") && !$("room").classList.contains("hidden")) {
     var a = snap.ambient_at_charge;
     var parts = !a ? [] : [a.temperature_c != null ? shownT(a.temperature_c).toFixed(1) + " " + deg() : null, a.humidity_pct != null ? Math.round(a.humidity_pct) + " %" : null,
       a.pressure_hpa != null ? Math.round(a.pressure_hpa) + " hPa" : null].filter(Boolean); // an MQTT room may lack some
-    items.push(["Room at charge", parts.length ? parts.join(" · ") : "—",
-      a ? "the room as the beans went in" : "no room reading at charge", true]);
+    items.push([tr("Room at charge"), parts.length ? parts.join(" · ") : "—",
+      a ? tr("the room as the beans went in") : tr("no room reading at charge"), true]);
   }
   var en = snap.energy;
-  if (en) items.push(["Energy", en.kwh.toFixed(3) + " kWh", (en.roast ? "charge to drop" : "since start") + " · " + PROVENANCE[en.provenance],
-    true, false, false, en.per_kg_kwh != null ? " · " + en.per_kg_kwh.toFixed(2) + " kWh/kg green" : ""]);
-  if (snap.late_sampling) items.push(["Sampling late", snap.late_sampling[0] + "×", "longest gap " + Math.round(snap.late_sampling[1]) + " s", true, false, true]);
+  if (en) items.push([tr("Energy"), en.kwh.toFixed(3) + " kWh", (en.roast ? tr("charge to drop") : tr("since start")) + " · " + PROVENANCE[en.provenance],
+    true, false, false, en.per_kg_kwh != null ? " · " + trt("{0} kWh/kg green", en.per_kg_kwh.toFixed(2)) : ""]);
+  if (snap.late_sampling) items.push([tr("Sampling late"), snap.late_sampling[0] + "×", trt("longest gap {0} s", Math.round(snap.late_sampling[1])), true, false, true]);
   var w = snap.weights_g, gw = w.green, rw = w.roasted;
-  items.push(["Weight", rw == null ? (gw == null ? "—" : gw + " g green") : gw == null ? rw + " g roasted" : gw + " → " + rw + " g",
-    rw == null ? "roasted weight not taken yet" : gw == null ? "" : ((gw - rw) / gw * 100).toFixed(1) + " % lost", true, true]);
+  items.push([tr("Weight"), rw == null ? (gw == null ? "—" : trt("{0} g green", gw)) : gw == null ? trt("{0} g roasted", rw) : gw + " → " + rw + " g",
+    rw == null ? tr("roasted weight not taken yet") : gw == null ? "" : trt("{0} % lost", ((gw - rw) / gw * 100).toFixed(1)), true, true]);
   $("summary").innerHTML = "";
   var top = document.createElement("div"), cols = document.createElement("div"), todo = document.createElement("div"), around = document.createElement("div");
   top.className = "sumtop"; cols.className = "sumcols"; todo.className = around.className = "sumcol";
@@ -1546,7 +1557,7 @@ function renderSummary(m) {
       el.innerHTML = ENERGY_ICON;
       el.appendChild(body);
       el.insertAdjacentHTML("beforeend", '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#6C7086" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-      el.setAttribute("aria-label", "Energy of the roast");
+      el.setAttribute("aria-label", tr("Energy of the roast"));
       el.onclick = function () { send("get_energy"); };
     }
     if (it[4]) { // the weight row carries its own button
@@ -1556,7 +1567,7 @@ function renderSummary(m) {
       el.style.cssText = "flex-direction:row;align-items:center;gap:14px";
       b.className = "wbtn" + (taken ? "" : " use");
       b.style.cssText = taken ? "height:48px;padding:0 14px" : "height:48px;padding:0 16px;flex:none";
-      b.textContent = taken ? "Weigh again" : "Weigh roasted";
+      b.textContent = taken ? tr("Weigh again") : tr("Weigh roasted");
       b.onclick = function () { openWeigh("roasted"); };
       if (PHONE.matches && !taken) { var note = text.querySelector(".d"); if (note) note.remove(); } // "—" and the button say it
       if (PHONE.matches) b.style.height = "38px";
@@ -1646,11 +1657,11 @@ function drawChart(d, m, stage, lost, restored, win) {
       if (c.bt[i] != null) pbt += (pbt ? "L" : "M") + x + " " + Y(c.bt[i]).toFixed(1) + " ";
       if (c.ror[i] != null) pror += (pror ? "L" : "M") + x + " " + RY(c.ror[i]).toFixed(1) + " ";
     });
-    [["dry_end", "DRY"], ["fc_start", "FC"], ["drop", "DROP"]].forEach(function (k) {
+    [["dry_end", tr("DRY")], ["fc_start", tr("FC")], ["drop", tr("DROP")]].forEach(function (k) {
       var t = behind.marks[k[0]]; if (t == null) return;
       var x = X(t * 60);
       pmark += "M" + x.toFixed(1) + " " + T + " V" + (T + ph) + " ";
-      if (!phone) labels += '<span class="plbl" style="left:' + (x + 4) + "px;top:" + (T + ph - 16) + 'px">' + k[1] + "</span>"; // PHONE-SPEC D6
+      if (!phone) labels += '<span class="plbl" style="left:' + (x + 4) + "px;top:" + (T + ph - 16) + 'px">' + esc(k[1]) + "</span>"; // PHONE-SPEC D6
     });
     if (stage !== 0) labels += '<span class="pchip" style="left:' + (L + 4) + 'px;top:' + (T + 6) + 'px">' + esc(behind.chip) + "</span>"; // before Start, the choice says it
   }
@@ -1663,9 +1674,9 @@ function drawChart(d, m, stage, lost, restored, win) {
   $("pretarget").setAttribute("d", pre ? "M" + L + " " + Y(pre.target).toFixed(1) + " H" + (W - R) : "");
   $("pretarget").setAttribute("stroke", preCol);
   if (pre) {
-    labels += '<span class="plbl" style="right:' + (R + 6) + "px;top:" + (Y(pre.target) - 22) + "px;color:" + preCol + ';font-size:13px;font-weight:700">TARGET ' + Math.round(shownT(pre.target)) + " " + deg() + "</span>";
+    labels += '<span class="plbl" style="right:' + (R + 6) + "px;top:" + (Y(pre.target) - 22) + "px;color:" + preCol + ';font-size:13px;font-weight:700">' + trf("TARGET {0}", Math.round(shownT(pre.target)) + " " + deg()) + "</span>";
     if (pre.state === "arrived" && d.last_sample_s != null)
-      labels += '<span class="plbl" style="left:' + (X(end) + 10) + "px;top:" + (Y(pre.target) + 6) + 'px;color:var(--green);font-size:18px;font-weight:800">CHARGE NOW</span>';
+      labels += '<span class="plbl" style="left:' + (X(end) + 10) + "px;top:" + (Y(pre.target) + 6) + 'px;color:var(--green);font-size:18px;font-weight:800">' + trh("CHARGE NOW") + '</span>';
   }
   $("btp").setAttribute("d", bt);
   $("etp").setAttribute("d", et);
@@ -1688,13 +1699,13 @@ function drawChart(d, m, stage, lost, restored, win) {
     // beside its line and ring, on the side the roast has not reached (its left only at the end of the axis): on no curve
     var chipW = 175, chipLeft = X(fx) + 14 + chipW <= W - R ? X(fx) + 14 : X(fx) - 14 - chipW;
     labels += '<span class="fchip num" style="left:' + Math.max(L, chipLeft) + "px;top:" + Math.max(T + 34, Y(f.target_c) - 15) + 'px">' +
-      (f.milestone === "dry_end" ? "DRY END" : "FIRST CRACK") + " <b>" + fmt(Math.max(0, f.at_s - d.last_sample_s)) + "</b></span>";
+      (f.milestone === "dry_end" ? trh("DRY END") : trh("FIRST CRACK")) + " <b>" + fmt(Math.max(0, f.at_s - d.last_sample_s)) + "</b></span>";
   }
 
   // Each milestone in its colour (the roast card's): its label framed above the plot, its line from the label down,
   // its ring on the BT. Close milestones (first crack to drop is about a minute) take the second row; the Drop's label
   // starts on its line, where nothing is drawn after it. The turning point, found from the readings, keeps its dotted line.
-  var names = { tp: "TP", dry_end: "DRY END", first_crack: "FIRST CRACK", drop: "DROP" }, markg = "", dots = "", rowEnd = [-1e9, -1e9];
+  var names = { tp: tr("TP"), dry_end: tr("DRY END"), first_crack: tr("FIRST CRACK"), drop: tr("DROP") }, markg = "", dots = "", rowEnd = [-1e9, -1e9];
   var rows = phone ? MILESTONE_ROWS.phone : MILESTONE_ROWS.tablet;
   var at = { tp: d.tp ? d.tp.s : null, dry_end: m.dry_end, first_crack: m.first_crack, drop: m.drop };
   Object.keys(names).forEach(function (k) {
@@ -1710,7 +1721,7 @@ function drawChart(d, m, stage, lost, restored, win) {
     markg += '<path d="M' + x.toFixed(1) + " " + from + " V" + bottom + '" fill="none" stroke="' + col + '" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="' +
       (k === "tp" ? "1.5 4" : "4 5") + '"/>';
     if (c != null && c >= LO) dots += '<circle cx="' + x.toFixed(1) + '" cy="' + Y(c).toFixed(1) + '" r="' + (k === "tp" ? 5 : 6) + '" fill="#1E1E2E" stroke="' + col + '" stroke-width="2.5"/>';
-    labels += '<span class="mlbl" style="left:' + left + "px;top:" + rows.top[row] + "px;border-color:" + col + '"><b>' + names[k] + '</b><span class="num">' + esc(figures) + "</span></span>";
+    labels += '<span class="mlbl" style="left:' + left + "px;top:" + rows.top[row] + "px;border-color:" + col + '"><b>' + esc(names[k]) + '</b><span class="num">' + esc(figures) + "</span></span>";
   });
   $("markg").innerHTML = markg;
   $("markdots").innerHTML = dots;
@@ -1794,7 +1805,7 @@ function drawChart(d, m, stage, lost, restored, win) {
 }
 
 /* ---------- milestones that mark themselves (AUTOMATION-SPEC D1): a toast, nothing else ---------- */
-var AUTO_NAMES = { charge: "Charge", dry_end: "Dry end", first_crack: "First crack", drop: "Drop" };
+var AUTO_NAMES = { charge: tr("Charge"), dry_end: tr("Dry end"), first_crack: tr("First crack"), drop: tr("Drop") };
 var autoSeen = null; // the latest event already told; the one a reopened page finds is not told again
 function renderAuto(d) {
   var a = d.auto;
@@ -1803,9 +1814,9 @@ function renderAuto(d) {
   autoSeen = a.seq;
   if (first || !a.kind) return;
   $("alarmtoast").innerHTML = a.kind === "marked"
-    ? '<span style="color:var(--blue)">✦</span><span><b>' + esc(AUTO_NAMES[a.milestone] || a.milestone) + "</b> · marked automatically</span>"
-    : a.kind === "unfollowed" ? '<span style="color:var(--muted)">↻</span><span>Following off · <b>the levers are yours</b></span>'
-    : '<span style="color:var(--muted)">✦</span><span>Auto milestones off · <b>you mark them</b></span>';
+    ? '<span style="color:var(--blue)">✦</span><span><b>' + esc(AUTO_NAMES[a.milestone] || a.milestone) + "</b> · " + trh("marked automatically") + "</span>"
+    : a.kind === "unfollowed" ? '<span style="color:var(--muted)">↻</span><span>' + trh("Following off") + " · <b>" + trh("the levers are yours") + "</b></span>"
+    : '<span style="color:var(--muted)">✦</span><span>' + trh("Auto milestones off") + " · <b>" + trh("you mark them") + "</b></span>";
   $("alarmtoast").classList.remove("gone");
   clearTimeout(alarmToastTimer);
   alarmToastTimer = setTimeout(function () { $("alarmtoast").classList.add("gone"); }, 4000);
@@ -1823,7 +1834,7 @@ function renderPilot(d) {
     var paused = p.state === "paused";
     $("autochip").classList.toggle("paused", paused);
     $("autochip").innerHTML = paused ? '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>AUTO' : "AUTO";
-    $("autochip").setAttribute("aria-label", paused ? "Resume AUTO" : "AUTO drives the levers");
+    $("autochip").setAttribute("aria-label", paused ? tr("Resume AUTO") : tr("AUTO drives the levers"));
   }
   if (!p) pilotSeen = null; // between roasts: the next roast's first event is not told
   if (p && p.seq !== pilotSeen) {
@@ -1853,8 +1864,8 @@ function shownWords(text) {
 }
 
 // The probe calibrating (AUTOMATION-SPEC decision 11), then to Drop what it hears: the desktop crack bar's words
-var CRACK_PHASES = { listening: ["LISTENING", "var(--teal)"], first: ["FIRST CRACKS", "var(--yellow)"],
-  rolling: ["ROLLING", "var(--peach)"], settling: ["SETTLING", "var(--accent)"] };
+var CRACK_PHASES = { listening: [tr("LISTENING"), "var(--teal)"], first: [tr("FIRST CRACKS"), "var(--yellow)"],
+  rolling: [tr("ROLLING"), "var(--peach)"], settling: [tr("SETTLING"), "var(--accent)"] };
 var crackCount = null;
 function renderCracks(d) {
   var c = d.crack_detection, chip = $("crackchip"), counting = c && CRACK_PHASES[c.phase];
@@ -1862,13 +1873,13 @@ function renderCracks(d) {
   chip.classList.toggle("count", !!counting);
   chip.classList.toggle("listening", !!counting && c.phase === "listening");
   if (!c) { crackCount = null; return; }
-  if (!counting) { $("cracktext").textContent = "Crack counter · " + (c.phase === "empty" ? "empty drum" : "beans") + " · " + c.left_s + " s"; return; }
+  if (!counting) { $("cracktext").textContent = tr("Crack counter") + " · " + (c.phase === "empty" ? tr("empty drum") : tr("beans")) + " · " + c.left_s + " s"; return; }
   var ph = CRACK_PHASES[c.phase], bars = "";
   chip.style.setProperty("--c", ph[1]);
-  if (c.phase === "listening") $("cracktext").innerHTML = '<span class="ear"></span><span class="clab">Cracks</span><span class="cw">' + ph[0] + "</span>";
+  if (c.phase === "listening") $("cracktext").innerHTML = '<span class="ear"></span><span class="clab">' + trh("Cracks") + '</span><span class="cw">' + esc(ph[0]) + "</span>";
   else {
     for (var i = 0; i < 10; i++) bars += '<b class="' + (i < c.bars ? "f" : "") + '" style="height:' + (5 + i) + 'px"></b>';
-    $("cracktext").innerHTML = '<span class="clab">Cracks</span><span class="meter">' + bars + '</span><span class="cw">' + ph[0] + '</span><span class="cn num">' + c.count + "</span>";
+    $("cracktext").innerHTML = '<span class="clab">' + trh("Cracks") + '</span><span class="meter">' + bars + '</span><span class="cw">' + esc(ph[0]) + '</span><span class="cn num">' + c.count + "</span>";
   }
   if (crackCount != null && c.count > crackCount) { // a crack heard: the chip pulses once
     chip.classList.remove("heard"); void chip.offsetWidth; chip.classList.add("heard");
@@ -1890,12 +1901,12 @@ function renderAlarms(d) {
   var a = d.alarms;
   $("alarmchip").classList.toggle("hidden", !a);
   if (!a) { closeAlarmSheet(); return; }
-  $("alarmtext").innerHTML = "Alarms · " + esc(a.name) + " · <b>" + a.fired + "</b>/" + a.total;
+  $("alarmtext").innerHTML = trh("Alarms") + " · " + esc(a.name) + " · <b>" + a.fired + "</b>/" + a.total;
   var fresh = a.recent.filter(function (r) { return r.id > alarmSeen; });
   if (fresh.length) {
     var r = fresh[fresh.length - 1];
     alarmSeen = r.id;
-    $("alarmtoast").innerHTML = BELL + "<span><b>" + esc(r.what) + "</b> · " + esc(r.when) + "</span>" + (r.run ? "" : '<span class="no">not run here</span>');
+    $("alarmtoast").innerHTML = BELL + "<span><b>" + esc(r.what) + "</b> · " + esc(r.when) + "</span>" + (r.run ? "" : '<span class="no">' + trh("not run here") + '</span>');
     $("alarmtoast").classList.remove("gone");
     clearTimeout(alarmToastTimer);
     alarmToastTimer = setTimeout(function () { $("alarmtoast").classList.add("gone"); }, 4000);
@@ -1903,7 +1914,7 @@ function renderAlarms(d) {
   }
   if (a.message && a.message.id > messageSeen) {
     messageSeen = a.message.id;
-    $("alarmmsg").innerHTML = '<span class="mi">' + BELL + "</span><span><b>" + esc(a.message.text) + "</b><small>Alarm " + a.message.row + " · " + esc(a.message.when) + "</small></span>";
+    $("alarmmsg").innerHTML = '<span class="mi">' + BELL + "</span><span><b>" + esc(a.message.text) + "</b><small>" + trf("Alarm {0}", a.message.row) + " · " + esc(a.message.when) + "</small></span>";
     $("alarmmsg").classList.remove("gone");
     clearTimeout(alarmMsgTimer);
     alarmMsgTimer = setTimeout(function () { $("alarmmsg").classList.add("gone"); }, 10000);
@@ -1912,23 +1923,25 @@ function renderAlarms(d) {
 }
 // The list as the roast goes: what fired is greyed, a "now" line stands after it, the next alarm is outlined.
 var PHASE_ORDER = ["Setup", "Drying", "Maillard", "Development", "Finish"], alarmScrolled = -1;
+var PHASE_WORDS = { Setup: tr("Setup"), Drying: tr("Drying"), Maillard: tr("Maillard"), Development: tr("Development"), Finish: tr("Finish"),
+  Conditional: tr("Conditional") };
 function currentPhase(m) {
   return m.drop != null ? "Finish" : m.first_crack != null ? "Development" : m.dry_end != null ? "Maillard" : m.charge != null ? "Drying" : "Setup";
 }
 function fillAlarmSheet(a) {
   $("alarmname").textContent = a.name;
-  $("alarmcount").textContent = a.fired + " of " + a.total + " fired";
+  $("alarmcount").textContent = trt("{0} of {1} fired", a.fired, a.total);
   var now = currentPhase(snap.milestone_s), nowAt = PHASE_ORDER.indexOf(now);
   var next = -1;
   a.rows.forEach(function (r, k) { if (next < 0 && r.state === "wait") next = k; });
-  var line = '<div id="nowline">' + fmt(snap.elapsed_s - (snap.milestone_s.charge || 0)) + " · now</div>";
+  var line = '<div id="nowline">' + fmt(snap.elapsed_s - (snap.milestone_s.charge || 0)) + " · " + trh("now") + "</div>";
   var html = "", phase = null, icons = { done: "✓", wait: "○", skip: "–", off: "–" };
   a.rows.forEach(function (r, k) {
     if (r.phase !== phase) {
       phase = r.phase;
       if (k === next) html += line; // the line stays in the phase that is running
       var at = PHASE_ORDER.indexOf(phase);
-      html += '<div class="ph' + (at >= 0 && at < nowAt ? " past" : phase === now ? " cur" : "") + '">' + esc(phase) + (phase === now ? " · now" : "") + "</div>";
+      html += '<div class="ph' + (at >= 0 && at < nowAt ? " past" : phase === now ? " cur" : "") + '">' + esc(PHASE_WORDS[phase] || phase) + (phase === now ? " · " + trh("now") : "") + "</div>";
     } else if (k === next) html += line;
     var cls = r.state + (r.state !== "done" && r.fired ? " gone" : "") + (k === next ? " next" : "");
     var icon = k === next ? "●" : icons[r.state];
@@ -1972,72 +1985,44 @@ $("exitsim").onclick = function () { send("exit_simulation"); };
 $("speeds").querySelectorAll("button").forEach(function (b, i, all) {
   b.onclick = function () { send("set_speed", PHONE.matches ? all[(i + 1) % all.length].dataset.s : b.dataset.s); };
 });
-// New roast never drops an unsaved roast: a touch asks for the save; holding 5 s saves it as it is (back to back).
-var askedSave = false, saveThenNew = false, holdThenNew = false, holding = null, SKIP_HOLD_MS = 5000;
-// The save asked by New roast failed (storage full, folder refused): the roast stays on screen, and New roast
-// becomes Discard roast, held 5 s like the save as it is, so the operator is never stuck on it.
+// New roast never drops an unsaved roast unasked: a touch opens the choice in the milestones' place, kept without
+// weight and colour (back to back) or thrown away; a touch anywhere else closes it (Tilau, 2026-12-21).
+var choosing = false, quietThenNew = false;
+// The save as it is failed (storage full, folder refused): the choice stays, saying so, Throw away included.
 var saveFailed = false;
 function needsSave(d) { return !d.exported && d.sample_count > 0; }
-function renderHint() {
-  var closing = !$("closing").classList.contains("hidden");
-  var show = (askedSave || holding) && closing;
-  $("skiphint").classList.toggle("hidden", !show);
-  if (closing) document.querySelector(".track").classList.toggle("hidden", show); // in the milestones' place
-  if (!show) return;
-  if (saveFailed) {
-    $("hint1").textContent = holding ? "Keep holding to discard this roast" : "This roast could not be saved";
-    $("hint2").textContent = holding ? "Let go to keep it on screen" : "Hold Discard roast 5 s to drop it and start the next";
-    return;
-  }
-  $("hint1").textContent = holding ? "Keep holding to save it as it is" : "Save this roast before the next one";
-  $("hint2").textContent = holding ? "Let go to stay on this roast" : "Hold New roast 5 s to save it without weight and colour";
+function renderChoice() {
+  var closing = !$("closing").classList.contains("hidden"), show = choosing && closing;
+  $("choice").classList.toggle("hidden", !show);
+  $("newroast").classList.toggle("on", show);
+  $("aside").classList.toggle("choosing", show);
+  if (closing) document.querySelector(".track").classList.toggle("hidden", show);
+  $("choicek").textContent = saveFailed ? tr("This roast could not be saved") : tr("This roast is not saved");
+  $("choicek").classList.toggle("fail", saveFailed);
 }
-function endHold() {
-  if (!holding) return;
-  clearInterval(holding.tick); clearTimeout(holding.done); holding = null;
-  $("newroast").classList.remove("hold"); $("newring").classList.add("hidden");
-  $("newplus").setAttribute("stroke", "#CDD6F4");
-  newLabel();
-  renderHint();
-}
-// Discard roast has no + : the room goes to its two-line label on a phone
-function newLabel() {
-  $("newlabel").textContent = saveFailed ? "Discard roast" : "New roast";
-  $("newplus").parentNode.style.display = saveFailed ? "none" : "";
-}
-function skipRecord() {
-  endHold();
-  askedSave = false;
-  if (saveFailed) { saveFailed = false; send("reset"); return; } // Discard roast: dropped unsaved, as asked
+function closeChoice() { choosing = false; if (snap) render(); }
+$("keepquiet").onclick = function () {
+  choosing = saveFailed = false;
+  render();
   $("skipped").style.display = "flex";
   var bar = $("skipbar").firstElementChild; bar.style.width = "0";
   requestAnimationFrame(function () { bar.style.width = "100%"; });
   // Saved as it is, as the desktop's Restart batch: its weight and colour can be given during the next preheat.
-  setTimeout(function () { $("skipped").style.display = "none"; holdThenNew = true; send("save_quiet"); }, 2500); // no share sheet in the rush
-}
-$("newroast").addEventListener("pointerdown", function () {
-  if (!snap || !needsSave(snap)) return;
-  var t0 = Date.now();
-  holding = {t0: t0, done: setTimeout(skipRecord, SKIP_HOLD_MS), tick: setInterval(function () {
-    var held = Date.now() - t0;
-    if (held < 400) return; // a touch, not yet a hold
-    $("newroast").classList.add("hold"); $("newring").classList.remove("hidden"); $("newplus").setAttribute("stroke", "#FAB387");
-    $("newringpath").setAttribute("stroke-dasharray", Math.min(100, held / SKIP_HOLD_MS * 100) + " 100");
-    $("newlabel").textContent = Math.ceil((SKIP_HOLD_MS - held) / 1000) + " s";
-    renderHint();
-  }, 100)};
-});
-["pointerup", "pointerleave", "pointercancel"].forEach(function (e) { $("newroast").addEventListener(e, function () {
-  if (holding && Date.now() - holding.t0 < 400 && e === "pointerup") { askedSave = true; render(); }
-  endHold();
-}); });
-$("newroast").onclick = function () { if (snap && !needsSave(snap)) send("reset"); };
+  setTimeout(function () { $("skipped").style.display = "none"; quietThenNew = true; send("save_quiet"); }, 2500); // no share sheet in the rush
+};
+$("discard").onclick = function () { choosing = saveFailed = false; send("reset"); }; // dropped unsaved, as asked
+$("newroast").onclick = function () {
+  if (!snap) return;
+  if (!needsSave(snap)) { send("reset"); return; }
+  choosing = !choosing;
+  render();
+};
 $("gear").onclick = function () { go("settings.html"); };
 $("cavebtn").onclick = function () { go("beancave.html"); };
 $("coffee").onclick = function () { // the coffee chooser with none chosen; Roast Setup until the start
   go(!snap || snap.state !== "idle" ? "beancave.html" : snap.coffee ? "roast-setup.html" : "coffee.html");
 };
-$("save").onclick = function () { if (askedSave && snap && needsSave(snap)) saveThenNew = true; send("save"); };
+$("save").onclick = function () { send("save"); };
 $("resumefollow").onclick = function () { send("resume_follow"); };
 $("prechip").onclick = function () { if (this.classList.contains("resume")) send("resume_preheat"); };
 // The roast card of the roast just over, drawn by roast-card.js and handed to the share sheet.
@@ -2046,7 +2031,7 @@ $("cardshare").innerHTML = RoastCard.ICON;
 $("cardshare").onclick = function () { cardSharer.ask(this); };
 $("printlabel").onclick = function () {
   var m = snap.milestone_s;
-  if (m.dry_end == null || m.first_crack == null || m.drop == null) { toast("The label needs Dry end, First crack and Drop marked"); return; }
+  if (m.dry_end == null || m.first_crack == null || m.drop == null) { toast(tr("The label needs Dry end, First crack and Drop marked")); return; }
   if (labelPrinter.start()) send("roast_label");
 };
 $("link").onclick = function () { if (snap && snap.simulated && snap.state === "recording") send("toggle_signal"); };
@@ -2055,14 +2040,14 @@ $("link").onclick = function () { if (snap && snap.simulated && snap.state === "
   var timer = null;
   $("link").addEventListener("pointerdown", function () {
     if (!(snap && snap.link && snap.link.state === "connected" && snap.state === "recording")) return;
-    timer = setTimeout(function () { send("link_drop_test"); toast("Link dropped for the test — the roaster stops its burner"); }, LONG_PRESS_MS);
+    timer = setTimeout(function () { send("link_drop_test"); toast(tr("Link dropped for the test — the roaster stops its burner")); }, LONG_PRESS_MS);
   });
   ["pointerup", "pointerleave", "pointercancel"].forEach(function (e) { $("link").addEventListener(e, function () { clearTimeout(timer); }); });
 })();
 window.onLink = function (s) {
   if (s.state === "denied") { btDenied = true; if (snap) render(); return; }
-  if (s.alert === "burner_overshoot") toast("The burner went above its command: it was set back");
-  else if (s.alert === "burner_unconfirmed") toast("The roaster did not confirm its burner at 0: TilauScope tries again");
+  if (s.alert === "burner_overshoot") toast(tr("The burner went above its command: it was set back"));
+  else if (s.alert === "burner_unconfirmed") toast(tr("The roaster did not confirm its burner at 0: TilauScope tries again"));
 };
 $("btsettings").onclick = function () { send("app_settings"); };
 // Granted at a later prompt: the links connect on their own, the warning goes.
@@ -2111,6 +2096,12 @@ document.addEventListener("pointerdown", function (e) {
   swallowClick = true; e.preventDefault();
 }, true);
 document.addEventListener("click", function (e) { if (swallowClick) { swallowClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
+// The New roast choice stays for a decision: a touch anywhere else only closes it (after the panels' reset above).
+document.addEventListener("pointerdown", function (e) {
+  if (!choosing || $("choice").contains(e.target) || $("newroast").contains(e.target)) return;
+  closeChoice();
+  swallowClick = true; e.preventDefault();
+}, true);
 $("sheetcard").onclick = function (e) { e.stopPropagation(); };
 window.addEventListener("resize", function () { if (snap) render(); });
 </script>

@@ -13,11 +13,11 @@ var Check = (function () {
   var CLOCK = '<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#F9E2AF" stroke-width="1.8"/><path d="M10 5.5V10l3 2" fill="none" stroke="#F9E2AF" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var ALERT = '<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="none" stroke="#F38BA8" stroke-width="1.8"/><path d="M10 5.5v5.5" stroke="#F38BA8" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.2" fill="#F38BA8"/></svg>';
   var PROBLEMS = {
-    burner_unconfirmed: ["The burner could not be confirmed off", "The roaster did not answer in time, so TilauScope let go of it and sent nothing else. Switch the roaster off and on again, keep it close by, then try again."],
-    failed: ["The roaster could not be reached", "Switch it on, keep it close by, then try again."],
-    lost: ["The roaster stopped answering", "TilauScope let go of it. Keep it close by, then try again."],
-    bluetooth_off: ["Bluetooth is off", "Turn it on, then try again."],
-    denied: ["TilauScope needs permission to connect", "Allow it to connect to Bluetooth devices, then try again."]
+    burner_unconfirmed: [tr("The burner could not be confirmed off"), tr("The roaster did not answer in time, so TilauScope let go of it and sent nothing else. Switch the roaster off and on again, keep it close by, then try again.")],
+    failed: [tr("The roaster could not be reached"), tr("Switch it on, keep it close by, then try again.")],
+    lost: [tr("The roaster stopped answering"), tr("TilauScope let go of it. Keep it close by, then try again.")],
+    bluetooth_off: [tr("Bluetooth is off"), tr("Turn it on, then try again.")],
+    denied: [tr("TilauScope needs permission to connect"), tr("Allow it to connect to Bluetooth devices, then try again.")]
   };
 
   function temp(v) { return v == null ? "—" : shownT(v).toFixed(1); }
@@ -27,20 +27,20 @@ var Check = (function () {
   function cooling() { return link.state === "cooling"; }
 
   function burnerPill() {
-    if (finished()) return '<div class="ck-pill ok">' + TICK + '<span><b>Roaster stopped</b><small>The test is over: burner, air and drum are off, the link is closed.</small></span></div>';
-    if (cooling()) return '<div class="ck-pill warn"><span class="ck-dot pulse" style="background:var(--yellow)"></span><span><b>Cooling the last roast</b>' +
-      "<small>Burner off. The roaster cools the beans, then stops by itself.</small></span></div>";
-    if (live()) return '<div class="ck-pill ok">' + TICK + '<span><b>Burner off</b><small>Confirmed by the roaster. It stays off during the check.</small></span></div>';
+    if (finished()) return '<div class="ck-pill ok">' + TICK + "<span><b>" + trh("Roaster stopped") + "</b><small>" + trh("The test is over: burner, air and drum are off, the link is closed.") + "</small></span></div>";
+    if (cooling()) return '<div class="ck-pill warn"><span class="ck-dot pulse" style="background:var(--yellow)"></span><span><b>' + trh("Cooling the last roast") + "</b>" +
+      "<small>" + trh("Burner off. The roaster cools the beans, then stops by itself.") + "</small></span></div>";
+    if (live()) return '<div class="ck-pill ok">' + TICK + "<span><b>" + trh("Burner off") + "</b><small>" + trh("Confirmed by the roaster. It stays off during the check.") + "</small></span></div>";
     if (link.state === "connecting" || link.state === "verifying")
-      return '<div class="ck-pill"><span class="ck-dot pulse"></span><span><b>' + (link.state === "connecting" ? "Connecting…" : "Making sure the burner is off…") +
-        "</b><small>Nothing else is sent before the burner is confirmed off.</small></span></div>";
+      return '<div class="ck-pill"><span class="ck-dot pulse"></span><span><b>' + (link.state === "connecting" ? trh("Connecting…") : trh("Making sure the burner is off…")) +
+        "</b><small>" + trh("Nothing else is sent before the burner is confirmed off.") + "</small></span></div>";
     return "";
   }
 
   function temps() {
-    var on = (live() || finished() || cooling()) && last.bt != null, rows = [["Beans", last.bt, "var(--blue)", 44], ["Drum", last.et, "var(--red)", 30], ["Room", last.ambient, "var(--sub)", 30]];
-    var html = '<div class="ck-temps"><span class="ck-live">' + (!on ? '<span class="ck-dot"></span>No reading' : live() || cooling() ?
-      '<span class="ck-dot pulse" style="background:var(--green)"></span>Live from the roaster' : '<span class="ck-dot"></span>Last reading before the stop') + "</span>";
+    var on = (live() || finished() || cooling()) && last.bt != null, rows = [[trh("Beans"), last.bt, "var(--blue)", 44], [trh("Drum"), last.et, "var(--red)", 30], [trh("Room"), last.ambient, "var(--sub)", 30]];
+    var html = '<div class="ck-temps"><span class="ck-live">' + (!on ? '<span class="ck-dot"></span>' + trh("No reading") : live() || cooling() ?
+      '<span class="ck-dot pulse" style="background:var(--green)"></span>' + trh("Live from the roaster") : '<span class="ck-dot"></span>' + trh("Last reading before the stop")) + "</span>";
     rows.forEach(function (r) {
       html += '<div class="ck-trow"><span>' + r[0] + '</span><b class="num" style="font-size:' + r[3] + "px;color:" + (on ? r[2] : "var(--line)") + '">' +
         (on ? temp(r[1]) : "—") + "<small> " + deg() + "</small></b></div>";
@@ -49,45 +49,46 @@ var Check = (function () {
   }
 
   function airCard() {
-    var sub = "TilauScope raises the air " + (fromAir != null ? "from " + fromAir + " % " : "") + "to " + (link.test_air || 60) + " % for " + (link.test_seconds || 10) + " seconds, then stops the roaster.";
+    var sub = fromAir != null ? trf("TilauScope raises the air from {0} % to {1} % for {2} seconds, then stops the roaster.", fromAir, link.test_air || 60, link.test_seconds || 10) :
+      trf("TilauScope raises the air to {0} % for {1} seconds, then stops the roaster.", link.test_air || 60, link.test_seconds || 10);
     var running = link.test_left != null;
-    if (!live() && !running && !finished()) return '<div class="ck-card wait"><div class="ck-head"><span><b>Air</b><small>' + esc(sub) + '</small></span><button class="ck-btn" disabled>Test</button></div></div>';
+    if (!live() && !running && !finished()) return '<div class="ck-card wait"><div class="ck-head"><span><b>' + trh("Air") + "</b><small>" + sub + '</small></span><button class="ck-btn" disabled>' + trh("Test") + "</button></div></div>";
     if (answer === "yes" && !running)
-      return '<div class="ck-card done"><div class="ck-head"><span><b>Air</b><small>' + (everEchoed ? "Received by the roaster, heard by you." : "Heard by you.") +
-        '</small></span><span class="ck-ok">' + TICK + 'Confirmed</span><button class="ck-link" id="ck-again">Test again</button></div></div>';
+      return '<div class="ck-card done"><div class="ck-head"><span><b>' + trh("Air") + "</b><small>" + (everEchoed ? trh("Received by the roaster, heard by you.") : trh("Heard by you.")) +
+        '</small></span><span class="ck-ok">' + TICK + trh("Confirmed") + '</span><button class="ck-link" id="ck-again">' + trh("Test again") + "</button></div></div>";
     if (answer === "no" && !running)
-      return '<div class="ck-card warn"><div class="ck-head"><span><b>Air</b><small>Not heard. Check that the roaster is switched on, then test again.</small></span>' +
-        '<button class="ck-btn" id="ck-again">Test again</button></div></div>';
-    var echoed = running && link.air === link.test_air, html = '<div class="ck-card on"><span><b>Air</b><small>' + esc(sub) + "</small></span>";
+      return '<div class="ck-card warn"><div class="ck-head"><span><b>' + trh("Air") + "</b><small>" + trh("Not heard. Check that the roaster is switched on, then test again.") + "</small></span>" +
+        '<button class="ck-btn" id="ck-again">' + trh("Test again") + "</button></div></div>";
+    var echoed = running && link.air === link.test_air, html = '<div class="ck-card on"><span><b>' + trh("Air") + "</b><small>" + sub + "</small></span>";
     if (running) {
-      html += '<div class="ck-line"><span class="ck-k">Sent</span><b class="num">' + link.test_air + ' %</b><span class="ck-bar"><i style="width:' +
-        Math.round(100 * (1 - link.test_left / link.test_seconds)) + '%"></i></span><span class="ck-k" style="width:auto">' + link.test_left + " s left</span></div>" +
-        '<div class="ck-line"><span class="ck-k">Roaster</span>' + (link.air == null ? '<span class="ck-k" style="width:auto">does not report the air</span>' :
+      html += '<div class="ck-line"><span class="ck-k">' + trh("Sent") + '</span><b class="num">' + link.test_air + ' %</b><span class="ck-bar"><i style="width:' +
+        Math.round(100 * (1 - link.test_left / link.test_seconds)) + '%"></i></span><span class="ck-k" style="width:auto">' + trf("{0} s left", link.test_left) + "</span></div>" +
+        '<div class="ck-line"><span class="ck-k">' + trh("Roaster") + "</span>" + (link.air == null ? '<span class="ck-k" style="width:auto">' + trh("does not report the air") + "</span>" :
           '<b class="num" style="color:' + (echoed ? "var(--green)" : "var(--sub)") + '">' + link.air + ' %</b><span class="ck-k" style="width:auto;color:' +
-          (echoed ? "var(--green)" : "") + '">' + (echoed ? "received" : "waiting") + "</span>") + "</div>";
+          (echoed ? "var(--green)" : "") + '">' + (echoed ? trh("received") : trh("waiting")) + "</span>") + "</div>";
     }
-    if (!running && !finished()) html += '<div class="ck-line"><span class="ck-k" style="width:auto">Starting…</span></div>';
-    else html += '<div class="ck-ask"><b>' + (running ? "Do you hear the fan speed up?" : "Did you hear the fan speed up?") + "</b>" +
-      (running ? "" : '<button class="ck-link" id="ck-again">Test again</button>') +
-      '<button class="ck-btn" id="ck-no">No</button><button class="ck-btn primary" id="ck-yes">' + (running ? "Yes, I hear it" : "Yes, I heard it") + "</button></div>";
+    if (!running && !finished()) html += '<div class="ck-line"><span class="ck-k" style="width:auto">' + trh("Starting…") + "</span></div>";
+    else html += '<div class="ck-ask"><b>' + (running ? trh("Do you hear the fan speed up?") : trh("Did you hear the fan speed up?")) + "</b>" +
+      (running ? "" : '<button class="ck-link" id="ck-again">' + trh("Test again") + "</button>") +
+      '<button class="ck-btn" id="ck-no">' + trh("No") + '</button><button class="ck-btn primary" id="ck-yes">' + (running ? trh("Yes, I hear it") : trh("Yes, I heard it")) + "</button></div>";
     return html + "</div>";
   }
 
   function problem() {
     if (cooling()) return '<div class="ck-card warn"><div style="display:flex;align-items:center;gap:12px">' + CLOCK +
-      "<b>The roaster is still cooling the last roast</b></div><small>To roast back to back, start the next roast from the roast screen: " +
-      "the preheat starts from where the roaster is. Otherwise the check starts by itself once the roaster has stopped.</small></div>";
+      "<b>" + trh("The roaster is still cooling the last roast") + "</b></div><small>" +
+      trh("To roast back to back, start the next roast from the roast screen: the preheat starts from where the roaster is. Otherwise the check starts by itself once the roaster has stopped.") + "</small></div>";
     var p = PROBLEMS[link.state];
     if (!p) return "";
-    return '<div class="ck-card bad"><div style="display:flex;align-items:center;gap:12px">' + ALERT + "<b>" + p[0] + '</b></div><small>' + p[1] +
-      '</small><button class="ck-btn primary" id="ck-retry" style="align-self:flex-start">Try again</button></div>';
+    return '<div class="ck-card bad"><div style="display:flex;align-items:center;gap:12px">' + ALERT + "<b>" + esc(p[0]) + "</b></div><small>" + esc(p[1]) +
+      '</small><button class="ck-btn primary" id="ck-retry" style="align-self:flex-start">' + trh("Try again") + "</button></div>";
   }
 
   function draw() {
     if (!box || heldWhilePressed(box, draw)) return;
-    var title = answer === "yes" ? "The roaster answers" : "Check the link";
-    var lede = answer === "yes" ? "Temperatures arrive and the commands reach the machine. The roaster is stopped." :
-      "TilauScope reads the temperatures, moves the air for " + (link.test_seconds || 10) + " seconds, then stops the roaster.";
+    var title = answer === "yes" ? trh("The roaster answers") : trh("Check the link");
+    var lede = answer === "yes" ? trh("Temperatures arrive and the commands reach the machine. The roaster is stopped.") :
+      trf("TilauScope reads the temperatures, moves the air for {0} seconds, then stops the roaster.", link.test_seconds || 10);
     if (PHONE.matches) lede = lede.split(". ")[0] + (lede.indexOf(". ") > 0 ? "." : ""); // its first sentence on a phone (PHONE-SPEC 5.3)
     box.innerHTML = '<div class="ck"><div class="ck-left"><h1>' + title + '</h1><div class="lede">' + lede + "</div>" + burnerPill() + temps() +
       '</div><div class="ck-right">' + problem() + airCard() + "</div></div>";

@@ -39,7 +39,7 @@
 .blendtag{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:1px 6px}
 .sb{font-size:13px;color:var(--sub);line-height:1.45}
 .tl{display:grid;gap:6px}.tl div{border:1px solid var(--overlay);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;min-width:0}
-.tl b{font-size:16px;font-family:ui-monospace,monospace;font-weight:600;white-space:nowrap}.tl span{font-size:9px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.tl b{font-size:16px;font-family:ui-monospace,monospace;font-weight:600;white-space:nowrap}.tl span{font-size:9px;letter-spacing:.1em;color:var(--muted)} /* in capitals through caps() */
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
 .chips span.f{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
 .dim{font-size:13px;color:var(--muted);font-style:italic}
@@ -58,6 +58,7 @@
 .zcue{margin-left:auto;font-size:20px;color:var(--muted);letter-spacing:0;line-height:1}
 [data-z]{cursor:pointer}
 .add{height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--blue);color:var(--blue);font-size:14px;font-weight:600}
+.seg button,.add{white-space:nowrap}.master>div:has(#seg){flex-wrap:wrap;row-gap:6px} /* a label never breaks (no spaces in Japanese): + New coffee goes under the filter instead */
 /* Editors, lists and the flavour dial cover the page */
 #ce,#fd{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
 #fd{z-index:30}
@@ -410,15 +411,15 @@
   <span class="brand">BeanCave</span>
   <span class="tabs" id="tabs"><button data-t="coffees" class="on">Coffees</button><button data-t="roasts">Roasts</button><button data-t="planning">Planning</button><button data-t="library">Library</button><button data-t="storage">Storage</button></span>
   <span style="flex:1"></span>
-  <button class="st-room hidden" id="st-room" aria-label="Storage room sensor"></button>
+  <button class="st-room hidden" id="st-room" data-i18n-a aria-label="Storage room sensor"></button>
   <span class="gl on" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 512 512"><g transform="rotate(-28 256 256)"><path fill="currentColor" d="M 256,51 C 338.8,51 406,142.8 406,256 C 406,369.2 338.8,461 256,461 C 173.2,461 106,369.2 106,256 C 106,142.8 173.2,51 256,51 Z"/></g></svg></span>
-  <button class="gl" id="gear" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00-1.2-2.9H3a2 2 0 110-4h.1a1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 002.9-1.2V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 001.2 2.9H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" fill="none" stroke="#A6ADC8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="gl" id="gear" data-i18n-a aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00-1.2-2.9H3a2 2 0 110-4h.1a1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 002.9-1.2V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 001.2 2.9H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" fill="none" stroke="#A6ADC8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </header>
  <div class="cave">
   <div class="master">
    <div style="display:flex;gap:8px;align-items:center"><div class="seg hidden" id="seg"><button data-f="stock"></button><button data-f="all"></button></div>
-    <span style="flex:1"></span><button class="add hidden" id="add">+ New coffee</button></div>
-   <input id="search" type="search" placeholder="Search a name, a country, a process…" autocomplete="off">
+    <span style="flex:1"></span><button class="add hidden" id="add" data-i18n>+ New coffee</button></div>
+   <input id="search" type="search" data-i18n-a placeholder="Search a name, a country, a process…" autocomplete="off">
    <div id="list"></div>
   </div>
   <div class="sheet" id="sheet"></div>
@@ -426,8 +427,8 @@
  <div id="libview" class="hidden">
   <div id="lb-state" class="hidden"></div>
   <div id="lb-browse" class="hidden">
-   <div class="lb-main"><input id="lb-search" type="search" placeholder="Search a coffee, a country, a process…" autocomplete="off">
-    <div class="lb-filters"><button class="lb-chip on" id="lb-mine" aria-pressed="true">My machine</button><button class="lb-chip hidden" id="lb-own" aria-pressed="false">Mine</button><span class="lb-count num" id="lb-count"></span></div>
+   <div class="lb-main"><input id="lb-search" type="search" data-i18n-a placeholder="Search a coffee, a country, a process…" autocomplete="off">
+    <div class="lb-filters"><button class="lb-chip on" id="lb-mine" aria-pressed="true" data-i18n>My machine</button><button class="lb-chip hidden" id="lb-own" aria-pressed="false" data-i18n>Mine</button><span class="lb-count num" id="lb-count"></span></div>
     <div id="lb-rows"></div></div>
    <div class="lb-side" id="lb-side"></div>
   </div>
@@ -435,7 +436,7 @@
  <div id="storeview" class="hidden"></div>
  <div id="planview" class="hidden"></div>
  <div id="roastsview" class="hidden">
-  <div class="rl"><div class="rbar" id="rfilter"></div><div class="rsrow"><input id="rsearch" type="search" placeholder="Search a coffee, a title…" autocomplete="off"><button id="rblend" class="hidden" aria-label="Blend label" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.7 4.5A5 8 20 1 1 6.3 19.5A5 8 20 1 1 11.7 4.5zM17.7 4.5A5 8 20 1 1 12.3 19.5A5 8 20 1 1 17.7 4.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div class="rl"><div class="rbar" id="rfilter"></div><div class="rsrow"><input id="rsearch" type="search" data-i18n-a placeholder="Search a coffee, a title…" autocomplete="off"><button id="rblend" class="hidden" data-i18n-a aria-label="Blend label" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.7 4.5A5 8 20 1 1 6.3 19.5A5 8 20 1 1 11.7 4.5zM17.7 4.5A5 8 20 1 1 12.3 19.5A5 8 20 1 1 17.7 4.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
    <div id="rsorts"></div><div id="rlist"></div></div>
   <div id="rdetail"></div>
  </div>
@@ -466,29 +467,29 @@ window.onSnapshot = function (method, d) {
   if (method === "get_roast") { RoastsTab.roast(d && d.reply); return; }
   if (method === "delete_roast") { // the coffees' roast memory and counts follow
     if (d && d.reply) { RoastsTab.rows(d.reply.roasts); send("get_coffees"); }
-    else toast(recording ? "This roast cannot be deleted now: finish the roast on screen first" : "This roast could not be deleted");
+    else toast(recording ? tr("This roast cannot be deleted now: finish the roast on screen first") : tr("This roast could not be deleted"));
     return;
   }
-  if (method === "get_roast_energy") { if (d && d.reply) EnergySheet.show(d.reply); else toast("This roast has no energy"); return; }
-  if (method === "edit_roast") { if (d && d.reply) { RoastsTab.roast(d.reply); send("get_roasts"); } else toast("This roast could not be changed"); return; }
-  if (method === "save_tasting") { if (d && d.reply) { RoastsTab.roast(d.reply); send("get_roasts"); } else toast("The tasting could not be saved"); return; }
+  if (method === "get_roast_energy") { if (d && d.reply) EnergySheet.show(d.reply); else toast(tr("This roast has no energy")); return; }
+  if (method === "edit_roast") { if (d && d.reply) { RoastsTab.roast(d.reply); send("get_roasts"); } else toast(tr("This roast could not be changed")); return; }
+  if (method === "save_tasting") { if (d && d.reply) { RoastsTab.roast(d.reply); send("get_roasts"); } else toast(tr("The tasting could not be saved")); return; }
   if (method === "library_page" || method === "library_get" || method === "library_card" || method === "library_publish" || method === "library_send" || method === "library_withdraw") { LibraryTab.reply(method, d && d.reply); return; }
   if (method === "get_storage" || method === "get_storage_room" || method === "save_storage") { StorageTab.reply(method, d && d.reply); return; }
   if (method === "get_planning") { PlanningTab.reply(d && d.reply); return; }
   if (method === "library_publish_check") { LibraryTab.publishSheet(d && d.reply); return; }
   if (method === "coffee_preview") { LibraryTab.sheet(d && d.reply); return; }
   if (method === "coffee_theirs") { LibraryTab.theirsArrived(d && d.reply); if (cave && $("theirs")) render(); return; }
-  if (method === "coffee_send") { if (!d || !d.reply) toast("This coffee could not be prepared to send"); return; }
+  if (method === "coffee_send") { if (!d || !d.reply) toast(tr("This coffee could not be prepared to send")); return; }
   if (method === "coffee_import") { // the coffee arrives without stock: the list shows All and selects it
     LibraryTab.closeSheet(false);
-    if (!d || !d.reply) { toast("This coffee could not be imported"); return; }
+    if (!d || !d.reply) { toast(tr("This coffee could not be imported")); return; }
     var name = d.reply.name;
     LibraryTab.forgetTheirs();
     cave = d.reply; CaveEdit.setCave(cave); selected = cave.imported; filter = "all"; $("search").value = "";
     showTab("coffees"); render();
     var row = document.querySelector('#list .it[data-u="' + selected + '"]');
     if (row && row.scrollIntoView) row.scrollIntoView({ block: "nearest" });
-    toast("Coffee imported: " + name);
+    toast(trt("Coffee imported: {0}", name));
     return;
   }
   if (method === "get_setup") { if (d && d.reply) { CaveEdit.setDevices(d.reply.config.devices); LibraryTab.setColours(d.reply.catalogue.colours); RoastsTab.setPrinter(d.reply.config.devices.printer); RoastsTab.setDevices(d.reply.config.devices); StorageTab.setBroker(d.reply.simulation ? null : d.reply.config.mqtt); } return; }
@@ -497,12 +498,12 @@ window.onSnapshot = function (method, d) {
   if (method === "roast_card") { RoastsTab.card(d && d.reply); return; }
   // The roast screen opens on the replay; refused while a roast is on screen
   if (method === "set_follow") { // START offers to follow it, on the roast screen
-    if (!d || !d.reply) toast("This roast cannot be followed now: finish the roast on screen first");
-    else if (d.reply.state === "no_coffee") toast("Picked to follow: choose the coffee to roast");
+    if (!d || !d.reply) toast(tr("This roast cannot be followed now: finish the roast on screen first"));
+    else if (d.reply.state === "no_coffee") toast(tr("Picked to follow: choose the coffee to roast"));
     else go("roast.html");
     return;
   }
-  if (method === "simulate") { if (d && d.reply) go("roast.html"); else toast("This roast cannot be replayed now: finish the roast on screen first"); return; }
+  if (method === "simulate") { if (d && d.reply) go("roast.html"); else toast(tr("This roast cannot be replayed now: finish the roast on screen first")); return; }
   if (method === "save_coffee") {
     CaveEdit.saved(d && d.reply);
     if (!d || !d.reply) return;
@@ -525,7 +526,7 @@ window.onSnapshot = function (method, d) {
     return;
   }
   if (method === "choose_coffee") {
-    if (d) go("roast-setup.html"); else toast("The coffee is chosen between roasts");
+    if (d) go("roast-setup.html"); else toast(tr("The coffee is chosen between roasts"));
     return;
   }
   if (!d) return;
@@ -546,35 +547,35 @@ function render() {
   if (!cave.present || !cave.coffees.length) { renderNone(); return; }
   var stock = cave.coffees.filter(inStock).length;
   $("seg").classList.remove("hidden");
-  $("seg").children[0].textContent = "In stock · " + stock;
-  $("seg").children[1].textContent = "All · " + cave.coffees.length;
+  $("seg").children[0].textContent = trt("In stock · {0}", stock);
+  $("seg").children[1].textContent = trt("All · {0}", cave.coffees.length);
   $("seg").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.f === filter); });
   var list = shown();
   $("list").innerHTML = list.length ? list.map(function (c) {
     var aw = c.aw.value != null, col = !inStock(c) ? "var(--muted)" : LEVEL[c.aw.level] || "var(--green)";
     var sub = [c.country, (c.process || "").split(" / ")[0], c.crop || ""].filter(Boolean).join(" · ");
     return '<button class="it' + (c.uuid === selected ? " sel" : "") + (inStock(c) ? "" : " out") + '" data-u="' + esc(c.uuid) + '">' +
-      '<span class="ld" style="background:' + col + '"></span><span class="n"><b>' + esc(c.name || "—") + (c.shared ? ' <span class="blendtag">SHARED</span>' : "") + "</b><small>" + esc(sub) + "</small></span>" +
+      '<span class="ld" style="background:' + col + '"></span><span class="n"><b>' + esc(c.name || "—") + (c.shared ? ' <span class="blendtag">' + trh("SHARED") + "</span>" : "") + "</b><small>" + esc(sub) + "</small></span>" +
       '<span class="s num">' + grams(c.stock_g) + (aw ? '<small style="color:' + (LEVEL[c.aw.level] || "var(--green)") + '">aw ' + c.aw.value.toFixed(2) + "</small>" : "") + "</span></button>";
-  }).join("") : '<div class="none">No coffee matches</div>';
+  }).join("") : '<div class="none">' + trh("No coffee matches") + "</div>";
   $("list").querySelectorAll(".it").forEach(function (b) { b.onclick = function () { selected = b.dataset.u; render(); }; });
   var c = cave.coffees.filter(function (x) { return x.uuid === selected; })[0];
-  if (c) renderSheet(c); else $("sheet").innerHTML = '<div class="empty"><p>Choose a coffee in the list.</p></div>';
+  if (c) renderSheet(c); else $("sheet").innerHTML = '<div class="empty"><p>' + trh("Choose a coffee in the list.") + "</p></div>";
 }
 
 function renderNone() {
   $("seg").classList.add("hidden");
   $("list").innerHTML = "";
-  $("sheet").innerHTML = '<div class="empty"><b>No coffee here yet</b><p>' + (cave.present ?
-    (cave.editable ? "Your BeanCave is empty. Add a coffee with + New coffee, or import the BeanCave folder of TilauScope desktop in Settings › BeanCave." :
-      "Your BeanCave is empty. Import the BeanCave folder of TilauScope desktop in Settings › BeanCave.") :
-    "Import the BeanCave folder of TilauScope desktop, or start an empty BeanCave, in Settings › BeanCave.") +
-    '</p><button class="go" id="tosettings" style="margin-top:8px">Open Settings › BeanCave</button></div>';
+  $("sheet").innerHTML = '<div class="empty"><b>' + trh("No coffee here yet") + "</b><p>" + (cave.present ?
+    (cave.editable ? trh("Your BeanCave is empty. Add a coffee with + New coffee, or import the BeanCave folder of TilauScope desktop in Settings › BeanCave.") :
+      trh("Your BeanCave is empty. Import the BeanCave folder of TilauScope desktop in Settings › BeanCave.")) :
+    trh("Import the BeanCave folder of TilauScope desktop, or start an empty BeanCave, in Settings › BeanCave.")) +
+    '</p><button class="go" id="tosettings" style="margin-top:8px">' + trh("Open Settings › BeanCave") + "</button></div>";
   $("tosettings").onclick = function () { go("settings.html#cave"); };
 }
 
 function tile(value, caption, colour) {
-  return '<div><b style="color:' + (colour || "var(--text)") + '">' + value + "</b><span>" + esc(caption) + "</span></div>";
+  return '<div><b style="color:' + (colour || "var(--text)") + '">' + value + "</b><span>" + esc(caps(caption)) + "</span></div>";
 }
 
 function measure(m, caption, fmt) {
@@ -586,38 +587,38 @@ function renderSheet(c) {
   var age = c.crop > 0 ? new Date().getFullYear() - c.crop : 0;
   var memo = c.memo ? c.memo.split("\n")[0] : "";
   if (memo && (memo.length > 90 || memo !== c.memo)) memo = memo.slice(0, 88).trim() + "…";
-  var essentials = '<div class="zone"' + tap("essentials") + '><div class="zh">ESSENTIALS' + cue() + '</div><span class="nm">' + esc(c.name || "—") +
-    (c.is_blend ? '<span class="blendtag">BLEND</span>' : "") +
-    (c.shared ? '<span class="blendtag">SHARED' + LibraryTab.theirsDay(c) + "</span>" : "") +
-    '<button class="gl" id="sendcoffee" aria-label="Send this coffee and its roasts to the computer">' + LibraryTab.ICON.send + "</button></span><span class=\"sb\">" +
+  var essentials = '<div class="zone"' + tap("essentials") + '><div class="zh">' + trh("ESSENTIALS") + cue() + '</div><span class="nm">' + esc(c.name || "—") +
+    (c.is_blend ? '<span class="blendtag">' + trh("BLEND") + "</span>" : "") +
+    (c.shared ? '<span class="blendtag">' + trh("SHARED") + LibraryTab.theirsDay(c) + "</span>" : "") +
+    '<button class="gl" id="sendcoffee" aria-label="' + trh("Send this coffee and its roasts to the computer") + '">' + LibraryTab.ICON.send + "</button></span><span class=\"sb\">" +
     esc([c.country, c.process, c.supplier].filter(Boolean).join(" · ") || "—") + "</span>" +
     '<div class="tl" style="grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))">' +
-    tile(Math.round(c.stock_g) + " g", "Stock", c.stock_g > 0 ? "var(--green)" : "var(--muted)") +
-    tile(c.crop > 0 ? c.crop : "—", "Crop", age >= 3 ? "var(--red)" : age === 2 ? "var(--peach)" : "") +
-    tile(c.sca > 0 ? c.sca.toFixed(1) : "—", "SCA") + tile(c.roasts, "Roasts") + "</div>" +
+    tile(Math.round(c.stock_g) + " g", tr("Stock"), c.stock_g > 0 ? "var(--green)" : "var(--muted)") +
+    tile(c.crop > 0 ? c.crop : "—", tr("Crop"), age >= 3 ? "var(--red)" : age === 2 ? "var(--peach)" : "") +
+    tile(c.sca > 0 ? c.sca.toFixed(1) : "—", tr("SCA")) + tile(c.roasts, tr("Roasts")) + "</div>" +
     (c.flavours.length ? '<div class="chips"' + tap("sensory") + ">" + c.flavours.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div>"
-      : '<span class="dim"' + tap("sensory") + ">No flavour notes yet</span>") +
+      : '<span class="dim"' + tap("sensory") + ">" + trh("No flavour notes yet") + "</span>") +
     (memo ? '<span class="sb">' + esc(memo) + "</span>" : "") + "</div>";
   var memory = (c.shared ? LibraryTab.theirsZone(c) : "") + memoryZone(c);
   var chips = [c.process || c.category].filter(Boolean).map(function (w) { return '<span class="f">' + esc(w) + "</span>"; })
     .concat([c.species, c.varieties, c.screen_size].filter(Boolean).map(function (w) { return "<span>" + esc(w) + "</span>"; }));
-  var characteristics = '<div class="zone"' + tap("characteristics") + '><div class="zh">CHARACTERISTICS' + cue() + "</div>" +
+  var characteristics = '<div class="zone"' + tap("characteristics") + '><div class="zh">' + trh("CHARACTERISTICS") + cue() + "</div>" +
     (chips.length ? '<div class="chips">' + chips.join("") + "</div>" : "") +
     '<div class="tl" style="grid-template-columns:repeat(3,minmax(0,1fr))">' +
-    measure(c.density, "Density", function (v) { return v.toFixed(0) + " g/l"; }) +
-    measure(c.humidity, "Humidity", function (v) { return v.toFixed(1) + " %"; }) +
+    measure(c.density, tr("Density"), function (v) { return v.toFixed(0) + " g/l"; }) +
+    measure(c.humidity, tr("Humidity"), function (v) { return v.toFixed(1) + " %"; }) +
     measure(c.aw, "aw", function (v) { return v.toFixed(2); }) + "</div>" + (c.blend ? blendBar(c.blend) : "") +
-    '<div class="fam"><span>🌱 Bean family</span><b>' + esc(c.family) + "</b></div></div>";
-  var pv = [["Farm", c.farm], ["Altitude", c.altitude > 0 ? c.altitude + " m" : ""], ["Supplier", c.supplier],
-    ["Price", c.price_per_kg > 0 ? money(c.price_per_kg) + "/kg" : ""]].filter(function (p) { return p[1]; });
-  var provenance = '<div class="zone"' + tap("provenance") + '><div class="zh">PROVENANCE' + cue() + "</div>" + (pv.length ? '<div class="pv">' +
+    '<div class="fam"><span>🌱 ' + trh("Bean family") + '</span><b>' + esc(c.family) + "</b></div></div>";
+  var pv = [[trh("Farm"), c.farm], [trh("Altitude"), c.altitude > 0 ? c.altitude + " m" : ""], [trh("Supplier"), c.supplier],
+    [trh("Price"), c.price_per_kg > 0 ? money(c.price_per_kg) + "/kg" : ""]].filter(function (p) { return p[1]; });
+  var provenance = '<div class="zone"' + tap("provenance") + '><div class="zh">' + trh("PROVENANCE") + cue() + "</div>" + (pv.length ? '<div class="pv">' +
     pv.map(function (p) { return "<div><span>" + p[0] + "</span>" + esc(p[1]) + "</div>"; }).join("") + "</div>"
-    : '<span class="dim">Farm, altitude and supplier not entered</span>') + "</div>";
+    : '<span class="dim">' + trh("Farm, altitude and supplier not entered") + "</span>") + "</div>";
   $("sheet").innerHTML = '<div class="cols"><div class="col">' + essentials + memory + '</div><div class="col">' +
     characteristics + provenance + "</div></div>" +
-    '<div class="bar"><button class="go" id="roastit"' + (recording || !c.uuid ? " disabled" : "") + ">Roast this coffee</button><small>" +
-    (recording ? "A roast is recording: choose the next coffee once it is over" :
-      c.uuid === cave.chosen ? "Already the coffee of the next roast" : "Its name and link go with the next roast") + "</small></div>";
+    '<div class="bar"><button class="go" id="roastit"' + (recording || !c.uuid ? " disabled" : "") + ">" + trh("Roast this coffee") + "</button><small>" +
+    (recording ? trh("A roast is recording: choose the next coffee once it is over") :
+      c.uuid === cave.chosen ? trh("Already the coffee of the next roast") : trh("Its name and link go with the next roast")) + "</small></div>";
   $("roastit").onclick = function () { send("choose_coffee", c.uuid); };
   $("sendcoffee").onclick = function (e) { e.stopPropagation(); send("coffee_send", c.uuid); }; // the zone itself opens the editor
   // A tap on a zone opens its editor; the flavour notes open their own, inside Essentials.
@@ -642,15 +643,15 @@ function showTab(t, coffee, roast) {
 // The desktop's Roast memory zone: the last real roast of the coffee, and All N roasts →
 function memoryZone(c) {
   var m = c.memory;
-  if (!m) return '<div class="zone acc"><div class="zh acc">ROAST MEMORY</div><span class="sb" style="font-size:14px">Not roasted yet</span></div>';
-  var line = [new Date(m.epoch * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short" }), m.level, m.weight_in_g > 0 ? Math.round(m.weight_in_g) + " g" : ""].filter(Boolean).join(" · ");
-  var facts = [["Development", m.dev_pct != null ? Math.round(m.dev_pct) + " %" : null, ""], ["Loss", m.loss_pct != null ? m.loss_pct.toFixed(1) + " %" : null, ""],
-    ["Colour", m.colour != null ? (m.colour_basis === "estimated" ? "~" : "") + Math.round(m.colour) : null,
-     " " + (m.colour_basis === "ground" ? "ground" : m.colour_basis === "estimated" ? "ground (est.)" : "whole")]].filter(function (f) { return f[1] != null; });
-  var tasted = m.said ? '<span class="sb">' + (m.tasted ? "Tasted " + new Date(m.tasted).toLocaleDateString(undefined, { day: "numeric", month: "short" }) + ":" : "Tasted:") +
+  if (!m) return '<div class="zone acc"><div class="zh acc">' + trh("ROAST MEMORY") + '</div><span class="sb" style="font-size:14px">' + trh("Not roasted yet") + "</span></div>";
+  var line = [new Date(m.epoch * 1000).toLocaleDateString(LANG, { day: "numeric", month: "short" }), m.level, m.weight_in_g > 0 ? Math.round(m.weight_in_g) + " g" : ""].filter(Boolean).join(" · ");
+  var facts = [[trh("Development"), m.dev_pct != null ? Math.round(m.dev_pct) + " %" : null, ""], [trh("Loss"), m.loss_pct != null ? m.loss_pct.toFixed(1) + " %" : null, ""],
+    [trh("Colour"), m.colour != null ? (m.colour_basis === "estimated" ? "~" : "") + Math.round(m.colour) : null,
+     " " + (m.colour_basis === "ground" ? trh("ground") : m.colour_basis === "estimated" ? trh("ground (est.)") : trh("whole"))]].filter(function (f) { return f[1] != null; });
+  var tasted = m.said ? '<span class="sb">' + (m.tasted ? trf("Tasted {0}:", esc(new Date(m.tasted).toLocaleDateString(LANG, { day: "numeric", month: "short" }))) : trh("Tasted:")) +
     ' <b style="color:' + (m.defects.length ? "var(--red)" : "var(--green)") + '">' + esc(m.said) + "</b></span>" : "";
-  return '<div class="zone acc"><div class="zh acc">ROAST MEMORY<button class="lnk" id="allroasts">All ' + m.count + " roasts →</button></div>" +
-    '<span class="eb">LAST ROAST</span><span class="last num">' + esc(line) + "</span>" +
+  return '<div class="zone acc"><div class="zh acc">' + trh("ROAST MEMORY") + '<button class="lnk" id="allroasts">' + trf("All {0} roasts →", m.count) + "</button></div>" +
+    '<span class="eb">' + trh("LAST ROAST") + '</span><span class="last num">' + esc(line) + "</span>" +
     (facts.length ? '<div class="facts num">' + facts.map(function (f) { return "<span>" + f[0] + " <b>" + f[1] + "</b>" + f[2] + "</span>"; }).join("") + "</div>" : "") + tasted + "</div>";
 }
 
@@ -672,6 +673,7 @@ $("seg").querySelectorAll("button").forEach(function (b) { b.onclick = function 
 $("search").oninput = function () { if (cave) render(); };
 $("back").onclick = function () { go("roast.html"); };
 // On a phone the tabs are icons (PHONE-SPEC D6): the name goes to the tooltip and to the header's title.
+var TAB_NAMES = { coffees: tr("Coffees"), roasts: tr("Roasts"), planning: tr("Planning"), library: tr("Library"), storage: tr("Storage") };
 var TAB_ICONS = {
   coffees: "M12 3c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9zM12 3c-2 3-2 6 0 9s2 6 0 9",
   roasts: "M3 20h18M4 16c3-1 5-8 8-9s4 4 8 2",
@@ -679,7 +681,9 @@ var TAB_ICONS = {
   library: "M5 4h4v16H5zM10 4h4v16h-4zM15 5l4 1-3 14-4-1z",
   storage: "M4 9h16v11H4zM3 5h18v4H3zM10 13h4"
 };
+$("back").lastChild.textContent = tr("Roast"); // beside its icon: a marked element would lose the icon
 document.querySelectorAll("#tabs button").forEach(function (b) {
+  b.textContent = TAB_NAMES[b.dataset.t]; // before the phone's icons take the words to the tooltip
   if (PHONE.matches) {
     b.title = b.textContent; b.setAttribute("aria-label", b.textContent);
     b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="' + TAB_ICONS[b.dataset.t] +
@@ -687,7 +691,7 @@ document.querySelectorAll("#tabs button").forEach(function (b) {
   }
   b.onclick = function () { showTab(b.dataset.t); };
 });
-if (PHONE.matches) document.querySelector("header .brand").textContent = "Coffees";
+if (PHONE.matches) document.querySelector("header .brand").textContent = TAB_NAMES.coffees;
 RoastsTab.init(function (uuid, onlyAsk) { // open a coffee from a roast; onlyAsk: is it in the BeanCave?
   var c = cave && cave.coffees.filter(function (x) { return x.uuid === uuid; })[0];
   if (onlyAsk) return !!c;

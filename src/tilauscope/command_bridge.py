@@ -368,10 +368,10 @@ class CommandBridge(QObject):
         """
         if not confirm:
             return {'status': 'rejected', 'reason': 'CONFIRM_REQUIRED'}
-        aw = self._aw
-        qmc = aw.qmc
-        tm = getattr(aw, 'tilauscope_main', None)
-        if tm is not None and bool(getattr(tm, 'is_roasting', False)):
+        qmc = self._aw.qmc
+        # Artisan's flagstart, not tm.is_roasting: that flag drifts when recording
+        # starts outside the TilauScope button (Artisan START, alarm), see _do_recorder.
+        if bool(getattr(qmc, 'flagstart', False)):
             return {'status': 'rejected', 'reason': 'RECORDING'}
         try:
             # mark clean so reset() won't pop a desktop "save changes?" prompt —

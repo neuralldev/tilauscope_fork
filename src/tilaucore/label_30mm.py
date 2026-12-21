@@ -216,7 +216,17 @@ def _notes(tasted: list[str], bean: GreenBean) -> list[str]:
     """The three first notes found in the cup, else the coffee's own (Tilau, 2026-12-14)."""
     source = [n.strip() for n in tasted if n.strip()] or \
         [n.strip().rstrip(".") for n in (bean.flavour_notes or "").split(",") if n.strip()]
-    return [n[:1].upper() + n[1:] for n in source[:3]]
+    return [_capitalised(n) for n in source[:3]]
+
+
+def _capitalised(note: str) -> str:
+    """First letter upper case, unless that changes the letter itself: µ would turn
+    into the Greek capital Μ, ß into SS."""
+    first = note[:1]
+    upper = first.upper()
+    if first == "µ" or len(upper) != 1:
+        return note
+    return upper + note[1:]
 
 
 def _mmss(seconds: float) -> str:

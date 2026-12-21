@@ -90,6 +90,8 @@ _DRUM_DEFAULT    = 80      # drum duty the controller assumes at connect (never 
 _RX_STALL_S       = 3.0    # no telemetry for this long -> force a clean reconnect
 _RX_STALL_CHECK_S = 1.0    # watchdog wake cadence
 _RECONNECT_CAP_S  = 2.0    # reconnect backoff ceiling (roast is time-critical)
+# Fire-and-forget writes kept alive until done: the loop holds tasks only weakly.
+_BACKGROUND_WRITES: set[asyncio.Task] = set()
 _GUARD_CMD        = "GUARD"  # intercepted pseudo-command (GUARD,ON/GUARD,OF), never sent to FF02
 
 # TC4 output channels (OTx,<level>). OT4 wired for completeness though seldom used.
@@ -382,9 +384,11 @@ class TilauTC4BLE(QObject):
             epoch = self._epoch
             self._poll_task = asyncio.ensure_future(self._poll(epoch))
             self._watchdog_task = asyncio.ensure_future(self._rx_watchdog(epoch))
-            self.stateChanged.emit("connected")
             self._recovering = False               # link is back
             await self._restore_if_pending()
+            # Only now: the sliders stay greyed while a live-roast restore waits for
+            # the burner echo, so a gesture in that window cannot be overwritten.
+            self.stateChanged.emit("connected")
         except Exception as e:  # noqa: BLE001
             self._link.failed(e)   # one traceback, then one line per attempt: a long outage must not flood the log
             if not self._connected:
@@ -685,9 +689,11 @@ class TilauTC4BLE(QObject):
         if echo is None or echo <= self._cmd_burner:
             self._mismatch = 0
             return
-        asyncio.ensure_future(
+        task = asyncio.ensure_future(
             self._write(f"OT{OT_BURNER},{self._cmd_burner}" + _CMD_TERM)
         )
+        _BACKGROUND_WRITES.add(task)
+        task.add_done_callback(_BACKGROUND_WRITES.discard)
         self._mismatch += 1
         _logd.warning("TilauTC4BLE: burner echo=%d > commanded=%d, re-asserting",
                      echo, self._cmd_burner)

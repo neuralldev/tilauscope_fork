@@ -684,9 +684,7 @@ class PrintingMixin:
         try:
             if self.np is None:
                 raise ValueError(QApplication.translate("tilauscope_beancave", "Printer: Disconnected"))
-            if self.np.remaining_labels == 0:
-                raise ValueError(QApplication.translate("tilauscope_beancave",
-                    "There is no more labels on the roll, please load a new roll"))
+            self._check_roll_read()
             if self.np.paper_height != 30:
                 raise ValueError(QApplication.translate("tilauscope_beancave",
                     "The blend label needs 50 × 30 mm labels") + f" ({self.np.paper_width}x{self.np.paper_height})")
@@ -716,21 +714,25 @@ class PrintingMixin:
                 QApplication.translate("Error Message", "Error") + f" : {e}", QMessageBox.Icon.Critical)
             _logd.error(f"Blend label printing error: {e}")
 
-    def roast_label_image(self, bean, data: dict):
-        """The roast's Niimbot label for the roll in the printer: BeanCave's roast print and the result form at
-        the end of a roast. ValueError, in the operator's words, when the printer cannot print it."""
-        if self.np is not None and self.np.remaining_labels == 0:
+    def _check_roll_read(self) -> None:
+        """ValueError, in the operator's words, unless the roll in the connected printer has labels
+        left and was read (type and size). Every Niimbot label checks it before its own size rule."""
+        if self.np.remaining_labels == 0:
             raise ValueError(QApplication.translate("tilauscope_beancave",
                 "There is no more labels on the roll, please load a new roll"))
-        paper_height = 0 if self.np is None else self.np.paper_height
-        paper_width  = 0 if self.np is None else self.np.paper_width
-        if self.np is not None and (
-            self.np.paperstyle == Niimprint_PaperType.UNKNOWN
-            or paper_width == 0 or paper_height == 0
-        ):
+        if (self.np.paperstyle == Niimprint_PaperType.UNKNOWN
+                or self.np.paper_width == 0 or self.np.paper_height == 0):
             raise ValueError(QApplication.translate("tilauscope_beancave",
                 "Label size or type of paper was not correctly detected, "
                 "please close and retry to open bean cave"))
+
+    def roast_label_image(self, bean, data: dict):
+        """The roast's Niimbot label for the roll in the printer: BeanCave's roast print and the result form at
+        the end of a roast. ValueError, in the operator's words, when the printer cannot print it."""
+        if self.np is not None:
+            self._check_roll_read()
+        paper_height = 0 if self.np is None else self.np.paper_height
+        paper_width  = 0 if self.np is None else self.np.paper_width
         if paper_height not in (30, 80):
             raise ValueError(QApplication.translate("tilauscope_beancave", "unsupported paper size")
                              + f" {paper_width}x{paper_height}")

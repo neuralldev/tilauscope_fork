@@ -12,6 +12,9 @@ onboarding._KNOWN_BLE_SIGNATURES. Keep them in step by hand.
 from tilaucore import display_colours
 from tilaucore.currency import CURRENCIES
 from tilaucore import storage_advisor
+from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
+
+from .i18n import translate
 
 # Machines reachable over Bluetooth, with the levers they expose.
 MACHINES = {
@@ -34,32 +37,36 @@ MACHINES = {
 }
 
 # Shown greyed in the machine step, with the reason.
+_NAME_UNKNOWN = QT_TRANSLATE_NOOP("tilauscope_devices", "Bluetooth name not known yet")
+_NETWORK_LATER = QT_TRANSLATE_NOOP("tilauscope_devices", "network · later")
+_USB_ONLY = QT_TRANSLATE_NOOP("tilauscope_devices", "USB only")
+_NOT_YET = QT_TRANSLATE_NOOP("tilauscope_devices", "not supported yet")
 UNAVAILABLE = [
-    ("Santoker X3", "Bluetooth name not known yet"),
-    ("Kaleido M1 Pro", "network · later"), ("Kaleido M2 Pro", "network · later"),
-    ("Kaleido M6 Pro", "network · later"), ("Kaleido M10 Pro", "network · later"),
-    ("Aillio Bullet R1 V2", "USB only"), ("Cormorant CR600e", "USB only"),
-    ("Cormorant CR600g", "USB only"), ("Cormorant CR1200e", "USB only"),
-    ("Hottop KN-8828B-2K+", "USB only"), ("Skywalker V1 Beast", "USB only"),
-    ("IKAWA Pro V3", "not supported yet"), ("Smola BC150", "not supported yet"),
-    ("Smola BC300 Pro", "not supported yet"),
+    ("Santoker X3", _NAME_UNKNOWN),
+    ("Kaleido M1 Pro", _NETWORK_LATER), ("Kaleido M2 Pro", _NETWORK_LATER),
+    ("Kaleido M6 Pro", _NETWORK_LATER), ("Kaleido M10 Pro", _NETWORK_LATER),
+    ("Aillio Bullet R1 V2", _USB_ONLY), ("Cormorant CR600e", _USB_ONLY),
+    ("Cormorant CR600g", _USB_ONLY), ("Cormorant CR1200e", _USB_ONLY),
+    ("Hottop KN-8828B-2K+", _USB_ONLY), ("Skywalker V1 Beast", _USB_ONLY),
+    ("IKAWA Pro V3", _NOT_YET), ("Smola BC150", _NOT_YET),
+    ("Smola BC300 Pro", _NOT_YET),
 ]
 
 # Accessories, matched by advertised name prefix or by service UUID.
 DEVICES = {
-    "extractor": {"label": "AirWave extractor", "prefixes": ["AirWave "],
+    "extractor": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "AirWave extractor"), "prefixes": ["AirWave "],
                   "uuids": ["000000e3-0000-1000-8000-00805f9b34fb"]}, # difluid.AirwaveUUID
-    "ambient": {"label": "TilauAmbient", "prefixes": ["TLSCAM"], "uuids": []},
-    "scale": {"label": "Scale", "uuids": ["00000ffe-0000-1000-8000-00805f9b34fb"],
+    "ambient": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "TilauAmbient"), "prefixes": ["TLSCAM"], "uuids": []},
+    "scale": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "Scale"), "uuids": ["00000ffe-0000-1000-8000-00805f9b34fb"],
               "prefixes": ["ACAIAS-P", "ACAIA", "LUNAR-", "PROCHBT", "PEARLS", "PEARL-", "CINCO",
                            "PYXIS", "UMBRA", "COSMO-10", "COSMO-100", "Decent Scale", "BOOKOO_SC"]},
-    "colour": {"label": "Colour meter", "prefixes": ["RoastSee C1"],
+    "colour": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "Colour meter"), "prefixes": ["RoastSee C1"],
                "uuids": ["000000e0-0000-1000-8000-00805f9b34fb"]},
-    "water": {"label": "Water activity meter", "prefixes": ["RoastSee AquaGauge"], "uuids": []},
+    "water": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "Water activity meter"), "prefixes": ["RoastSee AquaGauge"], "uuids": []},
     # DiFluid CoffMeter M1: named as in DiFluid's app; its service is not published (moisturemeters, desktop)
-    "moisture": {"label": "Moisture & density meter", "prefixes": ["CoffMeter M1"], "uuids": []},
+    "moisture": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "Moisture & density meter"), "prefixes": ["CoffMeter M1"], "uuids": []},
     # Niimbot: B21 / B21S ("B21…"), B1 ("B1-…"), as the desktop's niimprint
-    "printer": {"label": "Label printer", "prefixes": ["B21", "B1-"], "uuids": []},
+    "printer": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "Label printer"), "prefixes": ["B21", "B1-"], "uuids": []},
 }
 
 # Recognised by name only, never used: "also nearby".
@@ -96,8 +103,8 @@ def classify(name: str | None, uuids: list[str] | None = None) -> tuple[str, str
 
 def export() -> dict:
     aw = storage_advisor.DEFAULT_THRESHOLDS # the desktop's storage zones, from the shared library
-    return {"machines": MACHINES, "unavailable": [list(u) for u in UNAVAILABLE],
-            "devices": {k: {"label": d["label"]} for k, d in DEVICES.items()},
+    return {"machines": MACHINES, "unavailable": [[name, translate(*why)] for name, why in UNAVAILABLE],
+            "devices": {k: {"label": translate(*d["label"])} for k, d in DEVICES.items()},
             "aw_zones": {"dry": aw.dry, "warn": aw.warn, "risk": aw.risk},
             "currencies": CURRENCIES,
             "colours": {"grain": display_colours.COLOR_GRAIN, "air": display_colours.COLOR_AIR,

@@ -50,9 +50,9 @@
 <body class="fits">
 <script src="common.js"></script>
 <div id="app">
- <div class="ehead"><button class="eback" id="back" aria-label="Back to the roast"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b>Which coffee are you roasting?</b><input id="search" class="hidden" type="search" placeholder="Search" aria-label="Search a coffee"><button id="none" class="hidden">No coffee</button></div>
+ <div class="ehead"><button class="eback" id="back" data-i18n-a aria-label="Back to the roast"><svg width="24" height="24" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="#A6ADC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b data-i18n>Which coffee are you roasting?</b><input id="search" class="hidden" type="search" data-i18n-a placeholder="Search" aria-label="Search a coffee"><button id="none" class="hidden" data-i18n>No coffee</button></div>
  <div id="cards" class="hidden"></div>
- <div class="empty hidden" id="empty"><div><b>No coffee in the cave yet</b><p>Coffees are added in BeanCave when they arrive.</p><button class="go" id="tocave">Open BeanCave</button><button class="link" id="without">Roast without a coffee</button></div></div>
+ <div class="empty hidden" id="empty"><div><b data-i18n>No coffee in the cave yet</b><p data-i18n>Coffees are added in BeanCave when they arrive.</p><button class="go" id="tocave" data-i18n>Open BeanCave</button><button class="link" id="without" data-i18n>Roast without a coffee</button></div></div>
 </div>
 <div id="toast"></div>
 <script>
@@ -73,7 +73,7 @@ window.onSnapshot = function (method, d) {
     return;
   }
   if (method === "choose_coffee") {
-    if (d) go(dropping ? "roast.html" : "roast-setup.html"); else toast("The coffee is chosen between roasts");
+    if (d) go(dropping ? "roast.html" : "roast-setup.html"); else toast(tr("The coffee is chosen between roasts"));
     dropping = false;
     return;
   }
@@ -97,14 +97,14 @@ function ordered() {
 function card(c, first) {
   var batch = c.memory && c.memory.weight_in_g > 0 ? c.memory.weight_in_g : 250;
   var out = !(c.stock_g > 0), low = !out && c.stock_g < 2 * batch, now = first && !out && (c.uuid === cave.chosen || lastAt(c) > 0);
-  var tag = out ? '<span class="tag">OUT OF STOCK</span>' : low ? '<span class="tag low">ONE BATCH LEFT</span>' :
-    !c.memory ? '<span class="tag new">NEVER ROASTED</span>' : now ? '<span class="tag">' + (c.uuid === cave.chosen ? "IN USE" : "LAST ROASTED") + "</span>" : '<span class="tag">&nbsp;</span>';
+  var tag = out ? '<span class="tag">' + trh("OUT OF STOCK") + "</span>" : low ? '<span class="tag low">' + trh("ONE BATCH LEFT") + "</span>" :
+    !c.memory ? '<span class="tag new">' + trh("NEVER ROASTED") + "</span>" : now ? '<span class="tag">' + (c.uuid === cave.chosen ? trh("IN USE") : trh("LAST ROASTED")) + "</span>" : '<span class="tag">&nbsp;</span>';
   var sub = [c.country, (c.process || "").split(" / ")[0]].filter(Boolean).join(" · ");
-  var last = c.memory && c.memory.epoch ? "Last roast " + new Date(c.memory.epoch * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) +
-    (c.memory.level ? " · " + c.memory.level : "") : "No roast yet: the plan starts from its bean family";
+  var last = c.memory && c.memory.epoch ? trt("Last roast {0}", new Date(c.memory.epoch * 1000).toLocaleDateString(LANG, { day: "numeric", month: "short" })) +
+    (c.memory.level ? " · " + c.memory.level : "") : tr("No roast yet: the plan starts from its bean family");
   return '<button class="cf' + (now ? " now" : "") + (low ? " low" : "") + (out ? " out" : "") + '" data-u="' + esc(c.uuid) + '">' + tag +
     '<span class="nm">' + esc(c.name || "—") + '</span><span class="sb">' + esc(sub) + "</span>" +
-    '<span class="st"><b>' + kgs(c.stock_g).replace(" ", "</b><span>") + " in stock</span></span>" + // the number big, its unit with the words
+    '<span class="st"><b>' + kgs(c.stock_g).replace(" ", "</b><span>") + " " + trh("in stock") + "</span></span>" + // the number big, its unit with the words
     '<span class="last">' + esc(last) + "</span></button>";
 }
 
@@ -117,7 +117,7 @@ function render() {
   if (none) return;
   var list = ordered(), top = list.top;
   list = list.shown;
-  $("cards").innerHTML = list.length ? list.map(function (c) { return card(c, c === top); }).join("") : '<div class="none">No coffee matches</div>';
+  $("cards").innerHTML = list.length ? list.map(function (c) { return card(c, c === top); }).join("") : '<div class="none">' + trh("No coffee matches") + "</div>";
   $("cards").querySelectorAll(".cf").forEach(function (b) { b.onclick = function () { send("choose_coffee", b.dataset.u); }; });
 }
 

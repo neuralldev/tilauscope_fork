@@ -17959,7 +17959,7 @@ class tgraphcanvas(QObject):
         res:str = ''
         try:
             from scipy.optimize import curve_fit # type # ignore
-            if self.timeindex[0] > -1 and self.timeindex[6] > -1:  #CHARGE and DROP events exist
+            if self.timeindex[0] > -1 and self.timeindex[6] > 0:  #CHARGE and DROP events exist   ## TILAU ## an unmarked DROP is 0, not -1
                 charge = self.timex[self.timeindex[0]]
                 if curvefit_starttime > charge:
                     begin = self.time2index(curvefit_starttime)
