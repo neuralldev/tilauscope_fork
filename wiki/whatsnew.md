@@ -1,3 +1,10 @@
+# TilauScope 5.1
+
+## 🔌 Setting up
+
+* **Check the roaster.** Before the first roast, find out whether everything really works. In about three minutes, TilauScope tests the link, the bean and drum temperatures, the air and the drum, then, if you agree, warms the empty roaster for one minute. It tells you what to fix, and compares with your last good check. Find it in **TilauScope › Devices...**, or in the first-time setup once your roaster is found.
+* **The same check on the tablet.** The Android and iPad apps draw your roaster and light up each part as it is tested, asking one question at a time. Touch a part afterwards to see its figures beside last time's. It opens in the first setup, and with **Test** on the roaster in **Settings › Devices**.
+
 # TilauScope 5.0
 
 A major release: TilauScope now stands on Artisan 5.0, with its new dashboard and refreshed look, and welcomes two more roasters — the Skywalker V1 and the Cubean. Everything TilauScope adds — the roast plan, the guided roast, AUTO, BeanCave — carries over unchanged.

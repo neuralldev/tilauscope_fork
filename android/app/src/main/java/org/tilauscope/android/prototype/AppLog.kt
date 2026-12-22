@@ -86,12 +86,13 @@ object AppLog {
     /** Both files, older first. */
     fun files(): List<File> = synchronized(lock) { listOfNotNull(older, current).filter { it.exists() } }
 
-    /** The log as one file in [folder], named for the app's version, for the share sheet. */
+    /** The log and the last roaster check's report as one file in [folder], named for the app's version, for the share sheet. */
     fun export(context: Context, folder: File): File {
         folder.mkdirs()
         folder.listFiles()?.forEach { it.delete() }
         val target = File(folder, "TilauScope-Android-${version(context)}-log.txt")
-        synchronized(lock) { target.outputStream().use { out -> files().forEach { f -> f.inputStream().use { it.copyTo(out) } } } }
+        val check = File(context.filesDir, RoastFiles.CHECK_FOLDER).listFiles()?.maxByOrNull { it.name }
+        synchronized(lock) { target.outputStream().use { out -> (files() + listOfNotNull(check)).forEach { f -> f.inputStream().use { it.copyTo(out) } } } }
         return target
     }
 

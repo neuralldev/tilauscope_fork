@@ -172,6 +172,7 @@ class DeviceSetupDialog(_DragToMove, QDialog):
         self.aw = aw
         self._capacity = int(aw.nLCDS)
         self._original = draft.snapshot(aw)
+        self._saved = False   # set once the changes are in place
         self._draft = copy.deepcopy(self._original)
         self._ambient_items: dict[str, list[tuple[str, draft.Source]]] = {}
         self._selected_uid: int | None = None
@@ -329,6 +330,16 @@ class DeviceSetupDialog(_DragToMove, QDialog):
         smoothing.content_layout.addLayout(spins_row)
         tc4.addWidget(smoothing, 4, 0, 1, 3)
         layout.addWidget(self._tc4_box)
+
+        check = QHBoxLayout()
+        check.addWidget(_caption(QApplication.translate(
+            'tilauscope_devices', 'Is it all working? Test the link, the temperatures and the controls.')), 1)
+        self._check_btn = QPushButton(QApplication.translate('tilauscope_devices', 'Check the roaster'))
+        self._check_btn.setProperty('variant', 'outline')
+        self._check_btn.clicked.connect(self._on_check)
+        check.addWidget(self._check_btn)
+        layout.addSpacing(8)
+        layout.addLayout(check)
 
         layout.addStretch(1)
         link = QHBoxLayout()
@@ -851,6 +862,29 @@ class DeviceSetupDialog(_DragToMove, QDialog):
         QTimer.singleShot(0, opener)
 
     @pyqtSlot()
+    def _on_check(self) -> None:
+        """Check the roaster as this window describes it: its changes are saved first."""
+        self._read_widgets()
+        if self._draft != self._original:
+            reply = show_styled_message(
+                self, QApplication.translate('tilauscope_devices', 'Devices'),
+                QApplication.translate('tilauscope_devices',
+                                       'The check uses the saved devices. Save the changes made here first?'),
+                QMessageBox.Icon.Question,
+                buttons=[QApplication.translate('tilauscope_devices', 'Save and check'),
+                         QApplication.translate('Button', 'Cancel')])
+            if reply != 0:
+                return
+            self._on_save()
+            if not self._saved:
+                return   # Save said why
+        else:
+            self.reject()
+        from tilauscope.roaster_check_dialog import open_roaster_check
+        aw, parent = self.aw, self.parentWidget()
+        QTimer.singleShot(0, lambda: open_roaster_check(parent, aw))
+
+    @pyqtSlot()
     def _on_save(self) -> None:
         aw = self.aw
         if aw.qmc.flagon:
@@ -907,6 +941,7 @@ class DeviceSetupDialog(_DragToMove, QDialog):
                 return
         try:
             draft.apply(aw, d, self._original, parent=self)
+            self._saved = True
         except Exception:  # pylint: disable=broad-except
             _log.exception('saving the Devices window failed')
             show_styled_message(

@@ -49,6 +49,9 @@ single archive and asks you where to save it, then offers to open the issue trac
 can attach it. The archive is what makes a problem reproducible; a report without it
 usually cannot be acted on.
 
+For a roaster that does not connect or behaves oddly, run
+[Check the roaster](devices.md#check-the-roaster) first: its report is part of the archive.
+
 For a roaster that will not connect, the archive already says what happened: which link
 was used (Bluetooth or a USB or Bluetooth serial port), whether a connection was tried and,
 if not, why (Bluetooth off, no box paired), the first reading received, and why the link
@@ -108,14 +111,18 @@ roaster later.
   after plugging the cable back in.
 - **Bluetooth** — switch the roaster on: once it is found nearby, it is selected for you.
   Keep it within a few metres of the computer.
-- **An add-on box** — a roaster that reaches the computer only through a box you add to it,
-  such as the Skywalker V1 or the Cubean and their ESP32 box, shows one card per box instead: pick the one
-  you built. Each card says what TilauScope sees of it right now — *Found nearby* or
+- **An add-on box** — a roaster that can be reached in several ways, such as the Skywalker V1 and V2 or the
+  Cubean, shows one card per box or link instead: pick the one you have. Each card says what TilauScope sees of it right now — *Found nearby* or
   *Searching…* for the Bluetooth box, *Port found* or *No port* for the USB box. The Bluetooth
   box is chosen for you once it is found; the USB box then works as the USB cable above.
 - **Network** — type the roaster's address (a name or an IP address), shown in its network
   settings. The address you used before is offered again; otherwise the roaster's usual
   address is filled in. The roaster and the computer must be on the same network.
+
+**Check the roaster now** appears once the roaster is found, its USB port chosen or its address
+typed. It tests the link, each temperature, the air, the drum and, if you agree, the burner — see
+[Check the roaster](devices.md#check-the-roaster). The check needs the roaster set up, so TilauScope
+asks first: agreeing sets up this roaster at once, without waiting for **Finish**.
 
 The step is skipped when there is nothing to ask, for example for a roaster with a single
 probe kit. A roaster that takes no command from TilauScope is set to
@@ -137,25 +144,35 @@ database and your roast logs are stored.
 
 **6. Review.** *Ready to set up.* The wizard lists what will be set — roaster and link, port or
 address, sliders, milestone buttons, capacity, first batch, theme, folders — and what is kept as it is:
-your alarms, sounds, batch counter and paired devices. **Nothing is written until Finish.**
+your alarms, sounds, batch counter and paired devices. **Nothing is written until Finish**,
+except the roaster itself when you agreed to check it at step 3.
 The wizard can be left at any point with **Skip for now**, so roasting can begin immediately.
-On a small laptop screen the wizard stays inside the screen: its page scrolls, and **Back**,
-**Next** and **Finish** stay in view.
+A page longer than the window scrolls, on a small laptop screen in particular; **Back**, **Next**
+and **Finish** stay in view.
 
 !!! warning
     Finishing the wizard replaces the roaster's sliders, milestone commands and command
     buttons, and the theme. If you have already tuned those by hand, replaying
     **Redo First-Time Setup...** will overwrite them again.
 
-<!-- CAPTURE 1.2–1.7 — one per wizard step, Skywalker V2 selected: 1.2 You; 1.3 Roaster with
-the list and the capacity / heating / first batch tiles; 1.4 Connection with USB cable chosen
-and the port found; 1.5 Hardware; 1.6 Folders; 1.7 Review with both columns. -->
+<!-- CAPTURE 1.2 [scene:onboarding_you] — the wizard, Skywalker V2 selected: You.
+CAPTURE 1.3 [scene:onboarding_roaster] — Roaster, with the list and the capacity / heating / first batch tiles.
+CAPTURE 1.4 [scene:onboarding_connection] — Connection, USB cable chosen and the port found.
+CAPTURE 1.5 [scene:onboarding_hardware] — Hardware, paired devices detected.
+CAPTURE 1.6 [scene:onboarding_folders] — Folders.
+CAPTURE 1.6b [scene:onboarding_review] — the last step, both columns. -->
 
-![one per wizard step](assets/getting-started-1.2.png)
-![one per wizard step](assets/getting-started-1.3.png)
-![one per wizard step](assets/getting-started-1.4.png)
-![one per wizard step](assets/getting-started-1.5.png)
-![one per wizard step](assets/getting-started-1.6.png)
+![First-time setup, step 1: the name printed on the roasts and the temperature unit.](assets/getting-started-1.2.png)
+
+![Step 2: the list of roasters, Skywalker V2 selected, with its capacity, heating and first batch.](assets/getting-started-1.3.png)
+
+![Step 3: USB cable chosen, its port found, and the Check the roaster now button.](assets/getting-started-1.4.png)
+
+![Step 4: the hardware list, with the paired devices shown as detected.](assets/getting-started-1.5.png)
+
+![Step 5: the BeanCave and roast log folders.](assets/getting-started-1.6.png)
+
+![Step 6: what will be set and what is kept, before Finish.](assets/getting-started-1.6b.png)
 
 ---
 
@@ -270,6 +287,11 @@ A test version for Android tablets (Android 8 or later, 64-bit ARM) can be downl
 app run in the background without restriction so that a roast is not stopped when the screen
 turns off. A later version installs over the previous one and keeps the roasts, coffees and
 settings. The iPad version is not open to everyone yet.
+
+Its first setup finds the roaster, then checks it as the computer does: link, temperatures, air, drum
+and, if you agree, one minute of heat on an empty drum — see
+[Check the roaster](devices.md#check-the-roaster). If the roaster does not answer, close TilauScope on the
+computer, and any other app using the roaster, then test again.
 
 ---
 

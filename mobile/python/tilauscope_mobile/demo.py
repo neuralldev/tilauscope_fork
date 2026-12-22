@@ -36,7 +36,7 @@ from tilaucore.roast_analysis import roast_weight_loss_band
 from tilaucore.units import weight_loss_pct
 from tilaucore import label_30mm
 
-from . import alog, catalogue, coffee_share, config as configuration, cracks, i18n, machine, mqtt, planning, storage
+from . import alog, catalogue, coffee_share, config as configuration, cracks, i18n, machine, mqtt, planning, roaster_check, storage
 from .i18n import LEVEL_WORDS, level_name, translate
 from .automation import AutoMarks
 from .follow import LEVER_OF, FollowedRoast, live as follow_live
@@ -210,6 +210,7 @@ class Demo:
         # The real roaster (MACHINE-SPEC §7): its link's state for the screen, its last reading,
         # and the commands not yet handed to the link (they leave with the next snapshot).
         self.link: dict | None = None
+        self.check: roaster_check.RoasterCheck | None = None # the guided roaster check, the last one opened
         self.preheat: TabletPreheat | None = None # TilauPID, from the start of the roast to Charge
         # Built between roasts, as the desktop loads its preheat history at ON: Start then waits for nothing
         self._preheat_ready: tuple[tuple, TabletPreheat] | None = None
@@ -2445,6 +2446,39 @@ class Demo:
         """The accessory commands since the last call, in order (the service sends them)."""
         commands, self._devices_out = self._devices_out, []
         return json.dumps(commands)
+
+    # The guided roaster check (check.js): the page starts and answers it, the link's states pace it.
+    def check_start(self, data: str) -> str:
+        """{"machine", "name"}: the machine as the page knows it, not saved yet in the first setup."""
+        asked = json.loads(data)
+        folder = Path(self.config_path).with_name(roaster_check.FOLDER) if self.config_path else None
+        self.check = roaster_check.RoasterCheck(asked["machine"], asked.get("name", ""), self.clock,
+                                                lambda: (self.room() or {}).get("temperature_c"), folder, (self.config or {}).get("unit", "C"))
+        return json.dumps(self.check.view())
+
+    def _checked(self, act) -> str:
+        """Runs *act* on the check; whatever breaks in it, the burner is cut and the link let go."""
+        if self.check is None:
+            return "null"
+        try:
+            act(self.check)
+        except Exception as error: # noqa: BLE001
+            print(f"TilauScope: the roaster check failed: {error!r}")
+            self.check.fail(error)
+        return json.dumps(self.check.view())
+
+    def check_link(self, data: str) -> str:
+        return self._checked(lambda check: check.state(json.loads(data)))
+
+    def check_answer(self, noticed: str) -> str:
+        return self._checked(lambda check: check.answer(noticed == "yes"))
+
+    def check_heat(self, agreed: str) -> str:
+        return self._checked(lambda check: check.warm_up() if agreed == "yes" else check.skip_heat())
+
+    def take_check_commands(self) -> str:
+        """The check's commands since the last call, in order (the link check sends them, never the roast link)."""
+        return json.dumps(self.check.take() if self.check else [])
 
     def take_commands(self) -> str:
         """The commands for the roaster since the last call, in order (the link sends them)."""

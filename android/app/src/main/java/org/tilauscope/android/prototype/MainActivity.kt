@@ -43,6 +43,7 @@ class MainActivity : Activity() {
     private var pageLoaded = false
     private var rendererGone = false // the WebView is dead: it is never saved, the activity is recreated
     private var recording = false // as the session last said; no page change meanwhile
+    private var checking = false // a roaster check holds the link
     private val pendingConnects = mutableListOf<() -> Unit>() // every link waiting for the connect permission
     private val asks = ArrayDeque<Pair<Array<String>, Int>>() // permission requests waiting their turn
     private var asking = false
@@ -315,6 +316,8 @@ class MainActivity : Activity() {
     }
 
     override fun onStop() {
+        session?.disconnectLink() // out of sight, a roaster check heats nothing
+        checking = false
         session?.stopScan()
         session?.listener = null
         session?.linkListener = null
@@ -468,7 +471,8 @@ class MainActivity : Activity() {
             "extractor_mode" -> service.extractor()?.setMode(listOf("STD", "EXT", "FAN").indexOf(argument))
             "extractor_test" -> service.extractor()?.speedTest()
             "link_disconnect" -> service.disconnectLink()
-            "air_test" -> service.airTest()
+            "check_start", "check_answer", "check_heat" -> service.execute(method, argument)
+            "check_share" -> shareCheck(argument)
         }
     }
 
@@ -496,7 +500,7 @@ class MainActivity : Activity() {
                 pendingConnects.toList().forEach { it() }
             } else {
                 connectRefused = true
-                deliverLink(JSONObject().put("state", "denied"))
+                JSONObject().put("state", "denied").let { deliverLink(it); session?.execute("check_link", it.toString()) }
                 deliverExtractor(JSONObject().put("state", "denied"))
                 deliverAmbient(JSONObject().put("state", "denied"))
                 deliverScale(JSONObject().put("state", "denied"))
@@ -568,7 +572,25 @@ class MainActivity : Activity() {
     }
 
     private fun deliverLink(state: JSONObject) {
+        // The roaster check heats for longer than the screen may stay on untouched; asleep, it would be let go.
+        checking = !state.optBoolean("roast") && state.optString("state") in setOf("connecting", "verifying", "connected")
+        keepScreenOn()
         if (pageLoaded) web.evaluateJavascript("window.onLink && onLink($state)", null)
+    }
+
+    /** A roast runs for minutes without a touch: the screen stays on while recording, and during a roaster check. */
+    private fun keepScreenOn() {
+        val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+        if (recording || checking) window.addFlags(flag) else window.clearFlags(flag)
+    }
+
+    /** A roaster check's report, by its file name. */
+    private fun shareCheck(argument: String) {
+        val file = File(File(filesDir, RoastFiles.CHECK_FOLDER), File(argument).name)
+        if (!file.isFile) return
+        startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
+            .putExtra(Intent.EXTRA_STREAM, RoastFiles.checkUri(packageName, file))
+            .putExtra(Intent.EXTRA_TITLE, file.name).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), file.name))
     }
 
     /** The saved roast goes wherever the operator chooses: Drive, mail, a nearby device… */
@@ -754,12 +776,7 @@ class MainActivity : Activity() {
         }
         if (result != null && result.has("state")) {
             recording = result.optString("state") == "recording"
-            // A roast runs for minutes without a touch: the screen stays on while recording.
-            if (recording) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            }
+            keepScreenOn()
         }
         if (!pageLoaded) return
         val payload = result?.toString() ?: "null"

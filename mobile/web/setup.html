@@ -115,6 +115,7 @@ function bars(rssi) {
 function strength(rssi) { return rssi > -60 ? tr("strong signal") : rssi > -75 ? tr("medium signal") : tr("weak signal"); }
 
 window.onSnapshot = function (method, d) {
+  if (Check.reply(method, d)) return;
   if (d && d.unit) setUnit(d.unit);
   if (!d) return;
   if (!asked) { asked = true; send("get_setup"); }
@@ -197,7 +198,7 @@ function renderConnection() {
   $("back").onclick = function () { step = 1; send("scan_stop"); render(); };
   $("next").onclick = function () {
     if (!draft.roaster) { step = 4; render(); return; } // nothing to check
-    step = 3; send("scan_stop"); Check.open($("body"), draft.roaster.address); render();
+    step = 3; send("scan_stop"); Check.open($("body"), draft.roaster, draft.machine); render();
   };
 }
 
@@ -246,7 +247,7 @@ function renderDevices() {
     '<button class="btn finish" id="finish">' + trh("✓ Finish") + "</button>";
   $("back").onclick = function () {
     if (!draft.roaster) { step = 2; render(); return; }
-    step = 3; send("scan_stop"); Check.open($("body"), draft.roaster.address); render();
+    step = 3; send("scan_stop"); Check.open($("body"), draft.roaster, draft.machine); render();
   };
   $("finish").onclick = function () { send("scan_stop"); send("save_setup", JSON.stringify(draft)); };
 }

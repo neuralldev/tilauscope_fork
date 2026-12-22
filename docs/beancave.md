@@ -271,7 +271,7 @@ tasting line. -->
 
 **All 4 roasts →** opens the **Roasts** tab narrowed to this coffee — curve, key events,
 statistics and tasting; see [After the roast](after-the-roast.md) for what it shows. This is the
-same history the [roast plan](the-roast-plan.md#what-the-plan-learns-and-when) learns from,
+same history the [roast plan](the-roast-plan.md#how-history-becomes-a-plan) learns from,
 which is why keeping records attached to the right coffee matters: a roast filed against the
 wrong bag teaches the plan the wrong lesson.
 

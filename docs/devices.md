@@ -53,6 +53,58 @@ and the window says so. Nothing changes unless Meter or TC4 board is chosen.
 
 ---
 
+## Check the roaster
+
+**Check the roaster**, on the ROASTER tab, tests the whole chain before the first roast: the link,
+each temperature probe, the air, the drum and the burner. It takes about three minutes and turns
+monitoring on and off by itself, so monitoring and the simulator must be off when it starts. The
+roaster must be on, cold, and its drum **empty**. If the window holds unsaved changes, it asks
+to save them first.
+
+1. **Link.** TilauScope connects to the roaster and makes sure its burner is off.
+2. **Temperatures.** For about twenty seconds it counts the readings of the bean probe and, on a
+   roaster that has one, of the drum probe (environment temperature). Each is judged on its own:
+   missing readings, a probe stuck at zero, two probes that always read the same, or two cold
+   probes more than 3 °C apart. With a TilauScope ambient probe connected, each is also compared
+   with the room.
+3. **Controls.** The air goes from 30 to 60 %, then the drum from 60 to 80 %, and each is put back.
+   Each time, say whether you heard or saw the change.
+4. **Heat.** Only after you agree: the burner runs at 60 % for one minute, or at the roaster's own
+   limit if it is lower, then goes off while the probes are followed for thirty more seconds. Both
+   must climb. **Stay beside the roaster.** The step can be skipped.
+
+!!! warning "What protects the roaster"
+    Heat is not offered when the air or the drum did not respond, nor when the roaster is already
+    above 100 °C. It stops above 150 °C, or if the bean temperature stops arriving. However the
+    check ends — finished, stopped, or its window closed — the burner is set to 0 and monitoring
+    is turned off. Alarms are held while it runs.
+
+A control the roaster does not have, or that TilauScope cannot drive, is left out. On a
+[read-only](configuration.md#machine-profile) roaster, only the link and the temperatures are checked.
+
+The result gives one line per part and, when something is wrong, the first thing to do about it:
+*Your roaster is ready*, *It works, one thing to check*, or *Not ready yet*. A roaster used within
+the last hour can show its probes apart: let it cool and test again before blaming a probe.
+
+**Compare with last time** puts today's figures beside those of the last check that passed on this
+roaster and link: time to connect, readings lost, gap between the probes at rest, rise when heated.
+A probe that slowly drifts shows there first.
+
+**Save the report** writes the full record as a text file: the setup, every reading and what was
+exchanged with the roaster. The last ten checks are also part of
+[Export Logs](getting-started.md#version-and-bug-reports), so a report of a roaster that misbehaves
+is best sent right after a check.
+
+The tablet and phone apps have the same check, with the same limits: in their first setup, and with
+**Test** on the roaster in **Settings › Devices**.
+
+<!-- CAPTURE 14.5 [scene:roaster_check] — Check the roaster, the result with one thing to check: the two probes read
+apart at rest. -->
+
+![The result of a roaster check: everything passes except the bean probe, which reads 5.6 °C from the drum probe at rest.](assets/devices-14.5.png)
+
+---
+
 ## EXTRA DEVICES — the counters under the curve
 
 The tab works like the alarm editor: the commands in the bar at the top act on the selected

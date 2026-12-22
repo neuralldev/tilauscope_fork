@@ -244,6 +244,7 @@ function dirty() { return JSON.stringify(draft) !== JSON.stringify(setup.config)
 function toast(text) { var t = $("toast"); t.textContent = text; t.style.display = "block"; setTimeout(function () { t.style.display = "none"; }, 3500); }
 
 window.onSnapshot = function (method, d) {
+  if (Check.reply(method, d)) return;
   if (d && d.unit) setUnit(draft && draft.unit || d.unit); // the unit being chosen, until saved
   if (!d) {
     if (method === "cave_import") toast(tr("The BeanCave could not be imported"));
@@ -395,7 +396,7 @@ function startCheck(check, arg) {
   $("main").innerHTML = '<button class="btn" id="ckback" style="align-self:flex-start;border:0;padding:0 8px"></button><div id="ckbox" style="flex:1;min-height:0;display:flex"></div>';
   $("ckback").textContent = "‹ " + tr("Devices");
   $("ckback").onclick = function () { stopCheck(); send("scan_start"); render(); };
-  check.open($("ckbox"), arg);
+  check.open($("ckbox"), arg, draft.machine);
 }
 function stopCheck() { if (checking) { checking.close(); checking = false; } }
 
@@ -411,7 +412,7 @@ function drawLabelThumbs() {
   try { fonts = Label.ready(); } catch (e) { return; } // no font: the names stay alone
   fonts.then(function () {
     samples.forEach(function (t) { labelThumbs[t.template] = Label.oneBit(Label.roast30(t.label)).url; });
-    if (tab === "devices") render();
+    if (tab === "devices" && !checking) render();
   }, function () { /* no font: the names stay alone */ });
 }
 
@@ -454,7 +455,7 @@ function renderDevices() {
   $("main").querySelectorAll("[data-label]").forEach(function (b) { b.onclick = function () { draft.roast_label = b.dataset.label; render(); }; });
   drawLabelThumbs();
   if ($("retry")) $("retry").onclick = function () { send("scan_start"); };
-  if ($("test")) $("test").onclick = function () { startCheck(Check, draft.roaster.address); };
+  if ($("test")) $("test").onclick = function () { startCheck(Check, draft.roaster); };
   if ($("xtest")) $("xtest").onclick = function () { startCheck(ExtractorCheck, draft.devices.extractor); };
   if ($("wtest")) $("wtest").onclick = function () { startCheck(WaterCheck, draft.devices.water); };
   if ($("mtest")) $("mtest").onclick = function () { startCheck(MoistureCheck, draft.devices.moisture); };

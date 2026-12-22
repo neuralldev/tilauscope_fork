@@ -17,7 +17,8 @@ import java.io.FileNotFoundException
 /**
  * Hands roasts to the app the operator shares them with, read only, for that share
  * alone (granted per intent). Only files of the tablet's roasts folder, of the
- * computer's (path "computer/<name>"), the BeanCave files (path "cave/<name>"), the diagnostic log (path "log/<name>"), or an
+ * computer's (path "computer/<name>"), the BeanCave files (path "cave/<name>"), the diagnostic log (path "log/<name>"),
+ * a roaster check's report (path "check/<name>"), or an
  * alarm list as shared, in the unit shown (path "alarms/<name>"), the coffee package prepared to send (path "coffee/<name>", in the cache),
  * or the roast card drawn to share (path "card/<name>", in the cache, a PNG).
  */
@@ -33,6 +34,7 @@ class RoastFiles : ContentProvider() {
             "cave" -> SessionService.CAVE_FOLDER
             "alarms" -> ALARMS_FOLDER
             "log" -> LOG_FOLDER
+            "check" -> CHECK_FOLDER
             else -> FOLDER
         })).canonicalFile
         val target = File(folder, uri.lastPathSegment ?: "").canonicalFile
@@ -63,7 +65,7 @@ class RoastFiles : ContentProvider() {
     }
 
     override fun getType(uri: Uri) = when (uri.pathSegments.firstOrNull()) {
-        "log" -> "text/plain"
+        "log", "check" -> "text/plain"
         "card" -> "image/png"
         else -> MIME
     }
@@ -79,12 +81,14 @@ class RoastFiles : ContentProvider() {
         const val MIME = "application/octet-stream" // an .alog has no registered type
         const val ALARMS_FOLDER = "alarms-shared" // an alarm list's copy in the unit shown, for the share sheet
         const val LOG_FOLDER = "log-shared" // the diagnostic log as one file, for the share sheet
+        const val CHECK_FOLDER = "roaster_checks" // the reports, as the session writes them (roaster_check.FOLDER)
         const val COFFEE_FOLDER = "coffee-share" // in the cache: the .tilaucoffee prepared for the share sheet
         const val CARD_FOLDER = "card-share" // in the cache: the roast card drawn for the share sheet
         private val SHARED = mapOf("coffee" to COFFEE_FOLDER, "card" to CARD_FOLDER)
         fun uri(packageName: String, file: File, sub: String = ""): Uri =
             Uri.parse("content://$packageName.roasts/${if (sub.isEmpty()) "" else "$sub/"}${Uri.encode(file.name)}")
         fun caveUri(packageName: String, file: File): Uri = Uri.parse("content://$packageName.roasts/cave/${Uri.encode(file.name)}")
+        fun checkUri(packageName: String, file: File): Uri = Uri.parse("content://$packageName.roasts/check/${Uri.encode(file.name)}")
         fun alarmsUri(packageName: String, file: File): Uri = Uri.parse("content://$packageName.roasts/alarms/${Uri.encode(file.name)}")
         fun coffeeUri(packageName: String, file: File): Uri =
             Uri.parse("content://$packageName.roasts/coffee/${Uri.encode(file.parentFile?.name ?: "")}/${Uri.encode(file.name)}")

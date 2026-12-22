@@ -490,7 +490,7 @@ reopened later comes back with its marks already set.
 
 **Recording a colour is what closes the loop.** A roast with a colour on file becomes part of
 what the next plan for that coffee learns from — see
-[The roast plan](the-roast-plan.md#what-the-plan-learns-and-when) for how. A roast left
+[The roast plan](the-roast-plan.md#how-history-becomes-a-plan) for how. A roast left
 without one simply does not teach the plan anything about drop temperature.
 
 With an AI provider configured, **✦ AI Summary** writes a short account of the roast from its

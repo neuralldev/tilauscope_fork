@@ -91,6 +91,36 @@ header{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 
  :where(.phone) .ck-ask{padding-top:8px;gap:8px}:where(.phone) .ck-ask b{font-size:14px}
  :where(.phone) .ck-btn{height:40px;padding:0 14px;border-radius:12px;font-size:14px}:where(.phone) .ck-link{height:36px;padding:0 10px;font-size:13px}
 
+/* Guided roaster check (check.js): the drawn roaster and its parts, what is asked beside it */
+.rc{flex:1;min-width:0;min-height:0;height:100%;display:flex;align-items:center;gap:36px}
+.rc-stage{flex:0 0 56%;aspect-ratio:640/560;max-height:100%;position:relative;background:var(--surface);border-radius:24px}
+.rc-draw,.rc-draw svg{position:absolute;inset:0;width:100%;height:100%}
+.rc-z{position:absolute;width:26%;min-height:64px;border-radius:14px;border:1.5px solid var(--overlay);background:var(--bg);padding:7px 10px;text-align:left}
+.rc-z .n{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);font-weight:600}.rc-z .n span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rc-z .n svg{flex:none}
+.rc-z .v{display:block;font-size:21px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc-z .v small{font-size:13px;font-weight:500;color:var(--sub)}
+.rc-z .rc-w{font-size:17px}.rc-z.bt .v{color:var(--blue)}.rc-z.et .v{color:var(--red)}
+.rc-z.idle .n,.rc-z.idle .v{color:var(--muted)}.rc-z.on{border:2px solid var(--blue);background:#26304A}.rc-z.ok{border-color:rgba(166,227,161,.45)}
+.rc-z.warn{border:2px solid var(--yellow);background:#33302F}.rc-z.bad{border:2px solid var(--red);background:#38283A}.rc-z.touched{outline:3px solid var(--text);outline-offset:2px}
+.rc-side{flex:1;min-width:0;max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:2px}
+.rc-side h1{margin:0;font-size:30px;line-height:1.15;font-weight:600}.rc-side p{margin:0;font-size:16px;color:var(--sub);line-height:1.45}
+.rc-row{display:flex;flex-wrap:wrap;gap:12px}.rc-row .ck-btn{flex:1 1 auto;min-height:60px;height:auto;padding:8px 18px;font-size:17px}.rc-row .rc-share{flex:0 0 60px;padding:0;display:flex;align-items:center;justify-content:center}
+.ck-btn.rc-heat{background:var(--peach);border:0;color:var(--bg);font-weight:700}.ck-btn.rc-stop{border:2px solid var(--red);color:var(--red);background:var(--bg)}.rc-stay{position:sticky;bottom:0} /* never scrolled out of reach */
+.rc-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}.rc-dots i{height:16px;border-radius:8px;background:var(--overlay)}.rc-dots .g{background:var(--green)}
+.rc-lvl{display:flex;align-items:center;gap:14px;font-size:38px;font-weight:600;font-variant-numeric:tabular-nums}.rc-lvl span{color:var(--muted)}.rc-lvl small{font-size:15px;color:var(--green);margin-left:auto}.rc-ic{width:50px;height:50px;flex:none}
+.rc-rise{display:flex;gap:26px;font-size:15px;color:var(--sub)}.rc-rise b{display:block;font-size:36px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-plot{display:block;width:100%;height:140px;flex:none;background:var(--surface);border-radius:16px}
+.rc-then{display:grid;grid-template-columns:1fr auto;gap:9px 20px;font-size:16px;background:var(--surface);border-radius:16px;padding:14px 18px;font-variant-numeric:tabular-nums}.rc-then.two{grid-template-columns:1fr auto auto}
+.rc-then em{font-style:normal;font-size:13px;color:var(--muted);text-align:right}.rc-then span{color:var(--sub)}.rc-then b{font-weight:600;text-align:right;white-space:nowrap}.rc-then .old{color:var(--sub)}
+.rc-spin{transform-box:fill-box;transform-origin:center;animation:rcspin 6s linear infinite}.rc-spin.fast{animation-duration:1.6s}
+@keyframes rcspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.rc-spin{animation:none}}
+ :where(.phone) #page:has(.rc) nav{display:none} /* in Settings, the check takes the whole phone */
+ :where(.phone) .rc{gap:16px}:where(.phone) .rc-stage{flex-basis:50%;border-radius:16px}
+ :where(.phone) .rc-z{width:28%;min-height:46px;padding:4px 7px;border-radius:10px}:where(.phone) .rc-z .n{font-size:11px}:where(.phone) .rc-z .n svg{position:absolute;right:6px;bottom:7px;width:14px;height:14px}:where(.phone) .rc-z .v{font-size:15px}:where(.phone) .rc-z .v small{font-size:11px}:where(.phone) .rc-z .rc-w{font-size:11.5px}
+ :where(.phone) .rc-side{gap:8px}:where(.phone) .rc-side h1{font-size:19px}:where(.phone) .rc-side p{font-size:13px;line-height:1.35}
+ :where(.phone) .rc-row{gap:8px}:where(.phone) .rc-row .ck-btn{min-height:44px;font-size:14px;padding:6px 12px}:where(.phone) .rc-row .rc-share{flex-basis:44px}
+ :where(.phone) .rc-lvl{font-size:26px;gap:10px}:where(.phone) .rc-ic{width:32px;height:32px}:where(.phone) .rc-rise b{font-size:22px}:where(.phone) .rc-rise{font-size:12px;gap:18px}
+ :where(.phone) .rc-plot{height:40px}:where(.phone) .rc-dots{gap:4px}:where(.phone) .rc-dots i{height:10px}:where(.phone) .rc-then{font-size:13px;gap:5px 12px;padding:8px 12px}
+
 /* Water activity meter check (water-check.js) */
 #ckbox>.ck{min-width:0}
 .wc-steps{margin:0;padding-left:22px;color:var(--sub);font-size:15px;line-height:1.7}

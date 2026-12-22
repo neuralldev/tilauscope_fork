@@ -54,7 +54,7 @@ _log: Final[logging.Logger] = logging.getLogger(__name__)
 _DONE_KEY: Final[str] = "tilauscope/onboarding_done"
 
 # ── Window ─────────────────────────────────────────────────────────────────
-_BODY_HEIGHT: Final[int] = 420       # pages area
+_BODY_HEIGHT: Final[int] = 420       # pages area; a longer page scrolls in it
 _MIN_BODY_HEIGHT: Final[int] = 200   # pages area kept on a very short screen; the page scrolls in it
 
 # ── Catppuccin Mocha palette (matches whats_new / displayscope) ────────────
@@ -246,6 +246,10 @@ class OnboardingWizard(QDialog):
         self._ble_logged: set[tuple] = set()  # advertisements already written to the log
         self._detect_timer = QTimer(self)
         self._detect_timer.timeout.connect(self._refresh_detection)
+
+        self._refit_timer = QTimer(self)
+        self._refit_timer.setSingleShot(True)
+        self._refit_timer.timeout.connect(self._on_refit)
 
         self._build_ui()
         self._show_step(0)
@@ -733,6 +737,84 @@ class OnboardingWizard(QDialog):
             self._fill_probes(setup)
         else:
             self._fill_usb(setup)
+        self._add_check_button(setup)
+        self._refit_page()
+
+    def _add_check_button(self, setup) -> None:
+        """Offer the roaster check, shown once the roaster (or its port) is found."""
+        self._check_btn = QPushButton(QApplication.translate("tilauscope_onboarding", "Check the roaster now"))
+        self._check_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._check_btn.setStyleSheet(self._pair_style())
+        self._check_btn.clicked.connect(self._check_roaster)
+        self._conn_body.addWidget(self._check_btn, 0, Qt.AlignmentFlag.AlignLeft)
+        self._check_btn.setVisible(self._roaster_found(setup))
+
+    def _roaster_found(self, setup) -> bool:
+        if setup is None or machine_setup.preset_path(setup) is None:
+            return False
+        if setup.link == "bluetooth":
+            return bool(setup.ble_prefix) and setup.ble_prefix in self._ble_seen
+        if setup.link == "usb":
+            return bool(self._port)
+        return setup.link == "network" and self._host not in ("", machine_setup._PLACEHOLDER_HOST)
+
+    def _choose_port(self, device: str) -> None:
+        self._port = device
+        self._refresh_check_button()
+
+    def _choose_host(self, text: str) -> None:
+        self._host = text.strip()
+        self._refresh_check_button()
+
+    def _refresh_check_button(self) -> None:
+        self._check_btn.setVisible(self._roaster_found(self._current_setup()))
+        self._refit_page()
+
+    def _check_roaster(self, _checked: bool = False) -> None:
+        """Run the check on the roaster chosen here. It reads and drives the roaster as
+        a roast does, so this setup has to be in place: it is put there now, once agreed."""
+        from tilauscope.roaster_check import refusal
+        from tilauscope.roaster_check_dialog import open_roaster_check
+        aw, setup = self._aw, self._current_setup()
+        path = machine_setup.preset_path(setup) if setup is not None else None
+        if path is None:
+            return
+        if refusal(aw) not in ("", "no_meter"):   # monitoring or simulator on: nothing is set up, the check says why
+            open_roaster_check(self, aw)
+            return
+        in_place = (str(getattr(aw, "tilau_roaster", "") or "") == self._roaster
+                    and machine_setup.link_in_use(aw, path)
+                    and (not self._port or self._port == machine_setup.saved_port(aw, path))
+                    and (not self._host or self._host == machine_setup.suggested_host(aw, path)))
+        if not in_place:
+            reply = show_styled_message(
+                self, QApplication.translate("tilauscope_onboarding", "Set this roaster up now?"),
+                QApplication.translate("tilauscope_onboarding",
+                    "To check it, TilauScope sets up {0} now, before Finish: its connection, sliders and buttons. "
+                    "It stays set up if you leave the assistant.").format(self._roaster),
+                buttons=[QApplication.translate("tilauscope_onboarding", "Set up and check"),
+                         QApplication.translate("Button", "Cancel")])
+            if reply != 0:
+                return
+            done = False
+            try:
+                done = machine_setup.apply(aw, self._roaster, setup, self._port, self._host)
+            except Exception as e:  # pylint: disable=broad-except
+                _log.exception("machine setup before the check failed: %s", e)
+            if not done:
+                show_styled_message(
+                    self, QApplication.translate("tilauscope_onboarding", "Set this roaster up now?"),
+                    QApplication.translate("tilauscope_onboarding",
+                        "The roaster could not be set up. Press Finish, then check it from TilauScope › Devices."))
+                return
+            QSettings().setValue("RoastPlan/RoasterModel", self._roaster)
+        self._assign_heard_box(setup)
+        self._unhook_scanner()   # the roaster's link needs the radio to itself
+        dialog = open_roaster_check(self, aw)
+        if dialog is None:
+            self._hook_scanner()
+        else:
+            dialog.finished.connect(lambda _result: self._hook_scanner() if self.isVisible() else None)
 
     def _box_cards(self) -> bool:
         """Whether the links are add-on boxes the roaster declares by name: one card each."""
@@ -833,7 +915,7 @@ class OnboardingWizard(QDialog):
                 rb.setCursor(Qt.CursorShape.PointingHandCursor)
                 rb.setStyleSheet(self._radio_style())
                 rb.setChecked(device == self._port)
-                rb.toggled.connect(lambda on, d=device: setattr(self, "_port", d) if on else None)
+                rb.toggled.connect(lambda on, d=device: self._choose_port(d) if on else None)
                 group.addButton(rb)
                 self._conn_body.addWidget(rb)
             self._conn_body.addWidget(self._hint("ACCENT", "ⓘ", QApplication.translate("tilauscope_onboarding",
@@ -864,7 +946,7 @@ class OnboardingWizard(QDialog):
             f" border-radius:9px; padding:8px 10px; font-size:13px; }}"
             f"QLineEdit:focus {{ border-color:{_T['ACCENT']}; }}"
         )
-        field.textChanged.connect(lambda text: setattr(self, "_host", text.strip()))
+        field.textChanged.connect(self._choose_host)
         self._conn_body.addWidget(cap)
         self._conn_body.addWidget(field)
         self._conn_body.addWidget(self._hint("ACCENT", "ⓘ", QApplication.translate("tilauscope_onboarding",
@@ -1047,8 +1129,9 @@ class OnboardingWizard(QDialog):
 
     def _dir_row(self, kind: str, icon: str, title: str) -> QWidget:
         row = QFrame()
+        row.setObjectName("Row")
         row.setStyleSheet(
-            f"background:{_T['SURFACE']}; border:1px solid {_T['OVERLAY']}; border-radius:11px;"
+            f"#Row {{ background:{_T['SURFACE']}; border:1px solid {_T['OVERLAY']}; border-radius:11px; }}"
         )
         hl = QHBoxLayout(row)
         hl.setContentsMargins(14, 11, 14, 11)
@@ -1244,8 +1327,9 @@ class OnboardingWizard(QDialog):
 
     def _device_row(self, icon: str, name: str, desc: str, action: bool):
         row = QFrame()
+        row.setObjectName("Row")
         row.setStyleSheet(
-            f"background:{_T['SURFACE']}; border:1px solid {_T['OVERLAY']}; border-radius:11px;"
+            f"#Row {{ background:{_T['SURFACE']}; border:1px solid {_T['OVERLAY']}; border-radius:11px; }}"
         )
         hl = QHBoxLayout(row)
         hl.setContentsMargins(14, 10, 14, 10)
@@ -1325,6 +1409,8 @@ class OnboardingWizard(QDialog):
             self._refresh_dir_labels()
         if last:
             self._fill_recap()
+        self._body_scroll.verticalScrollBar().setValue(0)
+        self._refit_page()
 
     def _go(self, step: int) -> None:
         """Move by *step*, passing over the Connection step when it has nothing to ask."""
@@ -1499,8 +1585,9 @@ class OnboardingWizard(QDialog):
             self._known_ble_empty.deleteLater()
             self._known_ble_empty = None
         row = QFrame()
+        row.setObjectName("Row")
         row.setStyleSheet(
-            f"background:{_T['SURFACE']}; border:1px solid {_T['OVERLAY']}; border-radius:9px;"
+            f"#Row {{ background:{_T['SURFACE']}; border:1px solid {_T['OVERLAY']}; border-radius:9px; }}"
         )
         hl = QHBoxLayout(row)
         hl.setContentsMargins(12, 8, 12, 8)
@@ -1525,6 +1612,7 @@ class OnboardingWizard(QDialog):
         hl.addStretch()
         hl.addWidget(tag)
         self._known_ble_layout.addWidget(row)
+        self._refit_page()
 
     # ── apply ─────────────────────────────────────────────────────────────
     def _assign_heard_box(self, setup) -> None:
@@ -1672,7 +1760,7 @@ class OnboardingWizard(QDialog):
         if screen is None:
             return
         avail = screen.availableGeometry()
-        body = self._stack.minimumHeight()
+        body = _BODY_HEIGHT
         self._set_body_height(body)
         excess = self.sizeHint().height() - avail.height()
         if excess > 0:
@@ -1682,15 +1770,32 @@ class OnboardingWizard(QDialog):
         y = min(max(self.y(), avail.top()), avail.bottom() + 1 - self.height())
         self.move(max(x, avail.left()), max(y, avail.top()))
 
+    def _refit_page(self) -> None:
+        """The page changed: scroll it when it no longer fits. Measured on the next
+        pass of the event loop, once its new rows are laid out."""
+        self._refit_timer.start()
+
+    def _on_refit(self) -> None:
+        if self.isVisible():   # showEvent sizes the first page
+            self._set_body_height(self._body_scroll.height())
+
+    def _page_height(self, width: int) -> int:
+        """What the page on screen needs at *width*, the usual pages area at least."""
+        layout = self._stack.currentWidget().layout()
+        layout.activate()
+        return max(_BODY_HEIGHT, layout.minimumHeightForWidth(width), layout.minimumSize().height())
+
     def _set_body_height(self, height: int) -> None:
         # The pages keep their own height and the card's width, as without the
-        # scroll area; only a window too short for them shows the scroll bar,
+        # scroll area; only an area too short for them shows the scroll bar,
         # and the pages give it its width.
-        scrolls = height < _BODY_HEIGHT
+        # A page with more rows than the area holds scrolls too, never squeezed.
+        width = self._body_scroll.parentWidget().minimumWidth()
+        scrolls = height < self._page_height(width)
         bar = self._body_scroll.verticalScrollBar().sizeHint().width() if scrolls else 0
         self._body_scroll.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAsNeeded if scrolls else Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self._stack.setFixedSize(self._body_scroll.parentWidget().minimumWidth() - bar, _BODY_HEIGHT)
+        self._stack.setFixedSize(width - bar, self._page_height(width - bar))
         # The card's layout, then the window's, recompute now: the window's
         # minimum height follows at once instead of at the next event loop pass.
         self._body_scroll.setFixedHeight(height)

@@ -275,7 +275,7 @@ verdict — *Trajectory well held across all phases*, *Well held — slight drif
 next time.
 
 **Colour closes the loop.** The colour recorded here — measured or judged — corrects the drop
-target of the next plan for this coffee. See [The roast plan](the-roast-plan.md#what-the-plan-learns-and-when).
+target of the next plan for this coffee. See [The roast plan](the-roast-plan.md#how-history-becomes-a-plan).
 
 **Notes** are recorded against the roast, while the detail is fresh.
 

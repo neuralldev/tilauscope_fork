@@ -98,9 +98,9 @@ class EspressoStyle(Enum):
     # Three legitimate schools for pulling a roast-appropriate ratio.
     # CLASSIC keeps the grind the roast asks for and lets the shot run as long
     # as the ratio needs (a light roast reaches 1:3 in ~42 s). TURBO fixes the
-    # shot at ~25 s and opens the grind to get the flow, which by construction
-    # lands on nearly the same grind for every roast — in turbo the roast is
-    # expressed by the ratio alone. MODERN is the high-flow-basket school for
+    # shot at ~18 s, pre-infusion included, and opens the grind to get the
+    # flow, which by construction lands on nearly the same grind for every
+    # roast — in turbo the roast is expressed by the ratio alone. MODERN is the high-flow-basket school for
     # light roasts: a short fixed pre-infusion (bloom + soak) followed by a
     # fast 9-bar pull, with the pull length itself — not the grind — reading
     # the roast. Neither school is wrong; they are different drinks.
@@ -112,7 +112,7 @@ class EspressoStyle(Enum):
 ESPRESSO_STYLE_ORDER: tuple[EspressoStyle, ...] = (
     EspressoStyle.CLASSIC, EspressoStyle.TURBO, EspressoStyle.MODERN,
 )
-_TURBO_TARGET_S: int = 25
+_TURBO_TARGET_S: int = 18
 
 # MODERN style: a fixed short pre-infusion (bloom then soak) ahead of a fast
 # 9-bar pull. 2.5 s / 7.5 s split to the nearest second, sum kept at 10 s.
@@ -1163,7 +1163,13 @@ class BrewAdvisor:
                 # (Darcy / Kozeny-Carman), so the grind multiplier is the root
                 # of the flow ratio — and since the yield is identical in both
                 # styles, the flow ratio is simply classic time over turbo time.
-                turbo_s = max(lead_in + 5, _TURBO_TARGET_S)
+                # The long low-flow phase is skipped: it alone outlasts a turbo
+                # shot. A dark roast can already run this short in classic, so
+                # the classic time is a ceiling: turbo is never slower nor finer.
+                espresso.pre_brew_seconds = 0
+                lead_in = espresso.pi_seconds
+                total_time_s = lead_in + round(_ESPRESSO_PULL_S * (ratio / 2.0))
+                turbo_s = min(total_time_s, max(lead_in + 5, _TURBO_TARGET_S))
                 grind_um = int(round(max(150, min(1300,
                     grind_um * math.sqrt(total_time_s / turbo_s)))))
                 total_time_s = turbo_s

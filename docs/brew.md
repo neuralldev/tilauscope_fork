@@ -94,7 +94,9 @@ is set.
 lever, and others) shapes the pre-infusion timing to match it — a machine that has none is
 given none, and its sequence starts at full pressure — and a **Classic / Turbo /
 Modern** shot style chooses how the shot is timed. Classic is ratio-driven, running as long as
-the roast needs; Turbo fixes a short, fast shot and opens the grind to match; Modern is for a
+the roast needs; Turbo aims for a short, fast shot of about 18 seconds, pre-infusion included, and
+opens the grind to match — it skips the long low-flow phase of the machines that have one, and is
+never slower or finer than Classic; Modern is for a
 high-flow basket on a medium-light roast or lighter — a short fixed pre-infusion (bloom, then a
 soak) followed by a fast 9-bar pull, its length read from the roast itself rather than fixed.
 Chosen on a darker roast, or a machine with no pre-infusion, Modern explains why it fell back to

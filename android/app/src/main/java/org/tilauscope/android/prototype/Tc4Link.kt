@@ -28,7 +28,8 @@ import java.util.UUID
  * else, at every connection. Connecting also starts the air and the drum; letting go
  * on purpose sends OT1,0 then OFF, which stops the whole machine.
  *
- * Two uses. The link check (Settings) never commands the burner above 0. The roast
+ * Two uses. The roaster check ([check]) sends its own few orders on a link that never reconnects: its
+ * burner is cut here after [CHECK_HEAT_MAX_MS] whatever the session does. The roast
  * link ([connect] with roast) sends the session's commands; the burner is held to
  * what was commanded (an echo above it is corrected at once, twice raises an alert).
  * When it drops or goes silent during the roast, the roaster emergency-stops by
@@ -68,7 +69,6 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
     private var burnerAt = 0L
     private var air: Int? = null
     private var lastRx = 0L
-    private var testEnd = 0L
 
     // The roast link: what was commanded, and whether a dropped link is to be recovered.
     private var address: String? = null
@@ -100,10 +100,10 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         }
     }
 
-    private val endTest = Runnable {
-        if (testEnd == 0L) return@Runnable
-        testEnd = 0L
-        close("done")
+    /** The check's heat has lasted longer than it ever asks for: the session no longer follows, the burner is cut here. */
+    private val endHeat = Runnable {
+        AppLog.w(TAG, "Check: the burner is still on after ${CHECK_HEAT_MAX_MS / 1000} s, letting go")
+        close("lost")
     }
 
     private val callback = object : BluetoothGattCallback() {
@@ -241,13 +241,22 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         }, CONNECT_TIMEOUT_MS)
     }
 
-    /** Any thread. Raises the air for the test, then stops the roaster and lets go. */
-    fun airTest(): Boolean = handler.post {
-        if (state != "connected" || roast || testEnd != 0L) return@post
-        send("OT2,$TEST_AIR")
-        testEnd = SystemClock.elapsedRealtime() + TEST_MS
-        handler.postDelayed(endTest, TEST_MS)
-        publish()
+    /** Any thread. The roaster check's orders, in order; [CLOSE] stops the roaster and lets go. Never on a roast link. */
+    fun check(commands: List<String>): Boolean = handler.post {
+        for (raw in commands) {
+            if (roast || state != "connected") return@post
+            if (raw == CLOSE) {
+                close("idle")
+                return@post
+            }
+            val cmd = normalise(raw)
+            track(cmd)
+            send(cmd)
+            if (cmd.startsWith("OT1,", true)) {
+                handler.removeCallbacks(endHeat)
+                if (cmdBurner > 0) handler.postDelayed(endHeat, CHECK_HEAT_MAX_MS)
+            }
+        }
     }
 
     /** Any thread. The roast link's commands, in order (OTn,<value>, EVT,<n>, OFF, UNTIL_BT_BELOW,<°C>). */
@@ -320,6 +329,7 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         if (attempt == VERIFY_TRIES) {
             AppLog.e(TAG, "Burner OFF unconfirmed after $VERIFY_TRIES attempts (last echo $burner)")
             alert = "burner_unconfirmed"
+            publish() // the last echo still in it: a burner that stays on is not a silent roaster
             close("burner_unconfirmed")
             return
         }
@@ -366,7 +376,7 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         burnerAt = SystemClock.elapsedRealtime()
         air = frame.air
         lastRx = burnerAt
-        // The burner never above what was commanded (0 for the link check): corrected at once.
+        // The burner never above what was commanded: corrected at once.
         val echo = burner
         if ((state == "connected" || state == "cooling") && echo != null && echo > cmdBurner) {
             AppLog.w(TAG, "Burner echo $echo above the commanded $cmdBurner, asserting it again")
@@ -437,8 +447,7 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         script.clear()
         afterScript = null
         handler.removeCallbacks(tick)
-        handler.removeCallbacks(endTest)
-        testEnd = 0L
+        handler.removeCallbacks(endHeat)
         send("OT1,0")
         send(OFF)
         closing = final
@@ -458,8 +467,7 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
     /** The link is already gone: nothing can be written any more. */
     private fun drop(final: String) {
         handler.removeCallbacks(tick)
-        handler.removeCallbacks(endTest)
-        testEnd = 0L
+        handler.removeCallbacks(endHeat)
         queue.clear()
         if (!roast) { // not recovered: what was still to run goes with the link
             script.clear()
@@ -508,14 +516,11 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
     }
 
     private fun publish() {
-        val left = if (testEnd == 0L) JSONObject.NULL
-            else ((testEnd - SystemClock.elapsedRealtime() + 999) / 1000).coerceAtLeast(0)
         onState(JSONObject().put("state", state).put("roast", roast)
             .put("bt", bt ?: JSONObject.NULL).put("et", et ?: JSONObject.NULL)
             .put("ambient", ambient ?: JSONObject.NULL)
             .put("burner", burner ?: JSONObject.NULL).put("air", air ?: JSONObject.NULL)
-            .put("recovered", recovered).put("alert", alert ?: JSONObject.NULL)
-            .put("test_air", TEST_AIR).put("test_seconds", TEST_MS / 1000).put("test_left", left))
+            .put("recovered", recovered).put("alert", alert ?: JSONObject.NULL))
         recovered = false
         alert = null
     }
@@ -539,8 +544,8 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         const val CLOSE_WAIT_MS = 600L
         const val RECONNECT_FIRST_MS = 500L
         const val RECONNECT_CAP_MS = 2000L
-        const val TEST_AIR = 60
-        const val TEST_MS = 10_000L
+        const val CLOSE = "CLOSE" // pseudo-command of the check, never sent
+        const val CHECK_HEAT_MAX_MS = 75_000L // the check heats for 60 s (tilaucore.roaster_check.HEAT_S)
     }
 }
 

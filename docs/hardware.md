@@ -35,6 +35,9 @@ cable by default, and needs no pairing beyond plugging it in and selecting the m
 Connecting it over Bluetooth instead is also supported — select the model and pair it like
 any other Bluetooth device — and TilauScope switches to that link automatically once paired.
 
+**Checking it.** [Check the roaster](devices.md#check-the-roaster), in **TilauScope → Devices...**,
+tests the link, each probe, the air, the drum and the burner, and says what to fix.
+
 **What changes on screen.** Every control slider follows the machine's own range and step,
 and the guided assistant's recommendations name gestures that machine actually has.
 

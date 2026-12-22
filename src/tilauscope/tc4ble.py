@@ -76,6 +76,7 @@ _IDX_BT          = 2  # the drum probe (ET), swapped back by the Artisan setting
 _IDX_ET          = 1  # the bean probe (BT), swapped back by the Artisan setting
 _IDX_BURNER_ECHO  = 3      # CSV field that echoes the OT1 (burner) duty  [confirmed]
 _IDX_AIRFLOW_ECHO = 4      # CSV field that echoes the OT2 (airflow) duty [confirmed]
+_IDX_DRUM_ECHO    = 5      # CSV field that echoes the OT3 (drum) duty [seen on the BLE_Host_Delta box]
 
 _VERIFY_TRIES  = 6         # OT1,0 re-assert attempts at connect before fail-safe
 _VERIFY_WAIT_S = 0.4       # settle time between assert and echo verification
@@ -180,6 +181,7 @@ class TilauTC4BLE(QObject):
         self._burner_echo: Optional[int] = None   # last OT1 duty read from field 3
         self._burner_echo_at = 0.0                 # monotonic ts of that read
         self._airflow_echo: Optional[int] = None  # last OT2 duty read from field 4
+        self._drum_echo: Optional[int] = None     # last OT3 duty read from field 5
         self._cmd_drum = _DRUM_DEFAULT             # drum has no echo; track commanded
         self._cmd_airflow = _CONNECT_AIRFLOW       # airflow commanded; restored after a drop
         self._cmd_burner = 0                       # last commanded OT1 duty
@@ -242,6 +244,10 @@ class TilauTC4BLE(QObject):
     def getDrum(self) -> float:
         # Drum duty is never echoed by READ; report the last commanded value.
         return float(self._cmd_drum)
+
+    def getDrumEcho(self) -> float:
+        """The drum duty the controller reports, -1 when its frames carry none."""
+        return self._drum_echo if self._drum_echo is not None else -1
 
     def getCmdAirflow(self) -> float:
         # Commanded airflow duty (field-4 echo is UNCONFIRMED); authoritative
@@ -634,6 +640,7 @@ class TilauTC4BLE(QObject):
             self._latest = None
         self._burner_echo = None
         self._airflow_echo = None
+        self._drum_echo = None
         return self._link_gen
 
     def _on_notify(self, _ch, data: bytearray, gen: Optional[int] = None) -> None:
@@ -671,6 +678,10 @@ class TilauTC4BLE(QObject):
             self._airflow_echo = int(float(parts[_IDX_AIRFLOW_ECHO]))
         except (ValueError, IndexError):
             self._airflow_echo = None
+        try:
+            self._drum_echo = int(float(parts[_IDX_DRUM_ECHO]))
+        except (ValueError, IndexError):
+            self._drum_echo = None
         with self._lock:
             self._latest = (ambient, bt, et)
             self._last_rx = time.monotonic()   # telemetry freshness for the watchdog

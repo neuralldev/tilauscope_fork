@@ -1521,7 +1521,7 @@ class BrewAdvisorDlg(QDialog):
         self.cmb_style.setToolTip(QApplication.translate(
             "tilauscope_brew",
             "Classic long: keeps the grind the roast asks for and lets the shot run as "
-            "long as the ratio needs.\nTurbo: fixes the shot around 25 s and opens the "
+            "long as the ratio needs.\nTurbo: fixes the shot around 18 s and opens the "
             "grind to get the flow — the roast is then expressed by the ratio alone."
             "\nModern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast "
             "9-bar pull, 10-20 s depending on the roast — for a high-flow basket and "
