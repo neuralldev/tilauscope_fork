@@ -51,7 +51,7 @@ chapter easier to place:
 | **Devices** | What reads the roaster, the extra devices behind the counters, and where room conditions come from — without Artisan's full device dialog — with a guided check that the roaster really works. | [Devices](devices.md) |
 | **Preparing a roast** | A preparation sheet that already knows the coffee, reads the scale, judges the batch before it starts, and preheats on its own. | [Preparing a roast](preparing-a-roast.md) |
 | **The roast plan** | Targets and a heat profile computed for this coffee and this batch, with every value stating where it came from and what it has learned. | [The roast plan](the-roast-plan.md) |
-| **The guided roast** | Live recommendations, an advance/delay reading against the plan, milestone suggestions, a DROP countdown, crash and flick alerts, an end-of-roast summary. | [The guided roast](the-guided-roast.md) |
+| **The guided roast** | Live recommendations, an AUTO mode that drives the levers along the plan, an advance/delay reading against the plan, milestone suggestions, a DROP countdown, crash and flick alerts, an end-of-roast summary. | [The guided roast](the-guided-roast.md) |
 | **Sacks, stock and conservation** | A guided way to bring in a new bag, physical labels tracked as a reusable pool, and a water-activity dashboard flagging bags that need attention. | [Sacks, stock and conservation](sacks-and-storage.md) |
 | **Labels and QR** | Printed labels for coffee, roasts and sacks; scanning one opens its record from a webcam or a phone. | [Labels and QR](labels-and-qr.md) |
 | **After the roast** | Finishing a record later, reading a roast back against your own history, comparing several roasts, and correcting the timeline after the fact. | [After the roast](after-the-roast.md) |
@@ -68,8 +68,9 @@ until everything is covered. What is published is complete and current for what 
 
 Nothing in this documentation describes a change to Artisan's own recording, curve drawing, or
 device handling — those remain exactly Artisan's. TilauScope does not take over any control you
-have not explicitly handed it: at every level, on every machine, **recommendations are yours to
-act on**. Nothing here moves a lever on your behalf.
+have not explicitly handed it. During a roast, **recommendations are yours to act on** unless you
+switch on [AUTO](the-guided-roast.md#auto-the-plan-drives-the-levers), which moves the levers along the plan until
+you take them back.
 
 ## Where to start
 

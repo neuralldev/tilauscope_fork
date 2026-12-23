@@ -73,6 +73,12 @@ Roasting a second batch immediately after the first, while the machine is still 
 needs different handling from a cold start, which is why TilauScope has a dedicated mode for
 it: [batch mode](#batch-mode).
 
+#### AUTO
+
+The mode in which TilauScope moves the roaster's levers along the roast plan, from CHARGE to DROP, once you
+switch it on. Moving a control pauses it. See
+[AUTO: the plan drives the levers](the-guided-roast.md#auto-the-plan-drives-the-levers).
+
 #### Batch mode
 
 Several roasts of the same coffee in a row. Each one is saved by itself and numbered, and the next

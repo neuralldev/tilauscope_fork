@@ -97,7 +97,7 @@ does.
 ## AirWave — smoke extractor
 
 **What it adds.** Extracts smoke and, above roughly 30% output, cools the drum — see
-[The guided roast](the-guided-roast.md#airflow-by-phase) for how airflow is used through a
+[The guided roast](the-guided-roast.md#airflow) for how airflow is used through a
 roast.
 
 **Pairing.** Bluetooth, found and confirmed the same way as any other paired device.

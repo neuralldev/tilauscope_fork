@@ -10,9 +10,11 @@
     behind plan, counts down to [DROP](glossary.md#drop) and, when it is over, reports where the
     roast diverged from its plan.
 
-!!! warning "The assistant recommends — it never moves your levers"
-    Nothing described in this chapter touches the machine. Every instruction is for the roaster
-    to carry out. There is no mode in which TilauScope takes the controls.
+!!! warning "Who moves the levers: MANUAL or AUTO"
+    With **MANUAL**, where every roast starts, the assistant only advises: every instruction is for
+    you to carry out. With **AUTO**, which you switch on yourself for one roast, TilauScope moves the
+    burner, the air and the other controls along the plan, and marks dry end, first crack and drop.
+    Moving a control pauses it. See [AUTO: the plan drives the levers](#auto-the-plan-drives-the-levers).
 
 ---
 
@@ -54,27 +56,23 @@ it stays in the list even once its remaining stock has reached zero — roasting
 bag must not make the coffee disappear from its own roast — and is marked *(empty stock)*.
 
 In Guided level the assistant opens, starts and closes with the roast, whichever START you use:
-TilauScope's own, Artisan's, or the one on your phone. At Expert level it is started manually.
+TilauScope's own, Artisan's, or the one on your phone.
 
-<!-- CAPTURE 7.1 — the assistant docked mid-roast, Coach view: the line under the
-coffee's name must show the roasting target followed by the destination, e.g.
-"☕ Espresso  +10s dev". -->
-<!-- CAPTURE 7.2 — the same assistant in Expert view, same roast. -->
+<!-- CAPTURE 7.1 — the assistant docked in Maillard, MANUAL, the next burner step announced -->
 
-![the expert view](assets/the-guided-roast-7.2.png)
-
-![the docked assistant mid-roast](assets/the-guided-roast-7.1.png)
+![The assistant docked during Maillard: the next burner setting, the bean temperature it is due at, and the time to first crack.](assets/the-guided-roast-7.1.png)
 
 ### Coach view and Expert view
 
-In Guided level, a small button at the top right of the graph switches between two readings of
-the same roast:
+In Guided level, a small button at the top left of the graph switches between two readings of
+the same roast, on the card beside the curve:
 
-- **Coach view** — one recommendation and a phase verdict. Nothing else.
+- **Coach view** — the time to the next milestone and a phase verdict. Nothing else.
 - **Expert view** — the full set of readings.
 
-![the Coach view](assets/the-guided-roast-7.3.png)
-![the Expert view](assets/the-guided-roast-7.4.png)
+![The Coach view card: first crack forecast and a short verdict.](assets/the-guided-roast-7.3.png)
+
+![The Expert view card: time, first crack forecast and target, bean temperature.](assets/the-guided-roast-7.4.png)
 
 ---
 
@@ -82,28 +80,27 @@ the same roast:
 
 ### The current instruction
 
-Recommendations are given as gestures, not analyses: *one notch up on the burner*, *one notch
+The largest text on the panel is what to do: *Burner 60 %* under **Now** when a step of the plan is
+due, *Hold the burner* when there is nothing to change, *First crack soon* under **Listen**, then
+*Drop at 205°*. The line below it gives what comes next. **Details ›** opens the figures behind it,
+**Hide details** closes them.
+
+Corrections are given as gestures too, not analyses: *one notch up on the burner*, *one notch
 down on the burner*. A notch is what the machine's own controls actually allow, so the
 instruction can be carried out without arithmetic.
-
-Instructions take the machine into account. On a high-[thermal-mass](glossary.md#thermal-mass)
-drum the assistant asks for the step-down early — *High Thermal Mass: Step down heater now to
-control FC entry* — and on a radiant machine earlier still, ahead of
-[first crack](glossary.md#fc--first-crack). The same roast on two machines does not get the same
-advice.
 
 ### Heat reductions are announced
 
 During [Maillard](glossary.md#maillard), the next scheduled reduction is displayed before it is
-due, as *next 48% @170°* — the power level and the bean temperature that triggers it. The heat
+due, as *Burner 48 %* and *At 170°* — the power level and the bean temperature that triggers it. The heat
 profile stops being a surprise: what is coming is on screen, with time to prepare for it.
 
-### Airflow, by phase
+![A burner step due now, with the button that sets it.](assets/the-guided-roast-7.5.png)
 
-Airflow guidance changes with the phase — *keep low to conserve heat* while drying, *moderate
-for even drying*, then *raise to manage browning & chaff* — and the assistant warns when a fan
-change would cost more than it gains: *Airflow is high-impact: Avoid fan changes to keep RoR
-smooth*.
+### Airflow
+
+When the plan opens the air, the step is shown the same way as a burner step: *Air 45 %*, and the bean
+temperature it is due at.
 
 !!! info "Hardware — AirWave"
     With a DiFluid AirWave extractor paired, its mode can be changed from the panel itself
@@ -112,41 +109,39 @@ smooth*.
 
 ### Advice specific to this coffee
 
-The guidance carries the coffee's own properties: *dense bean → needs sustained heat*, *low
-density → heat transfer faster*, *humid → keep RoR moderate, longer drying ahead*, *dry beans →
+When the rate of rise leaves its range during drying, the advice also names what in this coffee may explain it: *dense bean → needs sustained heat*, *low
+density → heat transfer faster*, *humid → give it energy at the start*, *dry beans →
 watch for flash drying*, *natural/honey process → extended drying phase expected*. Two coffees
 at the same batch size are not steered identically.
-
-![Maillard page showing an announced next reduction.](assets/the-guided-roast-7.5.png)
-![page showing bean-specific advice](assets/the-guided-roast-7.6.png)
 
 ---
 
 ## Where the roast stands
 
-**Against the plan.** During drying and Maillard the assistant states the lead or lag against
-the planned curve — *plan +0:15* — or simply *on plan*.
+**Against the plan.** During drying and Maillard, **Details ›** states the lead or lag against
+the planned curve — *plan +0:15*.
 
 **Against the expected slope.** [RoR](glossary.md#ror--rate-of-rise) is judged at the point on
-the curve the roast has actually reached, not against a fixed number:
-**RoR IN BAND** / **RoR OUT OF BAND**, with the band itself shown as *Ideal interval 12–15
-°/min*. This is why the assistant does not call a roast "too fast" early in Maillard when that
+the curve the roast has actually reached, not against a fixed number. As long as it stays in range the assistant says nothing; a line
+appears only when it drifts. This is why the assistant does not call a roast "too fast" early in Maillard when that
 slope is exactly what the plan asked for.
 
 **In plain terms.** Readings come with their consequence: *RoR is high → volatile aromas
-escaping*, *RoR too low → risk of baked coffee*, *RoR increasing — look after the slope*.
+escaping*, *RoR increasing — look after the slope*.
 
-**Milestones ahead.** *DRY END ~1:20*, *FCs ~2:45*, and when they arrive, *now*.
+**Milestones ahead.** *First crack in about 2:45* under the instruction; *DRY END ~1:20* and
+*FCs ~2:45* in the details.
 
-![the plan lead/lag and RoR band indicators](assets/the-guided-roast-7.7.png)
+![The details open: first crack forecast, gap, lead or lag against the plan, next step.](assets/the-guided-roast-7.7.png)
 
 ---
 
 ## Marking milestones
 
-When a milestone is detected, the assistant does not mark it for you. It proposes: the relevant
-button turns prominent, a prompt appears, and it beeps once. **Confirming is a click** — on
-**Mark DRY END**, **Mark FC START** or **Mark DROP**. The roaster stays the authority on what
+With **MANUAL**, a detected milestone is not marked for you. The assistant proposes: a
+**Confirm DRY END** or **Confirm FC START** button turns prominent, a line says what was detected, and it
+beeps once. **Confirming is a click.** [DROP](glossary.md#drop) can be marked at any time during development,
+with the **Drop** button. The roaster stays the authority on what
 happened in the drum.
 
 Each confirmed milestone re-plans the rest of the roast against reality, so targets and estimates
@@ -157,40 +152,122 @@ assistant follows: it goes back to the phase the roast is in again, offers that 
 confirmation a second time, and lets go of the re-plan it had taken on it — so the corrected mark
 is the one the rest of the roast is measured against.
 
-This is the Guided behaviour. At [Expert](getting-started.md#guided-or-expert) level there is no
+With **AUTO** on, dry end, first crack and drop are marked without asking. At [Expert](getting-started.md#guided-or-expert) level there is no
 prompt to answer: a detected milestone is marked straight away, since the assistant is not
 necessarily on screen to ask.
 
-![the plan lead/lag and RoR band indicators](assets/the-guided-roast-7.8.png)
+![Dry end detected: the assistant asks for a confirmation.](assets/the-guided-roast-7.8.png)
 
 **Charge** is marked from the panel too. If it was marked by mistake, **Cancel charge** appears
 for 15 seconds and undoes it.
 
-![the plan lead/lag and RoR band indicators](assets/the-guided-roast-7.9.png)
+![Just after charge: the Cancel charge button.](assets/the-guided-roast-7.9.png)
+
+---
+
+## AUTO: the plan drives the levers
+
+AUTO carries out the [roast plan](the-roast-plan.md) on the machine: it moves the levers you would
+have moved yourself, at the bean temperatures the plan set. It does not chase the rate of rise. It is
+off at the start of every roast.
+
+!!! danger "Stay by the roaster"
+    AUTO does not watch the beans, the smoke or the chaff, and it does not empty the drum. Keep an
+    eye and an ear on the roast, and be ready to take over.
+
+### Switching it on
+
+The **MANUAL | AUTO** switch is at the top of the panel, beside the coffee's name. **AUTO** can be
+pressed once the plan is ready, just after START; until then it is greyed out, and its tooltip says why.
+Press it during the preheat or at any point of the roast. Switched on mid-roast, it sets the levers of
+the current phase at once.
+
+AUTO also accepts a coffee you have never roasted. The plan then rests on reference values instead
+of your own roasts, so watch it more closely.
+
+### What it does
+
+AUTO acts from [CHARGE](glossary.md#charge) to [DROP](glossary.md#drop). The preheat runs as usual, and
+AUTO does not mark CHARGE.
+
+| Stage | What AUTO does |
+|---|---|
+| **Charge** | Sets the plan's burner, air and drum, and the AirWave if one is connected. On a roaster whose drum speed must not change mid-roast, such as the Skywalker, the drum then stays where it is. |
+| **Drying and Maillard** | Lowers the burner step by step after the [turning point](glossary.md#tp--turning-point), then opens the air gradually from the middle of Maillard. Marks dry end and first crack. |
+| **Development** | Lowers the burner gently, by no more than 5 % a minute just after first crack, and raises the air. |
+| **Drop** | Once the bean temperature holds at the plan's drop temperature, beeps, counts down 10 seconds, then marks DROP. |
+| **Cooling** | Cuts the burner and sets the cooling known for your roaster, then switches itself off. |
+
+The burner never goes above the ceiling set for your roaster.
+
+**Marking DROP does not empty the drum.** When the countdown starts, get ready to open the door.
+
+### What the panel shows
+
+While AUTO drives, the panel shows **● AUTO PILOTING** with the phase and the time, the temperature of
+the next step (*NEXT STEP AT 172°*), the last thing AUTO did, and the four levers with their values. A lever
+AUTO has just moved lights up for a few seconds. A button still lets you mark the next milestone
+yourself, for example if you hear first crack before it is marked.
+
+<!-- CAPTURE 7.21 — AUTO during drying: the switch on AUTO, the next step, the last action and the four levers -->
+
+![AUTO driving during drying: next step, last action, and the four levers with their values.](assets/the-guided-roast-7.21.png)
+
+<!-- CAPTURE 7.22 — AUTO during the 10-second drop countdown, Cancel auto-DROP shown -->
+
+![The drop countdown, with the button that cancels it.](assets/the-guided-roast-7.22.png)
+
+### Taking over
+
+- **Move a control, or tap one of the four levers on the panel**: AUTO pauses and the usual pages come
+  back. The levers stay where they are. Press **AUTO** to resume, **MANUAL** to switch it off.
+- **✕ Cancel auto-DROP**, during the countdown, cancels the automatic drop. AUTO keeps driving, and DROP is yours
+  to mark for this roast.
+- The [heat cut](the-window.md#cutting-the-heat-in-an-emergency) switches AUTO off.
+
+<!-- CAPTURE 7.23 — AUTO paused after a lever was touched, in Maillard -->
+
+![AUTO paused: the usual page is back and the levers are yours.](assets/the-guided-roast-7.23.png)
+
+AUTO also pauses by itself, and says so, when:
+
+- the rate of rise [crashes](glossary.md#crash) before first crack;
+- the bean temperature stops coming in. AUTO cannot be resumed until it is back, and never resumes
+  by itself;
+- it meets repeated errors.
+
+After first crack, a crash does not pause it. AUTO stops lowering the burner and raises the air by 5 %, up to
+three times, until the rate of rise picks up. On a coffee never roasted, during the first
+minute after first crack, it raises the burner as well.
+
+### Where it is available
+
+AUTO belongs to the Guided level and needs a roaster TilauScope can control. It is also in the Android, iPad and iPhone
+apps, as one of the choices offered before START.
 
 ---
 
 ## Finishing the roast
 
-**The DROP countdown** — *DROP ~0:45* — accounts for the curve flattening out at the end, so it
-does not promise a drop that is still two minutes away. Under twenty seconds it says so
-plainly: *⏱ DROP in less than 20 seconds — get ready!*
+**The time to DROP** — *Drop at 204°*, *In about 0:45* — accounts for the curve flattening out at the end, so
+it does not promise a drop that is still two minutes away. When the beans are about to reach that
+temperature, the label turns to **Now**, and the computer beeps in the last seconds.
 
-**Development is tracked against its target** as it happens: **DTR ON TARGET**, **DTR near
-target**, **DTR OFF TARGET**, **DTR DRIFTING**. The
-[DTR](glossary.md#dtr--development-time-ratio) the roast is heading for is visible while there
+**Development is tracked against its target** under **Details ›**: the target
+[DTR](glossary.md#dtr--development-time-ratio), and the *final* one the roast is heading for, while there
 is still time to influence it.
 
-**The expected colour** — *~Ag 71* on the line under the development figure — is the colour
+**The expected colour** — *~Ag 71* in the details, under the development figures — is the colour
 the roast would have if dropped now, on the ground scale of the target. TilauScope learns it from
 your own roasts measured whole: the drop temperature, the development ratio, and how this coffee
-coloured in its earlier roasts. When it falls inside the target range, the DROP button reads
-*color in range* and the coach line *in target range → envisage DROP*. It is one more input to
+coloured in its earlier roasts. When it falls inside the target range, the **Drop** button reads
+*color in range*. It is one more input to
 the drop decision, not a replacement for it. It appears once 15 roasts carry a whole-bean colour;
 weight loss plays no part in it, since two roasts with the same loss can end at different colours.
 
-![the plan lead/lag and RoR band indicators coach](assets/the-guided-roast-7.10.png)
-![the plan lead/lag and RoR band indicators expert view](assets/the-guided-roast-7.11.png)
+![Development: drop temperature and time to it.](assets/the-guided-roast-7.10.png)
+
+![The same page with the details open: target and final DTR.](assets/the-guided-roast-7.11.png)
 
 ---
 
@@ -204,12 +281,7 @@ The assistant raises problems while they can still be fixed.
 | *⚠ RoR crash — 3.4°/min lost in 15s — keep the burner where it is, raise the air by 5 % steps* | A crash after first crack on a coffee you have roasted before. The burner stays to support the reaction; the air keeps climbing. |
 | *⚠ RoR crash — 3.4°/min lost in 15s — 5 % more air and burner, step by step until the RoR picks up* | The same crash on a coffee never roasted, in the first minute after first crack. It is the one case where the burner goes back up: nothing is known yet about this coffee. |
 | *⚠ RoR too low — DROP soon* | The rate of rise has fallen so far that waiting would only bake the coffee. |
-| *↩ Recovery — RoR rebuilding after turning point* | Not a fault — the normal rebuild after [TP](glossary.md#tp--turning-point). |
-| *⚠ Extended drying: ~5:30 vs plan 4:45 — baked risk, raise heater* | Drying is running long enough to risk a [baked](glossary.md#baked) cup. |
-| *⚠ Extended Maillard — baked risk, raise heat or anticipate FCs* | The same problem, one phase later. |
 | *⚠️ Premature browning detected!* | The opposite: the roast is developing colour too early. |
-| *Flash drying risk — check FIR power* | Surface drying ahead of the core. See [flash drying](glossary.md#flash-drying). |
-| *Hold the burner — a wet lot (12.4 %) turns high, then resists* | Not a fault, a reading. A wet coffee takes the heat quickly before its water starts to leave, so it turns at a higher temperature than the plan drew — and then resists once the water does start to leave. Cutting the burner on that high turning point is the classic way to run out of heat in the middle of the roast and end up [baked](glossary.md#baked). Shown once, only when the coffee's [moisture](glossary.md#moisture-content) was measured and the turning point really did land above the plan. |
 | *⚠ Critical Gap between ET/BT — dangerous thermic gradiant* | The two probes have diverged dangerously. Never raised on a machine without an air probe. |
 | *⚠ No bean temperature coming in — advice on hold until it returns* | The bean probe has stopped reporting. Rather than repeat advice built on a temperature the coffee has left behind, the assistant holds everything it says until a fresh reading arrives, and picks up on its own when it does. |
 
@@ -217,8 +289,7 @@ Alerts name the correction, not just the condition — *raise heater*, *reduce h
 air*. An alert you cannot act on is noise.
 
 !!! warning "Alarms behave differently in Guided"
-    At Guided level, and in Expert while the assistant is running, the alarm actions configured
-    in Artisan do not fire, so that two sources of instructions cannot contradict each other. See
+    At Guided level, the alarm actions configured in Artisan do not fire, so that two sources of instructions cannot contradict each other. See
     [Getting started](getting-started.md#guided-or-expert).
 
 ---
@@ -233,7 +304,7 @@ RISK OF FIRE*.
 Once a roast is over, **Next batch**, at the top of its review, prepares the same coffee, with its charge weight, density, moisture and green
 bean temperature, and that roast as the background curve, without heating or recording anything. See [After the roast](after-the-roast.md#the-roast-review).
 
-![the cooling page](assets/the-guided-roast-7.13.png)
+![The cooling page after DROP, with the roast summary under it.](assets/the-guided-roast-7.13.png)
 
 ### Several batches in a row
 
@@ -324,8 +395,8 @@ CAPTURE 7.16 [scene:result] — the colour entry and the Exclude from learning c
 
 ## Machines TilauScope cannot drive
 
-On a read-only roaster, the control sliders are absent and the assistant gives recommendations to
-act on by hand instead. Everything else in this chapter — plan tracking, milestone suggestions,
+On a read-only roaster, the control sliders are absent, AUTO is unavailable and the assistant gives
+recommendations to act on by hand instead. Everything else in this chapter — plan tracking, milestone suggestions,
 alerts, the countdown, the end-of-roast summary — works exactly the same, because it all comes
 from reading [BT](glossary.md#bt--bean-temperature) — and
 [ET](glossary.md#et--environmental-temperature) on a machine with an air probe — not from

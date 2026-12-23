@@ -1,0 +1,79 @@
+name: Retry macOS build
+run-name: Retry macOS build
+
+# GitHub sometimes has no macOS machine free: the build waits 15 minutes, then
+# fails before its first step. This starts it again, up to 3 attempts in all.
+# A build that really ran and failed is left alone.
+
+on:
+  workflow_run:
+    workflows: [ "Build TilauScope (macOS)" ]
+    types: [ completed ]
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    # Public repository only, like the build itself. The loop below follows the
+    # later attempts, so only the first one starts it.
+    if: >-
+      github.repository == 'neuralldev/tilauscope_fork'
+      && github.event.workflow_run.run_attempt == 1
+      && github.event.workflow_run.conclusion == 'failure'
+    permissions:
+      actions: write
+    steps:
+      - name: Restart the build while no machine was available
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          MAX_ATTEMPTS: '3'
+          PAUSE_SECONDS: '600'
+        run: |
+          RUN="repos/$GH_REPO/actions/runs/$RUN_ID"
+          attempt=1
+          while true; do
+            # A job that never got a machine has no runner and no step.
+            started=$(gh api "$RUN/attempts/$attempt/jobs" \
+              --jq '[.jobs[] | select(.runner_id > 0 or (.steps | length) > 0)] | length')
+            if [ "$started" != "0" ]; then
+              echo "::notice::Attempt $attempt ran on a machine and failed - not retrying."
+              exit 0
+            fi
+            if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
+              echo "::error::No macOS machine after $attempt attempts - restart the build by hand."
+              exit 1
+            fi
+
+            sleep "$PAUSE_SECONDS"
+
+            latest=$(gh api "repos/$GH_REPO/actions/workflows/$WORKFLOW_ID/runs?per_page=1" \
+              --jq '.workflow_runs[0].id')
+            if [ "$latest" != "$RUN_ID" ]; then
+              echo "::notice::A newer macOS build exists - leaving this one."
+              exit 0
+            fi
+            # Someone may have restarted it by hand during the pause.
+            current=$(gh api "$RUN" --jq '.run_attempt')
+            if [ "$current" = "$attempt" ]; then
+              gh run rerun "$RUN_ID" --failed
+            fi
+            attempt=$((attempt + 1))
+            echo "Attempt $attempt started."
+
+            # The previous attempt stays visible for a moment after a restart.
+            while true; do
+              sleep 60
+              state=$(gh api "$RUN" --jq '"\(.run_attempt) \(.status) \(.conclusion)"') || continue
+              read -r n status conclusion <<< "$state"
+              [ "$n" -ge "$attempt" ] && [ "$status" = "completed" ] && break
+            done
+            attempt=$n
+            if [ "$conclusion" != "failure" ]; then
+              echo "::notice::Attempt $attempt finished: $conclusion."
+              exit 0
+            fi
+          done

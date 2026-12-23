@@ -1,4 +1,6 @@
 ## [5.1] 2026-12-21
+build 4
+* ⚡ [feat(docs)] : the user guide describes AUTO: how to switch it on, what it does in each phase, how to take over; The guided roast matches the current Guided screen, with 13 new screenshots
 build 3
 * ⚡ [feat(batch)] : Batch mode, off by default in Roast Setup on the computer and in the Android, iPad and iPhone apps, for several roasts of the same coffee in a row: each roast is saved by itself with nothing asked, then once DROP is marked Run new batch preheats again with the same coffee and weight (above 160 °C it waits for the drum to cool, and can be cancelled) and Stop ends the series; weight and colour can be given during the next preheat or later. On the computer each new batch takes its green weight off BeanCave's stock when its preheat starts, if Roast Setup was asked to. It replaces Restart batch
 * ⚡ [feat(batch)] : in batch mode each roast file opens with its number, as in "#44_Guji_26-12-23_1534", on the computer and in the apps
