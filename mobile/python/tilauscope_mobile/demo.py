@@ -14,6 +14,7 @@ import json
 import math
 from dataclasses import replace
 import os
+import re
 from pathlib import Path
 import tempfile
 import time
@@ -55,7 +56,7 @@ from tilaucore.drop_door import DoorState, DropDoor, parse_frame
 from tilaucore.lever_response import LeverResponse
 from tilaucore.roast_replay import Replay
 from .preheat import INPUTS, TabletPreheat
-from tilaucore.preheat import AmbientConditions
+from tilaucore.preheat import NEXT_BATCH_BELOW_C, AmbientConditions
 from .cave import Cave, chosen, lists, roast_setup, view
 from .plan import LEVELS, ROAST_DESTINATION_KEYS, ROOM_DEFAULT, TabletPlan, apply_colour_gap, generate as plan_generate, view as plan_view
 from .guided import Guide, Pilot
@@ -118,6 +119,7 @@ MQTT_MAX_PAYLOAD = 4096
 CRACK_CODES = {"cal1": 0x0000, "cal2": 0x0006, "start": 0x0001, "stop": 0x0002}
 CRACK_DELAYS_S = {"cal1": 20, "cal2": 90, "start": 40} # after Start, after Dry end, after CAL2
 CRACK_ACQUISITION_S = 30
+LINK_ALIVE = ("connecting", "verifying", "connected", "cooling", "reconnecting") # as SessionService, Android and iOS
 LATE_SAMPLING_S = 2.0 # a tick this long after the previous one: the tablet fell behind (ACQUISITION-SPEC 1b)
 LATE_SHOWN_S = 30.0 # the link pill tells it this long after the last late tick
 TICK_MIN_S = 0.5 # a tick run right after a late one samples nothing new
@@ -300,7 +302,15 @@ class Demo:
         self.reset()
 
     def reset(self) -> str:
-        """Discard the current session; the next one waits for start()."""
+        """Discard the current session; the next one waits for start(). After a roast, a batch series is over."""
+        session = getattr(self, "session", None) # none yet when the app opens
+        if session is not None and session.state == "stopped" and "charge" in session.milestones \
+                and self.setup and self.setup.get("batch"):
+            self.setup["batch"] = False
+            self._save_choice()
+        return self._new_session()
+
+    def _new_session(self) -> str:
         self._end_preheat("operator_abort")
         self.preheat = None
         self.alarms = None
@@ -324,12 +334,22 @@ class Demo:
         return self.snapshot()
 
     def next_batch(self) -> str:
-        """New roast held on a finished roast, saved just before (back to back, as the desktop's Restart batch):
-        the next preheat's card completes that roast. Any other New roast shows no card, as on the desktop."""
+        """New roast held on a finished roast, saved just before, or a new batch in batch mode: the next
+        preheat's card completes that roast. Any other New roast shows no card, as on the desktop."""
         last = self._roast_to_complete()
-        self.reset()
+        self._new_session()
         self._last_roast = last
         return self.snapshot()
+
+    def _batch_view(self) -> dict | None:
+        """Batch mode, chosen in Roast Setup for this series; None when off. `ready`: the drum has cooled
+        enough to preheat again, or no roaster is read any more."""
+        if not (self.setup and self.setup.get("batch")):
+            return None
+        live = self._live_after_roast().get("bt_c")
+        lost = self.link is not None and self.link["state"] not in LINK_ALIVE # it ended without "idle", and stays so
+        return {"ready": self.link is None or lost or (live is not None and live <= NEXT_BATCH_BELOW_C), "lost": lost,
+                "below_c": NEXT_BATCH_BELOW_C}
 
     def _roast_to_complete(self) -> dict | None:
         """The roast leaving the screen, saved but missing its roasted weight or whole colour; else None."""
@@ -558,6 +578,7 @@ class Demo:
             raise ValueError("A bean temperature is a number")
         clean["title"] = str(values.get("title") or "").strip() or clean["title"]
         clean["decrease"] = bool(values.get("decrease"))
+        clean["batch"] = bool(values.get("batch"))
         green = values.get("green")
         if green is not None:
             self.session.set_weight("green", green)
@@ -1148,7 +1169,20 @@ class Demo:
         destination = str(getattr(bean, "destination", "") or "").strip().lower()
         profile["tilau_roast_destination"] = destination if destination in ROAST_DESTINATION_KEYS \
             else self._plan_settings()["roast_destination"]
+        number = self._batch_number()
+        if number:
+            profile["roastbatchprefix"], profile["roastbatchnr"] = "#", number
         return profile
+
+    def _batch_number(self) -> int:
+        """In batch mode, the number after the highest one held here, the computer's roasts included; a roast
+        already saved keeps the number its file name opens with. 0: no number."""
+        if self.session.exported:
+            named = re.match(r"#(\d+)_", self.session.exported)
+            return int(named.group(1)) if named else 0
+        if not (self.setup and self.setup.get("batch")):
+            return 0
+        return 1 + max((m.batch_nr for origin, m in self.roasts.records() if origin != "shared"), default=0) if self.roasts else 1
 
     def roast_label(self, data: str = "") -> str:
         """The desktop's 30 mm label in the chosen template, laid out by the core (tilaucore.label_30mm):
@@ -2511,7 +2545,7 @@ class Demo:
             "weights_g": dict(session.weights),
             "last_roast": {k: v for k, v in self._last_roast.items() if k != "process"} if self._last_roast else None,
             "colours": dict(session.colours), "colour_levels": colour_levels(),
-            "exported": session.exported,
+            "exported": session.exported, "batch": self._batch_view(),
             "coffee": {"name": self.coffee["name"], "stock_g": self.coffee["stock_g"], "decrease": self.setup["decrease"]}
                       if self.coffee else None,
             "stock_move": session.stock_move,

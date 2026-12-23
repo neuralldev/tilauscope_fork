@@ -36,6 +36,15 @@ numbering on without opening Artisan's own batch dialog.
     The batch number shown is a forecast. It is only consumed at [DROP](glossary.md#drop),
     so opening and closing the sheet, or abandoning a roast, never burns a number.
 
+A numbered roast carries its number at the head of its file name: *#44_Guji_26-12-23_1534*. A
+roast without a number has no prefix at all.
+
+**Batch mode**, off each time the sheet opens, is for several roasts of the same coffee in a row.
+Each roast is then saved by itself, and the next one goes back to preheating without this sheet.
+Batch mode numbers its roasts, so it turns **track batches** on and keeps it on; the box stays
+ticked for the roasts that follow, until you untick it. See
+[Several batches in a row](the-guided-roast.md#several-batches-in-a-row).
+
 **Green weight** drives everything downstream — the roast plan, the stock count, the
 [weight loss](glossary.md#weight-loss) figure. It opens on the weight of the last batch of this
 coffee, marked *last batch*, since a bag is usually worked through at one batch size. That
@@ -44,12 +53,17 @@ scale or the weight typed in, because a roast planned on last week's weight prod
 plan and a meaningless yield.
 
 Ticking **Decrease bean stock by this weight after OK** takes the batch out of the bag's
-stock in BeanCave, with no second entry.
+stock in BeanCave, with no second entry. In batch mode, every new batch takes the same
+weight out when its preheat starts. If BeanCave is open at that moment, it reloads to show the new
+stock, and an edit not yet saved in its form is lost.
 
 **↺ Rebuild from bean** regenerates the descriptive bean text that Artisan stores in the
 roast file, straight from the BeanCave record.
 
-![ROAST tab, fully populated](assets/preparing-a-roast-5.1.png)
+<!-- CAPTURE 5.1 [scene:setup_batch] — the ⬥ ROAST tab filled in, Batch mode on: the number the roast will receive, track batches ticked, the green weight confirmed -->
+
+![The ROAST tab, filled in, with Batch mode on and the number the roast will receive.](assets/preparing-a-roast-5.1.png)
+
 ![the Batch block, checked and unchecked.](assets/preparing-a-roast-5.2.png)
 
 ### Weighing from the scale
@@ -260,15 +274,15 @@ Choosing **PID OFF** also removes TilauPID from the preheating status immediatel
 
 Under *Roast automation*, four milestones can be marked automatically. The boxes start from the
 defaults set in [Configuration → DETECTION](configuration.md#-detection--how-milestones-get-marked-automatically)
-and hold **for this roast only**: a box that differs from its default carries a yellow **changed**
-tag, and every box goes back to its default when the roast is stopped after Charge, or when
-monitoring is switched off. Quitting the application never keeps a one-roast choice as a default.
+and hold **for this roast, or for the whole series in batch mode**: a box that differs from its default carries a yellow **changed**
+tag, and every box goes back to its default when the roast, or the series, is stopped after Charge, or when
+monitoring is switched off. Quitting the application never keeps such a choice as a default.
 
-<!-- CAPTURE 5.19 [scene:setup_auto_changed] — the ⚙ MORE OPTIONS tab, Roast automation card: the line "For this roast only — the
-defaults are in Configuration › Detection; back to them when the roast ends.", Auto Drop ticked
+<!-- CAPTURE 5.19 [scene:setup_auto_changed] — the ⚙ MORE OPTIONS tab, Roast automation card: the line "For this roast, or
+this batch of roasts. The defaults are in Configuration › Detection and come back at the end.", Auto Drop ticked
 against an unticked default so its yellow "changed" tag shows. -->
 
-![The Roast automation card: for this roast only, Auto Drop ticked against its default and tagged changed.](assets/preparing-a-roast-5.19.png)
+![The Roast automation card: for this roast or this batch of roasts, Auto Drop ticked against its default and tagged changed.](assets/preparing-a-roast-5.19.png)
 
 | Option | What it does |
 |---|---|

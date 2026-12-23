@@ -94,8 +94,9 @@ Monitoring and recording keep running, so you can watch the temperature come dow
 On a machine TilauScope cannot command, the message asks you to turn the burner off yourself
 instead. The heat cut still stops every automation.
 
-**RESET**, or turning monitoring off, releases the red state and gives the panel its normal look
-back.
+**RESET**, turning monitoring off, or running a new batch in
+[batch mode](the-guided-roast.md#several-batches-in-a-row), releases the red state and gives the
+panel its normal look back.
 
 <!-- CAPTURE 2.2b [scene:window_heatcut] — the panel just after the heat cut fires: red border, "HEAT CUT" message, red
      timer, and the flame button greyed out. Reproduce with the simulator running, then hold the

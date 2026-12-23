@@ -150,12 +150,12 @@ input.field:focus{border-color:var(--blue)}
 .lic-head{display:flex;align-items:baseline;gap:12px}.lic-head span{font-size:15px;color:var(--sub)}
 .lic-sub{font-size:13px!important;color:var(--muted)!important}
 .lic-text{flex:1;min-height:0;overflow-y:auto;margin:0;background:var(--surface);border-radius:16px;padding:18px 20px;font-family:ui-monospace,"SF Mono",monospace;font-size:13px;line-height:1.55;color:var(--sub);white-space:pre-wrap}
-/* A phone held in landscape (PHONE-SPEC 5.5): the side nav whole (pictos, names, subtitles) and narrower, Back and the
-   title on one line; the content scrolls inside itself; rows, fields and sheets lower */
+/* A phone held in landscape (PHONE-SPEC 5.5): the side nav whole (pictos, names, subtitles) and narrower, the
+   title under Back; the content scrolls inside itself; rows, fields and sheets lower */
 
- :where(.phone) nav{width:184px;padding:6px 8px;gap:3px;display:grid;grid-template-columns:auto 1fr;align-content:start;overflow-y:auto}
+ :where(.phone) nav{width:184px;padding:6px 8px;gap:3px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;overflow-y:auto}
  :where(.phone) #back{height:34px;margin:0;padding:0 6px 0 2px;font-size:14px}
- :where(.phone) nav h2{margin:0 0 0 4px;font-size:17px;align-self:center}
+ :where(.phone) nav h2{margin:0 0 2px 8px;font-size:17px} /* under Back: side by side, a long language cuts it */
  :where(.phone) .tab{grid-column:1/-1;height:40px;padding:0 8px;gap:8px;font-size:14px;border-radius:11px}:where(.phone) .tab small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  :where(.phone) .tab span{min-width:0}
  :where(.phone) main{padding:10px 14px;gap:10px}
@@ -167,6 +167,7 @@ input.field:focus{border-color:var(--blue)}
  :where(.phone) .row:has(.btn + .btn),:where(.phone) .row:has(.facts),:where(.phone) .row:has(.curbtn){flex-wrap:wrap;row-gap:6px;padding:8px 0}
  :where(.phone) .row:has(.btn + .btn)>.k,:where(.phone) .row:has(.facts)>.k,:where(.phone) .row:has(.curbtn)>.k{width:100%}
  :where(.phone) .btn{white-space:nowrap}
+ :where(.phone) .lbls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} /* five across are too narrow for their names */
  :where(.phone) .field{height:40px;padding:0 10px;font-size:15px;border-radius:10px;min-width:0}
  :where(.phone) .head{gap:10px;height:32px}:where(.phone) .head span:first-child{width:140px!important}:where(.phone) .head span:last-child{width:136px!important} /* the Controls columns, as the rows */
  :where(.phone) .stepper{width:136px;height:40px}:where(.phone) .stepper button{width:40px;height:40px}:where(.phone) .stepper b{font-size:15px}

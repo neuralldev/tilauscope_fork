@@ -27,6 +27,8 @@ PREHEAT_BAND_C: Final[float] = 2.0
 PREHEAT_NEAR_C: Final[float] = 15.0
 #: Past this a time to target has stopped meaning anything: the rate is near zero.
 PREHEAT_ETA_CAP_S: Final[float] = 45 * 60.0
+#: Batch mode: the next preheat starts once the roast just dropped has cooled to this BT.
+NEXT_BATCH_BELOW_C: Final[float] = 160.0
 
 
 def preheat_eta(delta: float, rate: float | None) -> float | None:

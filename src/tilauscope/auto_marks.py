@@ -1,7 +1,7 @@
 #
 # ABOUT
 # The four automatic milestones: their defaults, and the choice Roast Setup makes
-# for one roast only.
+# for one roast, or one batch series.
 
 # LICENSE
 # This file is part of TilauScope, a fork of Artisan Roaster Scope.
@@ -21,8 +21,8 @@
 """Auto Charge, Auto Drop (Artisan's Auto Mark flags), Auto Dry End and Auto First Crack.
 
 Configuration › Detection (and Artisan's Events dialog) sets the defaults; Roast Setup
-sets them for the roast it starts, and the defaults come back at the STOP of that roast
-once charged, or at any OFF. While a roast holds its own choice, the defaults wait aside:
+sets them for the roast it starts, or for its whole batch series, and the defaults come
+back at the STOP of that roast once charged, or at any OFF. While a roast holds its own choice, the defaults wait aside:
 what Configuration › Detection shows and the settings save is them. A flag an alarm or a
 button changes during the roast stays with that roast.
 """
@@ -62,10 +62,19 @@ def set_defaults(aw: Any, values: dict[str, bool]) -> None:
 
 
 def choose_for_roast(aw: Any, values: dict[str, bool]) -> None:
-    """Roast Setup: these milestones for the roast it starts only."""
+    """Roast Setup: these milestones for the roast it starts; each new batch of its series asks for them again."""
     if getattr(aw, '_tilau_auto_marks_defaults', None) is None:
         aw._tilau_auto_marks_defaults = _current(aw)
+    aw._tilau_auto_marks_choice = dict(values)
     _apply(aw, {**_current(aw), **values})
+
+
+def choice(aw: Any) -> dict[str, bool] | None:
+    """What Roast Setup chose for the roast in progress; None when it runs on the defaults."""
+    chosen = getattr(aw, '_tilau_auto_marks_choice', None)
+    if chosen is None or getattr(aw, '_tilau_auto_marks_defaults', None) is None:
+        return None
+    return dict(chosen)
 
 
 def end_roast(aw: Any) -> None:

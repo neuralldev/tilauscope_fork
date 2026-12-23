@@ -30,6 +30,7 @@ from PyQt6.QtWidgets import (QApplication) # @UnusedImport @Reimport  @Unresolve
 
 # Import QWebEngineView for both PyQt6 and PyQt5
 
+from tilaucore.units import recorded_weight_loss
 from tilauscope.tilauscope_types import (THEME, RoastingPhase, normalize_timeindex, estimate_ror_dt, find_turning_point_index, dominant_dev_ror_event)
 from artisanlib.util import convertRoRstrict, convertTemp
 from tilauscope.cave.analysis import _phase_split, _total_and_dtr
@@ -120,9 +121,8 @@ class ViewerMultiMixin:
             drop_offset_c=self.roast_drop_offset_c(data))
         dtr_target = sum(lvl_th['dtr']) / 2.0
         wl_target = lvl_th['wl_target']
-        wl   = c.get('weight_loss', None)
-        try: wl = round(float(wl), 1) if wl not in (None, 0.0, 'N/A') else None
-        except (TypeError, ValueError): wl = None
+        wl = recorded_weight_loss(c.get('weight_loss'))
+        wl = round(wl, 1) if wl is not None else None
         # every roast in the operator's unit: a comparison may mix °C and °F files
         unit = str(getattr(getattr(self.aw, 'qmc', None), 'mode', mode) or mode)
         def _ror(key):

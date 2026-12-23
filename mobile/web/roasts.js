@@ -120,7 +120,7 @@ var RoastsTab = (function () {
     opened = null;
     $("rlist").querySelectorAll(".rr").forEach(function (b) { b.onclick = function () { if (blend) pickRoast(b.dataset.k); else select(b.dataset.k); }; });
     if (!blend) $("rlist").querySelectorAll(".rlane").forEach(swipe); // no bin while roasts are picked for a blend
-    $("rsorts").innerHTML = SORTS.map(function (s) { return '<button data-s="' + s[0] + '"' + (s[0] === sort ? ' class="on"' : "") + ">" + esc(s[1]) + (s[0] === sort ? " ↓" : "") + "</button>"; }).join("");
+    $("rsorts").innerHTML = SORTS.map(function (s) { return '<button data-s="' + s[0] + '"' + (s[0] === sort ? ' class="on"' : "") + ">" + esc(s[1]) + (s[0] === sort ? "\u00a0↓" : "") + "</button>"; }).join("");
     $("rsorts").querySelectorAll("button").forEach(function (b) { b.onclick = function () { sort = b.dataset.s; remember(); renderList(); }; });
     $("rfilter").innerHTML = filter ? '<button class="filt" id="rclear">' + esc(filter.name) + ' ✕</button><span class="sb">' + (list.length === 1 ? trt("{0} roast", list.length) : trt("{0} roasts", list.length)) + "</span>" : "";
     if ($("rclear")) $("rclear").onclick = function () { filter = null; renderList(); };

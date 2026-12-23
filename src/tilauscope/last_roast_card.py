@@ -4,7 +4,7 @@
 
 """The last roast of a back-to-back, completed during the next preheat.
 
-"Restart batch" saves the roast that just dropped without its roasted weight
+Batch mode saves the roast that just dropped without its roasted weight
 and colour: the result form is skipped so the next batch can start. This card,
 on the preheat page of the assistant, lets the operator weigh it and read its
 whole-bean colour while the drum heats up. Every field is optional: nothing

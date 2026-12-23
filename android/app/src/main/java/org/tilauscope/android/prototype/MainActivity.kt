@@ -578,10 +578,11 @@ class MainActivity : Activity() {
         if (pageLoaded) web.evaluateJavascript("window.onLink && onLink($state)", null)
     }
 
-    /** A roast runs for minutes without a touch: the screen stays on while recording, and during a roaster check. */
+    /** A roast runs for minutes without a touch: the screen stays on while recording, while its roast link
+     *  still cools the roaster (a new batch may wait for it), and during a roaster check. */
     private fun keepScreenOn() {
         val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-        if (recording || checking) window.addFlags(flag) else window.clearFlags(flag)
+        if (recording || checking || session?.roastLinkHeld == true) window.addFlags(flag) else window.clearFlags(flag)
     }
 
     /** A roaster check's report, by its file name. */

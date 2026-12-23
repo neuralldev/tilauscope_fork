@@ -35,6 +35,7 @@ from PyQt6.QtWidgets import (QApplication, QMessageBox) # @UnusedImport @Reimpor
 # Import QWebEngineView for both PyQt6 and PyQt5
 
 from tilaucore.roast_colour import agtron_scale_for, agtron_text, roast_agtron
+from tilaucore.units import recorded_weight_loss
 from tilauscope.roasters import canonical_roaster_name
 from tilauscope.tilauscope_types import THEME, resolve_color_system
 from tilauscope.brew_advisor import BrewInput, WaterProfile
@@ -219,7 +220,7 @@ class AnalysisMixin:
 
         inp = BrewInput(
             ground_color=ground, whole_color=whole, color_system=color_system,
-            weight_loss=_num(computed.get("weight_loss", 0.0)),
+            weight_loss=recorded_weight_loss(computed.get("weight_loss")) or 0.0,
             density=_num(getattr(matched_bean, "density", 0.0)),
             water_activity=_num(getattr(matched_bean, "water_activity", 0.0)),
             green_moisture=_num(getattr(matched_bean, "last_humidity", 0.0)),
@@ -298,14 +299,10 @@ class AnalysisMixin:
         else:
             drying_pct = maillard_pct = development_pct = 0
 
-        weight_loss = computed.get("weight_loss", 0.0)
         defect_weight = computed.get("roast_defects_loss", 0.0)
         total, dtr_pct_val = _total_and_dtr(computed)
 
-        try:
-            wl_val = float(weight_loss) if weight_loss not in {0.0, "N/A"} else None
-        except (ValueError, TypeError):
-            wl_val = None
+        wl_val = recorded_weight_loss(computed.get("weight_loss"))
 
         # ── Agtron label ──────────────────────────────────────────────────
         # A category name is only put on a GROUND reading: the scale behind those

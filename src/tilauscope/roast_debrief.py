@@ -369,6 +369,8 @@ def build_debrief(profile: dict, snapshot: "dict | None" = None,
 
     # weight loss
     loss = _pos(computed.get("weight_loss"))
+    if loss is not None and loss >= 100.0:
+        loss = None   # Artisan's figure for a roast not weighed yet
     if loss is None:
         w = profile.get("weight") or []
         if len(w) >= 2:

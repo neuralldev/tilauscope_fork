@@ -230,39 +230,67 @@ door & cooling tray, keep drum spinning. Don't cut main power until BT < 50°*, 
 **NOT COOLING** state and, if the beans are not cooling, an unambiguous *⚠ BEANS NOT COOLING -
 RISK OF FIRE*.
 
-For a second batch on a hot machine, **Restart batch** handles the whole turnaround on the same
-coffee: it stops and saves the roast, resets, re-injects the same coffee, the same charge
-weight and the coffee's density, moisture and green bean temperature, and starts preheating. Below the cooling threshold it goes immediately; above it, the
-click **arms** the sequence — cooling continues and the relaunch fires on its own when the
-threshold is crossed. A second click disarms it.
-
-A roast that is already over can be followed the same way from its review: **Next batch**, at the
-top of the review, prepares the same coffee, with its charge weight, density, moisture and green
+Once a roast is over, **Next batch**, at the top of its review, prepares the same coffee, with its charge weight, density, moisture and green
 bean temperature, and that roast as the background curve, without heating or recording anything. See [After the roast](after-the-roast.md#the-roast-review).
 
-A batch relaunched this way is saved without its result form. While the next batch preheats,
-the preheat page of the assistant shows a **Last roast** card for it: its roasted weight and its
-whole-bean colour (Agtron) can be entered there, typed in and confirmed with Enter, or taken with
-**From scale** and **From meter** when a scale or a colour meter is set up. Each value is written
-into that roast's file as soon as it is entered. A roasted weight that is not below the green
-weight is refused with a message, since a roast only loses weight. The weight shows the weight loss and whether it is low, in range or high for the
-planned roast level; the colour shows its roast level and the colour the plan aimed for. Ground
-colour is not asked here.
+![the cooling page](assets/the-guided-roast-7.13.png)
+
+### Several batches in a row
+
+With **Batch mode** on in [Roast Setup](preparing-a-roast.md#the-bean-and-the-batch), nothing is
+asked at the end of a roast. The cooling page offers two buttons:
+
+- **Run new batch** saves the roast and starts preheating again, with the same coffee, the same
+  charge weight and the coffee's density, moisture and green bean temperature. Below 160 °C it goes
+  at once. Above, it waits for the drum to cool and leaves by itself; meanwhile the button reads
+  **Cancel the new batch**. The wait needs the bean probe: if it stops answering, its red alert
+  stays on screen and no preheat starts until readings are back.
+- **Stop** saves the roast and ends the series.
+
+When the cooling page is not on screen, the STOP button at the top of the window asks the same
+question after DROP. Every roast of the series is saved, a failed one included; delete it from the
+Roasts tab if you do not want to keep it. If a roast cannot be saved, the series stops and the
+result form opens, so the roast is not lost.
+
+The file goes to BeanCave's roast folder, where the Roasts tab lists it, and weight and colour
+entered later are written into it. If Artisan's own autosave points to another folder, Artisan
+still writes its copy there.
+
+A [heat cut](the-window.md#cutting-the-heat-in-an-emergency) cancels a new batch that is waiting.
+**Run new batch** can still be pressed afterwards: the new preheat starts with the heat cut released
+and ready to be used again.
+
+The Android, iPad and iPhone apps work the same way: Batch mode is in their Roast Setup, and the
+two buttons take the place of **New roast** and **Save roast** at the end of the roast. A roast
+stopped before DROP is saved by itself too, but **Run new batch** is not offered, since the beans
+may still be in the drum. Without
+Batch mode, a roast can be saved with nothing filled in, or thrown away.
+
+<!-- CAPTURE 7.20 [scene:window_cooling_batch] — the assistant's cooling page in batch mode, bean temperature above 160 °C: Stop and Run new batch -->
+
+![The cooling page in batch mode: Stop on the left, Run new batch on the right.](assets/the-guided-roast-7.20.png)
+
+While the next batch preheats, the preheat page of the assistant shows a **Last roast** card for
+the roast before: its roasted weight and its whole-bean colour (Agtron) can be entered there,
+typed in and confirmed with Enter, or taken with **From scale** and **From meter** when a scale
+or a colour meter is set up. Each value is written into that roast's file as soon as it is
+entered. A roasted weight that is not below the green weight is refused with a message, since a
+roast only loses weight. The weight shows the weight loss and whether it is low, in range or
+high for the planned roast level; the colour shows its roast level and the colour the plan aimed
+for. Ground colour is not asked here.
 
 Entering them is optional. The card disappears at [CHARGE](glossary.md#charge), with no reminder
 (it comes back if CHARGE is undone, and goes if the preheat is stopped before it),
 and whatever is left out can be filled in later from the Roasts tab (see
 [Finishing a roast later](after-the-roast.md#finishing-a-roast-later)). Nothing is lost.
 
-<!-- CAPTURE 7.19 [scene:window_preheat_last_roast] — the assistant's preheat page after Restart batch: the Last roast card under the coach line, weight and colour entered -->
+<!-- CAPTURE 7.19 [scene:window_preheat_last_roast] — the assistant's preheat page of a new batch: the Last roast card under the coach line, weight and colour entered -->
 
-![The assistant's preheat page after Restart batch, the Last roast card under the coach line.](assets/the-guided-roast-7.19.png)
+![The assistant's preheat page of a new batch, the Last roast card under the coach line.](assets/the-guided-roast-7.19.png)
 
-<!-- CAPTURE 7.18 [scene:last_roast] — the Last roast card of the preheat page after Restart batch: roasted weight entered with its weight loss "in range", whole-bean colour entered with its level and "planned N" -->
+<!-- CAPTURE 7.18 [scene:last_roast] — the Last roast card of a new batch's preheat page: roasted weight entered with its weight loss "in range", whole-bean colour entered with its level and "planned N" -->
 
 ![The Last roast card during the next preheat: the roasted weight with its weight loss in range, and the whole-bean colour with its level and the planned colour.](assets/the-guided-roast-7.18.png)
-
-![the cooling page](assets/the-guided-roast-7.13.png)
 
 ---
 

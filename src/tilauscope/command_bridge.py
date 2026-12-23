@@ -286,11 +286,25 @@ class CommandBridge(QObject):
             return {'status': 'rejected', 'reason': 'BAD_MESSAGE'}
         if op == 'stop':
             return self._recorder_stop(tm, roasting, save)
+        if op == 'new_batch':   # batch mode: now, or by itself once the drum has cooled
+            if not tm.run_new_batch():
+                return {'status': 'rejected', 'reason': 'RECORDING'}
+            return {'status': 'ok', 'waiting_below': round(tm.new_batch_below()) if tm._batch_waiting else None}
+        if op == 'cancel_new_batch':
+            tm.cancel_new_batch()
+            return {'status': 'ok'}
         return {'status': 'rejected', 'reason': 'BAD_MESSAGE'}
 
     def _recorder_stop(self, tm, roasting, save) -> dict:
         """STOP with the §5 save flag: None=desktop default, False=don't write
-        (non-destructive), True=persist even if autosave is off."""
+        (non-destructive), True=persist even if autosave is off, 'discard'=throw
+        the roast away (confirmed on the phone), only once DROP is marked."""
+        if getattr(self._aw, '_tilau_batch_mode', False):
+            if roasting:
+                tm.toggle_start_stop(False)   # the window saves the roast by itself and says so
+            return {'status': 'ok'}
+        if save == 'discard' and not milestone_marked(self._aw.qmc.timeindex, 6):
+            return {'status': 'rejected', 'reason': 'RECORDING'}  # beans in the drum: nothing stopped
         if save is None:  # follow the desktop autosave setting (OffRecorder decides)
             if roasting:
                 tm.toggle_start_stop(False)
@@ -305,6 +319,14 @@ class CommandBridge(QObject):
                 tm.toggle_start_stop(False)
         finally:
             qmc.autosaveflag = old
+        if save == 'discard':
+            r = self._do_discard(True)
+            if r.get('status') == 'ok':
+                tm._clear_emergency_state()   # as the desktop's RESET: HEAT CUT works again for the next roast
+                tm._clear_no_reading_face()
+                tm.hide_roast_review()
+                tm.clear_live_events()
+            return r
         if not save:  # stopped, nothing written (non-destructive "finish on Artisan")
             self._broadcast_event({'kind': 'recorder', 'state': 'stopped', 'saved': False})
             return {'status': 'ok', 'saved': False}
@@ -345,14 +367,7 @@ class CommandBridge(QObject):
                     break
             if not directory:
                 return {'status': 'rejected', 'reason': 'NOTHING_TO_SAVE', 'saved': False}
-            prefix = ''
-            if qmc.autosaveprefix:
-                prefix = qmc.autosaveprefix
-            elif qmc.batchcounter > -1 and qmc.roastbatchnr > 0:
-                prefix = qmc.batchprefix + str(qmc.roastbatchnr)
-            elif qmc.batchprefix:
-                prefix = qmc.batchprefix
-            path = os.path.join(directory, aw.generateFilename(prefix=prefix))
+            path = os.path.join(directory, aw.tilauscope_main.roast_file_name())
             if bool(aw.fileSave(path)):
                 return {'status': 'ok', 'saved': True, 'path': path}
             return {'status': 'rejected', 'reason': 'NOTHING_TO_SAVE', 'saved': False}

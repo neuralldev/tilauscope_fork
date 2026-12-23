@@ -500,6 +500,11 @@ class LiveMixin:
                     self.lcds.tg_lcd.update_minmax(fv)
 
                 self.curr_bt = fv
+                if self._batch_waiting:
+                    try:   # its own guard: a fault here must not cost this sample its readouts
+                        self._tick_batch_wait(fv)
+                    except Exception as e:  # pylint: disable=broad-except
+                        self._log_update_failure(data, e)
                 try:
                     p = qmc.phases
                     # phase_defs: (key, phase_index 0-based in self.phases, p start idx, p end idx)
@@ -757,6 +762,8 @@ class LiveMixin:
                 # to steer: the review takes their place. Deferred so the stop
                 # path (result dialog, save, cooling) finishes first.
                 if not self.is_roasting:
+                    self._batch_waiting = False
+                    QTimer.singleShot(800, self._end_batch_series)   # whatever stopped it; Artisan finishes first
                     QTimer.singleShot(0, self.show_roast_review)
                 else:
                     self.hide_roast_review()

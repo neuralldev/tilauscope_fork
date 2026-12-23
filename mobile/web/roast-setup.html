@@ -112,6 +112,8 @@
    <div class="card"><div class="eb" id="ebgreen"></div>
     <div class="big"><label class="weight" id="greenzone"><input id="green" type="number" inputmode="numeric" placeholder="—"><span>g</span></label><div id="scale"></div></div>
     <div id="stockbox"></div></div>
+   <div class="card" style="flex-direction:row;align-items:center;gap:14px"><div style="flex:1;min-width:0"><div class="eb" id="bmhead"></div>
+    <span class="sb" data-i18n>Several roasts of the same coffee in a row. Each one is saved by itself.</span></div><span class="seg" style="padding:3px" id="bmon"><button data-on="0" style="height:34px;padding:0 14px" data-i18n>Off</button><button data-on="1" style="height:34px;padding:0 14px" data-i18n>On</button></span></div>
    <div class="card"><div class="eb" id="ebbefore"></div>
     <div class="f"><label data-i18n>Density</label><input class="in short" id="density" inputmode="decimal" placeholder="—"><span class="u">g/l</span><button class="mini" id="measure"></button></div>
     <div id="denscard" class="hidden"></div>
@@ -128,8 +130,11 @@
 <script>
 "use strict";
 // The desktop's Roast Setup for the chosen coffee: what goes into the roast file and the stock.
-var cave = null, coffee = null, snap = null, devices = {}, sc = null, asked = false, decrease = true, volume = 100, measuring = false, meter = null, mmWoke = false, mmReleased = false; // meter: the moisture & density meter's last state
+var cave = null, coffee = null, snap = null, devices = {}, sc = null, asked = false, decrease = true, batch = false, volume = 100, measuring = false, meter = null, mmWoke = false, mmReleased = false; // meter: the moisture & density meter's last state
 
+$("bmhead").textContent = caps(tr("Batch mode"));
+function renderBatch() { $("bmon").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", (b.dataset.on === "1") === batch); }); }
+$("bmon").querySelectorAll("button").forEach(function (b) { b.onclick = function () { batch = b.dataset.on === "1"; renderBatch(); }; });
 $("phhead").textContent = caps(tr("Preheat · TilauPID")); $("ebgreen").textContent = caps(tr("Green weight")); $("ebbefore").textContent = caps(tr("Before the roast"));
 $("measure").textContent = "⚖ " + tr("Measure");
 $("title").textContent = caps(tr("Roast setup"));
@@ -285,6 +290,8 @@ function fill() {
   $("title").textContent = caps(trt("Roast setup — {0}", coffee.name));
   $("green").value = s.green || (snap && snap.weights_g.green) || "";
   decrease = s.decrease;
+  batch = !!s.batch;
+  renderBatch();
   $("density").value = shown(s.density, 0);
   $("moisture").value = shown(s.moisture, 1);
   $("greens_temp").value = shown(s.greens_temp ? shownT(s.greens_temp) : 0, 1);
@@ -383,7 +390,7 @@ function ready() {
   if (!bad && target != null && !(target >= 50 && target <= 300)) // as the session checks it, said in the unit shown
     bad = ["phtarget", UNIT === "F" ? tr("A preheat target is between 122 and 572 °F") : tr("A preheat target is between 50 and 300 °C")];
   if (bad) { $(bad[0]).classList.add("bad"); toast(bad[1]); return; }
-  send("set_roast_setup", JSON.stringify({ green: g === "" ? null : parseInt(g, 10), decrease: cave.owner !== "computer" && decrease,
+  send("set_roast_setup", JSON.stringify({ green: g === "" ? null : parseInt(g, 10), decrease: cave.owner !== "computer" && decrease, batch: batch,
     density: num("density"), moisture: num("moisture"), greens_temp: num("greens_temp") ? typedT(num("greens_temp")) : 0, title: $("rtitle").value,
     preheat: { on: preheat.on, input: preheat.input, target: target, typed: preheat.typed } }));
 }

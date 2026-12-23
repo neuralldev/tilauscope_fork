@@ -92,6 +92,13 @@ def _locked_sliders(aw) -> list:
         return []
 
 
+def _batch_state(aw) -> str:
+    """Batch mode as the phone's STOP sheet needs it: off, on, or a new batch waiting for the drum to cool."""
+    if not getattr(aw, '_tilau_batch_mode', False):
+        return 'off'
+    return 'waiting' if getattr(getattr(aw, 'tilauscope_main', None), '_batch_waiting', False) else 'on'
+
+
 def _num(v) -> Optional[float]:
     # Artisan uses -1 as the "no reading" sentinel; NaN also occurs.
     try:
@@ -237,7 +244,8 @@ class TelemetryTap(QObject):
             # `recording` rides along on every tick so the client can reconcile
             # state each second instead of relying only on the edge event.
             tele = {'bt': bt, 'et': et, 'has_et': has_et, 'ror': ror, 'phase': phase,
-                    'clock': round(now, 1), 'ltime': ltime, 'recording': rec}
+                    'clock': round(now, 1), 'ltime': ltime, 'recording': rec,
+                    'batch': _batch_state(self._aw)}
             if charge_t is not None:
                 tele['t'] = round(now - charge_t, 1)
             sliders = _read_sliders(self._aw)
@@ -388,4 +396,4 @@ class TelemetryTap(QObject):
                 'axes': _axes(qmc), 'colors': _colors(qmc),
                 'series': {'t': t_ser, 'bt': bt_ser, 'et': et_ser, 'ror': ror_ser},
                 'markers': markers, 'sliders': _read_sliders(self._aw),
-                'locked': _locked_sliders(self._aw)}
+                'locked': _locked_sliders(self._aw), 'batch': _batch_state(self._aw)}

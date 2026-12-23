@@ -71,7 +71,13 @@ so the contact marks [DROP](#drop) at that instant instead of from the curve. Se
 
 Roasting a second batch immediately after the first, while the machine is still hot. It
 needs different handling from a cold start, which is why TilauScope has a dedicated mode for
-it.
+it: [batch mode](#batch-mode).
+
+#### Batch mode
+
+Several roasts of the same coffee in a row. Each one is saved by itself and numbered, and the next
+goes straight back to preheating. See
+[Several batches in a row](the-guided-roast.md#several-batches-in-a-row).
 
 ---
 

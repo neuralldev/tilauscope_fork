@@ -41,7 +41,7 @@ from tilauscope.sack_manager import prompt_release_if_emptied
 from tilauscope import moisturemeters
 from tilauscope.moisturemeters import MoistureReading
 from tilauscope.moisture_window import MoistureFloatWindow, Target, apply_reading, form_bounds
-from PyQt6.QtCore    import Qt, QPropertyAnimation, pyqtSlot, QTimer, QSettings, QSize
+from PyQt6.QtCore    import Qt, QPoint, QPropertyAnimation, pyqtSlot, QTimer, QSettings, QSize
 from PyQt6.QtCore import QThread, QObject, pyqtSignal
 from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
@@ -55,7 +55,7 @@ from PyQt6.QtWidgets import (
     QListWidget, QListWidgetItem, QTableWidget, QTableWidgetItem,
     QHeaderView, QSizeGrip, QSplitter, QAbstractItemView, QFileDialog,
 )
-from PyQt6.QtGui import QColor, QFont, QKeyEvent, QFontMetrics, QIcon, QPainter, QLinearGradient, QPen
+from PyQt6.QtGui import QColor, QFont, QKeyEvent, QFontMetrics, QIcon, QPainter, QPaintEvent, QLinearGradient, QPen
 from PyQt6.QtCore import QEvent, QRectF
 from tilaucore.roast_colour import ColourSeries, agtron_scale_for, from_agtron, to_agtron
 
@@ -242,6 +242,27 @@ def _input_row(label_text: str, widget: QWidget) -> QHBoxLayout:
 # advances the counter: SETUP previews it, RESULT edits the already-assigned value.
 # ─────────────────────────────────────────────────────────────────────────────
 
+class _Switch(QCheckBox):
+    """An on/off switch: the check box's behaviour, drawn as a track and a knob."""
+
+    def sizeHint(self) -> QSize:  # noqa: N802  (Qt override)
+        return QSize(46, 26)
+
+    def hitButton(self, pos: QPoint) -> bool:  # noqa: N802  (Qt override)
+        return self.rect().contains(pos)
+
+    def paintEvent(self, _event: QPaintEvent) -> None:  # noqa: N802  (Qt override)
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        on, h = self.isChecked(), 26
+        p.setPen(QPen(QColor(THEME['ACCENT']), 2) if self.hasFocus() else Qt.PenStyle.NoPen)
+        p.setBrush(QColor(THEME['SUCCESS'] if on else THEME['SURFACE2']))
+        p.drawRoundedRect(1, 1, 44, h - 2, h / 2 - 1, h / 2 - 1)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(THEME['BG'] if on else THEME['TEXT']))
+        p.drawEllipse(24 if on else 4, 4, h - 8, h - 8)
+
+
 class _BatchBlock(QFrame):
     """Compact batch widget with two rendering modes.
 
@@ -309,6 +330,9 @@ class _BatchBlock(QFrame):
             self._track_cb.setStyleSheet(
                 f"QCheckBox {{ color: {THEME['SUCCESS']}; font-size: 11px;"
                 f"spacing: 6px; }}"
+                # locked by batch mode it still reads as ticked: the theme draws every disabled box empty
+                f"QCheckBox::indicator:checked:disabled {{ background-color: {THEME['SUBTEXT']};"
+                f"border-color: {THEME['SUBTEXT']}; }}"
             )
             self._track_cb.toggled.connect(self._refresh)
             self._prefix_edit.textChanged.connect(lambda _=None: self._refresh())
@@ -414,6 +438,14 @@ class _BatchBlock(QFrame):
                 if label else QApplication.translate("tilauscope_roast_setup", "unassigned"))
             self._hint.setText("" if label else QApplication.translate(
                 "tilauscope_roast_setup", "no batch number for this roast"))
+
+    def require_tracking(self, required: bool) -> None:
+        """Batch mode numbers its roasts: tracking is on and stays on while it is chosen."""
+        if required:
+            self._track_cb.setChecked(True)
+        else:
+            self._track_cb.setChecked(self._aw.qmc.batchcounter > -1)
+        self._track_cb.setEnabled(not required)
 
     # ── persistence ───────────────────────────────────────────────────────
     def apply_to_qmc(self) -> None:
@@ -2396,12 +2428,15 @@ def _default_autosave_prefix(qmc: Any) -> str:
         '~batch~_~title~_~yy~-~mm~-~dd~_~hour~~minute~',
     )
     prefix = qmc.autosaveprefix
-    if prefix != '' and '~~' not in prefix and prefix not in _bad_exact:
+    ## The two templates written here follow the counter, on or off, at each setup.
+    _own = ('~batch_~title_~date_~time', '~title_~date_~time')
+    if prefix != '' and '~~' not in prefix and prefix not in _bad_exact + _own:
         return prefix
     ## Valid, clean template: ~date = yy-MM-dd, ~time = hhmm.
     ## See generateFilename/parseAutosaveprefix (fields list) in main.py.
     ## Artisan's batch counter, -1 when off; the number itself lands at DROP.
-    if qmc.batchcounter > -1:
+    ## A simulated roast gets none: "~batch" would read "#0".
+    if qmc.batchcounter > -1 and getattr(getattr(qmc, 'aw', None), 'simulator', None) is None:
         return '~batch_~title_~date_~time'
     return '~title_~date_~time'
 
@@ -2824,6 +2859,30 @@ class RoastSetupDialog(QDialog):
         self._batch_block.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
         t1.addWidget(self._batch_block)
 
+        # Batch mode: off at each setup, chosen for this series only
+        batch_mode_row = QFrame()
+        batch_mode_row.setStyleSheet(
+            f"QFrame {{ background: {THEME['SURFACE']}; border: 1px solid {THEME['BORDER']}; border-radius: 10px; }}"
+            f"QLabel {{ border: none; background: transparent; }}")
+        mode_lay = QHBoxLayout(batch_mode_row)
+        mode_lay.setContentsMargins(14, 10, 14, 10)
+        mode_text = QVBoxLayout()
+        mode_text.setSpacing(2)
+        mode_title = QLabel(QApplication.translate("tilauscope_roast_setup", "Batch mode"))
+        mode_title.setStyleSheet(f"color: {THEME['TEXT']}; font-size: 14px; font-weight: 600;")
+        mode_hint = QLabel(QApplication.translate(
+            "tilauscope_roast_setup", "Several roasts of the same coffee in a row. Each one is saved by itself."))
+        mode_hint.setWordWrap(True)
+        mode_hint.setStyleSheet(f"color: {THEME['SUBTEXT']}; font-size: 12px;")
+        mode_text.addWidget(mode_title)
+        mode_text.addWidget(mode_hint)
+        self._batch_mode_switch = _Switch()
+        self._batch_mode_switch.setAccessibleName(mode_title.text())
+        mode_lay.addLayout(mode_text, 1)
+        mode_lay.addWidget(self._batch_mode_switch, 0, Qt.AlignmentFlag.AlignVCenter)
+        self._batch_mode_switch.toggled.connect(self._batch_block.require_tracking)
+        t1.addWidget(batch_mode_row)
+
         # Green weight
         t1.addWidget(_section_label(QApplication.translate("tilauscope_roast_setup", "Green weight")))
         weight_row = QHBoxLayout()
@@ -2858,7 +2917,7 @@ class RoastSetupDialog(QDialog):
         self._decrease_stock_cb = QCheckBox(QApplication.translate("tilauscope_roast_setup", "Decrease bean stock by this weight after OK"))
         self._decrease_stock_cb.setChecked(not alone)
         t1.addWidget(self._decrease_stock_cb)
-        for widget in (batch_label, self._batch_block, self._decrease_stock_cb):
+        for widget in (batch_label, self._batch_block, batch_mode_row, self._decrease_stock_cb):
             widget.setVisible(not alone)
 
         # Physical properties moved to ⚙ OPTIONS tab (see _build_optional_tab2)
@@ -3656,10 +3715,10 @@ class RoastSetupDialog(QDialog):
         auto_c.setContentsMargins(16, 10, 16, 10)
         auto_c.setSpacing(6)
 
-        # One line, the card's only one: what is checked here holds for this roast only.
+        # One line, the card's only one: what is checked here holds for this roast, or its batch series.
         scope_lbl = QLabel(QApplication.translate(
             "tilauscope_roast_setup",
-            "For this roast only — the defaults are in Configuration › Detection; back to them when the roast ends."))
+            "For this roast, or this batch of roasts. The defaults are in Configuration › Detection and come back at the end."))
         scope_lbl.setStyleSheet(f"color: {THEME['SUBTEXT']}; font-size: 11px; border: none;")
         scope_lbl.setWordWrap(True)
         auto_c.addWidget(scope_lbl)
@@ -4068,7 +4127,6 @@ class RoastSetupDialog(QDialog):
             # Title
             qmc.title            = title
             qmc.title_show_always = True
-            qmc.autosaveprefix = _default_autosave_prefix(qmc)
 
             # Beans text
             qmc.beans            = beans
@@ -4124,6 +4182,7 @@ class RoastSetupDialog(QDialog):
                 self._batch_block.apply_to_qmc()
             except Exception as exc:  # noqa: BLE001
                 _log.warning("RoastSetupDialog: batch apply failed: %s", exc)
+            qmc.autosaveprefix = _default_autosave_prefix(qmc)   # reads the counter just set
 
             # if ambient values are detectable and window exists
             room = self._room_window()
@@ -4269,7 +4328,7 @@ class RoastSetupDialog(QDialog):
                 )
                 de_checked = False
                 self._auto_dry_end_cb.setChecked(False)
-        # For this roast only: the defaults come back when it ends
+        # For this roast, or each batch of the series: the defaults come back at the end
         auto_marks.choose_for_roast(self._aw, {
             'charge': self._auto_charge_cb.isChecked(), 'drop': self._auto_drop_cb.isChecked(),
             'dry_end': de_checked, 'first_crack': self._auto_fc_cb.isChecked()})
@@ -4283,6 +4342,13 @@ class RoastSetupDialog(QDialog):
                     self._aw.loadAlarms(alarms_path)
             except Exception as exc:  # noqa: BLE001
                 _log.warning("RoastSetupDialog: plan alarms not loaded: %s", exc)
+
+        # The window reads both at the end of each roast of the series.
+        self._aw._tilau_batch_mode = self._batch_mode_switch.isChecked()
+        self._aw._tilau_batch_simulated = 0
+        self._aw._tilau_batch_stock_due = False   # the first batch's weight is taken below
+        self._aw._tilau_batch_stock = ((self._bean.uuid, green_weight) if self._decrease_stock_cb.isChecked()
+                                       and green_weight > 0 and self._bean.uuid else None)
 
         # ── Decrease stock ─────────────────────────────────────────────────
         if self._decrease_stock_cb.isChecked() and green_weight > 0 and self._bean.uuid:

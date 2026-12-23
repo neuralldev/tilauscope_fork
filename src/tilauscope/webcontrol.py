@@ -752,7 +752,7 @@ class TilauWebControl:
 
     async def _after_command(self, ws, ref, res: dict) -> None:
         ack = {"ref_seq": ref, "status": res.get('status', 'rejected')}
-        for k in ('reason', 'saved', 'path'):
+        for k in ('reason', 'saved', 'path', 'waiting_below'):
             if res.get(k) is not None:
                 ack[k] = res[k]
         await self._send(ws, 'ack', ack)

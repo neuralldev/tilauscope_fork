@@ -42,6 +42,7 @@ from tilauscope.tilauscope_types import (GreenBean, AGTRON_SCALES, AgtronScale, 
     get_ror_color_by_phase, get_ror_ideal_band,
     format_batch_label)
 from tilauscope.theme_qss import style_combo_popup, tint, tooltip_qss
+from tilaucore.preheat import NEXT_BATCH_BELOW_C
 from tilaucore.roast_colour import ColourModel, fit_colour_model, in_agtron_scale, roast_agtron
 from tilauscope.roasters import RoasterContext, machine_value, roast_context_for
 from tilauscope.probe_visibility import et_available_for
@@ -3246,7 +3247,6 @@ class _CoolingPage(QWidget):
     """
 
     _SAFE_STOP_TEMP = 50.0  # Temperature below which fans can be stopped
-    _NEXT_BATCH_IDLE = 160.0 # Typical target to start stabilization for next batch
 
     def _safe_stop_c(self) -> float:
         """Where the cooling ends, °C: the roaster's own (roasters.json), else the default."""
@@ -3296,23 +3296,28 @@ class _CoolingPage(QWidget):
         self.btn_cool_end.clicked.connect(lambda: aw.qmc.markCoolSignal.emit(False))
         self.btn_cool_end.setEnabled(False)
 
-        # ── Bouton Relance back-to-back (armable) ─────────────────────────────
-        # Visible seulement quand un batch suivant est prévu. Sous le seuil BBP
-        # (vert) : relance immédiate. Au-dessus (ambre) : le clic arme la relance,
-        # qui part seule au franchissement du seuil ; second clic = désarmement.
-        self.btn_relaunch = _ContextButton(
-            QApplication.translate("tilauscope_roast_assistant", "Restart batch"),
-            QApplication.translate("tilauscope_roast_assistant", "save incomplete → preheat, same bean"),
-            style='dim',
-        )
-        self._relaunch_base_text = self.btn_relaunch.text()
-        self._tpl_relaunch_armed = (
-            QApplication.translate("tilauscope_roast_assistant", "⏳ Armed — cancel")
-            + "\n" + QApplication.translate("tilauscope_roast_assistant", "auto relaunch at {0}°"))
-        self._relaunch_armed = False
-        self._bbp_ready = False
-        self.btn_relaunch.clicked.connect(self._on_relaunch)
-        self.btn_relaunch.setVisible(False)
+        # ── Batch mode: run a new batch, or stop the series ───────────────────
+        # Shown in batch mode only. The window holds the wait (run_new_batch):
+        # above the threshold (amber) the batch leaves by itself once the drum has
+        # cooled, and a second click cancels it.
+        self._new_batch_text = (
+            QApplication.translate("tilauscope_roast_assistant", "Run new batch") + "\n"
+            + QApplication.translate("tilauscope_roast_assistant", "preheat, same coffee"))
+        self._tpl_batch_waiting = (
+            QApplication.translate("tilauscope_roast_assistant", "Cancel the new batch") + "\n"
+            + QApplication.translate("tilauscope_roast_assistant", "starts by itself at {0}°"))
+        self.btn_new_batch = _ContextButton(self._new_batch_text, style='dim')
+        self.btn_new_batch.clicked.connect(self._on_new_batch)
+        self.btn_batch_stop = _ContextButton(
+            QApplication.translate("Button", "Stop"),
+            QApplication.translate("tilauscope_roast_assistant", "roast saved"), style='cancel')
+        self.btn_batch_stop.clicked.connect(self._on_batch_stop)
+        batch_row = QHBoxLayout()
+        batch_row.setSpacing(6)
+        batch_row.addWidget(self.btn_batch_stop, 1)
+        batch_row.addWidget(self.btn_new_batch, 2)
+        self.btn_new_batch.setVisible(False)
+        self.btn_batch_stop.setVisible(False)
 
         # ── End of Roast summary ──────────────────────────────────────────────
         self._eor_frame = QFrame()
@@ -3485,7 +3490,7 @@ class _CoolingPage(QWidget):
         layout.addLayout(self._prog_row)
         layout.addWidget(self.coach)
         layout.addWidget(self.btn_cool_end)
-        layout.addWidget(self.btn_relaunch)
+        layout.addLayout(batch_row)
         layout.addWidget(self._eor_frame)
 
         # ── Translation cache (hot-path: called every 1 Hz refresh) ──────────
@@ -3568,8 +3573,8 @@ class _CoolingPage(QWidget):
         # inatteignable en °F, et le seuil d'ETA était faux.)
         warm_ror    = -5.0  if mode_c else -5.0 * 1.8
         ror_min     = -1.0  if mode_c else -1.0 * 1.8
-        bbp_temp    = 160.0 if mode_c else fromCtoFstrict(160.0)
-        target_temp = self._NEXT_BATCH_IDLE if next_batch_planned else self._safe_stop_c()
+        bbp_temp    = NEXT_BATCH_BELOW_C if mode_c else fromCtoFstrict(NEXT_BATCH_BELOW_C)
+        target_temp = NEXT_BATCH_BELOW_C if next_batch_planned else self._safe_stop_c()
         target_temp = target_temp if mode_c else fromCtoFstrict(target_temp)
 
         not_cooling = (bt > ceiling_bt and ror > warm_ror)
@@ -3628,61 +3633,32 @@ class _CoolingPage(QWidget):
         cool_ready = bt <= safe_temp
         self.btn_cool_end.set_active(cool_ready, style='purple' if cool_ready else 'dim')
 
-        # ── Relance back-to-back (armable) ────────────────────────────────────
-        # Sous le seuil BBP : verte, relance immédiate au clic. Au-dessus :
-        # ambre, le clic arme — au franchissement du seuil la séquence part
-        # seule (STOP sans formulaire, sauvegarde silencieuse, RESET, preheat).
-        self.btn_relaunch.setVisible(next_batch_planned)
-        if next_batch_planned:
-            self._bbp_ready = bt <= bbp_temp
-            if self._relaunch_armed and self._bbp_ready:
-                # Seuil franchi pendant l'armement → tir automatique (one-shot),
-                # DIFFÉRÉ hors du cycle de refresh : la séquence STOP arrête
-                # l'assistant et manipule le stack — pas de réentrance ici.
-                self._relaunch_armed = False
-                self.btn_relaunch.setText(self._relaunch_base_text)
-                QTimer.singleShot(0, self._trigger_relaunch)
-            elif self._relaunch_armed:
-                self.btn_relaunch.set_active(True, style='warn')
-                self.btn_relaunch.setText(self._tpl_relaunch_armed.format(f"{bbp_temp:.0f}"))
-            else:
-                self.btn_relaunch.set_active(True, style='ok' if self._bbp_ready else 'warn')
-                self.btn_relaunch.setText(self._relaunch_base_text)
-        else:
-            self._relaunch_armed = False
+        # ── Batch mode ────────────────────────────────────────────────────────
+        # Green below the threshold, the click preheats at once; amber above it.
+        offered = next_batch_planned and milestone_marked(self.aw.qmc.timeindex, 6)
+        self.btn_new_batch.setVisible(offered)
+        self.btn_batch_stop.setVisible(offered)
+        if offered:
+            waiting = bool(getattr(getattr(self.aw, 'tilauscope_main', None), '_batch_waiting', False))
+            self.btn_new_batch.set_style('ok' if bt <= bbp_temp and not waiting else 'warn')
+            self.btn_new_batch.setText(
+                self._tpl_batch_waiting.format(f"{bbp_temp:.0f}") if waiting else self._new_batch_text)
 
         # ── C : End of Roast summary ──────────────────────────────────────────
         self._populate_eor_summary(plan, agtron_target, agtron_pred)
 
-    def _on_relaunch(self) -> None:
-        """Clic sur « Restart batch » : désarme si armé ; relance immédiate
-        si la BT est déjà sous le seuil BBP ; sinon ARME — la relance partira
-        automatiquement au franchissement du seuil (voir refresh)."""
-        if self._relaunch_armed:
-            self._relaunch_armed = False
-            self.btn_relaunch.setText(self._relaunch_base_text)
-            return
-        if self._bbp_ready:
-            self._trigger_relaunch()
-        else:
-            self._relaunch_armed = True
+    def _on_new_batch(self) -> None:
+        """Run a new batch, or cancel the one waiting; the text follows at once, not at the next sample."""
+        main = self.aw.tilauscope_main
+        if main._batch_waiting:
+            main.cancel_new_batch()
+            self.btn_new_batch.setText(self._new_batch_text)
+        elif main.run_new_batch() and main._batch_waiting:
+            self.btn_new_batch.setText(self._tpl_batch_waiting.format(f"{main.new_batch_below():.0f}"))
 
-    def _trigger_relaunch(self) -> None:
-        """Relance back-to-back : délègue l'orchestration à TilauScope
-        (STOP sans formulaire, sauvegarde silencieuse de l'alog incomplet,
-        RESET, ré-injection — même grain, même charge verte — START preheat)."""
-        try:
-            main = getattr(self.aw, 'tilauscope_main', None)
-            if main is not None:
-                # Le panneau force son redémarrage au prochain START quel que
-                # soit le niveau opérateur (en Standard/Expert l'auto-start
-                # n'existe pas) — même grain, plan neuf avec heat-soak.
-                panel = getattr(main, 'roast_assistant', None)
-                if panel is not None:
-                    panel._relaunch_requested = True
-                main.relaunch_batch()
-        except Exception as e:  # pylint: disable=broad-except
-            _logd.warning(f"relaunch batch failed: {e}")
+    def _on_batch_stop(self) -> None:
+        """The series ends; the window saves the roast by itself, as after any STOP in batch mode."""
+        self.aw.tilauscope_main.toggle_start_stop(False)
 
     def _soak_hint(self) -> str:
         """Complément back-to-back du coach cooling : correction heat-soak que
@@ -5792,12 +5768,6 @@ class RoastAssistantPanel(QWidget):
         self._refresh_alarm_banner()
         self._bean_header.set_coach_switch_available(False, self._tr_ap_blocked_inactive)
         self._rp = None   # libère le générateur et son cache historique
-        # Désarme la relance back-to-back : un armement ne doit jamais
-        # survivre à la session (tir surprise au cooling du roast suivant).
-        try:
-            self._page_drop._relaunch_armed = False
-        except (AttributeError, RuntimeError):
-            pass
         self._setup_bar.set_active(False)
         self._setup_bar.show_combos(True)
         self._bean_header.set_active(False)
@@ -7170,7 +7140,7 @@ class RoastAssistantPanel(QWidget):
             self._page_drop.refresh(
                 bt=bt, et=et, ror=ror,
                 ror_hist=self._ror_hist,
-                next_batch_planned=self.aw.qmc.batchcounter > -1,
+                next_batch_planned=bool(getattr(self.aw, "_tilau_batch_mode", False)),
                 # Bilan EOR sur le plan INITIAL figé : l'adhérence doit se
                 # mesurer contre la prédiction de départ, pas contre le plan
                 # vivant re-ancré (trivialement bon par construction).

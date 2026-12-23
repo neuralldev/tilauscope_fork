@@ -81,6 +81,7 @@ class SessionService : Service() {
     val bluetoothEnabled get() = scanner.enabled
     private var link: Tc4Link? = null // main thread only
     @Volatile private var linkRoast = false // the roast link: it outlives the page, ends with the roast (read by the worker)
+    val roastLinkHeld get() = linkRoast
     private var linkState: String? = null // last state handed to the session
     private var releaseWhenIdle = false // the roast ended while the roaster still cools: leave once it is let go
     private var extractor: AirWaveLink? = null // main thread only

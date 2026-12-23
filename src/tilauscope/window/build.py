@@ -316,6 +316,8 @@ class BuildMixin:
 
         self.is_pid_active:bool = False
         self.curr_bt:float = None
+        self._batch_waiting: bool = False      # a new batch leaves by itself once the drum is cool enough
+        self._relaunch_pending: bool = False   # STOP asked by a new batch: no result form
 
     def _wire_after_build(self, message: str) -> None:
         """Everything that needs the widgets to exist: geometry, effects, hooks.
@@ -580,7 +582,7 @@ class BuildMixin:
         self.btn_start_stop.setIconSize(QSize(18, 18))
         self.btn_start_stop.setText(QApplication.translate('Button', 'START'))
         self.btn_start_stop.setToolTip(QApplication.translate('Tooltip', 'Start recording'))
-        self.btn_start_stop.clicked.connect(self.toggle_start_stop)
+        self.btn_start_stop.clicked.connect(self._on_start_stop_clicked)
         self.btn_start_stop.setStyleSheet(QSS_COMPACT_START)
         apply_icon(self.btn_start_stop, SVG_PLAY, COL_ON_LIGHT_FILL)
         self.update_button_style(self.btn_start_stop, False)

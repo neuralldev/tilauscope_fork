@@ -86,6 +86,16 @@ def round_to(value: float, digits: int = 1) -> float:
     return float(round(value)) if digits <= 0 else round(value, digits)
 
 
+def recorded_weight_loss(value: object) -> float | None:
+    """A roast file's computed weight loss, %; None when there is none, or 100 %, Artisan's figure for a roast
+    not weighed yet."""
+    try:
+        loss = float(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+    return loss if 0.0 < loss < 100.0 else None
+
+
 def weight_loss_pct(green: float, roasted: float) -> float:
     """Weight lost in roasting, % of the green weight; 0 when it cannot be told."""
     if green == 0 or roasted > green:

@@ -13726,6 +13726,11 @@ class ApplicationWindow(QMainWindow):
     def generateFilename(self,prefix:str='',previewmode:int=0) -> str:
         filename = ''
         try:
+            ## TILAU ## a saved roast is named with its own batch number, not the next one; without a number, no prefix
+            if previewmode == 0:
+                from tilaucore.roast_memory import file_name_template
+                prefix = file_name_template(prefix, self.qmc.roastbatchprefix, self.qmc.roastbatchnr,
+                    self.qmc.roastbatchpos, self.qmc.batchprefix)
             if prefix == '':
                 title = None
                 if  self.qmc.title != '' and self.qmc.title != QApplication.translate('Scope Title', 'TilauScope'): ## TILAU ##
@@ -14015,6 +14020,10 @@ class ApplicationWindow(QMainWindow):
                 elif self.qmc.batchprefix != '':
                     prefix += self.qmc.batchprefix
                 filename = self.generateFilename(prefix=prefix)
+                ## TILAU ## OFF saves again the batch roast STOP saved: into its own file, never a second one
+                from tilaucore.roast_memory import saved_batch_name
+                filename = saved_batch_name(self.curFile or '', self.qmc.autosavepath,
+                    self.qmc.roastbatchprefix, self.qmc.roastbatchnr) or filename
                 filename_path = os.path.join(self.qmc.autosavepath,filename)
                 oldDir = str(QDir.current())
                 res = QDir.setCurrent(self.qmc.autosavepath)
@@ -14031,7 +14040,11 @@ class ApplicationWindow(QMainWindow):
                     except Exception as ex: # pylint: disable=broad-except
                         _log.debug('alog index refresh skipped: %s', ex)
                     self.sendmessage(QApplication.translate('Message','Profile {0} saved in: {1}').format(filename,self.qmc.autosavepath))
+                    ## TILAU ## a batch roast saved in BeanCave's folder stays the current file: weight and colour go there
+                    before = self.curFile or ''
                     self.setCurrentFile(filename_path,self.qmc.autosaveaddtorecentfilesflag)
+                    if saved_batch_name(before, os.path.dirname(before), self.qmc.roastbatchprefix, self.qmc.roastbatchnr):
+                        self.setCurrentFile(before, False)
                     self.qmc.fileCleanSignal.emit()
                 else:
                     self.sendmessage(QApplication.translate('Message','Autosave path does not exist. Autosave failed.'))

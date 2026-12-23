@@ -14,7 +14,7 @@
 # TiLau 2025
 
 from PyQt6.QtWidgets import (QApplication, QWidget, QSizePolicy, QMenu,
-                             QPushButton, QLayout)
+                             QPushButton, QLayout, QMessageBox)
 from PyQt6.QtCore import Qt, QTimer, QSize, pyqtSlot, QSettings
 from PyQt6.QtGui import QColor, QPalette, QCursor, QPixmap, QIcon, QImage, QKeySequence
 from PyQt6.QtCore import pyqtSignal
@@ -25,11 +25,16 @@ import logging
 from typing import Final
 
 from artisanlib.main import ApplicationWindow
+from artisanlib.util import fromCtoFstrict
+
+from tilaucore.preheat import NEXT_BATCH_BELOW_C
 
 from tilauscope.beancave import BeancaveDlg
 from tilauscope.last_roast_card import last_roast_of
+from tilauscope import auto_marks
+from tilauscope.cave.common import take_bean_stock
 from tilauscope.cave.lifecycle import live_beancave
-from tilauscope.tilauscope_types import THEME, _IS_MACOS, TilauMessageBox, log_screens
+from tilauscope.tilauscope_types import THEME, _IS_MACOS, TilauMessageBox, log_screens, show_styled_message
 from tilauscope.header_icons import (
     SVG_POWER, SVG_PLAY, SVG_STOP,
     SVG_RESET, SVG_BEANCAVE, SVG_ASSISTANT, SVG_SWAP, COL_DISABLED,
@@ -955,6 +960,7 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
             self._refresh_beancave_availability()
             self._refresh_emergency_visibility()
         else:
+            self._relaunch_pending = False   # OFF while a new batch leaves: nothing heats again
             if self.is_roasting: # if stop is pressed during a roast, we first stop recording.
                 self.toggle_start_stop(pressed=False, force=True)
             self.msg_lbl.setText(self.build_end_of_roast())
@@ -1019,30 +1025,73 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
 
 
 
-    # ── Relance back-to-back (bouton « Restart batch » de la page cooling) ─────
+    # ── Batch mode ────────────────────────────────────────────────────────────
+    # Chosen in Roast Setup, held on aw for the series: each roast is saved by
+    # itself, then the operator runs a new batch or stops the series. The wait
+    # for the drum lives here, so the assistant, the header's STOP and the phone
+    # all drive the same one.
+
+    def new_batch_below(self) -> float:
+        """BT under which a new batch may preheat, in the display unit."""
+        return NEXT_BATCH_BELOW_C if self.aw.qmc.mode == 'C' else fromCtoFstrict(NEXT_BATCH_BELOW_C)
+
+    def run_new_batch(self) -> bool:
+        """Preheat again now, or by itself once the drum is cool enough. False when no batch can follow."""
+        if not (getattr(self.aw, '_tilau_batch_mode', False) and self.aw.qmc.flagstart
+                and self._milestone_marked(6)):
+            return False
+        if self.curr_bt is not None and self.curr_bt <= self.new_batch_below():
+            self.relaunch_batch()
+        else:
+            self._batch_waiting = True
+            self._refresh_cooling_text()
+        return True
+
+    def cancel_new_batch(self) -> None:
+        self._batch_waiting = False
+        self._refresh_cooling_text()
+
+    def _tick_batch_wait(self, bt: float) -> None:
+        """At each BT while a new batch waits: it leaves once the drum has cooled."""
+        if not self._milestone_marked(6):   # DROP undone: the roast goes on
+            self.cancel_new_batch()
+        elif bt <= self.new_batch_below():
+            self._batch_waiting = False
+            QTimer.singleShot(0, self.relaunch_batch)   # STOP and RESET never run inside a sample
 
     def relaunch_batch(self) -> None:
-        """Relance back-to-back « mode batch » (design validé) : STOP SANS
-        formulaire de résultat, sauvegarde SILENCIEUSE de l'alog courant —
-        incomplet, poids/couleur facultatifs sur la carte « Last roast » de la
-        préchauffe suivante — puis RESET, ré-injection de la session et START
-        preheat."""
+        """STOP without the result form, silent save, RESET, same coffee and weight
+        back in place, START preheat. Weight and colour stay optional, on the
+        next preheat's « Last roast » card or later in BeanCave."""
+        self._batch_waiting = False
+        panel = getattr(self, 'roast_assistant', None)
+        # Read before STOP, which gives a borrowed level back and stops the assistant:
+        # a roast piloted from the phone goes on in Expert, one that was guided is guided again.
+        borrowed = self._level_before_replay is not None and not self.replay_enabled
+        guided = bool(getattr(panel, 'is_active', False))
+        marks = auto_marks.choice(self.aw)   # the STOP gives the defaults back
+        self._relaunch_pending = True   # court-circuite le formulaire de résultat ; OFF et la coupure l'annulent
         if self.is_roasting:
-            self._relaunch_pending = True   # court-circuite le formulaire de résultat
             self.toggle_start_stop(False, force=True)
             # laisser Artisan terminer sa fin de roast (mêmes 800 ms que le
             # formulaire) avant la sauvegarde + reset
-            QTimer.singleShot(900, self._relaunch_continue)
+            QTimer.singleShot(900, lambda: self._relaunch_continue(borrowed, guided, marks))
         else:
-            self._relaunch_continue()
+            self._relaunch_continue(borrowed, guided, marks)
 
-
-    def _relaunch_continue(self) -> None:
+    def _relaunch_continue(self, borrowed: bool = False, guided: bool = False,
+                           marks: dict[str, bool] | None = None) -> None:
         """Phase 2 de la relance : sauvegarde silencieuse, capture de la
         session, RESET, ré-injection, START (preheat). L'assistant redémarre
         avec le même grain et un plan neuf incluant la correction heat-soak."""
+        if not self._relaunch_pending:
+            self._end_batch_series()   # OFF or the heat cut pressed since the STOP: saved, no new preheat
+            return
         self._relaunch_pending = False
         qmc = self.aw.qmc
+        if qmc.flagstart:
+            return   # Artisan declined the STOP: that roast goes on
+        self._restore_setup_identity()
         # capture AVANT le reset qui efface title/beans/weight et les mesures du vert
         title = getattr(self.aw, '_tilau_live_title', '') or (qmc.title or '')
         beans = getattr(self.aw, '_tilau_live_beans', '') or (getattr(qmc, 'beans', '') or '')
@@ -1056,11 +1105,13 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
         # pas de relance : on ne reset jamais par-dessus un roast non sauvé
         saved = self._save_current_roast_silently()
         if not saved:
+            self._batch_not_saved()
             return
+        self.aw._tilau_batch_stock_due = True   # taken when the new batch really starts, by itself or by hand
         # The roast just saved is completed during the next preheat, on the
         # assistant's card; whatever is not entered by CHARGE stays for later.
+        panel = getattr(self, 'roast_assistant', None)
         try:
-            panel = getattr(self, 'roast_assistant', None)
             last = last_roast_of(self.aw, self.aw.getProfile() or {}, saved, getattr(panel, '_bean', None))
         except Exception as e:  # pylint: disable=broad-except
             _log.warning(f"relaunch: last roast not kept for completion: {e}")
@@ -1068,11 +1119,87 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
         if not self._reset_with_session(title, beans, green_w, w_unit, greens):
             return   # l'utilisateur a annulé l'invite résiduelle : pas de back-to-back, pas de carte
         self.aw._tilau_last_roast = last
+        # As RESET does: a heat cut or a silent probe of the roast before must not leave
+        # the new preheat with its HEAT CUT button dead and its probe watch spent.
+        if self._emergency_latched:
+            self._clear_emergency_state()
+            qmc.silent_alarms = self._operator_level == "guided"   # the cut silenced them until the next ON
+        self._clear_no_reading_face()
+        if marks is not None:
+            auto_marks.choose_for_roast(self.aw, marks)
+        if borrowed:
+            self._borrow_expert_level()
+        elif guided:
+            panel._relaunch_requested = True   # same help as the roast before, whatever the level
         self.toggle_start_stop(False)   # équivalent clic START (branche sur is_roasting)
         if not getattr(self, 'preheating', False):
             # START refused (no meter, playback cancelled, recorder declined): no preheat,
             # so no card either, or a later unrelated preheat would write into this roast
             self.aw._tilau_last_roast = None
+            if borrowed:
+                self._restore_replay_level()
+            elif guided:
+                panel._relaunch_requested = False
+
+    def _take_batch_stock(self) -> None:
+        """The green weight of the new batch that has just started, taken once."""
+        if not getattr(self.aw, '_tilau_batch_stock_due', False):
+            return
+        self.aw._tilau_batch_stock_due = False
+        stock = getattr(self.aw, '_tilau_batch_stock', None)   # (coffee, grams) when Roast Setup takes the stock
+        if stock and self.aw.simulator is None and not take_bean_stock(*stock, getattr(self.aw, 'beancaveWindow', None)):
+            _log.warning("new batch: green weight not taken off the stock")
+
+    def _end_batch_series(self) -> None:
+        """A recording ended without a new batch: the charged roast is saved by itself, the series is over."""
+        if (self._relaunch_pending or self.aw.qmc.flagstart
+                or not getattr(self.aw, '_tilau_batch_mode', False) or not self._has_charged_roast()):
+            return   # a preheat stopped before CHARGE leaves the batch as Roast Setup chose it
+        self._restore_setup_identity()
+        if not self._save_current_roast_silently():
+            self._batch_not_saved()
+            return
+        self.aw._tilau_batch_mode = False
+        self.msg_lbl.setText(QApplication.translate(
+            "tilauscope_window", "Roast saved — add weight and colour in BeanCave when you like."))
+        host = getattr(self.aw, 'tilau_web_host', None)
+        if host is not None:
+            host.publish_event({'kind': 'recorder', 'state': 'stopped', 'saved': True})
+
+    def _batch_not_saved(self) -> None:
+        """The silent save failed: the series ends on the result form, never on a lost roast."""
+        self.aw._tilau_batch_mode = False
+        self._open_roast_result_dialog()
+
+    def _on_start_stop_clicked(self, _checked: bool = False) -> None:
+        """The header's START/STOP. In batch mode, once dropped, it asks what the
+        assistant's cooling page offers, when that page is not on screen."""
+        page = getattr(getattr(self, 'roast_assistant', None), '_page_drop', None)
+        if (self.is_roasting and getattr(self.aw, '_tilau_batch_mode', False) and self._milestone_marked(6)
+                and not (page is not None and page.btn_new_batch.isVisible())):
+            waiting = self._batch_waiting
+            self._batch_waiting = False   # held: no batch leaves under the open question
+            choice = show_styled_message(
+                self, QApplication.translate("tilauscope_roast_setup", "Batch mode"),
+                QApplication.translate("tilauscope_window", "This roast is saved by itself."),
+                QMessageBox.Icon.Question, buttons=[
+                    QApplication.translate("Button", "Cancel"),
+                    QApplication.translate("Button", "Stop"),
+                    QApplication.translate("tilauscope_roast_assistant", "Cancel the new batch") if waiting
+                    else QApplication.translate("tilauscope_roast_assistant", "Run new batch")])
+            if not self.is_roasting or not self._milestone_marked(6):
+                return   # stopped, left from the phone, or DROP undone while the question was open
+            if choice == 1:
+                self.toggle_start_stop(False)
+            elif choice == 2:
+                if waiting:
+                    self.cancel_new_batch()
+                else:
+                    self.run_new_batch()
+            elif waiting:
+                self.run_new_batch()   # dismissed: the wait goes on
+            return
+        self.toggle_start_stop(False)
 
     # ── Drag handle handlers ────────────────────────────────────────────────────
     # Le drag passe uniquement par la handle — plus de détection childAt() fragile.

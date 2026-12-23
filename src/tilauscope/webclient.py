@@ -158,6 +158,8 @@ body.noet .read.et,body.noet .read.dt{display:none}   /* machine without an ET p
 .schoice.save:disabled{background:var(--overlay);opacity:.55}
 .schoice.save:disabled .t{color:var(--sub)}.schoice.save:disabled .d{color:var(--sub)}
 .schoice.finish{background:var(--overlay)}
+.schoice.discard{background:none;border:1px solid var(--red)}.schoice.discard .t{color:var(--red)}
+.schoice.discard.ask{background:var(--red)}.schoice.discard.ask .t,.schoice.discard.ask .d{color:var(--bg)}
 .scancel{display:block;width:100%;padding:14px;border:0;border-radius:12px;
  background:none;color:var(--sub);font-size:15px}
 /* ---- landscape / tablet: 2-zone layout (4c) ---- */
@@ -174,6 +176,12 @@ body.noet .read.et,body.noet .read.dt{display:none}   /* machine without an ET p
  #stopsheet .sheet,#wheel .sheet{border-radius:18px;width:min(88%,430px);
   border:1px solid var(--overlay);padding-bottom:16px}
  .wscroll{height:150px}
+}
+/* the choices hold in a phone's height with the browser's bars, and scroll below that */
+@media (orientation:landscape) and (max-height:430px){
+ #stopsheet{padding:8px 20px}
+ #stopsheet .sheet{max-height:100%;overflow-y:auto;box-sizing:border-box;padding-top:10px;padding-bottom:6px}
+ #stopsheet .schoice{padding:8px 16px;margin-bottom:6px}#stopsheet .scancel{padding:8px}
 }
 /* phone in landscape: very short (~430px tall) — compact hard so the whole dock
    (grid + milestones + STOP) fits without scrolling. max-height keeps this OFF on
@@ -306,11 +314,16 @@ body.noet .read.et,body.noet .read.dt{display:none}   /* machine without an ET p
 </div>
 <div id=stopsheet><div class=sheet>
  <h3 data-i18n=stop_title>Stop the roast?</h3>
- <div class=sub data-i18n=stop_sub>Two ways to finish — neither discards the roast.</div>
  <button class="schoice save" id=st_save><span class=t data-i18n=save>Save</span>
   <span class=d id=st_save_d data-i18n=save_desc>Saves the .alog · fill in the weight and colour at the desktop</span></button>
  <button class="schoice finish" id=st_finish><span class=t data-i18n=finish>Finish on Artisan</span>
   <span class=d data-i18n=finish_desc>Stops without writing · you finish at the desktop</span></button>
+ <button class="schoice discard" id=st_discard><span class=t id=st_discard_t data-i18n=discard>Discard this roast</span>
+  <span class=d data-i18n=discard_desc>Stops · nothing is saved</span></button>
+ <button class="schoice save" id=st_new><span class=t id=st_new_t data-i18n=new_batch>Run new batch</span>
+  <span class=d id=st_new_d data-i18n=new_batch_desc>Saved by itself · preheats again, same coffee</span></button>
+ <button class="schoice discard" id=st_end><span class=t data-i18n=batch_stop>Stop</span>
+  <span class=d data-i18n=batch_stop_desc>The roast is saved by itself</span></button>
  <button class=scancel id=st_cancel data-i18n=cancel>Cancel</button>
 </div></div>
 <div id=wheel><div class=sheet>
@@ -675,14 +688,30 @@ $('mundo').onclick=function(){if(role!=='controller'||!recording||!undoMile)retu
 $('recbtn').onclick=function(){if(role!=='controller')return;
  if(recording)openStop();else cmd({action:'recorder',op:'start'});};
 function canSave(){return isMarked('CHARGE')&&isMarked('DROP');}
-function openStop(){var ok=canSave();var s=$('st_save');s.disabled=!ok;
+// off, on, or waiting (a new batch leaves once the drum has cooled): chosen in the desktop's Roast Setup
+var batch='off';
+function openStop(){var ok=canSave(),b=batch!=='off',dropped=isMarked('DROP');
+ $('st_save').style.display=$('st_finish').style.display=b?'none':'';
+ $('st_end').style.display=b?'':'none';$('st_new').style.display=b&&dropped?'':'none';
+ $('st_new_t').textContent=tr(batch==='waiting'?'cancel_batch':'new_batch');
+ $('st_new_d').textContent=tr(batch==='waiting'?'cancel_batch_desc':'new_batch_desc');
+ var s=$('st_save');s.disabled=!ok;
  // a title tooltip never shows on touch — put the reason where it can be read
  $('st_save_d').textContent=ok?tr('save_desc'):tr('need_charge_drop');
+ // a roast is thrown away only once its beans are out of the drum
+ $('st_discard').style.display=dropped&&!b?'':'none';askDiscard(false);
  $('stopsheet').classList.add('show');}
+function askDiscard(on){$('st_discard').classList.toggle('ask',on);
+ $('st_discard_t').textContent=tr(on?'discard_again':'discard');}
 function closeStop(){$('stopsheet').classList.remove('show');}
 $('st_save').onclick=function(){if(!canSave())return;
  cmd({action:'recorder',op:'stop',save:true});closeStop();};
 $('st_finish').onclick=function(){cmd({action:'recorder',op:'stop',save:false});closeStop();};
+// nothing brings it back: a second tap confirms
+$('st_discard').onclick=function(){if(!this.classList.contains('ask')){askDiscard(true);return;}
+ cmd({action:'recorder',op:'stop',save:'discard'});closeStop();};
+$('st_new').onclick=function(){cmd({action:'recorder',op:batch==='waiting'?'cancel_new_batch':'new_batch'});closeStop();};
+$('st_end').onclick=function(){cmd({action:'recorder',op:'stop'});closeStop();};
 $('st_cancel').onclick=closeStop;
 
 /* ---------- ingest ---------- */
@@ -700,7 +729,7 @@ function setSnapshot(d){
  // absolute charge time as clock - lastSeriesT so the roast timer matches telemetry.
  var lt=series.t.length?series.t[series.t.length-1]:0;
  chargeT=d.charge_marked?(clock-lt):null;
- recording=!!d.recording;applyEt(d);
+ recording=!!d.recording;batch=d.batch||'off';applyEt(d);
  // absent on older desktops -> assume live (the pre-existing behaviour)
  monitorOn=(d.monitoring!==false);setDot(monitorOn?'on':'grace');
  if(d.axes){axes=d.axes;applyUnit(axes.unit);}
@@ -729,9 +758,11 @@ function pushTele(d){
  if(!monitorOn){monitorOn=true;setDot('on');applyRole();}
  if(d.phase)phase=d.phase;if(d.clock!=null)clock=d.clock;
  if('ltime' in d)ltime=d.ltime;
+ // an open STOP sheet follows: its button says what it does
+ if(d.batch&&d.batch!==batch){batch=d.batch;if($('stopsheet').classList.contains('show'))openStop();}
  // reconcile the recorder state every tick rather than trusting a single event:
  // the desktop may have started/stopped while we were away or asleep.
- if('recording' in d&&!!d.recording!==recording){recording=!!d.recording;render4b();}
+ if('recording' in d&&!!d.recording!==recording){recording=!!d.recording;if(!recording)closeStop();render4b();}
  if(d.axes){axes=d.axes;applyUnit(axes.unit);}  // resent whenever the scales change
  if(d.colors)applyColors(d.colors);
  if(d.t!=null&&chargeT==null){chargeT=clock-d.t;rebase(-chargeT);}
@@ -761,7 +792,7 @@ function onEvent(d){
  // RESET on the desktop: the roast in hand is gone, so drop the curve rather than
  // keep showing a roast that no longer exists.
  if(d.kind==='session'&&d.state==='reset'){
-  resetSeries();chargeT=null;ltime=null;clock=0;phase='idle';recording=false;
+  resetSeries();chargeT=null;ltime=null;clock=0;phase='idle';recording=false;closeStop();
   paintHeader();paintReads({bt:null,et:null,ror:null});drawChart();render4b();
   return;}
  if(d.kind==='control'){
@@ -783,7 +814,7 @@ function onEvent(d){
   // always toast an explicit `saved`, which only the bridge sends.
   var was=recording;
   if(d.state==='started'){recording=true;if(!was)toast(tr('rec_started'),'warn');}
-  else if(d.state==='stopped'){recording=false;
+  else if(d.state==='stopped'){recording=false;closeStop();   // that roast is over: nothing left to stop
    if(d.saved===true)toast(tr('roast_saved'),'warn');
    else if(was)toast(tr('rec_stopped'),'warn');}
   render4b();return;}
@@ -794,6 +825,7 @@ function onAck(d){
   if(f){var on=d.advisory==='drum_midroast';f.classList.toggle('advisory',on);
    if(on){clearTimeout(advis[d.channel]);
     advis[d.channel]=setTimeout(function(){var g=$('c_'+d.channel);if(g)g.classList.remove('advisory');},4000);}}}
+ if(d.waiting_below)toast(tr('batch_waits').replace('{n}',d.waiting_below),'warn');
  // a STOP-with-save may succeed as STOP yet fail to write (status ok, saved:false)
  if(d.saved===false&&d.reason){
   if(d.reason==='INCOMPLETE_ROAST')toast(tr('need_charge_drop'),'warn');
@@ -947,11 +979,20 @@ def client_i18n() -> dict:
         "connecting": QApplication.translate("tilauscope_webclient", "Connecting…"),
         "reconnecting": QApplication.translate("tilauscope_webclient", "Reconnecting…"),
         "stop_title": QApplication.translate("tilauscope_webclient", "Stop the roast?"),
-        "stop_sub": QApplication.translate("tilauscope_webclient", "Two ways to finish — neither discards the roast."),
         "save": QApplication.translate("Message", "Save"),
         "save_desc": QApplication.translate("tilauscope_webclient", "Saves the .alog · fill in the weight and colour at the desktop"),
         "finish": QApplication.translate("tilauscope_webclient", "Finish on Artisan"),
         "finish_desc": QApplication.translate("tilauscope_webclient", "Stops without writing · you finish at the desktop"),
+        "discard": QApplication.translate("tilauscope_webclient", "Discard this roast"),
+        "discard_desc": QApplication.translate("tilauscope_webclient", "Stops · nothing is saved"),
+        "discard_again": QApplication.translate("tilauscope_webclient", "Tap again to discard"),
+        "new_batch": QApplication.translate("tilauscope_roast_assistant", "Run new batch"),
+        "new_batch_desc": QApplication.translate("tilauscope_webclient", "Saved by itself · preheats again, same coffee"),
+        "cancel_batch": QApplication.translate("tilauscope_roast_assistant", "Cancel the new batch"),
+        "cancel_batch_desc": QApplication.translate("tilauscope_webclient", "It starts by itself once the drum has cooled"),
+        "batch_waits": QApplication.translate("tilauscope_webclient", "New batch starts by itself at {n}°"),
+        "batch_stop": QApplication.translate("Button", "Stop"),
+        "batch_stop_desc": QApplication.translate("tilauscope_webclient", "The roast is saved by itself"),
         "cancel": QApplication.translate("Button", "Cancel"),
         "adjust": QApplication.translate("tilauscope_webclient", "Adjust"),
         "confirm": QApplication.translate("tilauscope_webclient", "Confirm"),

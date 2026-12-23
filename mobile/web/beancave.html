@@ -346,7 +346,7 @@
  :where(.phone) .master>div:has(#seg){flex-wrap:wrap;row-gap:6px} /* + New coffee goes under the filter when the list is too narrow for both */
  /* Roasts: narrower list; the detail scrolls inside itself, its tiles in 2 columns, its actions stay at its foot */
  :where(.phone) #roastsview{gap:10px;padding:0 12px 8px}:where(.phone) .rl{width:250px}
- :where(.phone) #rsearch{height:38px;font-size:14px}:where(.phone) #rsorts button{height:32px;padding:0 7px;font-size:11.5px;white-space:nowrap}
+ :where(.phone) #rsearch{height:38px;font-size:14px}:where(.phone) #rsorts{align-self:stretch}:where(.phone) #rsorts button{flex:1 1 auto;min-width:0;height:32px;padding:0 5px;font-size:11.5px;line-height:1.15} /* a long sort goes on two lines, inside the list's width */
  :where(.phone) .rr{min-height:46px;padding:6px 10px;gap:10px}:where(.phone) .rt .l1{font-size:14px}:where(.phone) .rt .l2{font-size:12px}
  :where(.phone) #rdetail{padding:10px 12px;gap:8px;overflow-y:auto}:where(.phone) #rdetail h3{font-size:17px}:where(.phone) .when{font-size:13px}
  :where(.phone) #rdetail .mini{flex:none;height:150px}
@@ -362,7 +362,7 @@
  :where(.phone) #rview header .brand{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:where(.phone) #rview header .sb{white-space:nowrap}
  :where(.phone) .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}:where(.phone) .tile{padding:7px 10px}:where(.phone) .tile .val{font-size:16px}
  :where(.phone) .acts{position:sticky;bottom:-10px;background:var(--surface);padding:6px 0 0;flex-wrap:wrap;row-gap:6px}:where(.phone) .acts .btn{height:40px;white-space:nowrap} /* the actions on two lines rather than off the side */
- :where(.phone) .rsim,:where(.phone) .rfollow,:where(.phone) .rcard,:where(.phone) .rshare,:where(.phone) .rprint{width:40px;height:40px}
+ :where(.phone) .rsim,:where(.phone) .rfollow,:where(.phone) .rcard,:where(.phone) .rshare,:where(.phone) .rprint,:where(.phone) .rpub{width:40px;height:40px}
  /* Planning: the legend slides on one line; the sheet keeps to the screen */
  :where(.phone) #planview{gap:6px;padding:0 12px 8px}
  :where(.phone) .pl-bar{gap:10px;min-height:36px;flex:none}:where(.phone) .pl-bar>*{flex:none}

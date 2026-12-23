@@ -162,11 +162,19 @@ ending the roast outright:
   screen to be completed there — weight, colour and notes still need entering at the
   computer either way; see [After the roast](after-the-roast.md).
 
-Neither choice discards anything. There is no way to discard a roast from the phone.
+- **Discard this roast** — stops, and nothing is saved. Offered only once DROP is marked, and a
+  second tap confirms it, since nothing brings the roast back.
 
-<!-- CAPTURE 10.10 [scene:phone_stop] — the stop sheet, both choices visible, Save enabled. -->
+When [Batch mode](the-guided-roast.md#several-batches-in-a-row) was chosen on the desktop, the roast
+is saved by itself and the sheet offers the same two choices as the desktop:
 
-![The stop sheet on the phone, with Save and Finish on Artisan.](assets/phone-piloting-10.10.png)
+- **Run new batch** — once DROP is marked, preheats again with the same coffee. If the drum is still
+  too hot, it leaves by itself once it has cooled, and the button becomes **Cancel the new batch**.
+- **Stop** — ends the series.
+
+<!-- CAPTURE 10.10 [scene:phone_stop] — the stop sheet after DROP: Save enabled, Finish on Artisan, Discard this roast. -->
+
+![The stop sheet on the phone after DROP, with Save, Finish on Artisan and Discard this roast.](assets/phone-piloting-10.10.png)
 
 ---
 

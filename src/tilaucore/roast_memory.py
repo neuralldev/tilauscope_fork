@@ -7,6 +7,8 @@ index and the tastings for the bean sheet."""
 
 from __future__ import annotations
 
+import os
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, Callable, Iterable
@@ -36,6 +38,30 @@ def roast_batch_tag(prefix: str, nr: int) -> str:
     """A roast's batch as BeanCave shows it — "#44" — or "" when it has no batch number."""
     label = format_batch_label((prefix or '').lstrip('#'), nr)
     return f"#{label}" if label else ""
+
+
+def file_name_template(template: str, prefix: str, nr: int, pos: int, default_prefix: str = '') -> str:
+    """Artisan's save-name template with the roast's own batch number written in ("#44_~title_~date"):
+    left to Artisan, "~batch" is the next roast's number while the monitor is on. Without a number,
+    no prefix at all, neither "#0" nor "#"."""
+    number = format_batch_label(prefix, nr)
+    if template and template in {prefix, default_prefix}:   # the bare prefix Artisan falls back on
+        return number
+    if not number:
+        return re.sub(r'~batch(_long|prefix|counter|position)?[ _-]*', '', template, flags=re.IGNORECASE)
+    values = {'counter': str(nr), '_long': format_batch_label(prefix, nr, pos), '': number}
+    return re.sub(r'~batch(?!prefix|position)(counter|_long|)', lambda m: values[m[1].lower()], template,
+                  flags=re.IGNORECASE)
+
+
+def saved_batch_name(current: str, folder: str, prefix: str, nr: int) -> str:
+    """The name of the file `current` when it is this numbered roast, already saved in `folder`; else ''."""
+    label = re.sub(r'[<>:"/\\|?*\n]', '', format_batch_label(prefix, nr)).strip()
+    name = os.path.basename(current)
+    if not label or not name.startswith(f'{label}_'):
+        return ''
+    return name if os.path.realpath(os.path.dirname(current)) == os.path.realpath(folder) else ''
+
 
 @dataclass
 class RoastMemory:

@@ -31,6 +31,7 @@ import os
 from PyQt6.QtCore import QSettings, QTime, QTimer
 from PyQt6.QtWidgets import QApplication
 from pathlib import Path
+from tilauscope.alogmanager import note_profile_saved
 from tilauscope.header_icons import make_letter_pill_style
 from tilauscope.roasters import invalidate_roast_context, roast_context_for
 from tilauscope.tilauscope_types import THEME
@@ -193,13 +194,30 @@ class LifecycleMixin:
             widget = self.phase_box.itemAt(i).widget()
             if widget:
                 widget.hide()
-        self.msg_lbl.setText(QApplication.translate(
-            "tilauscope_window",
-            "❄ COOLING IN PROGRESS\nSet drum & airflow high — or prepare for back-to-back roast."))
+        self._refresh_cooling_text()
         self.msg_lbl.show()
         self.msg_lbl.raise_()
         self.phase_container.setStyleSheet(
             "background: #0F0F12; border-radius: 15px; border: 1px solid #89DCEB66;")
+
+    def _refresh_cooling_text(self) -> None:
+        """The cooling message, or the new batch waiting for the drum to cool."""
+        if self._batch_waiting:
+            text = QApplication.translate(
+                "tilauscope_window", "New batch\nThe preheat starts by itself at {0}°").format(
+                    f"{self.new_batch_below():.0f}")
+        elif self._cooling_detected:
+            text = QApplication.translate(
+                "tilauscope_window",
+                "❄ COOLING IN PROGRESS\nSet drum & airflow high — or prepare for back-to-back roast.")
+        elif self._drop_done:   # cancelled before the cooling was detected
+            text = QApplication.translate("tilauscope_window","▼ DROPPING ROASTED COFFEE...")
+        else:
+            return
+        if self._no_reading_shown and self._saved_face is not None:
+            self._saved_face = (text, *self._saved_face[1:])   # the probe alert stays; this shows once it reads again
+        else:
+            self.msg_lbl.setText(text)
 
     # update display on COOL END, then inform artisan
     def handle_cool(self):
@@ -544,7 +562,7 @@ class LifecycleMixin:
         RESET clears the three with the roast properties, and the next roast is
         saved with them and judged on that moisture.
         False when the reset did not happen (a prompt was cancelled). Shared by
-        Restart batch and Next batch like this one.
+        a new batch and Next batch like this one.
         """
         qmc = self.aw.qmc
         if not qmc.reset():
@@ -607,6 +625,7 @@ class LifecycleMixin:
                 return
             if not self._reset_with_session(title, beans, green_w, w_unit, greens):
                 return
+            self.aw._tilau_batch_mode = False   # a series set up but never charged: its coffee's stock is not this one's
             self.aw.loadAndRedrawBackgroundUUID(path)
 
             # A target set up for another coffee must not start the plan for this
@@ -826,34 +845,62 @@ class LifecycleMixin:
         self.clear_live_events()
         self.aw.qmc.resetButtonAction()
 
+    def roast_file_name(self) -> str:
+        """The roast's file name; in batch mode it opens with the batch number: "#44_Guji_26-12-23_1534.alog"."""
+        qmc = self.aw.qmc
+        batch = getattr(self.aw, '_tilau_batch_mode', False)
+        if batch and qmc.roastbatchnr <= 0 and self.aw.simulator is not None:
+            # Artisan leaves a simulated roast without a number, and its counter untouched
+            self.aw._tilau_batch_simulated = getattr(self.aw, '_tilau_batch_simulated', 0) + 1
+            qmc.roastbatchnr = self.aw._tilau_batch_simulated
+        number = f'{qmc.roastbatchprefix}{qmc.roastbatchnr}' if qmc.roastbatchnr > 0 else ''
+        number = self.aw.removeDisallowedFilenameChars(number).strip()   # cleaned as the name is: a "/" would be a folder
+        name = self.aw.generateFilename(prefix=qmc.autosaveprefix or number)
+        return f'{number}_{name}' if batch and number and not name.startswith(number) else name
+
+    def _autosaved_under_its_number(self, path: str) -> str:
+        """Artisan's autosave follows its own template: a batch file opens with its number whatever that is."""
+        if not getattr(self.aw, '_tilau_batch_mode', False):
+            return path
+        named = Path(path).with_name(self.roast_file_name())
+        if named.exists():
+            return path
+        Path(path).rename(named)
+        self.aw.setCurrentFile(str(named), False)
+        note_profile_saved(named)
+        return str(named)
+
     def _save_current_roast_silently(self) -> str | None:
-        """Sauvegarde l'alog courant sans dialogue : autosave Artisan si
-        configuré, sinon écriture directe dans le répertoire alog TilauScope
-        (même nomenclature generateFilename). Marque le profil « propre » pour
-        que le RESET qui suit ne déclenche pas l'invite de sauvegarde.
-        Renvoie le chemin réellement écrit ; None si rien n'a été écrit — la
-        relance est alors abandonnée plutôt que de risquer le roast."""
+        """Sauvegarde l'alog courant sans dialogue, dans le dossier des roasts de
+        BeanCave ; à défaut de dossier, par l'autosave Artisan s'il est configuré.
+        Marque le profil « propre » pour que le RESET qui suit ne déclenche pas
+        l'invite de sauvegarde. Renvoie le chemin réellement écrit ; None si rien
+        n'a été écrit — la relance est alors abandonnée plutôt que de risquer le
+        roast."""
         try:
             qmc = self.aw.qmc
-            if qmc.autosaveflag and qmc.autosavepath:
+            current = str(self.aw.curFile or '')
+            # BeanCave's folder first: Artisan's autosave path defaults to Documents, where no list reads it
+            directory = QSettings().value('alogDirectory', '', str)
+            if not directory or not Path(directory).is_dir():
+                if not (qmc.autosaveflag and qmc.autosavepath):
+                    _log.warning("silent save: no roast folder and no autosave path — aborted")
+                    return None
                 name = self.aw.automaticsave(interactive=False)
                 path = os.path.join(str(qmc.autosavepath), name) if name else ''
                 # automaticsave names the file even when its write failed: only a file that exists and became
                 # the current one was saved, else the next batch's card would edit the roast before
                 current = str(self.aw.curFile or '')
                 if path and current and Path(path).is_file() and os.path.samefile(path, current):
-                    return path
-                _log.warning("relaunch: autosave did not write %s", path)
+                    return self._autosaved_under_its_number(path)
+                _log.warning("silent save: autosave did not write %s", path)
                 return None
+            if (current and not qmc.safesaveflag and Path(current).is_file()
+                    and os.path.samefile(Path(current).parent, directory)):
+                # Artisan's autosave already wrote it there at STOP
+                return self._autosaved_under_its_number(current)
             from artisanlib.util import serialize
-            directory = qmc.autosavepath or QSettings().value('alogDirectory', '', str)
-            if not directory or not Path(str(directory)).is_dir():
-                _log.warning("relaunch: no save directory (autosavepath/alogDirectory) — aborted")
-                return None
-            prefix = qmc.autosaveprefix or (
-                (qmc.batchprefix + str(qmc.roastbatchnr)) if qmc.roastbatchnr > 0
-                else qmc.batchprefix)
-            filename = self.aw.generateFilename(prefix=prefix)
+            filename = self.roast_file_name()
             path = os.path.join(str(directory), filename)
             pf = self.aw.getProfile()
             if pf is None:
@@ -861,12 +908,13 @@ class LifecycleMixin:
             serialize(path, pf)
             self.aw.setCurrentFile(path, False)
             qmc.fileCleanSignal.emit()
+            note_profile_saved(path)   # the next batch's plan reads this roast too
             self.aw.sendmessage(QApplication.translate(
                 'Message', 'Profile {0} saved in: {1}').format(filename, str(directory)))
-            _log.info("relaunch: silent save %s", path)
+            _log.info("silent save: %s", path)
             return path
         except Exception as e:  # pylint: disable=broad-except
-            _log.warning(f"relaunch silent save failed: {e}")
+            _log.warning(f"silent save failed: {e}")
             return None
 
     #build end of roast message
@@ -953,6 +1001,8 @@ class LifecycleMixin:
         # popping up 800 ms after pressing START.
         was_roasting = self.is_roasting
         had_charge = was_roasting and self._has_charged_roast()
+        if had_charge and getattr(self.aw, '_tilau_batch_mode', False):
+            self._restore_setup_identity()   # before Artisan's autosave writes the file: no form comes after to name it
         self.aw.qmc.ToggleRecorder(pressed)
         if bool(self.aw.qmc.flagstart) == was_roasting:
             # Artisan declined (Cancel on its save prompt): follow Artisan, not the press.
@@ -980,6 +1030,8 @@ class LifecycleMixin:
             # Masquer messagelabel Artisan : le flux est redirigé vers le ticker
             self.aw.messagelabel.setVisible(False)
             self.roast_bridge.notify_roast_state(True)
+            if getattr(self.aw, '_tilau_batch_mode', False):
+                self._take_batch_stock()   # START by the new batch, or by hand after a refusal
         else:
             # update roasting flag
             self.is_roasting = False
@@ -1001,12 +1053,12 @@ class LifecycleMixin:
                 self.aw.tilauPreheatingPid.stop(reason="recording_stop")
             self.btn_start_stop.setToolTip(QApplication.translate('Tooltip', 'Start recording'))
             # Ouvrir roast properties 800ms après la fin pour laisser Artisan terminer.
-            # Mode batch (relance back-to-back) : PAS de formulaire — le roast
-            # est sauvegardé incomplet silencieusement par la relance ; poids et
-            # couleur se saisissent, si l'opérateur le veut, sur la carte « Last
-            # roast » de la préchauffe suivante.
+            # Mode batch : PAS de formulaire — le roast est sauvegardé tel quel
+            # par la relance ou par _end_batch_series ; poids et couleur se
+            # saisissent, si l'opérateur le veut, sur la carte « Last roast » de
+            # la préchauffe suivante ou plus tard dans BeanCave.
             if (had_charge and not self.aw.simulator
-                    and not getattr(self, '_relaunch_pending', False)):
+                    and not getattr(self.aw, '_tilau_batch_mode', False)):
                 QTimer.singleShot(800, self._open_roast_result_dialog)
             # reset phases display to normal
             for p in self.phases.values():
@@ -1034,6 +1086,22 @@ class LifecycleMixin:
                 lcd.reset_alert()
                 lcd.init_minmax()
 
+    def _restore_setup_identity(self) -> None:
+        """Title and coffee of the live roast, which reset() (ON/RESET) may have wiped.
+
+        The values stashed at setup come back, so the save filename and the
+        .alog bean linkage are correct.
+        """
+        qmc = self.aw.qmc
+        default_title = QApplication.translate('Scope Title', 'TilauScope')
+        stash_title = getattr(self.aw, '_tilau_live_title', '')
+        stash_beans = getattr(self.aw, '_tilau_live_beans', '')
+        if stash_title and (not qmc.title or qmc.title == default_title):
+            qmc.title = stash_title
+            qmc.title_show_always = True
+        if stash_beans and not getattr(qmc, 'beans', ''):
+            qmc.beans = stash_beans
+
     def _open_roast_result_dialog(self, review_profile: dict | None = None) -> None:
         """Ouvre RoastResultDialog en fin de roast — même pattern que
         BeancaveDlg.on_roast_finished_clicked."""
@@ -1046,21 +1114,11 @@ class LifecycleMixin:
         try:
             from tilauscope.roast_properties import RoastResultDialog
 
-            # reset() (ON/RESET) may have wiped qmc.title/qmc.beans.
-            # Restore the live values stashed at setup so the save filename
-            # and the .alog bean linkage are correct. Live DROP path only: a
-            # review owns its own frozen identity and must never consume a
-            # stale live-session stash.
+            # Live DROP path only: a review owns its own frozen identity and
+            # must never consume a stale live-session stash.
             qmc = self.aw.qmc
             if review_profile is None:
-                default_title = QApplication.translate('Scope Title', 'TilauScope')
-                stash_title = getattr(self.aw, '_tilau_live_title', '')
-                stash_beans = getattr(self.aw, '_tilau_live_beans', '')
-                if stash_title and (not qmc.title or qmc.title == default_title):
-                    qmc.title = stash_title
-                    qmc.title_show_always = True
-                if stash_beans and not getattr(qmc, 'beans', ''):
-                    qmc.beans = stash_beans
+                self._restore_setup_identity()
                 bean_description = getattr(qmc, 'beans', '') or ''
             else:
                 bean_description = str(review_profile.get('beans') or '')

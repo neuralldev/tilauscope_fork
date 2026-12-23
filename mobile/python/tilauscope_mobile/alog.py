@@ -210,13 +210,14 @@ def profile(session: Session, *, levers: dict, operator: str = "", roaster: str 
 
 
 def file_name(data: dict) -> str:
-    """As the desktop names a roast: title, then yy-mm-dd_hhmm."""
+    """As the desktop names a roast: its batch number when it has one ("#44"), title, then yy-mm-dd_hhmm."""
     title = "".join(ch for ch in data["title"] if ch not in '/\\:*?"<>|')
     # A file name holds 255 bytes: the title keeps the first NAME_BYTES, cut between two characters.
     title = title.encode("utf-8")[:NAME_BYTES].decode("utf-8", "ignore").rstrip()
     stamp = datetime.strptime(f'{data["roastisodate"]} {data["roasttime"]}', "%Y-%m-%d %H:%M:%S") \
         if data["roastisodate"] else datetime(1970, 1, 1)
-    return f"{title}_{stamp.strftime('%y-%m-%d_%H%M')}.alog"
+    number = f'#{data["roastbatchnr"]}_' if data.get("roastbatchnr") else ""
+    return f"{number}{title}_{stamp.strftime('%y-%m-%d_%H%M')}.alog"
 
 
 def write(path: str, data: dict) -> None:

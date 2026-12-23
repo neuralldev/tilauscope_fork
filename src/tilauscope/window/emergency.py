@@ -176,6 +176,8 @@ class EmergencyMixin:
         asks the operator for it instead of faking the event.
         """
         self._emergency_latched = True
+        self._batch_waiting = False   # no new preheat by itself after a heat cut
+        self._relaunch_pending = False   # nor from a batch already leaving
         # is_roasting is deliberately left alone: the recording keeps running,
         # and clearing it here would desync the STOP path that reads it.
         self._stop_all_automation()

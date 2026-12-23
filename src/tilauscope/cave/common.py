@@ -24,6 +24,7 @@ import uuid
 import sys
 import os
 import ctypes
+from collections.abc import Callable
 from typing import Final, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -46,7 +47,7 @@ from PyQt6.QtSvg import QSvgRenderer  # icônes SVG inline pour ZoomToggleButton
 
 from artisanlib.util import convertTemp, float2float
 from tilauscope import ror
-from tilaucore.beans import from_json
+from tilaucore.beans import GreenBean, from_json
 from tilauscope.tilauscope_types import (BeanCaveContainer, THEME, _IS_WINDOWS,
                                          RoastingPhase, marked, normalize_timeindex,
                                          estimate_ror_dt, COLOR_AIR, COLOR_GRAIN, dimmed)
@@ -235,7 +236,23 @@ def load_cave_beans() -> list:
     return []
 
 def save_bean_destination(bean_uuid: str, destination: str, beancave: object | None = None) -> bool:
-    """Store one coffee's destination, and nothing else of it. True once on disk.
+    """Store one coffee's destination, and nothing else of it. True once on disk."""
+    return _change_bean(bean_uuid, lambda bean: setattr(bean, 'destination', destination), beancave)
+
+
+def take_bean_stock(bean_uuid: str, grams: float, beancave: object | None = None) -> bool:
+    """Take one batch's green weight off a coffee's stock, floored at 0. True once on disk."""
+    from tilauscope.cave.lifecycle import live_beancave
+    def take(bean: GreenBean) -> None:
+        bean.weight_left = max(0.0, float(bean.weight_left or 0.0) - grams)
+    taken = _change_bean(bean_uuid, take, beancave)
+    if taken and live_beancave(beancave):
+        beancave.populate_table()  # type: ignore[union-attr]  # the open form reloads the stock, else its Save gives it back
+    return taken
+
+
+def _change_bean(bean_uuid: str, change: Callable[[GreenBean], None], beancave: object | None) -> bool:
+    """Apply `change` to one stored coffee. True once on disk.
 
     An open BeanCave holds the library in memory and would write it back over the
     file, so it takes the change itself. Otherwise the file is re-read here, and
@@ -248,7 +265,7 @@ def save_bean_destination(bean_uuid: str, destination: str, beancave: object | N
         record = getattr(beancave, 'uuidmap', {}).get(bean_uuid)
         if record is None:
             return False
-        record.destination = destination
+        change(record)
         return bool(beancave.save_green_beans())  # type: ignore[attr-defined]
     directory = QSettings().value('beancaveDirectory', '', str)
     if not directory or not bean_uuid:
@@ -260,11 +277,11 @@ def save_bean_destination(bean_uuid: str, destination: str, beancave: object | N
         record = next((b for b in cave.green_beans or [] if b.uuid == bean_uuid), None)
         if record is None:
             return False
-        record.destination = destination
+        change(record)
         _atomic_write_text(cave_file, to_json(cave), encoding=encoding)
         return True
     except (OSError, ValueError) as e:
-        _logd.error(f'save_bean_destination: {e}')
+        _logd.error(f'bean {bean_uuid} not changed: {e}')
         return False
 
 

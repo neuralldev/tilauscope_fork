@@ -270,6 +270,8 @@ def _basis(data: dict, ctx: Any, bean: Any) -> _Basis:
     weight_loss = computed.get("weight_loss", 0.0)
     try:
         wl_val = float(weight_loss) if weight_loss not in {0.0, "N/A"} else None
+        if wl_val is not None and wl_val >= 100.0:
+            wl_val = None   # Artisan's figure for a roast not weighed yet
     except (ValueError, TypeError):
         wl_val = None
 

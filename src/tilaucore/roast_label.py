@@ -10,6 +10,7 @@ from collections.abc import Callable
 
 from tilaucore.beans import GreenBean
 from tilaucore.roast_colour import agtron_text, roast_agtron
+from tilaucore.units import recorded_weight_loss
 
 
 def _fmt_seconds(s: int) -> str:
@@ -60,7 +61,7 @@ def label_data(bean: GreenBean, data: dict, qr_base_url: Callable[[], str]
 
     weightin  = computed.get("weightin",  "N/A")
     weightout = computed.get("weightout", "N/A")
-    wloss     = computed.get("weight_loss","N/A")
+    wloss     = "N/A" if recorded_weight_loss(computed.get("weight_loss")) is None else computed["weight_loss"]
 
     # Ground when measured, else whole — never the lighter of the two.
     colour = next((c for c in (data.get('ground_color'), data.get('whole_color'))
