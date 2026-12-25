@@ -14,7 +14,8 @@
 
 The probe's poller caches the last door frame; `tick()` runs on each BT sample, hands new
 frames to tilaucore.drop_door and marks DROP the way Artisan's own auto DROP does
-(autoDropIdx, then markDropSignal), whatever the auto DROP box says. No I/O here.
+(autoDropIdx, then markDropSignal), whatever the auto DROP box says. While the contact counts,
+the auto DROP from the curve stands down (`decides`). No I/O here.
 """
 
 from __future__ import annotations
@@ -65,6 +66,10 @@ class DropDoorWatch:
             return DoorStatus.NOT_WIRED   # not read yet on this connection
         return {DoorState.READY: DoorStatus.READY, DoorState.OPEN: DoorStatus.OPEN,
                 DoorState.NOT_WIRED: DoorStatus.NOT_WIRED}[self._door.state]
+
+    def decides(self) -> bool:
+        """Whether DROP is the door's to mark: the auto DROP from the curve then stands down."""
+        return self._last_read_at is not None and self._door.decides(time.monotonic() - self._last_read_at)
 
     def tick(self, aw: ApplicationWindow) -> None:
         link = _probe_link(aw)

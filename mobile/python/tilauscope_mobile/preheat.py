@@ -119,6 +119,8 @@ class TabletPreheat(PreheatController):
         # the roaster's burner ceiling: its heater_max_pct, else roasters.json's default (P4-44)
         roaster = RoasterManager().get_by_name(entry["manufacturer"], entry["model"])
         ceiling = roaster.heater_max_pct if roaster is not None and roaster.heater_max_pct is not None else None
+        context = RoasterManager().get_roast_context(self._machine)
+        self.cfg.burner_step = max(1.0, float(getattr(context, "heater_resolution_pct", 1.0)))
         self.cfg.max_burner = float(ceiling if ceiling is not None else machine_value(None, "preheat_max_burner_pct"))
         self._init_controller_state()
         self._watching = False

@@ -19,6 +19,7 @@ from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
 from tilaucore.guidance_crash import CrashDetector
 from tilaucore.guidance_steps import GestureTrack, gesture_steps, no_burner_step, plan_steps
 
+from . import machine
 from .i18n import translate
 
 NOW_WINDOW_C = 1.0            # "Now" means the bean is on the step (the desktop's)
@@ -89,6 +90,8 @@ class Pilot:
         if lever not in self.demo.levers:
             return False
         value = max(0, min(100, int(round(pct))))
+        if lever == "burner":
+            value = machine.burner_value(self.demo._machine(), value)  # noqa: SLF001 - what the roaster takes
         if lever == "extractor":
             self.demo.pilot_extractor(value)
         else:

@@ -45,7 +45,8 @@ and the guided assistant's recommendations name gestures that machine actually h
 [read-only mode](preparing-a-roast.md#machines-tilauscope-cannot-drive): readings only, no
 sliders, guidance becomes advice rather than a control to move.
 
-**If the Bluetooth link drops.** The roaster cuts its own burner when it loses the link.
+**If the Bluetooth link drops.** The roaster cuts its own burner when it loses the link, except with
+some [boxes](#what-to-expect-from-it).
 TilauScope records the missing readings as gaps in the curve rather than repeating the last
 value, keeps reconnecting on its own, and says so on screen. On the Skywalker V2, the burner,
 air and drum sliders and the setpoint are greyed out while the link is down, since nothing they
@@ -61,36 +62,127 @@ A roaster switched on after monitoring has started is found on its own: TilauSco
 to connect and says once that the roaster does not answer. Its sliders stay greyed out until it
 does.
 
-!!! note "Skywalker V1 and Cubean"
-    The Skywalker V1 and the Cubean (200 g) have no link of their own: each reaches the computer
-    through an ESP32 box plugged into the roaster, built from the community's firmware
-    (SkywalkerRoasterLab). Two links are supported, and the first-time setup asks which one you
-    built (see [Getting started](getting-started.md)):
-
-    - **Bluetooth** — the box alone, no cable to the computer; it is found nearby once the
-      roaster is on.
-    - **USB** — an Arduino or ESP32 box plugged into the computer by USB, or the Bluetooth
-      bridge: a second ESP32 plugged into the computer that talks to the box over Bluetooth.
-
-    Either way the burner and air sliders and their buttons drive the roaster. The drum only runs
-    or stops: TilauScope starts it with monitoring (over Bluetooth as soon as the box is linked,
-    and again after a dropout). The cooling starts at DROP and stops at COOL END, and OFF turns
-    the box off. There is no environment probe, so no ET is shown.
-
-    Unlike the V2 and the V1 (whose box stops everything 10 s after the link drops), the Cubean's
-    box keeps its heat, drum and air when the Bluetooth link drops: nothing cuts the burner until
-    the link is back. Keep the roaster close to the computer, or
-    roast over USB.
-
-    On both, the burner and air sliders are greyed out while the box's link is down, and once it
-    is back they show what the box is really doing. A preheat cut by a dropout stops; on the
-    Cubean, TilauScope turns the burner off as soon as the link returns, so the box does not keep
-    heating with nothing in control.
-    The Cubean's roast plan uses general values until roasts on it are measured.
+The Skywalker V1 and the Cubean have no link of their own: each needs a box, described in
+[Skywalker V1 box](#skywalker-v1-box).
 
 <!-- CAPTURE 9.1 — the roaster model picker, list open. -->
 
 ![The roaster model picker, list open.](assets/hardware-9.1.png)
+
+---
+
+## Skywalker V1 box
+
+**What it adds.** The Skywalker V1 and the Cubean (200 g) have no link of their own. Each reaches the
+computer, the tablet or the phone through a small [box](glossary.md#box) plugged into the roaster,
+running a program made by the community, its *firmware*.
+
+**Which box.** The first-time setup asks which one you have (see
+[Getting started](getting-started.md#first-time-setup)):
+
+| Box | Link | Firmware |
+|---|---|---|
+| ESP32 for the V1 | Bluetooth | [SkiBeanCommunity](https://github.com/MagnmCI/SkiBeanCommunity/releases), **1.3.0 or later** |
+| ESP32 for the V1, Trident | Bluetooth | [SkywalkerRoasterLab](https://github.com/galangl/SkywalkerRoasterLab/tree/main/Trident) |
+| Arduino (Leonardo, Micro, Nano) for the V1 | USB cable to the computer | [SkywalkerRoaster](https://github.com/jmoore52/SkywalkerRoaster) |
+| ESP32 for the Cubean | Bluetooth | SkywalkerRoasterLab, Cubean version |
+
+A Bluetooth box needs no cable to the computer; it is found nearby once the roaster is on. Some ESP32
+boxes can also be reached by USB, directly or through the Bluetooth bridge: a second ESP32, plugged
+into the computer, that talks to the box over Bluetooth. The tablet and phone apps use Bluetooth only.
+
+!!! warning "Recent Skywalker V1 roasters"
+    Recent V1 roasters have a new main board, known as v3.6. With a SkiBeanCommunity box older than
+    1.3.0, they may not receive its orders properly: the heat can cut out while TilauScope still
+    shows the burner setting you chose. Version 1.3.0 works with both the old and the new board. The
+    Arduino and Trident boxes have not been confirmed on the new board.
+
+**When the box is too old.** TilauScope reads the version of a SkiBeanCommunity box when it connects.
+If it is older than 1.3.0, a card says so over the curve, before CHARGE only. Nothing is blocked.
+**See how** opens this page, **Later** hides the card until TilauScope is opened again, and
+**Don't show again** hides it for good for that version of the box: the choice for a V1 with the old
+board that heats well. The tablet and phone apps show the same card, and
+[Check the roaster](devices.md#check-the-roaster) reports the version too. A Trident, Arduino or USB
+box has no version TilauScope can place, so no card is shown for it.
+
+<!-- CAPTURE 9.10 [scene:box_version_card] — the card shown when the Bluetooth box of a Skywalker V1 is too old. -->
+
+![The card asking to update the box: your box runs 1.2.4, 1.3.0 is needed.](assets/hardware-9.10.png)
+
+### Updating the box
+
+These steps are for an ESP32 box running SkiBeanCommunity.
+
+1. Switch the roaster off and unplug the box from it.
+2. On the [releases page](https://github.com/MagnmCI/SkiBeanCommunity/releases), download the `.bin`
+   file of the latest version made for **exactly** your ESP32 board, for example
+   `esp32-s3-zero.bin`. A file made for another board does not work.
+3. Hold the board's **BOOT** button while plugging it into the computer, then release it. The board is
+   ready to be written.
+4. Open a web installer such as [web.esphome.io](https://web.esphome.io/) in Chrome or Edge, connect
+   to the board and install the file.
+5. Unplug the board: its light alternates red and blue once it is powered again. Plug it back into the
+   roaster and switch the roaster on.
+6. Run [Check the roaster](devices.md#check-the-roaster): its **Link** line gives the new version.
+
+!!! tip "The cable matters"
+    The cable between the box and the roaster must carry **power and data**. Many thin charging
+    cables carry power only: the box lights up and connects, but every temperature reads zero. On an
+    ESP32 board with two USB sockets, use the one marked **USB**, not **UART**.
+
+### What to expect from it
+
+**Controls.** The burner and air sliders and their buttons drive the roaster. The V1 takes its burner
+in steps of 5 %, so TilauScope rounds the roast plan, the preheat and the slider to the nearest step.
+The drum only runs or stops: TilauScope starts it with monitoring (over Bluetooth as soon as the box
+is linked, and again after a dropout). The cooling starts at DROP and stops at COOL END, and OFF turns
+the box off. There is no environment probe, so no ET is shown. The Cubean's roast plan uses general
+values until roasts on it are measured.
+
+**If the Bluetooth link drops.** What the roaster does depends on the box:
+
+| Box | When the link drops |
+|---|---|
+| SkiBeanCommunity 1.3.0 or later | Everything stops at once. |
+| SkiBeanCommunity before 1.3.0 | Everything stops after 10 seconds. |
+| Trident, Cubean | **The heat, drum and air stay on** until the link is back. |
+
+!!! danger "Trident and Cubean: stay beside the roaster"
+    Nothing cuts the burner of these boxes while the link is down. Keep the computer, tablet or phone
+    close to the roaster. If the link does not come back, empty the drum if beans are inside, then
+    switch the roaster off by hand: switching it off stops the drum. TilauScope says so on screen
+    while the link is down, on the computer and in the tablet and phone apps.
+
+**On the computer, over Bluetooth**, a banner on top of the curve tells what to do while a Trident or
+Cubean box is out of reach, during a preheat, a roast up to DROP, or whenever the burner was left on:
+
+| Banner | What it means |
+|---|---|
+| **Orange**, as soon as the link drops | The roaster may still be heating: stay beside it. The banner counts how long the link has been lost. |
+| **Red**, after 30 seconds | Switch the roaster off by hand, after emptying the drum if beans are inside. |
+| **Green**, for 10 seconds once the link is back | The burner level the box reports. After a preheat, it also reminds you to start the preheat again. |
+
+The banner blocks nothing and closes by itself once the link is back. It does not appear when the
+link drops after DROP, while the roaster cools.
+
+If you switch monitoring off while the link is down, TilauScope stops reconnecting and cannot turn
+the burner off. The banner turns red at once and stays: switch the roaster off by hand, after
+emptying the drum if beans are inside, then press **It is off** to close the banner. If you switch
+monitoring on again instead, TilauScope goes back to reconnecting. Closing TilauScope also removes
+the banner, so check the roaster itself before you walk away.
+
+**In the tablet and phone apps**, a card over the curve gives the same warning while the link is down.
+If you touch **Stop** during the outage, the app stops reconnecting and cannot turn the burner off. A
+red card then stays on screen: switch the roaster off by hand, after emptying the drum if beans are
+inside, then touch **It is off**. After DROP, the card appears only if the burner was left on. You can still save the roast or prepare the next one
+with the card on screen. The card also closes when a new roast connects to the same roaster, whose
+burner is then put to 0. If you close the app, the card is there again when you reopen it. It also
+appears when you reopen the app after it closed in the middle of a roast, before DROP.
+
+On every box, the burner and air sliders are greyed out while the link is down, and once it is back
+they show what the box is really doing. A preheat cut by a dropout stops, and TilauScope turns the
+burner off as soon as the link returns, so the box does not keep heating with nothing in control. On
+the tablet and phone apps, the burner is always put back to 0 when the link returns.
 
 ---
 
@@ -180,9 +272,10 @@ watches the drop door; the AMBIENT window then says *no sensor*.
 
 **What it adds.** A switch on the roaster's drop door, wired to the TilauAmbient probe, so
 [DROP](glossary.md#drop) is marked the moment the door opens instead of being found from the curve
-about 15 seconds later. It marks DROP even when automatic DROP is turned off in
+about 25 seconds later. It marks DROP even when automatic DROP is turned off in
 [Configuration → DETECTION](configuration.md#charge-and-drop): it measures the drop rather than
-guessing it. See [drop door contact](glossary.md#drop-door-contact).
+guessing it. While the contact counts in a roast, DROP is no longer looked for on the curve. See
+[drop door contact](glossary.md#drop-door-contact).
 
 **Fitting it.** The door is never opened during a roast, so its first opening after CHARGE is the
 drop. Parts:
@@ -224,7 +317,10 @@ connected and the door shut: the Drop door line showing Closed. -->
 **Known limits.** The contact counts once it has been seen closed since the probe connected, so one
 that is missing or unplugged never marks a false DROP; DROP then comes from the curve as before. A
 cable cut during a roast cannot be told from the door opening, and marks DROP at that moment; undo
-it with the DROP button. If the probe restarts during a roast, the contact sits that roast out.
+it with the DROP button. If the probe restarts during a roast, the contact sits that roast out, and if
+the probe is silent for more than 30 seconds the contact waits for it to come back: in both cases
+automatic DROP, when it is on, reads the curve again. A contact stuck closed marks nothing: press the
+DROP button.
 
 ---
 

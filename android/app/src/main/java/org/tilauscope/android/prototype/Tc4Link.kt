@@ -52,12 +52,16 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
 
     private var gatt: BluetoothGatt? = null
     private var tx: BluetoothGattCharacteristic? = null
+    private var version: BluetoothGattCharacteristic? = null // the box's version, still to be read
+    private var askVersion = false // read once the queue is empty: the stack takes one operation at a time
+    private var box: String? = null // one-shot: the version as read, published once per connection
     private var bridge: Tc4Bridge? = null // found with the roaster's channels; it says how commands are written
     private var mtu = 20
     private val queue = ArrayDeque<ByteArray>()
     private var writing = false
     private var writeAt = 0L
     private var closing: String? = null // final state once the queue has drained
+    private var offAsked = false // let go once the box reads its burner at 0
     private var shutdown = false
     private val buffer = StringBuilder()
 
@@ -95,6 +99,7 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
                 return
             }
             if (writing && now - writeAt > WRITE_STALL_MS) writing = false // no write callback came back
+            if (version != null) askVersion = true // a second after the link opened, the drum started
             send(READ)
             handler.postDelayed(this, POLL_MS)
         }
@@ -138,6 +143,7 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
                 bridge = found?.first
                 val rx = found?.second
                 tx = found?.third
+                version = if (found?.first?.semicolon == true) all.firstOrNull { it.uuid == VERSION_UUID } else null
                 val cccd = rx?.getDescriptor(CCCD_UUID)
                 if (tx == null || cccd == null || !g.setCharacteristicNotification(rx, true)) {
                     drop("failed")
@@ -168,8 +174,20 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
                 buffer.clear()
                 burner = null
                 send(CHAN_INIT)
+                if (bridge?.semicolon == true) send(UNITS_C)
                 verify(0)
             }
+        }
+
+        override fun onCharacteristicRead(g: BluetoothGatt, c: BluetoothGattCharacteristic, value: ByteArray, status: Int) {
+            handler.post { if (g === gatt) versionRead(if (status == BluetoothGatt.GATT_SUCCESS) value else ByteArray(0)) }
+        }
+
+        @Deprecated("Called before Android 13 only")
+        override fun onCharacteristicRead(g: BluetoothGatt, c: BluetoothGattCharacteristic, status: Int) {
+            @Suppress("DEPRECATION")
+            val value = if (status == BluetoothGatt.GATT_SUCCESS) c.value ?: ByteArray(0) else ByteArray(0)
+            handler.post { if (g === gatt) versionRead(value) }
         }
 
         override fun onCharacteristicWrite(g: BluetoothGatt, c: BluetoothGattCharacteristic, status: Int) {
@@ -199,6 +217,7 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
             handler.removeCallbacks(tick) // the verification starts its own reading loop
             script.clear()
             afterScript = null
+            offAsked = false
             send(bridge?.coolingOff ?: TC4_BRIDGES[0].coolingOff)
             this.roast = true
             this.endScript = endScript
@@ -283,7 +302,7 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
             track(cmd)
             send(cmd)
         }
-        if (script.isEmpty()) afterScript?.let { final -> afterScript = null; close(final) }
+        if (script.isEmpty()) afterScript?.let { final -> afterScript = null; close(final, sureOff = true) }
     }
 
     /** Let go on purpose: a hot roast is cooled first (its end script), then stopped and closed. */
@@ -363,6 +382,18 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         }, VERIFY_WAIT_MS)
     }
 
+    /** The box's answer, empty when it could not be read: nothing depends on it. */
+    private fun versionRead(value: ByteArray) {
+        writing = false
+        val text = tc4Version(value)
+        AppLog.i(TAG, "Box version: ${text.ifEmpty { "unknown" }}")
+        if (text.isNotEmpty()) {
+            box = text
+            publish()
+        }
+        drain()
+    }
+
     private fun receive(value: ByteArray) {
         for (line in tc4Lines(buffer, String(value, Charsets.US_ASCII))) parse(line)
     }
@@ -385,6 +416,10 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
             if (mismatch == 2) alert = "burner_overshoot"
         } else if (echo != null) {
             mismatch = 0
+        }
+        if (offAsked && echo == 0) {
+            finish("idle")
+            return
         }
         if (script.isNotEmpty()) runScript()
         if (state == "connected" || state == "cooling") publish()
@@ -421,7 +456,16 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         if (writing) return
         val chunk = queue.removeFirstOrNull()
         if (chunk == null) {
-            closing?.let { finish(it) }
+            closing?.let { finish(it); return }
+            val asked = version
+            if (askVersion && asked != null) {
+                askVersion = false
+                version = null // once per connection, whatever comes back
+                if (g.readCharacteristic(asked)) {
+                    writing = true
+                    writeAt = SystemClock.elapsedRealtime()
+                }
+            }
             return
         }
         val accepted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -442,22 +486,41 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         }
     }
 
-    /** Queues the stop, then lets go once it is written (or after a short wait). */
-    private fun close(final: String) {
+    /** Queues the stop, then lets go once it is written (or after a short wait). [sureOff]: a roast ended with the
+     *  burner last read on; written is not received, and some boxes keep their heat out of reach: it is read again. */
+    private fun close(final: String, sureOff: Boolean = false) {
         script.clear()
         afterScript = null
         handler.removeCallbacks(tick)
         handler.removeCallbacks(endHeat)
         send("OT1,0")
         send(OFF)
+        offAsked = sureOff && (burner ?: 0) > 0
+        if (offAsked) {
+            confirmOff(0)
+            return
+        }
         closing = final
         val current = gatt
         handler.postDelayed({ if (gatt === current && closing != null) finish(final) }, CLOSE_WAIT_MS)
     }
 
+    /** The burner read until it says 0; never said, the link ends "lost": the operator is told. */
+    private fun confirmOff(attempt: Int) {
+        if (attempt == VERIFY_TRIES) {
+            AppLog.w(TAG, "Burner not read at 0 after the stop")
+            finish("lost")
+            return
+        }
+        send(READ)
+        val current = gatt
+        handler.postDelayed({ if (gatt === current && offAsked) confirmOff(attempt + 1) }, VERIFY_WAIT_MS)
+    }
+
     private fun finish(final: String) {
         letGo(gatt)
         closing = null
+        offAsked = false
         resetReadings()
         // The roast link keeps trying, as the desktop's reconnect driver does.
         if (roast && !shutdown) retry() else set(final)
@@ -500,6 +563,8 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
         }
         gatt = null
         tx = null
+        version = null
+        askVersion = false
         bridge = null
         queue.clear()
         writing = false
@@ -520,17 +585,20 @@ class Tc4Link(private val context: Context, private val onState: (JSONObject) ->
             .put("bt", bt ?: JSONObject.NULL).put("et", et ?: JSONObject.NULL)
             .put("ambient", ambient ?: JSONObject.NULL)
             .put("burner", burner ?: JSONObject.NULL).put("air", air ?: JSONObject.NULL)
-            .put("recovered", recovered).put("alert", alert ?: JSONObject.NULL))
+            .put("recovered", recovered).put("alert", alert ?: JSONObject.NULL).put("box", box ?: JSONObject.NULL))
         recovered = false
+        box = null
         alert = null
     }
 
     private companion object {
         const val TAG = "TilauScopeTc4"
         val CCCD_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
+        val VERSION_UUID: UUID = UUID.fromString("00002a26-0000-1000-8000-00805f9b34fb") // tilaucore.box_version
         val RECONNECT = Any() // token of the pending reconnection
         const val UNTIL = "UNTIL_BT_BELOW" // pseudo-command of the end script, never sent
         const val CHAN_INIT = "CHAN;1200"
+        const val UNITS_C = "UNITS;C" // readings in °C, whatever unit the box was left in
         const val READ = "READ"
         const val OFF = "OFF" // heater, air, drum and cooling off
         const val MTU_REQUEST = 185
@@ -565,6 +633,9 @@ internal val TC4_BRIDGES = listOf(
 /** [command] as the bridge reads it: `OT1,50` stays for the V2 bridge, becomes `OT1;50` for a SkyCommand box. */
 internal fun tc4Wire(command: String, semicolon: Boolean): String =
     if (semicolon) command.replaceFirst(',', ';') else command
+
+/** The text of the version characteristic, without the zeros and spaces a box may pad it with. */
+internal fun tc4Version(value: ByteArray): String = String(value, Charsets.UTF_8).trim { it <= ' ' }
 
 /** A roaster frame after CHAN;1200: ambient, ET, BT, burner echo, air echo (drum probe first, as the desktop reads it). */
 internal class Tc4Frame(val ambient: Double, val et: Double, val bt: Double, val burner: Int?, val air: Int?)

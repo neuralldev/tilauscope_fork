@@ -110,6 +110,7 @@ def colour_levels() -> list:
 def lever_name(name: str) -> str:
     return translate(*LEVER_WORDS[name]) if name in LEVER_WORDS else name
 
+LEFT_HEATING_FILE = "left_heating.json" # the red card not answered yet, kept across restarts
 CHOICE_FILE = "roast_choice.json" # the chosen coffee and its Roast Setup, kept across restarts
 FORECAST_ALPHA = 0.2 # weight of the newest reading in the drawn forecast, as the desktop's
 FORECAST_DEADBAND_S = 3.0 # the drawn forecast moves once the average has drifted this far
@@ -213,6 +214,11 @@ class Demo:
         # The real roaster (MACHINE-SPEC §7): its link's state for the screen, its last reading,
         # and the commands not yet handed to the link (they leave with the next snapshot).
         self.link: dict | None = None
+        self._box = ("", "") # the version of the roaster's box and the one it needs, for this roast's link
+        self._box_later = False # put off by the operator until the app is opened again
+        self._left_heating_path = Path(config_path).with_name(LEFT_HEATING_FILE) if config_path else None
+        self._left_heating = self._restore_left_heating() # a roast stopped out of reach of a box that keeps its heat
+        self._stopped_linked: dict | None = None # that same card, should the link prove dead at Stop
         self.check: roaster_check.RoasterCheck | None = None # the guided roaster check, the last one opened
         self.preheat: TabletPreheat | None = None # TilauPID, from the start of the roast to Charge
         # Built between roasts, as the desktop loads its preheat history at ON: Start then waits for nothing
@@ -296,6 +302,7 @@ class Demo:
                 self.signal = True
                 samples = self.session.samples
                 self.now = samples[-1].elapsed_s if samples else 0.0
+                self._note_interrupted_heating()
                 return
             except ValueError:
                 # Keep the evidence aside; never block every later start on it.
@@ -512,6 +519,7 @@ class Demo:
             raise ValueError("Start by hand, with the plan, on AUTO or following a roast")
         self.session.start(self.now)
         self._stopped_by_fault = False # a new roast: the roaster is the operator's again
+        self._stopped_linked = None
         self._origin = self.real_clock() - self.now if self.replay is None else None
         self._late = None
         self._follow, self._plan_targets = mode, targets
@@ -521,8 +529,12 @@ class Demo:
         self._bubble = None
         self.session.simulated = not self._real()
         if self._real():
+            # Back to back, the cooling roaster's link goes on without saying its box again
+            if self.link is None or self.link["state"] != "cooling" or self.link["name"] != self._roaster_name():
+                self._box = ("", "") # said again by this roast's link
             self.link = {"name": self._roaster_name(), "state": "connecting", "recovered": False,
-                         "connected_once": False}
+                         "connected_once": False, "keeps_heat": catalogue.keeps_heat(self.config["roaster"]["name"]),
+                         "address": self.config["roaster"]["address"]}
             self._live = None # a cooling roaster's last reading is not this roast's: it starts once connected
         self.session.uuid = uuid.uuid4().hex
         self.session.started_epoch = time.time()
@@ -622,6 +634,10 @@ class Demo:
     def _apply_levers(self) -> None:
         """Levers of the configured machine (all of them before the first setup)."""
         self.lever_setup = configuration.levers(self.config or configuration.default())
+        coarse = machine.burner_step(self._machine())
+        if "burner" in self.lever_setup and self.lever_setup["burner"]["step"] % coarse: # the roaster takes no finer step
+            burner = self.lever_setup["burner"]
+            self.lever_setup["burner"] = {**burner, "step": math.ceil(burner["step"] / coarse) * coarse}
         if self.readonly:
             self.lever_setup = {k: v for k, v in self.lever_setup.items() if k == "extractor"}
         self.levers = {k: self.levers.get(k, INITIAL_LEVERS[k]) for k in self.lever_setup}
@@ -1035,6 +1051,8 @@ class Demo:
                 return
         if lever != "extractor" and self._stopped_by_fault: # never sent (_send): shown or recorded, it would lie
             return
+        if lever == "burner":
+            value = machine.burner_value(self._machine(), value)
         self.levers[lever] = value
         self.pending.add(lever) # confirmed by the machine at the next tick
         if self.session.state == "recording":
@@ -1656,8 +1674,13 @@ class Demo:
         self.link["state"] = state.get("state") or self.link["state"]
         if self.link["state"] == "connected":
             self.link["connected_once"] = True
+            if self._left_heating and self._left_heating["address"] == self.link["address"]:
+                self._set_left_heating(None) # within reach again, its burner held at 0
         elif self.link["connected_once"] and self.preheat is not None:
             self.preheat.pause() # the link dropped: the roaster cut its burner, a silent probe is no fault
+        if self._stopped_linked and self.link["state"] not in ("connected", "cooling") and self.echo.get("burner"):
+            self._set_left_heating(self._stopped_linked) # already dead at Stop: the box never said its burner is off
+            self._stopped_linked = None
         if state.get("recovered"):
             self.link["recovered"] = True
             self._burner_held()
@@ -1672,6 +1695,31 @@ class Demo:
             self._send([setup.levers[k].command_for(self.levers[k]) for k in ("air", "drum")
                         if k in self.levers and k in setup.levers] + machine.start(self._machine()))
         return self.snapshot()
+
+    def link_box(self, text: str) -> str:
+        """The version the roaster's box says it runs."""
+        self._box = machine.box_state(self._machine(), text)
+        return self.snapshot()
+
+    def box_later(self) -> str:
+        self._box_later = True
+        return self.snapshot()
+
+    def box_keep(self) -> str:
+        """No card any more for this version of the box."""
+        if self.config is not None and self.config_path:
+            self.config = configuration.save(self.config_path, {**self.config, "box_kept": self._box[0]})
+        else:
+            self._box_later = True
+        return self.snapshot()
+
+    def _box_card(self) -> dict | None:
+        """The box to update: said before Charge only, never during a roast."""
+        number, needed = self._box
+        if (not needed or self._box_later or self.link is None or self.session.state != "recording"
+                or "charge" in self.session.milestones or number == (self.config or {}).get("box_kept")):
+            return None
+        return {"version": number, "needed": needed}
 
     def _live_after_roast(self) -> dict:
         """Once the roast is over (the roaster cooling), BT and ET as the roaster reads them now; not recorded."""
@@ -1806,7 +1854,70 @@ class Demo:
         self.signal = not self.signal
         return self.snapshot()
 
+    def _note_left_heating(self) -> None:
+        """Stopped before DROP, or its burner still on, while a box that keeps its heat was out of reach: the end
+        roast never gets there."""
+        link, marks = self.link, self.session.milestones
+        if self.session.simulated: # a link ended "lost" stays here after its roast: it is not this one's
+            return
+        if link is None or not link["keeps_heat"] or not link["connected_once"]:
+            return
+        left = {"beans": "charge" in marks and "drop" not in marks, "address": link["address"]}
+        raised = "burner" in self.pending and self.levers["burner"] # sent, the link gone before its echo
+        if link["state"] == "connected":
+            self._stopped_linked = left # link_state tells, even once New roast is touched
+        elif "drop" not in marks or self.echo.get("burner") or raised: # a DROP marked while away never reached the box
+            self._set_left_heating(left)
+
+    def _note_interrupted_heating(self) -> None:
+        """The app went away in a real roast before DROP: a box that keeps its heat was left with it."""
+        roaster, marks = (self.config or {}).get("roaster"), self.session.milestones
+        if (self.interrupted and not self.session.simulated and roaster and catalogue.keeps_heat(roaster["name"])
+                and self.session.samples and "drop" not in marks and self._answered_off() != self.session.uuid):
+            self._set_left_heating({"beans": "charge" in marks, "address": roaster["address"]})
+
+    def _answered_off(self) -> str | None:
+        """The interrupted roast already answered "It is off": its journal is read again at each opening."""
+        try:
+            return json.loads(self._left_heating_path.read_text(encoding="utf-8")).get("off") if self._left_heating_path else None
+        except (OSError, ValueError, AttributeError):
+            return None
+
+    def _set_left_heating(self, left: dict | None) -> None:
+        """Kept on disk too: once a roast is stopped, Android may end the session as soon as the app is out of sight."""
+        self._left_heating = left
+        if self._left_heating_path is None:
+            return
+        try:
+            if left is None:
+                self._left_heating_path.unlink(missing_ok=True)
+            else:
+                self._left_heating_path.write_text(json.dumps(left), encoding="utf-8")
+        except OSError as error: # a full storage never holds Stop back
+            print(f"TilauScope: the roaster left heating is not kept: {error}")
+
+    def _restore_left_heating(self) -> dict | None:
+        try:
+            left = json.loads(self._left_heating_path.read_text(encoding="utf-8")) if self._left_heating_path else None
+            return {"beans": bool(left["beans"]), "address": str(left["address"])} if left else None
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
+
+    def roaster_is_off(self) -> str:
+        """The operator switched the roaster off by hand."""
+        self._set_left_heating(None)
+        if self.link is not None and self.link["state"] not in LINK_ALIVE:
+            self.link = None # ended "lost": nothing connects any more
+        if self.interrupted and self._left_heating_path is not None:
+            try:
+                self._left_heating_path.write_text(json.dumps({"off": self.session.uuid}), encoding="utf-8")
+            except OSError as error: # asked again at the next opening
+                print(f"TilauScope: the roaster said off is not kept: {error}")
+        return self.snapshot()
+
     def stop(self) -> str:
+        if self.session.state == "recording":
+            self._note_left_heating()
         if self.pilot is not None and self.pilot.engine.state != "off":
             self.pilot.engine.set_state("off")
         self._end_preheat("recording_stop")
@@ -2188,7 +2299,9 @@ class Demo:
         if self.session.stale(self.now): # a detector fires once: never on a sample the session refuses to mark
             return
         cracks = self._cracks[1] if self._cracks and self.clock() - self._cracks[0] <= ROOM_MAX_AGE_S else None
-        found = self.auto.step(self.session, cracks, self._tp.index)
+        door = self._door_opened is not None or (self._door_heard is not None
+                                                 and self._door.decides(self.clock() - self._door_heard))
+        found = self.auto.step(self.session, cracks, self._tp.index, door)
         if found is not None and self.session.state == "recording":
             self._mark(*found)
             self._auto_toast("marked", found[0])
@@ -2550,7 +2663,7 @@ class Demo:
         asked = json.loads(data)
         folder = Path(self.config_path).with_name(roaster_check.FOLDER) if self.config_path else None
         self.check = roaster_check.RoasterCheck(asked["machine"], asked.get("name", ""), self.clock,
-                                                lambda: (self.room() or {}).get("temperature_c"), folder, (self.config or {}).get("unit", "C"))
+                                                lambda: (self.room() or {}).get("temperature_c"), folder, (self.config or {}).get("unit", "C"), (self.config or {}).get("box_kept", ""))
         return json.dumps(self.check.view())
 
     def _checked(self, act) -> str:
@@ -2614,7 +2727,8 @@ class Demo:
             "stock_move": session.stock_move,
             "alarms": self.alarms.view(self.now, self._elapsed("charge")) if self.alarms is not None else None,
             "alarm_settings": sorted(session.alarm_settings),
-            "link": dict(self.link) if self.link else None,
+            "link": dict(self.link) if self.link else None, "box": self._box_card(),
+            "left_heating": {"beans": self._left_heating["beans"]} if self._left_heating else None,
             "auto": {"active": self.auto is not None and self.auto.active, **self._auto_event},
             "pilot": self.pilot.view() if self.pilot is not None else None, # AUTO (GUIDED-SPEC)
             "guide": self._bubble if session.state == "recording" else None, # the bubble over the curve

@@ -27,6 +27,7 @@ from PyQt6.QtWidgets import (QApplication, QDialog, QFileDialog, QFrame, QGridLa
                              QStackedWidget, QVBoxLayout, QWidget)
 
 from tilaucore import roaster_check as core
+from tilauscope.box_version_card import open_box_help
 from tilauscope.roaster_check import HEAT_S, SETTLE_S, RoasterCheck, refusal
 from tilauscope.theme_qss import base_qss, tint
 from tilauscope.tilauscope_types import THEME, no_enter_default, show_styled_message
@@ -730,6 +731,13 @@ class RoasterCheckDialog(QDialog):
         gesture, why = advice(finding, self._gap)
         layout.addWidget(_label(gesture, 16, weight=600))
         layout.addWidget(_label(why, 13))
+        if finding.code == 'old_box':
+            how = QPushButton(QApplication.translate('tilauscope_devices', 'See how'))
+            how.setStyleSheet(f"QPushButton {{ color: {THEME['ACCENT']}; background: transparent; border: none;"
+                              ' font-weight: 600; padding: 4px 0; text-align: left; }')
+            how.setCursor(Qt.CursorShape.PointingHandCursor)
+            how.clicked.connect(open_box_help)
+            layout.addWidget(how, alignment=Qt.AlignmentFlag.AlignLeft)
         return box
 
     def _finding_row(self, finding: core.Finding) -> QFrame:
@@ -812,6 +820,8 @@ def detail(f: core.Finding, gap: Any) -> str:
             return QApplication.translate('tilauscope_devices', 'answered, then went silent')
         if f.code == 'burner_not_off':
             return QApplication.translate('tilauscope_devices', 'answers, but its burner does not go to 0')
+        if v.get('box'):
+            return QApplication.translate('tilauscope_devices', 'answers in {0} s, box version {1}').format(v['took'], v['box'])
         if f.code == 'ok':
             return QApplication.translate('tilauscope_devices', 'answers in {0} s, burner off confirmed').format(v['took'])
         if f.code == 'ok_unconfirmed':
@@ -869,6 +879,10 @@ def advice(f: core.Finding, gap: Any) -> tuple[str, str]:
         if f.code == 'port_missing':
             return (QApplication.translate('tilauscope_devices', 'Plug the USB cable in, or choose its port in Devices'),
                     QApplication.translate('tilauscope_devices', 'The USB port chosen for this roaster is not on this computer now.'))
+        if f.code == 'old_box':
+            return (QApplication.translate('tilauscope_devices', 'Update the box, then test again'),
+                    QApplication.translate('tilauscope_devices', 'Your box runs version {0}. On newer Skywalker V1 roasters, '
+                                             'versions before {1} can make the heat cut out.').format(v['box'], v['needed']))
         if f.code == 'dropped':
             return (QApplication.translate('tilauscope_devices', 'Bring the roaster and the computer closer, then test again'),
                     QApplication.translate('tilauscope_devices', 'The link was lost during the check. In a roast, the temperatures would stop.'))
@@ -882,7 +896,7 @@ def advice(f: core.Finding, gap: Any) -> tuple[str, str]:
     if f.code == 'zeros':
         return (QApplication.translate('tilauscope_devices', 'Check the cable between the box and the roaster'),
                 QApplication.translate('tilauscope_devices', 'The box answers but every temperature reads zero: no roaster behind it. '
-                                         'The roaster must be on, and the cable of the box must carry power.'))
+                                         'The roaster must be on, and the cable of the box must carry power and data.'))
     if key == ('bt', 'silent'):
         return (QApplication.translate('tilauscope_devices', 'Check the bean probe and its cable'),
                 QApplication.translate('tilauscope_devices', 'The roaster answers but no bean temperature comes. If the probe is fine, '

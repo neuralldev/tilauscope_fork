@@ -32,10 +32,12 @@ _READ_EVERY_S = 1.0
 class RoasterCheck:
     """One check, from the link's first state to the report."""
 
-    def __init__(self, key: str, name: str, clock, room=lambda: None, folder: Path | None = None, unit: str = "C") -> None:
+    def __init__(self, key: str, name: str, clock, room=lambda: None, folder: Path | None = None, unit: str = "C",
+                 box_kept: str = "") -> None:
         entry = MACHINES[key]
         roaster = RoasterManager().get_by_name(entry["manufacturer"], entry["model"])
         self._key = key
+        self._box_kept = box_kept
         self._clock = clock
         self._room = room
         self._folder = folder
@@ -92,6 +94,8 @@ class RoasterCheck:
     # ── what the link says ───────────────────────────────────────────────
     def state(self, link: dict) -> None:
         name = link.get("state")
+        if link.get("box"):
+            self.record.box, self.record.box_needed = machine.box_state(self._key, link["box"], self._box_kept)
         if self.step == "end" or name == "cooling":
             return
         if name in ("connecting", "verifying"):

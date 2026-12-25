@@ -162,21 +162,27 @@ your machine and your microphone.
 **Enable automatic Charge detection & marking** and **Enable automatic Drop detection & marking**
 turn on the automatic CHARGE and DROP. Charge is marked when bean temperature plunges as the
 beans go in (from above 77 °C / 170 °F), and placed one reading before the plunge; a gentle slope
-before it, a burner easing off, is not taken for it. Drop is marked once bean temperature has
-fallen 3 °C from its peak, once [first crack](glossary.md#fc--first-crack) is marked, no earlier than
-7 minutes into the roast and above 160 °C / 320 °F. Without first crack marked, no DROP is marked
+before it, a burner easing off, is not taken for it. Drop is found by the fall that follows, when the
+machine is opened to ventilate it: bean temperature 8 °C / 14 °F under its peak and still falling
+fast, by 20 °C / 36 °F a minute or more for 12 seconds. It is looked for once
+[first crack](glossary.md#fc--first-crack) is marked, no earlier than 7 minutes into the roast, and
+from a peak above 160 °C / 320 °F. A wrong reading or a noisy probe is not taken for a
+drop, nor is a burner cut with the beans still in. Without first crack marked, no DROP is marked
 automatically: mark it by hand, or let the [drop door contact](hardware.md#drop-door-contact) mark it.
 The probe keeps reading the hot drum for a moment after the beans leave — a couple of seconds on
-most roasters, about 6 on the Skywalker V2 — so the mark comes within about 15 seconds after the
-beans come out and is placed back where they left. A
+most roasters, about 6 on the Skywalker V2 — so the mark comes about 25 seconds after the
+beans come out, later when the machine cools slowly, and is placed back where they left. The cooling
+that AUTO or the plan's alarms start at DROP waits for that mark: to cool without delay, press the DROP
+button as the beans come out, or fit the drop door contact. A
 [crash](glossary.md#crash) after first crack slows the climb without making bean temperature
 fall, so it is never taken for a drop. The boxes are the same settings as Artisan's Auto Mark
 boxes: changing them there changes the defaults too. An alarm or an event button that turns them on or off
 during a roast acts on that roast only.
 
 The line under the boxes shows the [drop door contact](hardware.md#drop-door-contact). When it shows
-**Closed**, the door marks DROP the moment it opens, even with the Drop box unticked, and before the
-curve could; otherwise DROP comes only from the box.
+**Closed**, the door marks DROP the moment it opens, even with the Drop box unticked, and the curve is
+no longer read for it. The curve takes over again, if the box is ticked, when the probe has been
+silent for more than 30 seconds or no contact is wired.
 
 ### First Crack (FC)
 

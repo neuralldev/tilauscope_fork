@@ -18,6 +18,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass, fields
 from typing import Any, Final
 
+from tilaucore.roasters import round_burner
+
 _logd: Final[logging.Logger] = logging.getLogger("tilau")
 
 #: The preheat target counts as reached inside this band, below or above it —
@@ -60,6 +62,7 @@ class PIDConfig:
     safety_margin_c: float = 2.0
     # Output smoothing (anti-chatter, applied in cycle() via _smooth_burner):
     burner_deadband: int = 2   # %: ignore sub-deadband changes to kill ~1 Hz chatter (lowered 4→2 so the proportional hold can fine-trim toward SV)
+    burner_step: float = 1.0   # %: the step the roaster's burner takes (roasters.json)
     burner_slew_max: int = 12  # %/cycle: max burner change per cycle (a full cut to 0 is exempt)
     # ── Proportional-on-projected-temperature control law ──────────────
     # burner = clamp(0, max, P_ss·ambient + Kp·(SV − t_proj) + I_hold), with
@@ -140,7 +143,7 @@ class PIDConfig:
         positive = {
             "polling_dt", "soft_start_sec", "kp", "lead_sec_default",
             "lead_sec_min", "lead_sec_max", "ror_short_sec",
-            "hold_integral_arm_sec", "hold_integral_unwind_pct_per_sec",
+            "hold_integral_arm_sec", "hold_integral_unwind_pct_per_sec", "burner_step",
         }
         non_negative = {
             "target_sv", "max_burner", "safety_margin_c", "burner_deadband",
@@ -463,18 +466,26 @@ class PreheatLaw:
         A full cut to 0 is ALWAYS honoured immediately (no deadband, no slew) so
         the safety backstop and the SV crossover take effect without delay. The
         re-engagement after a 0 is slew-limited, giving a soft restart.
+
+        On a roaster whose burner goes by coarser steps, the command is one of
+        them, and the deadband widens so it does not flip between two.
         """
+        step = self.cfg.burner_step
+
+        def stepped(power: int) -> int:
+            return round(round_burner(power, step, self.effective_max_burner()))
+
         prev = self.prev_power
         if prev < 0:                       # first cycle: nothing to smooth against
-            return target
+            return stepped(target)
         if target == 0:                    # safety / SV cut: apply immediately
             return 0
         delta = target - prev
-        if abs(delta) < self.cfg.burner_deadband:
+        if abs(delta) < max(self.cfg.burner_deadband, 0.8 * step):
             return prev
         slew = self.cfg.burner_slew_max
         if delta > slew:
-            return prev + slew
+            return stepped(prev + slew)
         if delta < -slew:
-            return prev - slew
-        return target
+            return stepped(prev - slew)
+        return stepped(target)

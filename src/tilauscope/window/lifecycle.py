@@ -255,6 +255,9 @@ class LifecycleMixin:
         try:
             invalidate_roast_context(self.aw)
             self._refresh_replay_button()
+            burner_step = self.aw.eventSliderStepSize(3)
+            self.sld_list[3].setSingleStep(burner_step)
+            self.aw.slider4.setSingleStep(burner_step)
             assistant = getattr(self, "roast_assistant", None)
             if assistant is not None:
                 assistant.reload_roaster_context()

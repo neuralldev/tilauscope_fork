@@ -27,6 +27,9 @@ from typing import Final, NamedTuple
 _FRAME: Final = struct.Struct("<HBHIBH")
 FRAME_SIZE: Final[int] = _FRAME.size
 _NEVER: Final[int] = 0xFFFFFFFF
+# The probe silent for longer no longer decides DROP: it may never come back. A shorter dropout
+# costs nothing, its count says when the door opened.
+DOOR_SILENT_S: Final[float] = 30.0
 
 
 class DoorFrame(NamedTuple):
@@ -78,6 +81,12 @@ class DropDoor:
         if not self.armed:
             return DoorState.NOT_WIRED
         return DoorState.OPEN if self._last_open else DoorState.READY
+
+    def decides(self, silent_s: float) -> bool:
+        """Whether DROP is the door's to mark in this roast, BT's fall not read: the contact counts since
+        CHARGE, and its last frame is `silent_s` old at most DOOR_SILENT_S. A door read open with no opening
+        since CHARGE cannot be (the beans are in): the contact was unplugged or broke, the curve decides."""
+        return self._reference is not None and not self._last_open and silent_s <= DOOR_SILENT_S
 
     def read(self, frame: DoorFrame, read_at_s: float) -> float | None:
         """A fresh frame, read at `read_at_s`: when the door opened on that clock if this is the

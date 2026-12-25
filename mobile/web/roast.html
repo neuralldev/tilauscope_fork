@@ -45,6 +45,9 @@ main{flex:1;min-height:0;display:flex;gap:16px;padding:0 16px 16px}
 .scrim{position:absolute;inset:0;background:rgba(17,17,27,.72);display:none;align-items:center;justify-content:center}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px 32px}
 #lostcard{width:400px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#hotcard{width:460px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;border:2px solid var(--red);background:#3A1E2A}
+#hott{font-size:26px;font-weight:700;line-height:1.25;color:var(--red);text-wrap:balance}#hotb{font-size:17px;line-height:1.4;text-wrap:balance}
+#hotoff{width:100%;height:60px;margin-top:10px;border:0;border-radius:16px;background:var(--red);color:var(--bg);font-size:20px;font-weight:700}
 #btsettings{margin-top:6px;height:52px;padding:0 22px;border-radius:16px;border:1px solid var(--blue);background:rgba(137,180,250,.12);
  color:var(--blue);font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:10px}
 /* The whole curve area: the four figures on one row, then what is left to do beside how the roast went */
@@ -62,6 +65,13 @@ button.sum{text-align:left;border:1px solid var(--overlay);flex-direction:row;al
 #recovered{position:absolute;left:16px;right:16px;top:16px;padding:12px 16px;background:rgba(30,30,46,.94);
  border:1px solid var(--peach);border-radius:16px;display:none;align-items:center;gap:14px}
 #resumefollow{width:56px;height:56px;flex:none;border-radius:28px;background:var(--blue);display:flex;align-items:center;justify-content:center}
+/* The roaster's box is too old (SkywalkerV1-Box-Spec): before Charge only, nothing is blocked */
+#boxcard{position:absolute;z-index:3;right:16px;top:16px;width:min(480px,calc(100% - 32px));box-sizing:border-box;padding:20px;background:#2B2530;
+ border:1px solid var(--peach);border-radius:14px;display:none;flex-direction:column;gap:14px;font-size:16px;line-height:1.45}
+#boxcard h2{margin:0;font-size:20px;line-height:1.25}
+#boxcard .bxv{display:flex;align-items:center;gap:18px}#boxcard .bxv small{display:block;font-size:13px;color:var(--sub)}#boxcard .bxv b{font-size:30px;line-height:1.1}
+#boxcard .bxb{display:flex;flex-wrap:wrap;gap:8px}#boxcard .bxb button{height:48px;padding:0 16px;border-radius:10px;font-size:16px;white-space:nowrap}
+#boxhow{background:var(--blue);color:var(--bg);font-weight:700}#boxlater{border:1px solid var(--line);font-weight:600}#boxkeep{color:var(--sub)}
 #banner{position:absolute;left:16px;right:16px;top:16px;padding:12px 16px;background:rgba(30,30,46,.94);
  border:1px solid var(--line);border-radius:16px;display:none;align-items:center;gap:14px}
 #toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);padding:8px 16px;border-radius:12px;
@@ -126,8 +136,9 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 .track .rail{position:absolute;left:12.5%;right:12.5%;top:9px;height:2px;background:var(--overlay)}
 .stp{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
 .stp .node{width:20px;height:20px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
-.stp .name{font-size:12.5px;font-weight:600;color:var(--muted)}
-.stp .time{font-size:12px;color:var(--muted);min-height:15px}
+/* A long name takes two lines between its neighbours, never cut inside a word; the times stay on one level */
+.stp .name{font-size:12.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.15;word-break:keep-all;max-width:calc(100% - 6px);min-width:min-content}
+.stp .time{font-size:12px;color:var(--muted);min-height:15px;margin-top:auto}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(205,214,244,.45)}70%{box-shadow:0 0 0 8px rgba(205,214,244,0)}100%{box-shadow:0 0 0 0 rgba(205,214,244,0)}}
 .stp .node.next{animation:pulse 1.8s ease-out infinite}
 .actions{display:flex;gap:10px;height:96px}
@@ -320,6 +331,8 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  :where(.phone) #chart{border-radius:14px}
  :where(.phone) #modes{top:10px;padding:4px;gap:3px}:where(.phone) #modes button{height:38px;padding:0 12px;font-size:0;gap:0}
  :where(.phone) #guide,:where(.phone) #banner,:where(.phone) #recovered{left:8px;right:8px;top:8px;padding:8px 12px}:where(.phone) #guide b{font-size:15px}
+ :where(.phone) #boxcard{right:8px;top:8px;width:min(400px,calc(100% - 16px));padding:12px 14px;gap:8px;font-size:14px}:where(.phone) #boxcard h2{font-size:17px}:where(.phone) #boxcard .bxv b{font-size:22px}:where(.phone) #boxcard .bxb button{height:44px;font-size:14px;padding:0 12px}
+ :where(.phone) #hotcard{width:400px;gap:8px}:where(.phone) #hott{font-size:22px}:where(.phone) #hotb{font-size:15px}:where(.phone) #hotoff{height:52px;margin-top:6px;font-size:18px}
  :where(.phone) #lostcard{width:340px}:where(.phone) .card{padding:16px 20px}
  :where(.phone) #endcard{padding:12px 14px;gap:9px}:where(.phone) #endtitle{font-size:19px!important}
  :where(.phone) .sumtop .sum .v{font-size:20px}:where(.phone) .sumcols .sum .v{font-size:17px}:where(.phone) .sumcols .ccell .cv{font-size:18px}
@@ -349,7 +362,6 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  :where(.phone) #phasecard{padding:8px;gap:6px}
  :where(.phone) .stp{gap:2px}
  :where(.phone) .stp .node{width:14px;height:14px}
- :where(.phone) .stp .name{white-space:nowrap} /* "First crack" and its time do not fit one line in a quarter of the column */
  :where(.phone) .track .rail{top:6px}
  :where(.phone) .stp .name,:where(.phone) .stp .time{font-size:10.5px;min-height:0}
  :where(.phone) .actions{height:52px;gap:8px}
@@ -399,7 +411,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
  .chip{height:30px}
  #phasecard{padding:5px 6px;gap:3px}
  .stp{gap:1px}.stp .node{width:10px;height:10px;border-width:2px}.track .rail{top:4px}
- .stp .name,.stp .time{font-size:10px;line-height:12px}
+ .stp .name,.stp .time{font-size:10px;line-height:11px}.stp .name{letter-spacing:-.3px}
  .actions{height:42px}
  #actlabel{font-size:17px}
  #save .glyph{width:28px;height:28px}#save .t{font-size:14px}#newroast{font-size:10.5px;gap:0}
@@ -475,6 +487,14 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
      <button id="btsettings" class="hidden"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n>Settings</span></button>
     </div>
    </div>
+   <div class="scrim" id="stillhot" style="z-index:7;background:rgba(17,17,27,.82)" role="alert">
+    <div class="card" id="hotcard">
+     <svg width="48" height="48" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="rgba(243,139,168,.12)"/><path d="M18 34c5.5-5.5 14.5-5.5 20 0M13 28c8.3-8.3 21.7-8.3 30 0" fill="none" stroke="#F38BA8" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="39" r="3" fill="#F38BA8"/><path d="M14 14l28 28" stroke="#F38BA8" stroke-width="3" stroke-linecap="round"/></svg>
+     <div id="hott"></div>
+     <div id="hotb" data-i18n>The roast is stopped, but the roaster may still be heating.</div>
+     <button id="hotoff" data-i18n>It is off</button>
+    </div>
+   </div>
    <div class="scrim" id="skipped" style="z-index:6">
     <div class="card" id="skipcard">
      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="rgba(250,179,135,.15)"/><path d="M17 24h11M24 19l5 5-5 5" fill="none" stroke="#FAB387" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 18v12" stroke="#FAB387" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -508,6 +528,17 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
      <span style="font-size:14px;color:var(--sub)" id="recoveredsub"></span>
     </div>
     <button id="resumefollow" class="hidden" aria-label="Resume following"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#1E1E2E"/></svg></button>
+   </div>
+   <div id="boxcard" role="status">
+    <h2 data-i18n>Update the box on your roaster</h2>
+    <div class="bxv">
+     <svg width="58" height="44" viewBox="0 0 58 44" fill="none" stroke="#FAB387" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="34" height="28" rx="5"/><rect x="18" y="16" width="14" height="12" rx="2"/><path d="M15 8V3M25 8V3M35 8V3M15 41v-5M25 41v-5M35 41v-5M42 22h12"/></svg>
+     <div><small data-i18n>Your box</small><b class="num" id="boxhas" style="color:var(--peach)"></b></div>
+     <svg width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="#A6ADC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h23M19 2l6 6-6 6"/></svg>
+     <div><small data-i18n>Needed</small><b class="num" id="boxneeds" style="color:var(--green)"></b></div>
+    </div>
+    <span data-i18n>On newer Skywalker V1 roasters, this version can make the heat cut out.</span>
+    <div class="bxb"><button id="boxhow" data-i18n>See how</button><button id="boxlater" data-i18n>Later</button><button id="boxkeep" data-i18n>Don't show again</button></div>
    </div>
    <div id="toast"></div>
    <div id="alarmtoast" class="gone"></div>
@@ -1350,10 +1381,20 @@ function render() {
     $("linktext").textContent = cooling ? tr("Cooling the roaster…") : link.state === "reconnecting" ? tr("Reconnecting") + (lost ? " · " + Math.round(now - lastT) + " s" : "")
       : linking ? trt("Connecting to {0}…", link.name) : lost ? tr("Reconnecting") + " · " + Math.round(now - lastT) + " s" : link.name;
     $("lostt").textContent = tr("The link to the roaster dropped");
-    $("lostb").innerHTML = trh("The roaster cut its burner by itself.") + "<br>" + trh("TilauScope reconnects on its own; recording goes on.");
+    $("lostb").innerHTML = (link.keeps_heat ? '<b style="color:var(--peach)">' + trh("The roaster may still be heating: stay beside it.") + "</b><br>" + (charge != null && m.drop == null ? trh("If the link does not come back, empty the drum, then switch the roaster off by hand.") : trh("If the link does not come back, switch the roaster off by hand."))
+      : trh("The roaster cut its burner by itself.")) + "<br>" + trh("TilauScope reconnects on its own; recording goes on.");
   } else {
     $("linktext").textContent = restored ? tr("Not connected") : lost ? tr("No signal") + " · " + Math.round(now - lastT) + " s" : roaster ? roaster.label || roaster.name : tr("Simulation");
     if (roaster && !restored && !lost) $("linkdot").style.background = "#6C7086"; // connected with the roast, not before
+  }
+  // Stopped out of reach of a box that keeps its heat: said until it is off, or within reach again
+  var hot = d.left_heating;
+  $("stillhot").style.display = hot ? "flex" : "none";
+  if (hot) $("hott").textContent = hot.beans ? tr("Empty the drum, then switch the roaster off by hand") : tr("Switch the roaster off by hand");
+  if (hot && !recording) {
+    $("link").classList.add("lost");
+    $("linkdot").style.background = "#F38BA8";
+    $("linktext").textContent = tr("Not connected");
   }
   // The tablet fell behind its clock: peach with a clock, 30 s after the last late tick; a lost link wins
   // Bluetooth refused: red, a crossed Bluetooth; it wins over every other state of the link
@@ -1377,8 +1418,10 @@ function render() {
     $("speeds").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", +b.dataset.s === sim.speed); });
     $("replay").classList.toggle("paused", sim.speed === 0);
   }
+  $("boxcard").style.display = d.box ? "flex" : "none";
+  if (d.box) { $("boxhas").textContent = d.box.version; $("boxneeds").textContent = d.box.needed; }
   $("recovered").style.display = link && link.recovered ? "flex" : "none";
-  $("recoveredsub").textContent = d.follow_paused ? tr("The roaster cut the burner when the link dropped. Following is paused: resume it, or take the levers yourself.")
+  $("recoveredsub").textContent = link && link.keeps_heat ? (d.follow_paused ? tr("Following is paused: resume it, or take the levers yourself.") : tr("Raise it again to go on.")) : d.follow_paused ? tr("The roaster cut the burner when the link dropped. Following is paused: resume it, or take the levers yourself.")
     : tr("The roaster cut the burner when the link dropped. Raise it again to go on.");
   $("resumefollow").classList.toggle("hidden", !d.follow_paused);
   $("stop").classList.toggle("hidden", !(stage >= 1 && stage <= 4) || !!sim);
@@ -2083,6 +2126,10 @@ $("save").onclick = function () {
   else batchWait = true;
   render();
 };
+$("boxhow").onclick = function () { send("open_box_help"); };
+$("hotoff").onclick = function () { send("roaster_is_off"); };
+$("boxlater").onclick = function () { send("box_later"); };
+$("boxkeep").onclick = function () { send("box_keep"); };
 $("resumefollow").onclick = function () { send("resume_follow"); };
 $("prechip").onclick = function () { if (this.classList.contains("resume")) send("resume_preheat"); };
 // The roast card of the roast just over, drawn by roast-card.js and handed to the share sheet.
@@ -2100,7 +2147,7 @@ $("link").onclick = function () { if (snap && snap.simulated && snap.state === "
   var timer = null;
   $("link").addEventListener("pointerdown", function () {
     if (!(snap && snap.link && snap.link.state === "connected" && snap.state === "recording")) return;
-    timer = setTimeout(function () { send("link_drop_test"); toast(tr("Link dropped for the test — the roaster stops its burner")); }, LONG_PRESS_MS);
+    timer = setTimeout(function () { send("link_drop_test"); toast(snap.link && snap.link.keeps_heat ? tr("The roaster may still be heating: stay beside it.") : tr("Link dropped for the test — the roaster stops its burner")); }, LONG_PRESS_MS);
   });
   ["pointerup", "pointerleave", "pointercancel"].forEach(function (e) { $("link").addEventListener(e, function () { clearTimeout(timer); }); });
 })();

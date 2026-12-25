@@ -43,6 +43,7 @@ def default() -> dict:
             "det_curve": False, # the ET's RoR on the curve and beside the ET (Tilau, 2026-11-22)
             "mqtt": None, # the broker and its sensors (MQTT-SPEC), None for none
             "roast_label": DEFAULT_TEMPLATE, # the 30 mm roast label's template (tilaucore.label_30mm)
+            "box_kept": "", # the version of the roaster's box the operator keeps as it is: no card for it any more
             "storage_sensor": None} # the humidity sensor of the storage room, {topic, field} (CAVE-SPEC §9), None for none
 
 
@@ -123,6 +124,7 @@ def validate(data: dict) -> dict:
     if label not in TEMPLATES:
         raise ValueError("Unknown roast label")
     clean["roast_label"] = label
+    clean["box_kept"] = str(data.get("box_kept") or "")[:20]
     clean["storage_sensor"] = _storage_sensor(data.get("storage_sensor"))
     return clean
 

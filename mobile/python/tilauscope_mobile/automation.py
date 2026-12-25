@@ -40,9 +40,10 @@ class AutoMarks:
         at = self.original.get(milestone)
         return None if at is None else now >= at
 
-    def step(self, session, cracks: int | None, tp: int | None) -> tuple[str, int] | None:
+    def step(self, session, cracks: int | None, tp: int | None, door: bool = False) -> tuple[str, int] | None:
         """At each new sample: the milestone found and the sample it goes on, else None. `tp`: the roast's
-        TP anchor (TurningPoint.index, kept by the caller), placed 2 min after CHARGE without one."""
+        TP anchor (TurningPoint.index, kept by the caller), placed 2 min after CHARGE without one. `door`: the
+        drop door's contact marks DROP in this roast, the curve does not."""
         if not self.active or not session.samples:
             return None
         marks, samples = session.milestones, session.samples
@@ -58,8 +59,8 @@ class AutoMarks:
         if "drop" in self.armed:
             reached = self._reached("drop", times[-1])
             if reached is None: # live: BT's fall once the beans have left, looked for as the desktop does (First Crack, 7 min, 160 °C)
-                index = (drop_index(bt, fall_c=self.drop[0], probe_lag_s=self.drop[1])
-                         if drop_looked_for(timeindex(marks), elapsed, bt[-1]) else None)
+                index = (drop_index(times, bt, marks["first_crack"], fall_c=self.drop[0], probe_lag_s=self.drop[1])
+                         if not door and drop_looked_for(timeindex(marks), elapsed) else None)
             else: # a replay: the recorded DROP
                 index = len(samples) - 1 if reached else None
             if index is not None:

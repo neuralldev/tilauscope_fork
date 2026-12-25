@@ -210,6 +210,7 @@ class ArtisanSetup:
     link: str                       # usb | bluetooth | network | probes
     preset: str                     # path under includes/Machines
     ble_prefix: str | None = None   # advertised name that selects this link
+    ble_aliases: list[str] = field(default_factory=list)   # other names a box of this link advertises
     read_only: bool = False         # measurement only, the roaster takes no command
     label: str | None = None        # wizard card title naming the add-on box (English, translated by the wizard)
     hint: str | None = None         # wizard card line under the label
@@ -491,6 +492,8 @@ class Roaster:
     temperature_probes: list[TemperatureProbe] = field(default_factory=list)
     # None means undocumented, not absent. Optional probes can be declared here.
     has_et_probe: bool | None = None
+    # The oldest version accepted from its Bluetooth box; None = nothing to check.
+    box_min_version: str | None = None
 
     optical_sensor: OpticalSensor | None = None
 
@@ -703,6 +706,7 @@ class RoasterContext:
     has_airflow_control: bool = True
 
     has_et_probe: bool | None = None
+    box_min_version: str | None = None
 
     # None = no bench-measured value for this roaster (see Roaster.burner_reaction_time_s).
     burner_reaction_time_s: "float | None" = None
@@ -814,6 +818,7 @@ class RoasterContext:
                                                if roaster.peak_ror_ceiling_c is not None else 21.0)),
             has_heater_control       = has_heater_control,
             has_airflow_control      = has_airflow_control,
+            box_min_version          = roaster.box_min_version,
             has_et_probe             = (roaster.has_et_probe if roaster.has_et_probe is not None
                                         else (any(p.name.upper() == 'ET' or p.placement in {
                                             ProbePlacement.ENVIRONMENT, ProbePlacement.EXHAUST,
@@ -900,10 +905,22 @@ class RoasterContext:
         step = max(1.0, self.airflow_resolution_pct)
         return round(round(value / step) * step)
 
+    def round_heater(self, value: float) -> float:
+        """Round a burner % to the step this roaster accepts."""
+        return round_burner(value, self.heater_resolution_pct, self.heater_max_pct)
+
     @property
     def nominal_weight_g(self) -> float:
         """Reference batch weight for thermal-mass calculations."""
         return float(self.batch_optimal_g)
+
+
+def round_burner(value: float, step: float, ceiling: float = 100.0) -> float:
+    """A burner % on the roaster's declared step, under its ceiling; untouched when it takes every 1 %."""
+    if step <= 1.0:
+        return value
+    step = 100.0 / round(100.0 / step)   # a declared 1.67 is one step in 60: full power stays reachable
+    return float(round(min(round(value / step), math.floor(ceiling / step + 1e-9)) * step))
 
 
 # ============================================================

@@ -367,6 +367,9 @@ function detectRow(key, title, sub) {
     '<button data-v="0"' + (draft[key] ? "" : ' class="on"') + '>' + trh("Off") + '</button><button data-v="1"' + (draft[key] ? ' class="on"' : "") + ">" + trh("On") + "</button></div></div>";
 }
 
+// The finest step the roaster takes for this lever
+function leverStep(key) { return key === "burner" && draft.machine ? setup.catalogue.machines[draft.machine].burner_step : 1; }
+
 function renderControls() {
   var keys = Object.keys(draft.levers).filter(function (k) {
     var mine = draft.machine ? setup.catalogue.machines[draft.machine].levers : ["burner", "air", "drum"];
@@ -375,7 +378,8 @@ function renderControls() {
   var html = '<div><h1>' + trh("Controls") + '</h1><div class="lede">' + trh("Names and steps used on the roast screen. Colours follow the theme.") + '</div></div><div class="panel">' +
     '<div class="head"><span style="width:190px">' + esc(caps(tr("Control"))) + '</span><span style="flex:1">' + esc(caps(tr("Name on screen"))) + '</span><span style="width:170px">' + esc(caps(tr("Step per tap"))) + "</span></div>";
   keys.forEach(function (k) {
-    var lv = draft.levers[k], free = k === "extractor";
+    var lv = draft.levers[k], free = k === "extractor", coarse = leverStep(k);
+    if (lv.step % coarse) lv.step = Math.ceil(lv.step / coarse) * coarse;
     html += '<div class="row"><span class="k"><b>' + esc(LEVER_NAME[k] || k) + "</b><small>" + esc(LEVER_WHERE[k]) + "</small></span>" +
       (free ? '<input class="field" id="extname" maxlength="24" value="' + esc(lv.name) + '">' : '<span class="field" style="display:flex;align-items:center;color:var(--sub)">' + esc(DEFAULT_NAMES[lv.name] ? LEVER_NAME[k] : lv.name) + "</span>") +
       '<span class="stepper"><button data-k="' + k + '" data-d="-1" aria-label="' + trh("Smaller step") + '">−</button><b class="num">' + lv.step + ' %</b><button data-k="' + k + '" data-d="1" aria-label="' + trh("Larger step") + '">+</button></span></div>';
@@ -386,7 +390,8 @@ function renderControls() {
   $("main").querySelectorAll(".stepper button").forEach(function (b) {
     b.onclick = function () {
       var lv = draft.levers[b.dataset.k];
-      lv.step = Math.max(1, Math.min(25, lv.step + +b.dataset.d)); render();
+      var by = leverStep(b.dataset.k);
+      lv.step = Math.max(by, Math.min(25, lv.step + by * b.dataset.d)); render();
     };
   });
 }

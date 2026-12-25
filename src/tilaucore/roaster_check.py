@@ -96,6 +96,8 @@ class CheckRecord:
     connect_s: float | None = None     # None: never linked
     link_problem: str = ''             # why, when it never linked
     drops: int = 0
+    box: str = ''                      # the version of the roaster's box, when it can be read
+    box_needed: str = ''               # the version it should have; '' when nothing is asked
     burner_off_confirmed: bool | None = None   # None: the roaster does not report it
     room_c: float | None = None        # TilauAmbient, when connected
     samples: list[Sample] = field(default_factory=list)
@@ -227,11 +229,13 @@ def judge(record: CheckRecord) -> list[Finding]:
         parts = ['bt', *(['et'] if record.has_et else []), *(n for n in record.levers if n != 'burner'),
                  *([] if record.read_only else ['heat'])]
         return found + [Finding(part, SKIPPED, 'not_tested') for part in parts]
-    link = {'took': round(record.connect_s, 1), 'drops': record.drops}
+    link = {'took': round(record.connect_s, 1), 'drops': record.drops, 'box': record.box}
     if record.drops:
         found = [Finding('link', BAD, 'dropped', link)]
     elif record.burner_off_confirmed is False:
         found = [Finding('link', BAD, 'burner_not_off', link)]
+    elif record.box_needed:
+        found = [Finding('link', WARN, 'old_box', {**link, 'needed': record.box_needed})]
     else:
         found = [Finding('link', OK, 'ok' if record.burner_off_confirmed else 'ok_unconfirmed', link)]
     if any(s.step == 'readings' for s in record.samples) or record.expected_readings:
@@ -323,7 +327,8 @@ def report_text(record: CheckRecord, findings: list[Finding], previous: dict[str
     lines += ['', '== Limits', f'cold below {WARM_ABOVE_C} C, probes within {PROBES_APART_C} C, '
               f'room within {ROOM_APART_C} C, rise {RISE_OK_C} C, readings lost {LOST_WARN:.0%}/{LOST_BAD:.0%}']
     lines += ['', '== Setup', f'roaster={record.roaster}', f'link={record.link}', f'has_et={record.has_et}',
-              f'read_only={record.read_only}', f'room_c={record.room_c}']
+              f'read_only={record.read_only}', f'room_c={record.room_c}',
+              f"box={record.box or 'unknown'} needed={record.box_needed or '-'}"]
     lines += [f'{k}={v}' for k, v in record.config.items()]
     lines += ['', '== What the check did', *record.actions]
     lines += ['', '== Readings (C; read = before the filters, shown = after)',

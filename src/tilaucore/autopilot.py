@@ -474,10 +474,11 @@ class AutoPilot:
             if full:
                 self.dev_heater_pending = None   # nearest notch already held
             return False
-        if self._pose(burner, target) is None:
+        took = self._pose(burner, target)
+        if took is None:
             return False
         self.host.moved(burner)
-        self.host.report("devfire", burner=target)
+        self.host.report("devfire", burner=took)
         if full:
             self.dev_heater_pending = None
         _log.info(f"AutoPilot: dev burner rate-limited → {target:.0f}% "

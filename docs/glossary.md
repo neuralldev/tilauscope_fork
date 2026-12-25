@@ -145,6 +145,12 @@ An open thermocouple board, common on home roasters and conversions, that sends 
 environment temperature to Artisan over a USB cable. In [Devices](devices.md) it is chosen
 instead of a [meter](#meter), with the board channel each probe is wired to.
 
+#### Box
+
+A small electronic board plugged into a roaster that has no link of its own, such as the Skywalker V1:
+it passes the readings and the orders between the roaster and TilauScope, over Bluetooth or USB. See
+[Skywalker V1 box](hardware.md#skywalker-v1-box).
+
 #### Extra device
 
 A source of readings beyond bean and environment temperature — an airflow extractor, an

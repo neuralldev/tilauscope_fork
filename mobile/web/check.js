@@ -52,7 +52,7 @@ var Check = (function () {
     var f = finding(part), v = f ? f.values : {}, m = view.measures;
     if (!f || f.level === "skipped") return ["idle", word(trh("Not tested"))];
     var rise = m[part + "_rise"];
-    if (part === "link") return [f.level, f.level === "ok" ? esc(seconds(v.took)) : word(f.code === "dropped" ? trh("Lost") : f.code === "burner_not_off" ? trh("Burner on") : trh("No answer"))];
+    if (part === "link") return [f.level, f.level === "ok" || f.level === "warn" ? esc(seconds(v.took)) : word(f.code === "dropped" ? trh("Lost") : f.code === "burner_not_off" ? trh("Burner on") : trh("No answer"))];
     if (part === "bt" || part === "et") return [f.level, rise != null ? esc(gap(rise, true)).replace(deg(), "<small>" + deg() + "</small>") : v.value != null ? temp(v.value) : word(trh("No reading"))];
     if (part === "burner") return [f.level, word(f.level === "ok" ? trh("Heats") : trh("No heat"))];
     if (f.level === "bad") return ["bad", word(trh("No change"))];
@@ -155,7 +155,8 @@ var Check = (function () {
       text = trh("Burner off, link closed.") + " " + (hot && hot.code === "too_hot" ? trh("The roaster is already hot: let it cool to test the heat.") :
         view.previous ? trh("Touch a part of the roaster to compare it with last time.") : trh("Touch a part of the roaster to see its measures."));
     }
-    return "<h1>" + title + "</h1><p>" + text + "</p>" + again(!!view.main || view.stopped);
+    var how = view.main && view.main.code === "old_box" ? '<button class="ck-link" id="ck-how">' + trh("See how") + "</button>" : "";
+    return "<h1>" + title + "</h1><p>" + text + "</p>" + how + again(!!view.main || view.stopped);
   }
 
   var MEASURES = { link: ["connect_s"], bt: ["lost", "bt_minus_et", "bt_minus_room", "bt_rise", "first_move_s"], et: ["bt_minus_et", "et_minus_room", "et_rise"], air: ["air_s"], drum: [], burner: ["bt_rise", "et_rise", "first_move_s"] };
@@ -181,7 +182,7 @@ var Check = (function () {
     var v = f.values, extra = "", count;
     if (f.code === "not_tested") return trh("not tested");
     if (f.part === "link") return f.code === "dropped" ? trh("answered, then went silent") : f.code === "burner_not_off" ? trh("answers, but its burner does not go to 0") :
-      f.level === "ok" ? trf("answers in {0} s, burner off confirmed", v.took) : trh("no answer");
+      v.box ? trf("answers in {0} s, box version {1}", v.took, v.box) : f.level === "ok" ? trf("answers in {0} s, burner off confirmed", v.took) : trh("no answer");
     if (f.part === "bt" || f.part === "et") {
       count = trf("{0} of {1} readings", v.got, v.expected);
       if (f.code === "zeros") extra = trh("all at zero");
@@ -207,11 +208,12 @@ var Check = (function () {
       if (f.code === "bluetooth_off") return [trh("Turn Bluetooth on, then test again"), trh("This roaster is linked by Bluetooth and it is off.")];
       if (f.code === "denied") return [trh("TilauScope needs permission to connect"), trh("Allow it to connect to Bluetooth devices, then try again.")];
       if (f.code === "not_found") return [trh("Switch the roaster on, close to you"), trh("Bluetooth works but the roaster did not answer. Close any other app, phone or tablet using it, then test again.")];
+      if (f.code === "old_box") return [trh("Update the box, then test again"), trf("Your box runs version {0}. On newer Skywalker V1 roasters, versions before {1} can make the heat cut out.", v.box, v.needed)];
       if (f.code === "dropped") return [trh("Bring the roaster closer, then test again"), trh("The link was lost during the check. In a roast, the temperatures would stop.")];
       if (f.code === "burner_not_off") return [trh("Switch the roaster off now, then on again"), trh("It still reports heat after the order to stop heating. Do not roast until this check passes.")];
       return [trh("Switch the roaster off and on, then test again"), trh("The roaster did not answer in time, so TilauScope let go of it and sent nothing else.")];
     }
-    if (f.code === "zeros") return [trh("Check the cable between the box and the roaster"), trh("The box answers but every temperature reads zero: no roaster behind it. The roaster must be on, and the cable of the box must carry power.")];
+    if (f.code === "zeros") return [trh("Check the cable between the box and the roaster"), trh("The box answers but every temperature reads zero: no roaster behind it. The roaster must be on, and the cable of the box must carry power and data.")];
     if (key === "bt silent") return [trh("Check the bean probe and its cable"), trh("The roaster answers but no bean temperature comes.")];
     if (key === "et silent") return [trh("Check the drum probe and its cable"), trh("This roaster has a drum probe but no value came from it.")];
     if (f.code === "lost" || f.code === "some_lost") return [trh("Check the cable, or bring the roaster closer"), trf("Only {0} readings of {1} arrived: the curve would have holes.", v.got, v.expected)];
@@ -259,6 +261,7 @@ var Check = (function () {
     stage.querySelectorAll("[data-part]").forEach(function (b) { b.onclick = function () { picked = picked === b.dataset.part ? "" : b.dataset.part; draw(); }; });
     var on = function (id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; };
     on("ck-again", start);
+    on("ck-how", function () { send("open_box_help"); });
     on("ck-share", function () { send("check_share", view.report); });
     on("ck-result", function () { picked = ""; draw(); });
     on("ck-yes", function () { send("check_answer", "yes"); });

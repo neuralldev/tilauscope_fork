@@ -46,6 +46,8 @@ from PyQt6.QtWidgets import (
 from artisanlib.util import fromCtoFstrict
 from tilauscope.artisan_message_ticker import ArtisanMessageHook
 from tilauscope.canvas_style import CanvasStyleHook
+from tilauscope.box_version_card import BoxVersionCard
+from tilauscope.link_lost_banner import LinkLostBanner
 from tilauscope.graph.curve import RoastCurveWidget
 from tilauscope.header_icons import (
     BTN_ICON_SIZE,
@@ -1138,6 +1140,9 @@ class BuildMixin:
         self.curve.setStyleSheet(
             "QWidget { background: transparent; border-radius: 15px; }" + tooltip_qss())
         self.curve.tick()   # whatever is already loaded, before the first sample
+        self._box_card = BoxVersionCard(self.curve)
+        self._link_banner = LinkLostBanner(self.curve, self._beans_inside, self._burner_reported)
+        self._link_banner.changed.connect(self.update_status_text)
         # The curve takes all remaining space (stretch=1)
 
         self._main_layout.addWidget(self.container)

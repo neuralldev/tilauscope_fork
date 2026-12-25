@@ -15,7 +15,8 @@ from functools import lru_cache
 from pathlib import Path
 
 from tilaucore.artisan_setup import MachineSetup, read_setup
-from tilaucore.roasters import CoolingSettings, RoasterManager
+from tilaucore.box_version import box_number, box_outdated
+from tilaucore.roasters import CoolingSettings, RoasterManager, roaster_display_name
 
 from .catalogue import MACHINES
 
@@ -74,6 +75,30 @@ def drop_detection(machine: str) -> tuple[float | None, float | None]:
     entry = MACHINES[machine]
     roaster = RoasterManager().get_by_name(entry["manufacturer"], entry["model"])
     return roaster.drop_fall_c, roaster.drop_probe_lag_s
+
+
+@lru_cache(maxsize=4)
+def _context(machine: str):
+    entry = MACHINES[machine]
+    return RoasterManager().get_roast_context(roaster_display_name(entry["manufacturer"], entry["model"]))
+
+
+def burner_step(machine: str | None) -> int:
+    """The step the roaster's burner takes (roasters.json), 1 % when it takes them all."""
+    return max(1, round(_context(machine).heater_resolution_pct)) if machine in MACHINES else 1
+
+
+def burner_value(machine: str | None, value: int) -> int:
+    """A burner % as the roaster takes it."""
+    return round(_context(machine).round_heater(value)) if machine in MACHINES else value
+
+
+def box_state(machine: str | None, text: str, kept: str = "") -> tuple[str, str]:
+    """(the box's version, the version it needs); the second is "" when there is nothing to say.
+    kept: the version the operator keeps as it is."""
+    number = box_number(text)
+    minimum = _context(machine).box_min_version if machine in MACHINES else None
+    return number, minimum if minimum and number != kept and box_outdated(number, minimum) else ""
 
 
 def start(machine: str | None) -> list[str]:

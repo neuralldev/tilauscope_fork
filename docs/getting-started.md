@@ -114,7 +114,9 @@ roaster later.
 - **An add-on box** — a roaster that can be reached in several ways, such as the Skywalker V1 and V2 or the
   Cubean, shows one card per box or link instead: pick the one you have. Each card says what TilauScope sees of it right now — *Found nearby* or
   *Searching…* for the Bluetooth box, *Port found* or *No port* for the USB box. The Bluetooth
-  box is chosen for you once it is found; the USB box then works as the USB cable above.
+  box is chosen for you once it is found; the USB box then works as the USB cable above. For the
+  Skywalker V1, [Skywalker V1 box](hardware.md#skywalker-v1-box) says which boxes work and how to
+  update one.
 - **Network** — type the roaster's address (a name or an IP address), shown in its network
   settings. The address you used before is offered again; otherwise the roaster's usual
   address is filled in. The roaster and the computer must be on the same network.

@@ -25,7 +25,7 @@ MACHINES = {
                      # Cooled first: the .aset's cooling button, then its levers as roasters.json sets them.
                      "cool": ["CLDN,ON"], "lever_commands": {"burner": "OT1", "air": "OT2", "drum": "OT3"}},
     "skywalker-v1": {"manufacturer": "Skywalker", "model": "V1", "link": "Bluetooth · Skycommand",
-                     "prefixes": ["ESP32_Skycommand_BLE"], "levers": ["burner", "air"],
+                     "prefixes": ["ESP32_Skycommand_BLE", "Skywalker-Trident"], "levers": ["burner", "air"],
                      # The drum only runs or stops: the box boots with it stopped, and stops it after 10 s silent.
                      "start": ["DRUM,100"],
                      # SkyCommand firmware (SkiBean): OFF zeroes heat, air, drum and cooling; COOL runs the cooling.
@@ -35,6 +35,9 @@ MACHINES = {
                          "prefixes": ["CUBEAN_ESP32"], "levers": ["burner", "air"], "start": ["DRUM,100"],
                          "stop": ["OFF"], "cool": ["COOL,100"], "lever_commands": {"burner": "OT1", "air": "OT2"}},
 }
+
+# Boxes that keep heat, air and drum on when the link drops (docs/hardware.md): never said to have cut the burner.
+KEEPS_HEAT = ["Skywalker-Trident", "CUBEAN_ESP32"]
 
 # Shown greyed in the machine step, with the reason.
 _NAME_UNKNOWN = QT_TRANSLATE_NOOP("tilauscope_devices", "Bluetooth name not known yet")
@@ -101,9 +104,16 @@ def classify(name: str | None, uuids: list[str] | None = None) -> tuple[str, str
     return None
 
 
+def keeps_heat(name: str) -> bool:
+    """Whether the roaster linked under this advertised name goes on heating while the link is down."""
+    return _hit(name, [], KEEPS_HEAT, [])
+
+
 def export() -> dict:
+    from .machine import burner_step # noqa: PLC0415 - machine.py reads this catalogue
     aw = storage_advisor.DEFAULT_THRESHOLDS # the desktop's storage zones, from the shared library
-    return {"machines": MACHINES, "unavailable": [[name, translate(*why)] for name, why in UNAVAILABLE],
+    return {"machines": {key: {**entry, "burner_step": burner_step(key)} for key, entry in MACHINES.items()},
+            "unavailable": [[name, translate(*why)] for name, why in UNAVAILABLE],
             "devices": {k: {"label": translate(*d["label"])} for k, d in DEVICES.items()},
             "aw_zones": {"dry": aw.dry, "warn": aw.warn, "risk": aw.risk},
             "currencies": CURRENCIES,

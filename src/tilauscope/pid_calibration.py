@@ -25,6 +25,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal
 
+from tilaucore.roasters import round_burner
+
 
 CalibrationPhase = Literal[
     "idle",
@@ -127,6 +129,8 @@ class CalibrationLimits:
     stale_after_sec: float = 3.5
     max_step_pct: float = 10.0
     min_step_pct: float = 2.0
+    # The step the roaster's burner takes (roasters.json): a power in between is never applied.
+    power_resolution_pct: float = 1.0
     target_step_rise_c: float = 8.0
     # Machine knowledge, when it exists: degC of equilibrium temperature per
     # heater point, and the fraction of that equilibrium a 90-second phase
@@ -152,7 +156,12 @@ class CalibrationLimits:
             self.power_max_pct - self.baseline_power_pct,
             self.baseline_power_pct - self.power_min_pct,
         )
-        return min(desired, max(0.0, room - 3.0))
+        available = max(0.0, room - 3.0)
+        resolution = self.power_resolution_pct
+        if resolution <= 1.0:
+            return min(desired, available)
+        return min(math.ceil(desired / resolution - 1e-9),
+                   math.floor(available / resolution + 1e-9)) * resolution
 
     @property
     def validation_step_c(self) -> float:
@@ -1365,6 +1374,10 @@ class CalibrationProtocol:
         self._last_power = max(
             self.limits.power_min_pct,
             min(self.limits.power_max_pct, power),
+        )
+        # The points below hold what the burner really takes, not what was computed.
+        self._last_power = round_burner(
+            self._last_power, self.limits.power_resolution_pct, self.limits.power_max_pct
         )
         self.points.append(CalibrationPoint(
             elapsed_sec=elapsed,

@@ -93,7 +93,9 @@ class TilauPreheatPID(AdaptivePIDMixin, PreheatController):
         # The burner ceiling is the roaster's (its heater_max_pct, else roasters.json's
         # default — audit 2026-11-21, P4-44); an explicit config still wins.
         from tilauscope.roasters import machine_value, roast_context_for  # noqa: PLC0415
-        c = {"max_burner": float(machine_value(roast_context_for(aw), "preheat_max_burner_pct")),
+        context = roast_context_for(aw)
+        c = {"max_burner": float(machine_value(context, "preheat_max_burner_pct")),
+             "burner_step": max(1.0, float(getattr(context, "heater_resolution_pct", 1.0))),
              **(config or {})}
         tg = c.get("targets", {"target_sv": 200})
         if not isinstance(tg, Mapping):

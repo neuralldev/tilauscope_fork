@@ -258,6 +258,7 @@ class tgraphcanvas(QObject):
     tilauUpdateSignal = pyqtSignal(int, object, object, bool)
     skycommandLinkSignal = pyqtSignal(bool)   ## TILAU ## SkyCommand link up/down, BLE thread -> GUI thread
     skycommandEchoSignal = pyqtSignal(int, int)   ## TILAU ## SkyCommand (burner, airflow) echo after a (re)connection
+    skycommandBoxSignal = pyqtSignal(str)   ## TILAU ## the version the SkyCommand box says it runs
 
     umlaute_dict : Final[dict[str, str]] = {
        uchr(228): 'ae',  # U+00E4   \xc3\xa4
@@ -2303,6 +2304,7 @@ class tgraphcanvas(QObject):
         self.fileCleanSignal.connect(self.fileClean)
         self.skycommandLinkSignal.connect(self._on_skycommand_link)   ## TILAU ##
         self.skycommandEchoSignal.connect(self._on_skycommand_echo)   ## TILAU ##
+        self.skycommandBoxSignal.connect(self._on_skycommand_box)   ## TILAU ##
         self.markChargeDelaySignal.connect(self.markChargeDelay)
         self.markChargeSignal.connect(self.markCharge, type=Qt.ConnectionType.QueuedConnection) # Xtype: ignore[call-arg]
         self.markTPSignal.connect(self.markTPTrigger, type=Qt.ConnectionType.QueuedConnection) # Xtype: ignore[call-arg]
@@ -5155,10 +5157,10 @@ class tgraphcanvas(QObject):
 
                         # autodetect DROP event
                         # only if 7min into roast and BT>160C/320F
-                        ## TILAU ## and only once FC is marked: without it no DROP makes sense (tilaucore.milestones.drop_looked_for)
+                        ## TILAU ## (BT's peak, read by drop_index) and only once FC is marked: without it no DROP makes sense (tilaucore.milestones.drop_looked_for)
                         if self.autoDropIdx == 0 and self.autoDropFlag and self.autoDROPenabled and self.timeindex[0] > -1 and self.timeindex[6] == 0 and \
-                            length_of_qmc_timex >= 5 and drop_looked_for(self.timeindex, sample_timex[-1] - sample_timex[self.timeindex[0]], ## TILAU ##
-                                                                         sample_temp2[-1], 'F' if self.mode == 'F' else 'C'): ## TILAU ##
+                            length_of_qmc_timex >= 5 and drop_looked_for(self.timeindex, sample_timex[-1] - sample_timex[self.timeindex[0]]) and \
+                            not self.aw.tilau_door_decides_drop(): ## TILAU ##
                             b = self.aw.BTbreak(length_of_qmc_timex - 1,event='DROP') # call BTbreak with last index
                             if b > 0:
                                 # we found a BT break at the current index minus b
@@ -6264,6 +6266,7 @@ class tgraphcanvas(QObject):
                             slidernr = 3
                         if slidernr is not None:
                             slidervalue = max(self.aw.eventslidermin[slidernr],min(self.aw.eventslidermax[slidernr],toInt(text)))
+                            slidervalue = round(self.aw.tilauSliderValue(slidernr,slidervalue)) ## TILAU ## recorded as the roaster takes it
                             self.aw.moveslider(slidernr,slidervalue)
                             # we set the last value to be used for relative +- button action as base
                             self.aw.extraeventsactionslastvalue[slidernr] = round(slidervalue)
@@ -13311,11 +13314,16 @@ class tgraphcanvas(QObject):
         tilauscope = self.aw.tilauscope_main
         if tilauscope is not None:
             tilauscope.apply_machine_link(up, (0, 3))
+            if up:
+                tilauscope.roaster_link_up()
+            elif self.aw.skycommand.keeps_heat:   # before the preheat below is stopped
+                preheat = self.aw.tilauPreheatingPid
+                tilauscope.roaster_link_lost(preheat is not None and preheat.active)
         if not up:
             self._burner_zeroed_on_return = False
             self._stop_preheat_on_link_loss()
         elif getattr(self, '_burner_left_by_link_loss', False):
-            # the Cubean keeps its outputs on a lost link: the stopped preheat's burner 0 went
+            # the Cubean and Trident keep their outputs on a lost link: the stopped preheat's burner 0 went
             # nowhere, so it goes now, before the box heats on with nothing in control
             self._burner_left_by_link_loss = False
             self.aw.skycommand.send_command(f'OT{self.aw.skycommand.OT_BURNER},0')
@@ -13335,11 +13343,17 @@ class tgraphcanvas(QObject):
         self.aw.sendmessageSignal.emit(QApplication.translate("Message",
             "Preheat stopped: the roaster link was lost. Start it again once the roaster is back."), True, None)
 
+    @pyqtSlot(str)
+    def _on_skycommand_box(self, version: str) -> None:   ## TILAU ##
+        # GUI thread (queued): TilauScope tells the operator when the box is too old
+        if self.aw.skycommand is not None and self.aw.tilauscope_main is not None:
+            self.aw.tilauscope_main.show_box_version(version)
+
     @pyqtSlot(int, int)
     def _on_skycommand_echo(self, burner: int, airflow: int) -> None:   ## TILAU ##
         # GUI thread (queued). First echo after a (re)connection: the sliders show
         # what the box really does — the V1's stops everything after 10 s without
-        # a command, the Cubean's keeps its outputs. moveslider() is UI-only: no
+        # a command, the Cubean's and Trident keep their outputs. moveslider() is UI-only: no
         # heat or air is sent back to the box here.
         if self.aw.skycommand is None:
             return
@@ -13348,6 +13362,8 @@ class tgraphcanvas(QObject):
             burner = 0   # read before the burner 0 sent on the return took effect
         self.aw.moveslider(3, burner, forceLCDupdate=True)
         self.aw.moveslider(0, airflow, forceLCDupdate=True)
+        if self.aw.tilauscope_main is not None:
+            self.aw.tilauscope_main.roaster_link_told()
 
     # this one is protected by the sampleSemaphore not to mess up with the timex during sampling
     def resetTimer(self) -> None:
@@ -13558,9 +13574,12 @@ class tgraphcanvas(QObject):
                                                     self.skycommandLinkSignal.emit(True)),
                         disconnected_handler=lambda : (self.aw.sendmessageSignal.emit(QApplication.translate('Message', '{} disconnected').format('SkyCommand'),True,None),
                                                        self.skycommandLinkSignal.emit(False)),
-                        echo_handler=self.skycommandEchoSignal.emit)
+                        echo_handler=self.skycommandEchoSignal.emit,
+                        version_handler=self.skycommandBoxSignal.emit)
                     self.aw.skycommand.setLogging(self.device_logging)
                     self._on_skycommand_link(False)   # greyed until connected
+                    if self.aw.tilauscope_main is not None:
+                        self.aw.tilauscope_main.roaster_monitoring(True)
                     self.aw.skycommand.start(case_sensitive=False)
 
             self.aw.initializedMonitoringExtraDeviceStructures()
@@ -13755,6 +13774,8 @@ class tgraphcanvas(QObject):
                     # ## TILAU ## no roaster link to wait for any more: monitoring alone decides
                     if self.aw.tilauscope_main is not None:
                         self.aw.tilauscope_main.apply_machine_link(True)
+                        self.aw.tilauscope_main.hide_box_version()
+                        self.aw.tilauscope_main.roaster_monitoring(False)
 
                 # disconnect difluid 
                 if not bool(self.aw.simulator) and self.device == self.tilau_devices["difluid"]["id"]:

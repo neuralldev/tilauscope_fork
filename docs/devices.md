@@ -61,7 +61,9 @@ monitoring on and off by itself, so monitoring and the simulator must be off whe
 roaster must be on, cold, and its drum **empty**. If the window holds unsaved changes, it asks
 to save them first.
 
-1. **Link.** TilauScope connects to the roaster and makes sure its burner is off.
+1. **Link.** TilauScope connects to the roaster and makes sure its burner is off. On a Skywalker V1
+   with a Bluetooth box, it also reads the version of the [box](hardware.md#skywalker-v1-box) and says
+   when it must be updated.
 2. **Temperatures.** For about twenty seconds it counts the readings of the bean probe and, on a
    roaster that has one, of the drum probe (environment temperature). Each is judged on its own:
    missing readings, a probe stuck at zero, two probes that always read the same, or two cold

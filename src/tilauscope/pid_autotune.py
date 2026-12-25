@@ -88,7 +88,7 @@ from tilauscope.pid_semantics import (
     adjust_pid_behaviour,
     narrate_pid,
 )
-from tilauscope.roasters import Roaster, RoasterManager
+from tilauscope.roasters import Roaster, RoasterManager, roast_context_for
 from tilaucore.roasters import machine_value
 from tilauscope.tilaupid_adaptative import (
     law_context_prefix,
@@ -733,6 +733,13 @@ class PIDAutotune(QDialog):
         self._roaster_cache = (display_name, roaster)
         return roaster
 
+    def _burner_resolution(self, slider: int) -> float:
+        """The step the heater slider is rounded to (ApplicationWindow.tilauSliderValue): the burner's only."""
+        if slider != 3:
+            return 1.0
+        context = roast_context_for(self.aw)
+        return 1.0 if context is None else max(1.0, context.heater_resolution_pct)
+
     def _calibration_power_max(self, slider_max: float) -> float:
         """Highest power a calibration step may command.
 
@@ -883,6 +890,7 @@ class PIDAutotune(QDialog):
                 baseline_power_pct=baseline_power,
                 power_min_pct=power_min,
                 power_max_pct=power_max,
+                power_resolution_pct=self._burner_resolution(slider),
                 thermal_gain_c_per_pct=self._known_thermal_gain(
                     target_c, baseline_power
                 ),

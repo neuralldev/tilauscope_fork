@@ -34,6 +34,7 @@ import time
 from PyQt6.QtCore import QRect, Qt, QTimer, pyqtSlot
 from PyQt6.QtWidgets import QApplication, QGraphicsOpacityEffect
 from artisanlib.util import convertRoRstrict
+from tilauscope.box_version_card import box_state
 from tilauscope.graph.common import simulation_source
 from tilauscope.tilauscope_types import THEME
 from tilauscope.window.layout import _TIMER_FONT_PX
@@ -655,7 +656,7 @@ class LiveMixin:
                 elif ti[2] > 0 and ti[6] == 0 and qmc.autoDROPenabled:
                     status_parts.append(self.str_autodrop)
 
-            new_status = " - ".join(status_parts)
+            new_status = self._link_status() or " - ".join(status_parts)
             if getattr(self, '_last_simulator_status', None) != new_status:
                 self._last_simulator_status = new_status
                 self.status_lbl.setText(new_status)
@@ -671,7 +672,57 @@ class LiveMixin:
             # a second after the operator made it.
             if self.curve is not None:
                 self.curve.tick()
+            if data == 0:
+                self.hide_box_version()   # never during a roast
             self._handle_milestone_events(data, buttonState)
+
+    def show_box_version(self, text: str) -> None:
+        """The roaster's box said its version: the operator is told when it is too old, before CHARGE only."""
+        if not self._milestone_marked(0):
+            self._box_card.show_for(*box_state(self.aw, text))
+
+    def hide_box_version(self) -> None:
+        self._box_card.hide()
+
+    def _beans_inside(self) -> bool | None:
+        """Between CHARGE and DROP; None when nothing is being recorded."""
+        if not self.aw.qmc.flagstart:
+            return None
+        return self._milestone_marked(0) and not self._milestone_marked(6)
+
+    def _burner_reported(self) -> float:
+        sky = self.aw.skycommand
+        return sky.getPF()[0] if sky is not None else -1
+
+    def roaster_link_lost(self, preheating: bool) -> None:
+        """The link to a roaster that keeps heating without it dropped.
+
+        Said while it may be heating with nobody told: a preheat, a roast up to DROP, or a
+        burner left on outside a roast. Not while the roaster cools after DROP.
+        """
+        recording = bool(self.aw.qmc.flagstart)
+        if (preheating or self._link_banner.active
+                or (not self._milestone_marked(6) if recording else self.aw.slider4.value() > 0)):
+            self._link_banner.show_lost(preheating)
+
+    def roaster_link_up(self) -> None:
+        self._link_banner.link_up()
+
+    def roaster_link_told(self) -> None:
+        """The box said what it is doing, for the first time since its link came back."""
+        self._link_banner.show_back()
+
+    def roaster_monitoring(self, on: bool) -> None:
+        """Monitoring switched on or off: an outage still going on stays told either way."""
+        if on:
+            self._link_banner.monitoring_on()
+        else:
+            self._link_banner.monitoring_off()
+
+    def _link_status(self) -> str:
+        """The status line during an outage the banner tells, '' otherwise."""
+        return (QApplication.translate('tilauscope_window', 'Link lost: reconnecting')
+                if self._link_banner.lost else '')
 
     def alarm_actions_suppressed(self) -> bool:
         """Alarm actions are held back at Guided and while the assistant guides."""
@@ -773,8 +824,10 @@ class LiveMixin:
             # this line; pause and speed by the timer and the speed selector.
             self._is_simulator = bool(self.aw.simulator)
             self._sync_simulation_mark()
-            self.status_lbl.setText(status_text)
-            self.status_lbl.setStyleSheet(f"color: {THEME['SUCCESS'] if self.aw.qmc.flagon else THEME['CRITICAL']}; border: none; background:transparent;")
+            link_status = self._link_status()
+            self.status_lbl.setText(link_status or status_text)
+            self._last_simulator_status = None   # the next tick writes its own line again
+            self.status_lbl.setStyleSheet(f"color: {THEME[self._link_banner.token] if link_status else THEME['SUCCESS'] if self.aw.qmc.flagon else THEME['CRITICAL']}; border: none; background:transparent;")
             self.update_button_style(self.btn_power, self.aw.qmc.flagon, False, False, True)
             self.update_button_style(self.btn_start_stop, self.aw.qmc.flagstart, False, False, True)
             # remote clients live off Artisan's sampling ticks, which

@@ -145,6 +145,7 @@ _KNOWN_BLE_SIGNATURES: Final[tuple[tuple[str, str, str | None], ...]] = (
     ("ColorTrack",             "ColorTrack",            "713d0000-503e-4c75-ba94-3148f18d941e"),
     ("BlueDOT",                "BlueDOT",               None),
     ("Skywalker (Skycommand)", "ESP32_Skycommand_BLE",  "6e400001-b5a3-f393-e0a9-e50e24dcca9e"),
+    ("Skywalker (Trident)",    "Skywalker-Trident",     "6e400001-b5a3-f393-e0a9-e50e24dcca9e"),
     ("Cubean",                 "CUBEAN_ESP32",          "6e400001-b5a3-f393-e0a9-e50e24dcca9e"),
     ("Lebrew RoastSeeNEXT",    "RoastSeeNEXT",          "000000bb-0000-1000-8000-00805f9b34fb"),
 )
@@ -1523,9 +1524,10 @@ class OnboardingWizard(QDialog):
     def _on_devices_found(self, devices: list) -> None:
         """Slot on TilauBLEScanner.devices_found — match advertised names to rows."""
         try:
-            roaster_prefixes = tuple(s.ble_prefix for s in self._setups if s.ble_prefix)
+            roaster_names = {alias: s.ble_prefix for s in self._setups if s.ble_prefix
+                             for alias in (s.ble_prefix, *s.ble_aliases)}
             own_prefixes = tuple(p.casefold() for *_, p in self._periph if p) + tuple(
-                p.casefold() for p in roaster_prefixes)
+                p.casefold() for p in roaster_names)
             from tilauscope import colormeters, moisturemeters
             for bd, ad in devices:
                 name = getattr(bd, "name", None)
@@ -1547,8 +1549,8 @@ class OnboardingWizard(QDialog):
                     self._mark_detected(self._moisture_status)
                     matched_own = True
                 if name:
-                    for prefix in roaster_prefixes:
-                        if name.startswith(prefix):
+                    for alias, prefix in roaster_names.items():
+                        if name.startswith(alias):
                             addr = getattr(bd, "address", None)
                             if addr:
                                 self._ble_boxes.setdefault(prefix, set()).add(addr)

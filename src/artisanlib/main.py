@@ -8699,8 +8699,25 @@ class ApplicationWindow(QMainWindow):
     def slider4released(self) -> None:
         self.sliderReleased(3,force=True,updateLCD=False)
 
+    ## TILAU ##
+    # The burner moves by the step the selected roaster takes (roasters.json), whoever moves it: the
+    # operator, the plan, the preheat, a replay or an alarm. Other sliders and roasters are untouched.
+    def tilauSliderValue(self, n:int, v:float) -> float:
+        if n != 3 or not self.tilau_roaster:
+            return v
+        from tilauscope.roasters import roast_context_for  # noqa: PLC0415
+        context = roast_context_for(self)
+        return v if context is None else context.round_heater(v)
+
     # returns the step size (1, 5 or 10) of the eventslider of the given number n [0,..,3]
     def eventSliderStepSize(self, n:int) -> int:
+        ## TILAU ##
+        if n == 3 and self.tilau_roaster:
+            from tilauscope.roasters import roast_context_for  # noqa: PLC0415
+            context = roast_context_for(self)
+            if context is not None and context.heater_resolution_pct > 1.0:
+                return max(round(context.heater_resolution_pct),
+                           {1: 10, 2: 5}.get(self.eventslidercoarse[n], 1))
         if self.eventslidercoarse[n] == 1:
             return 10
         if self.eventslidercoarse[n] == 2:
@@ -8717,6 +8734,7 @@ class ApplicationWindow(QMainWindow):
     # n the slider number 0,..,3; v the slider value
     # returns the slider value quantified by the sliders step size
     def applySliderStepSize(self, n:int, v:int) -> int:
+        v = round(self.tilauSliderValue(n, v)) ## TILAU ##
         if self.eventslidercoarse[n] == 1: # step size is 10
             return round(v / 10.)*10
         if self.eventslidercoarse[n] == 2: # step size is 5
@@ -8873,7 +8891,7 @@ class ApplicationWindow(QMainWindow):
                 self.eventslidermoved[3] = 0
                 sv4 = self.applySliderStepSize(3,sv4)
                 self.eventslidervalues[3] = sv4
-                if updateLCD or (self.eventslidercoarse[3] and sv4 != self.slider4.value()):
+                if updateLCD or sv4 != self.slider4.value(): ## TILAU ## also rounded by the roaster's own step (tilauSliderValue)
                     self.moveslider(3,sv4,forceLCDupdate=True) # move slider if need and update slider LCD
                 self.recordsliderevent(n)
                 operator_value = sv4
@@ -8966,6 +8984,8 @@ class ApplicationWindow(QMainWindow):
                         action = 6 # map IO Command back
                 if action > 18:
                     action = action + 1 # skip the 19: Aillio PRS
+            if v is not None: ## TILAU ##
+                v = self.tilauSliderValue(n, v)
             value = (self.calcSliderSendValue(n) if v is None else self.calcEventValue(n,v)) # preference for the more precise float value if given over the slider value
             if action not in {4, 6, 13, 14, 15, 20, 21, 22}: # only for MODBUS, PWM, Artisan, WebSocket, 6:IO, 14:VOUT, 15:S7 and 16:RC Commands we keep the floats always
                 # NOTE: avoid using 'write({})' in MODBUS commands as {} might be bound to a float and then writing to 2 registers instead of one
@@ -12081,6 +12101,7 @@ class ApplicationWindow(QMainWindow):
     # n=0 : slider1; n=1 : slider2; n=2 : slider3; n=3 : slider4
     # updates corresponding eventslidervalues
     def moveslider(self, n:int, v:float, forceLCDupdate:bool = False) -> None:
+        v = self.tilauSliderValue(n, v) ## TILAU ##
         v = min(max(round(v),self.eventslidermin[n]),self.eventslidermax[n])
         self.eventslidervalues[n] = v
         # first update slider LCDs if needed
@@ -12186,6 +12207,10 @@ class ApplicationWindow(QMainWindow):
         # reset lastbuttonpressed
         self.lastbuttonpressed = ee
         cmdvalue = (self.qmc.eventsInternal2ExternalValue(self.extraeventsvalues[ee]) if value is None else value)
+        if eventtype == 3: ## TILAU ## an absolute burner value is sent and recorded as the roaster takes it
+            taken = round(self.tilauSliderValue(3, cmdvalue))
+            if taken != cmdvalue:
+                cmdvalue = value = taken
         if eventtype < 4 or eventtype > 4:  ## if eventtype == 4 we have an button event of type " " that does not add an event; if eventtype == 9 ("-") we have an untyped event
             if eventtype == 9: # an untyped event
                 # we just fire the action
@@ -12219,6 +12244,13 @@ class ApplicationWindow(QMainWindow):
                     new_value = cmdvalue if p is None else p + cmdvalue
                 # limit value w.r.t. the event slider min/max specification
                 new_value = min(self.eventslidermax[etype],max(self.eventslidermin[etype],new_value))
+                if etype == 3 and eventtype > 4: ## TILAU ## a relative burner move lands on the roaster's steps, one step away at least
+                    p = self.extraeventsactionslastvalue[3]
+                    taken = round(self.tilauSliderValue(3, new_value))
+                    if taken == p and new_value != p:
+                        step = self.eventSliderStepSize(3)
+                        taken = round(self.tilauSliderValue(3, p + (step if new_value > p else -step)))
+                    new_value = min(self.eventslidermax[3],max(self.eventslidermin[3],taken))
 
                 # the new_value is combined with the event factor and offset as specified in the slider definition
                 actionvalue = self.calcEventValue(etype, new_value)
@@ -18696,6 +18728,7 @@ class ApplicationWindow(QMainWindow):
     def addEvent_internal(self, value:int, etype:int, record:bool, fire_slider_action:bool, force:bool, raw_value:float|None = None) -> None:
         # limit value by slider limits
         if -1 < etype < 4:
+            value = round(self.tilauSliderValue(etype, value)) ## TILAU ##
             new_value = min(self.eventslidermax[etype],max(self.eventslidermin[etype], value))
             if force or (record and (self.extraeventsactionslastvalue[etype] is None or new_value != self.extraeventsactionslastvalue[etype])) or self.sliderpos(etype) != value:
                 # new value is different from the last recorded one or the slider position thus we register this one
@@ -25339,7 +25372,12 @@ class ApplicationWindow(QMainWindow):
     # i the index of the last reading to be considered to proof that i-2 (or i-4) is the index of the BT break
     def BTbreak(self, i:int, event:str) -> int:
         return bt_break(self.qmc.temp2, i, 'DROP' if event in {'DROP','drop'} else 'CHARGE', self.qmc.delay,
-                        self.qmc.autoChargeMode, self.qmc.autoDropMode, self.qmc.mode)
+                        self.qmc.autoChargeMode, self.qmc.autoDropMode, self.qmc.mode, self.qmc.timex, self.qmc.timeindex[2])
+
+    ## TILAU ## the drop door's contact, when it counts in this roast, marks DROP instead of the curve
+    def tilau_door_decides_drop(self) -> bool:
+        door = getattr(self, '_tilau_drop_door', None)
+        return door is not None and door.decides()
 
     # updates AUC guide (expected time to hit target AUC; self.qmc.AUCguideTime) based on current AUC, target, base, and RoR
     def updateAUCguide(self) -> None:

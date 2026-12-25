@@ -212,6 +212,7 @@ class SessionService : Service() {
                 linkState = now
                 execute("link_state", JSONObject().put("state", now).put("recovered", state.optBoolean("recovered")).toString())
             }
+            if (!state.isNull("box")) execute("link_box", state.getString("box"))
             if ((now == "connected" || now == "cooling") && !state.isNull("bt")) { // shown live while cooling
                 execute("link_reading", JSONObject().put("bt", state.get("bt")).put("et", state.opt("et") ?: JSONObject.NULL)
                     .put("burner", state.opt("burner") ?: JSONObject.NULL).put("air", state.opt("air") ?: JSONObject.NULL).toString())

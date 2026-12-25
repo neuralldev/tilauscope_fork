@@ -36,6 +36,7 @@ class SkyCommand(ClientBLE):
 
     SKYCOMMAND_NAME:Final[str]    = 'ESP32_Skycommand_BLE'                  # advertised name prefix
     CUBEAN_NAME:Final[str]        = 'CUBEAN_ESP32'                          # the Cubean's box: same protocol
+    TRIDENT_NAME:Final[str]       = 'Skywalker-Trident'                     ## TILAU ## a V1 box with another firmware: same protocol
     SKYCOMMAND_SERVICE:Final[str] = '6e400001-b5a3-f393-e0a9-e50e24dcca9e'  # advertised service UUID
     SKYCOMMAND_NOTIFY:Final[str]  = '6e400003-b5a3-f393-e0a9-e50e24dcca9e'  # TC4 telemetry (RX)
     SKYCOMMAND_WRITE:Final[str]   = '6e400002-b5a3-f393-e0a9-e50e24dcca9e'  # TC4 commands (TX)
@@ -45,7 +46,9 @@ class SkyCommand(ClientBLE):
     CMD_TERM:Final[str]  = '\n'         # commands are LF-terminated
     LINE_TERM:Final[bytes] = b'\n'      # telemetry lines end in LF (SkiBean) or CRLF; the CR is stripped
     CHAN_INIT:Final[str] = 'CHAN;1200'  # logical->physical channel map (Artisan default)
+    VERSION_TIMEOUT_S:Final[float] = 2.0
     READ_CMD:Final[str]  = 'READ'       # request one CSV telemetry line
+    UNITS_C:Final[str]   = 'UNITS;C'    # readings in °C, whatever unit the box was left in
     DRUM_ON:Final[str]   = 'DRUM;100'   # the drum only runs or stops: the box boots with it stopped
 
     # output channels
@@ -70,7 +73,8 @@ class SkyCommand(ClientBLE):
     def __init__(self,
                     connected_handler:'Callable[[], None]|None' = None,
                     disconnected_handler:'Callable[[], None]|None' = None,
-                    echo_handler:'Callable[[int, int], None]|None' = None) -> None:
+                    echo_handler:'Callable[[int, int], None]|None' = None,
+                    version_handler:'Callable[[str], None]|None' = None) -> None:
         super().__init__()
 
         # handlers
@@ -80,7 +84,13 @@ class SkyCommand(ClientBLE):
         # have changed its outputs while the link was down (the V1's stops after 10 s)
         self._echo_handler = echo_handler
         self._echo_pending:bool = False
+        # given the version the box says it runs, after each (re)connection that can read it
+        self._version_handler = version_handler
+        self.box_version:str = ''
+        ## TILAU ## only the V1's own box is known to stop by itself on a lost link; False until connected
+        self.keeps_heat:bool = False
         from tilaucore.linklog import LinkLog  ## TILAU ##
+        from tilaucore.box_version import VERSION_UUID  ## TILAU ##
         self._link = LinkLog(_LINK)  ## TILAU ##
 
         # latest telemetry (Celsius / %), guarded by _lock as the sampling thread reads it
@@ -94,8 +104,11 @@ class SkyCommand(ClientBLE):
 
         self.add_device_description(self.SKYCOMMAND_SERVICE, self.SKYCOMMAND_NAME)
         self.add_device_description(self.SKYCOMMAND_SERVICE, self.CUBEAN_NAME)
+        self.add_device_description(self.SKYCOMMAND_SERVICE, self.TRIDENT_NAME)  ## TILAU ##
         self.add_notify(self.SKYCOMMAND_NOTIFY, self.notify_callback)
         self.add_write(self.SKYCOMMAND_SERVICE, self.SKYCOMMAND_WRITE)
+        self._version_uuid:str = VERSION_UUID
+        self.add_read(self.SKYCOMMAND_SERVICE, VERSION_UUID)
         # poll READ on the ClientBLE heartbeat (no-op while disconnected)
         self.set_heartbeat(self.POLL_S)
         _log.debug("Skycommand BLE initialized, poll %.1fs", self.POLL_S)
@@ -205,18 +218,39 @@ class SkyCommand(ClientBLE):
         # 10 s without a command, with the drum stopped; a reconnection mid-roast restarts it too
         with self._lock:
             self._echo_pending = True
+        name = (self._connected_device_name or '').casefold()  ## TILAU ##
+        self.keeps_heat = not name.startswith(self.SKYCOMMAND_NAME.casefold())  ## TILAU ##
         client = self._ble_client  ## TILAU ##
         self._link.connected(getattr(client, 'address', None), name=self._connected_device_name)  ## TILAU ##
         self.send_command(self.CHAN_INIT)
+        self.send_command(self.UNITS_C)
         self.send_command(self.DRUM_ON)
         # asserting the burner OFF here is not needed on the V1: the box boots with the heat at 0
 #        self.send_command(f'OT{self.OT_BURNER},0')
+        ## TILAU ## dropped meanwhile: on_disconnect ran on the other BLE thread and has the last word
+        if client is not None and not client.is_connected:
+            return
         if self._connected_handler is not None:
             self._connected_handler()
+        self._read_version()
+
+    # last, once the drum turns: a box that does not answer only delays the first reading
+    def _read_version(self) -> None:
+        text = ''
+        try:
+            client = self._ble_client
+            if client is not None and client.services.get_characteristic(self._version_uuid) is not None:
+                text = (self.read(self._version_uuid, self.VERSION_TIMEOUT_S) or b'').decode('utf-8', 'ignore').strip('\0 \r\n')
+        except Exception as e:  # pylint: disable=broad-except
+            _log.warning('Skycommand: box version not read: %s', e)
+        self.box_version = text
+        self._link.event('box', fw=text or 'unknown')  ## TILAU ##
+        if text and self._version_handler is not None:
+            self._version_handler(text)
 
     def stop(self) -> None:
-        # burner off then the whole box off before the link is let go: the Cubean's box keeps
-        # its heat, drum and air when the link drops (the V1's would only stop after 10 s)
+        # burner off then the whole box off before the link is let go: the Cubean's box and
+        # Trident keep heat, drum and air when the link drops (SkiBean stops by itself)
         for cmd in (f'OT{self.OT_BURNER},0', 'OFF'):
             try:
                 self.send_command(cmd)   # written before returning (ble.write waits for it)

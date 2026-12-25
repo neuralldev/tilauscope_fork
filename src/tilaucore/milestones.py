@@ -12,8 +12,10 @@ the target and the clock; reading the devices and marking the milestone stay wit
 
 from __future__ import annotations
 
+from bisect import bisect_left
 from collections import deque
 from collections.abc import Sequence
+from statistics import median
 from typing import Final, NamedTuple
 
 from tilaucore.roast_analysis import marked
@@ -88,15 +90,18 @@ def turning_point(times: Sequence[float], bt: Sequence[float], charge: int, end:
 
 
 # ── DROP: BT falls once the beans have left ──────────────────────────────────
-# A crash slows BT's rise, it does not make BT fall: from FC to DROP, BT never lost more than
-# 0.1 °C on the corpus (110 roasts, crashes at FC included, 2026-11-09). BT keeps rising a few
-# seconds after the beans leave (the probe in the hot drum), peaks, then falls.
-DROP_MIN_BT: Final[dict[str, float]] = {"C": 160.0, "F": 320.0}  # the desktop's gate before it looks
+# At DROP the machine is opened to ventilate it: BT falls hard and keeps falling (89 roasts, 2026-12-25:
+# 12 °C lost 15 s after its peak, 26 °C after 30 s, medians). From FC to DROP it never lost more than 1 °C,
+# so a wrong reading, a dip or a burner cut with the beans in is told apart by its depth and its duration.
+DROP_MIN_BT: Final[dict[str, float]] = {"C": 160.0, "F": 320.0}  # a peak under it is no roast's end
 DROP_MIN_S: Final[float] = 7 * 60.0
-# Defaults for a roaster that declares none (roasters.json drop_fall_c, drop_probe_lag_s),
-# measured on Cyberroaster and Skywalker.
-DROP_FALL_C: Final[float] = 3.0       # BT this far under its peak…
-DROP_PEAK_S: Final[float] = 120.0     # …the peak of the last two minutes
+# Defaults for a roaster that declares none (roasters.json drop_fall_c, drop_probe_lag_s).
+DROP_FALL_C: Final[float] = 8.0       # BT this far under its peak since First Crack…
+DROP_STEEP_C_S: Final[float] = 20.0 / 60.0  # …and falling this fast…
+DROP_STEP_S: Final[float] = 4.0       # …over each of the last steps of this length…
+DROP_STEPS: Final[int] = 3            # …this many of them
+DROP_MEDIAN_S: Final[float] = 5.0     # every BT compared is the median of this long (3 readings at least)
+DROP_GAP_S: Final[float] = 12.0       # no reading for longer: what came before it is forgotten
 DROP_PROBE_LAG_S: Final[float] = 2.0  # BT peaks this long after the beans left (22 roasts of 8 other roasters; the Skywalker V2 declares 6)
 _drop_roaster: tuple[float, float] = (DROP_FALL_C, DROP_PROBE_LAG_S)
 
@@ -108,37 +113,58 @@ def set_drop_roaster(fall_c: float | None, probe_lag_s: float | None) -> None:
                      DROP_PROBE_LAG_S if probe_lag_s is None else float(probe_lag_s))
 
 
-def drop_index(bt: Sequence[float], unit: str = "C", delay_ms: int = 1000,
+def drop_index(times: Sequence[float], bt: Sequence[float], first_crack: int, unit: str = "C",
                fall_c: float | None = None, probe_lag_s: float | None = None) -> int | None:
-    """The sample DROP goes on, found at this sample (after First Crack, DROP not marked), else None.
+    """The sample DROP goes on, found at the last sample (after First Crack, DROP not marked), else None.
 
-    Looked for only once First Crack is marked: without it no DROP makes sense (the desktop: drop_looked_for).
-
-    Found when BT is `fall_c` under its peak of the last DROP_PEAK_S and the last two readings
-    both stay low (one glitch is not a fall). DROP is placed `probe_lag_s` before the peak.
-    Both default to the selected roaster's (set_drop_roaster). Known about 16 s after the beans
-    left; marked then, in its place.
+    Found when BT is `fall_c` under its peak since `first_crack` (its sample) and still falls at
+    DROP_STEEP_C_S or faster over each of the last DROP_STEPS steps. DROP is placed `probe_lag_s`
+    before the peak. Both default to the selected roaster's (set_drop_roaster). Known about 24 s
+    after the beans left; marked then, in its place.
     """
     fall_c = _drop_roaster[0] if fall_c is None else fall_c
     probe_lag_s = _drop_roaster[1] if probe_lag_s is None else probe_lag_s
-    i = len(bt) - 1
-    if i < 2 or not (bt[i] > 0 and bt[i - 1] > 0):
+    scale = 1.8 if unit == "F" else 1.0
+    end = len(bt) - 1
+    # the readings since First Crack, or since the last time the probe was silent
+    kept: list[int] = []
+    later = times[end]
+    for k in range(end, first_crack - 1, -1):
+        if bt[k] > 0:
+            if later - times[k] > DROP_GAP_S:
+                break
+            kept.append(k)
+            later = times[k]
+    if len(kept) < 3:
         return None
-    dt = max(delay_ms, 1) / 1000.0
-    window = [k for k in range(max(0, i - int(DROP_PEAK_S / dt)), i) if bt[k] > 0]
-    if not window:
+    kept.reverse()
+    at = [times[k] for k in kept]
+
+    def level(when: float) -> tuple[float, int] | None:
+        """BT at `when` (the median) and the sample in the middle of its readings; None without three."""
+        stop = bisect_left(at, when + 1e-3)
+        start = min(bisect_left(at, when - DROP_MEDIAN_S + 1e-3), stop - 3)
+        return None if start < 0 else (median([bt[k] for k in kept[start:stop]]), kept[(start + stop - 1) // 2])
+
+    step = max(DROP_STEP_S, at[-1] - at[-2])  # a slow sampling: from one reading to the next
+    now = lower = level(times[end])
+    if now is None or lower is None:
         return None
-    top = max(window, key=lambda k: (bt[k], k))  # the last reading at the peak
-    fall = fall_c * (1.8 if unit == "F" else 1.0)
-    if not (top < i - 1 and bt[top] - bt[i] >= fall and bt[top] - bt[i - 1] >= fall / 2):
+    for n in range(1, DROP_STEPS + 1):
+        higher = level(times[end] - n * step)
+        if higher is None or higher[0] - lower[0] < DROP_STEEP_C_S * step * scale:
+            return None  # nearly every sample stops here
+        lower = higher
+    peak = max((v for v in map(level, at) if v is not None), key=lambda v: (v[0], v[1]))  # the last one at the peak
+    if peak[0] <= DROP_MIN_BT[unit] or peak[0] - now[0] < fall_c * scale:
         return None
-    return max(0, top - round(probe_lag_s / dt))
+    return max(first_crack, bisect_left(times, times[peak[1]] - probe_lag_s - 1e-3))
 
 
-def drop_looked_for(marks: Sequence[int], elapsed_s: float, bt_now: float, unit: str = "C") -> bool:
-    """Whether the desktop looks for the auto DROP at this sample: First Crack marked, DROP_MIN_S after
-    CHARGE, BT over DROP_MIN_BT. `marks` is the roast's timeindex."""
-    return marked(marks, 2) and elapsed_s > DROP_MIN_S and bt_now > DROP_MIN_BT[unit]
+def drop_looked_for(marks: Sequence[int], elapsed_s: float) -> bool:
+    """Whether the auto DROP is looked for at this sample: First Crack marked, DROP_MIN_S after CHARGE.
+    `marks` is the roast's timeindex."""
+    return marked(marks, 2) and elapsed_s > DROP_MIN_S
 
 
 def check_top(d: float, offset: float, dpre_dpost_diff: float, p0: float, p1: float, p2: float,  # noqa: ARG001
@@ -148,15 +174,17 @@ def check_top(d: float, offset: float, dpre_dpost_diff: float, p0: float, p1: fl
 
 
 def bt_break(bt: Sequence[float], i: int, event: str, delay_ms: int = 1000, charge_mode: int = 0,  # noqa: ARG001
-             drop_mode: int = 0, unit: str = "C") -> int:  # noqa: ARG001
+             drop_mode: int = 0, unit: str = "C", times: Sequence[float] = (), first_crack: int = 0) -> int:  # noqa: ARG001
     """The desktop's BTbreak: how many samples back from `i` the event goes, counting `i` as 1; 0 when none.
 
-    CHARGE is charge_index, DROP drop_index; the desktop's CHARGE and DROP modes are not read.
+    CHARGE is charge_index, DROP drop_index (which reads `times` and `first_crack`, the sample it is
+    marked on); the desktop's CHARGE and DROP modes are not read.
     """
     if not 0 <= i < len(bt):
         return 0
-    found = drop_index if event == "DROP" else charge_index
-    k = found(bt if i == len(bt) - 1 else bt[:i + 1], unit, delay_ms)  # the desktop's last sample: BT read in place
+    if i < len(bt) - 1:  # the desktop's last sample: BT read in place
+        bt, times = bt[:i + 1], times[:i + 1]
+    k = drop_index(times, bt, first_crack, unit) if event == "DROP" else charge_index(bt, unit, delay_ms)
     return 0 if k is None else i - k + 1
 
 

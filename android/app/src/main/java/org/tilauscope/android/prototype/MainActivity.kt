@@ -372,8 +372,11 @@ class MainActivity : Activity() {
                 if (pageLoaded) web.evaluateJavascript("window.onLicence && onLicence(${JSONObject.quote(argument)}, ${text?.let { JSONObject.quote(it) } ?: "null"})", null)
             }
             "open_update" -> try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(UpdateCheck.APK_URL))) } catch (error: ActivityNotFoundException) { /* no browser */ }
+            "open_box_help" -> try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BOX_HELP))) } catch (error: ActivityNotFoundException) {
+                AppLog.w("TilauScope", "No browser to open the box's page")
+            }
             "open_source" -> try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_CODE))) } catch (error: ActivityNotFoundException) { /* no browser */ }
-            "unmark", "stop", "reset", "next_batch", "toggle_signal", "get_setup", "get_cave", "cave_start_empty", "get_coffees", "get_storage", "get_storage_room", "get_planning" -> service.execute(method)
+            "unmark", "stop", "reset", "roaster_is_off", "box_later", "box_keep", "next_batch", "toggle_signal", "get_setup", "get_cave", "cave_start_empty", "get_coffees", "get_storage", "get_storage_room", "get_planning" -> service.execute(method)
             // The desktop's BeanCave folder: the cave comes with the files that depend on it.
             "cave_pick" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_CAVE)
             "cave_import" -> pickedCave?.let { (stage, name) -> service.execute("cave_import", stage, name) }
@@ -792,6 +795,7 @@ class MainActivity : Activity() {
         const val PICK_ROASTS = 5
         const val PICK_ALARMS = 6
         var jingled = false // per process: a new activity of the same run plays no jingle
+        const val BOX_HELP = "https://docs.tilauscope.org/hardware/#skywalker-v1-box" // tilaucore.box_version.HELP_URL
         const val SOURCE_CODE = "https://github.com/neuralldev/tilauscope_fork" // as android/NOTICE
         const val LIBRARY_FOLDER = "coffee-library" // in the cache: the package last downloaded from the library
         const val LIBRARY_CARD_FOLDER = "coffee-library-cards" // in the cache: a selected roast's package, only while it is read

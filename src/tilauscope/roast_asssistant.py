@@ -481,11 +481,11 @@ def _apply_slider_value(aw, idx: int, value: float) -> bool:
     try:
         if not bool(aw.eventslidervisibilities[idx]):
             return False
-        step = _slider_step(aw, idx)
-        # Rounding to the event step is this caller's business; the range and
-        # the trip out to the machine belong to the window.
+        # Rounding is this caller's business, by Artisan's own rule: a fractional
+        # burner step (1.67 %) is not a multiple of the whole step the slider moves by.
+        # The range and the trip out to the machine belong to the window.
         return bool(aw.tilauscope_main.set_slider_value(
-            idx, int(round(value / step) * step)))
+            idx, int(aw.applySliderStepSize(idx, int(round(value))))))
     except (AttributeError, IndexError, TypeError) as e:
         _logd.warning(f"apply slider {idx}={value} failed: {e}")
         return False

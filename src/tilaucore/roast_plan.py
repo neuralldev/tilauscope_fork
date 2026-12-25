@@ -40,7 +40,7 @@ from tilaucore.roast_levels import ROASTING_BASIC_BASE, RoasterBasicPlan, Roaste
 from tilaucore.roast_memory import roast_batch_tag
 from tilaucore.roast_plan_snapshot import complete_prediction_snapshot, summarize_prediction_errors
 from tilaucore.roast_style import first_crack_only, recorded_style, style_end, style_levers, style_status
-from tilaucore.roasters import RoasterContext, machine_value
+from tilaucore.roasters import RoasterContext, machine_value, round_burner
 
 Text = tuple[str, str]  # (context, English source)
 
@@ -4238,7 +4238,8 @@ class RoastPlanEngine:
             coherent_source: "_PlanSource | None" = None,
             cohort_dry_learned: "float | None" = None, cohort_samples: int = 0,
             pressure_k: float = 1.0,
-            dev_heater_max_pct: float = 100.0) -> "_BurnerSetpoints":
+            dev_heater_max_pct: float = 100.0,
+            heater_resolution_pct: float = 1.0) -> "_BurnerSetpoints":
         """Grid base by process/humidity, learned heater profile adoption, the
         Maillard energy floor, and the learned pre-FC setpoint (banc
         2026-08-05).
@@ -4356,6 +4357,10 @@ class RoastPlanEngine:
         heater_dry      = _clamp(heater_dry + soak_dheater_pct, _floor_pct, _heater_max_pct)
         heater_maillard = _clamp(heater_maillard, _floor_pct, _heater_max_pct)
         heater_dev      = _clamp(heater_dev, _floor_pct, _heater_max_pct)
+        # On the steps the roaster takes: what the plan announces is what it holds.
+        heater_dry, heater_maillard, heater_dev = (
+            round_burner(pct, heater_resolution_pct, _heater_max_pct)
+            for pct in (heater_dry, heater_maillard, heater_dev))
 
         if _cohort_applied_n:
             _notes.append(_tr(QT_TRANSLATE_NOOP(
@@ -4376,8 +4381,9 @@ class RoastPlanEngine:
         _floor = FloorProfile(level_pct=0.0, release_fraction=0.0)
         _h_mai_free, _h_dev_free = heater_maillard, heater_dev
 
-        heater_tp:float          = max(_floor_pct,
-                                       heater_dry - (5.0 if not is_light_roast else 8.0))
+        heater_tp:float          = round_burner(
+            max(_floor_pct, heater_dry - (5.0 if not is_light_roast else 8.0)),
+            heater_resolution_pct, _heater_max_pct)
 
         # ── Feu au FC appris — palier pre-FC de la rampe (item C, décision ──────
         # Tilau : FC appris de l'historique, backup = calcul actuel du plan,
@@ -4399,8 +4405,10 @@ class RoastPlanEngine:
         # limit must win over the correction, never the other way round.
         if moisture_fc_heater_pct:
             heater_pre_fc += moisture_fc_heater_pct
-        heater_pre_fc = _clamp(heater_pre_fc, _floor_pct, min(_heater_max_pct, dev_heater_max_pct))
-        heater_dev = min(heater_dev, dev_heater_max_pct)
+        _dev_ceiling = min(_heater_max_pct, dev_heater_max_pct)
+        heater_pre_fc = round_burner(_clamp(heater_pre_fc, _floor_pct, _dev_ceiling),
+                                     heater_resolution_pct, _dev_ceiling)
+        heater_dev = round_burner(min(heater_dev, dev_heater_max_pct), heater_resolution_pct, _dev_ceiling)
         if not heater_fc_source.is_grid:
             if coherent_source:
                 heater_fc_source = coherent_source
@@ -4493,8 +4501,9 @@ class RoastPlanEngine:
         # _DEV_BURNER_DROP_CAP (le feu se TIENT en développement). Sans ce
         # recalage, le résumé annonçait un feu dev que la rampe ne suit pas —
         # d'autant plus visible depuis que le plancher relève le palier pre-FC.
-        heater_dev = _clamp(max(heater_dev, heater_pre_fc - _DEV_BURNER_DROP_CAP),
-                            _burner_floor, _heater_max_pct)
+        heater_dev = round_burner(
+            _clamp(max(heater_dev, heater_pre_fc - _DEV_BURNER_DROP_CAP), _burner_floor, _heater_max_pct),
+            _heater_res, _heater_max_pct)
         if heater_dev > _h_dev_free + 0.5:
             _logd.info(f"RoastPlan: development heater raised {_h_dev_free:.0f}→"
                        f"{heater_dev:.0f}% to match the held Dev Ramp")
@@ -4518,7 +4527,8 @@ class RoastPlanEngine:
             _hl_de = None
         heater_pre_de, heater_de_source = self._adopt_learned(
             float(heater_dry), float(_hl_de) if _hl_de is not None else None, _h_de_n)
-        heater_pre_de = _clamp(heater_pre_de, _burner_floor, _heater_max_pct)
+        heater_pre_de = round_burner(_clamp(heater_pre_de, _burner_floor, _heater_max_pct),
+                                     _heater_res, _heater_max_pct)
         # Une baisse plus fine que la résolution machine n'est pas un geste.
         _pre_de_active: bool = heater_pre_de < heater_dry - _heater_res / 2.0
         # Avance et granularité APPRISES du premier geste descendant. La doctrine
@@ -5731,6 +5741,7 @@ class RoastPlanEngine:
             cal_heater_dry_pct=_cal_heater_dry, cal_heater_mai_pct=_cal_heater_mai,
             soak_dheater_pct=_soak_dheater, heater_max_pct=_heater_max_pct,
             dev_heater_max_pct=(ctx.dev_heater_max_pct if ctx is not None else 100.0),
+            heater_resolution_pct=(ctx.heater_resolution_pct if ctx is not None else 1.0),
             heater_samples=(int(history.get("heater_samples", 0) or 0) if history else 0),
             heater_dry_learned=(history.get("heater_dry_learned") if history else None),
             heater_mai_learned=(history.get("heater_mai_learned") if history else None),

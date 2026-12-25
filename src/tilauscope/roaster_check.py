@@ -600,6 +600,9 @@ class RoasterCheck(QObject):
         qmc = self.aw.qmc
         if self._monitoring and self.elapsed() >= _CLOSE_WAIT_S:
             self._monitoring = False
+            if self._is('skycommand') and self.aw.skycommand is not None:   # gone once monitoring is off
+                from tilauscope.box_version_card import box_state  # noqa: PLC0415
+                self.record.box, self.record.box_needed = box_state(self.aw, self.aw.skycommand.box_version)
             if qmc.flagon and not qmc.flagstart:   # a roast started meanwhile keeps its monitoring
                 self._note('monitoring off')
                 qmc.ToggleMonitor()
