@@ -424,6 +424,8 @@ class Roaster:
     plan_alarms: dict[str, float] | None = None
     lever_response: dict | None = None
     cooling_air_pct: float | None = None   # air and extractor of a cooling with no cooling block (PID autotune)
+    extractor_by_phase: dict[str, list] | None = None   # speed (%) and mode in drying, Maillard, development
+    roast_styles: dict[str, dict] | None = None   # another hand the plan can replay (roast_style.py)
 
     ## Time rule of this roaster model (RoastPlan-Timing-Review-2026-10-29):
     ## drying = base + per_load × (charge / optimal batch), in minutes, and
@@ -569,7 +571,8 @@ class Roaster:
 MACHINE_DEFAULT_KEYS: Final[tuple[str, ...]] = (
     "ambient_dry_min_per_10k", "ambient_dry_reference_g", "charge_neutral_c", "charge_process_offset_c",
     "charge_ceiling_by_process_c", "charge_floor_c", "charge_modulation_max_c", "plan_model_version",
-    "preheat_max_burner_pct", "plan_alarms", "lever_response", "cooling_air_pct")
+    "preheat_max_burner_pct", "plan_alarms", "lever_response", "cooling_air_pct",
+    "extractor_by_phase")
 
 
 def _roaster_entries(data: "list | dict") -> list:
@@ -721,6 +724,8 @@ class RoasterContext:
     plan_alarms: "dict[str, float] | None" = None
     lever_response: "dict | None" = None
     cooling_air_pct: float | None = None
+    extractor_by_phase: "dict[str, list] | None" = None
+    roast_styles: "dict[str, dict] | None" = None   # Roaster.roast_styles; None = no style on this machine
     preheat_max_burner_pct: "float | None" = None   # the declared heater_max_pct, else the default
 
     @classmethod
@@ -823,6 +828,7 @@ class RoasterContext:
                                             and getattr(dc, 'smooth_speed_transition', False)),
             burner_reaction_time_s   = roaster.burner_reaction_time_s,
             cooling                  = roaster.cooling,
+            roast_styles             = roaster.roast_styles,
             preheat_max_burner_pct   = (roaster.heater_max_pct if roaster.heater_max_pct is not None
                                         else machine_defaults()["preheat_max_burner_pct"]),
             **{key: (getattr(roaster, key) if getattr(roaster, key) is not None else machine_defaults()[key])

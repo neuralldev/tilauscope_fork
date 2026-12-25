@@ -27,6 +27,7 @@ WORDS = (
     QT_TRANSLATE_NOOP("tilauscope_common", "First crack"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Plan"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Extractor"),
+    QT_TRANSLATE_NOOP("tilauscope_common", "Filter"), # the coffee; Artisan's "Filter" is a signal filter
     QT_TRANSLATE_NOOP("tilauscope_common", "Omni"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Espresso"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Colour"),
@@ -224,6 +225,7 @@ WORDS = (
     QT_TRANSLATE_NOOP("tilauscope_common", "Planned RoR"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Roast level"),
     QT_TRANSLATE_NOOP("tilauscope_common", "What is this coffee for?"),
+    QT_TRANSLATE_NOOP("tilauscope_common", "Roasting style"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Choose a roast level above to see the roadmap."),
     QT_TRANSLATE_NOOP("tilauscope_common", "live"),
     QT_TRANSLATE_NOOP("tilauscope_common", "no sensor"),

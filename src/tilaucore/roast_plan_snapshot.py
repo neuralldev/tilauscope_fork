@@ -142,6 +142,9 @@ def build_prediction_snapshot(
         "reference_roast_uuid": (str((plan.get("Reference Roast") or {}).get("roast_uuid") or "")
                                  if (plan.get("Reference Roast") or {}).get("status") == "used" else ""),
         "tasting_change": _tasting_change(plan, mode),
+        # The roast style the plan replays, '' for the usual plan: the roast then never teaches (recorded_style).
+        "style": (str(plan["Roast Style"]["key"])
+                  if (plan.get("Roast Style") or {}).get("status") == "used" else ""),
         # What the roast is for ('filter' | 'omni' | 'espresso'): the rest calendar reads it.
         "destination": str(plan.get("Roast Destination") or "").strip().lower(),
         "predicted": {

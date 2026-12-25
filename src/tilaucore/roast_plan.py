@@ -39,6 +39,7 @@ from tilaucore.roast_colour import AgtronScale, agtron_scale_for, in_agtron_scal
 from tilaucore.roast_levels import ROASTING_BASIC_BASE, RoasterBasicPlan, RoasterBasicPlanPerPhase
 from tilaucore.roast_memory import roast_batch_tag
 from tilaucore.roast_plan_snapshot import complete_prediction_snapshot, summarize_prediction_errors
+from tilaucore.roast_style import first_crack_only, recorded_style, style_end, style_levers, style_status
 from tilaucore.roasters import RoasterContext, machine_value
 
 Text = tuple[str, str]  # (context, English source)
@@ -584,7 +585,7 @@ def _mean(low:float, high:float) -> float:
 def _learning_log_is_eligible(data: dict) -> bool:
     if data.get("tilau_simulated") is True:
         return False
-    if data.get("tilau_exclude_learning") is True:
+    if data.get("tilau_exclude_learning") is True or recorded_style(data):
         return False
     return _room_is_plausible(data.get("computed") or {}, str(data.get("mode", "C")) == "F")
 
@@ -2102,6 +2103,7 @@ class RoastPlanEngine:
                     "batch": roast_batch_tag(str(self.lastprofiledata.get("roastbatchprefix") or ""),
                                              int(self.lastprofiledata.get("roastbatchnr") or 0)),
                     "excluded": (self.lastprofiledata.get("tilau_exclude_learning") is True
+                                 or bool(recorded_style(self.lastprofiledata))
                                  or self.lastprofiledata.get("tilau_simulated") is True)}
 
             if not delta_bt:
@@ -4615,7 +4617,7 @@ class RoastPlanEngine:
         return _DrumSpeed(drum_speed_pct=drum_speed_pct)
 
     def _resolve_airflow_extraction(
-            self, *, airwave_present: bool,
+            self, *, airwave_present: bool, extractor_by_phase: dict,
             airflow_dependency_index: float, aw: "_GreenPairValue",
             tech: "_TechnologyProfile", inlet_air_mode: str,
             airflow_resolution_pct: float,
@@ -4755,11 +4757,11 @@ class RoastPlanEngine:
             extraction.append(f"{ext:.0f}%")
 
         # AirWave (extraction) recommendation — kept OUT of the thermal calculation.
-        # Detected -> constant low fan (~30/30/35) with a per-phase MODE (FAN/STD/EXT).
+        # Detected -> the machine's constant low fan and MODE per phase (roasters.json).
         # Absent   -> no extraction recommendation at all.
         if airwave_present:
-            extraction   = ["30%", "30%", "35%"]
-            airwave_mode = ["FAN", "STD", "EXT"]
+            extraction   = [f"{pct}%" for pct in extractor_by_phase["speed_pct"]]
+            airwave_mode = list(extractor_by_phase["modes"])
         else:
             extraction   = []
             airwave_mode = []
@@ -5005,7 +5007,7 @@ class RoastPlanEngine:
             # --- 4. Build the PCHIP grids from the anchors (shared builder) ---
             return self._build_pchip_curve(waypoints)
 
-    def generate_roast_plan(self, bean:GreenBean, agtron_target:AgtronScale, ambient_temp:float, ambient_humidity:float, charge_weight:float, roast_altitude:float, bt_deviation:ProbeDeviation|None, airwave_present:bool=False, minutes_since_last_drop:'float | None'=None, station_pressure:'float | None'=None):
+    def generate_roast_plan(self, bean:GreenBean, agtron_target:AgtronScale, ambient_temp:float, ambient_humidity:float, charge_weight:float, roast_altitude:float, bt_deviation:ProbeDeviation|None, airwave_present:bool=False, minutes_since_last_drop:'float | None'=None, station_pressure:'float | None'=None, style:str=""):
 
         # ── UNIT NORMALISATION ───────────────────────────────────────────────────
         # All internal physics maths are in °C.
@@ -5078,6 +5080,12 @@ class RoastPlanEngine:
         _tech: _TechnologyProfile = _technology_profile(
             ctx.is_radiant_electric if ctx is not None else False)
 
+        # A roast style replays another hand (wiki/RoastStyle-Spec.md); outside its conditions
+        # the plan is the usual one and says why.
+        _style, _style_status = (style_status(style, ctx, charge_weight, agtron_target.name)
+                                 if style else (None, ""))
+        _style_end = style_end(_style, agtron_target.name)
+
         # Point 2: clamp charge weight to roaster's valid batch range
         charge_weight = self._clamp_batch_weight(charge_weight)
 
@@ -5143,6 +5151,8 @@ class RoastPlanEngine:
         history = self._inherit_previous_crop(history, bean, agtron_target, charge_weight)
         _tasting, _tasting_skipped = _tasting_under_reference(
             self._tasting_change(bean), bool(history and history.get("operator_reference")))
+        if _style is not None:
+            history, _tasting = first_crack_only(history), None
         _tasting_lever = _tasting["lever"] if _tasting else ""
         _tasting_before_after: tuple[float, float] | None = None
 
@@ -5335,6 +5345,9 @@ class RoastPlanEngine:
             dev_time_min += _tasting["delta"] / 60.0
             total_time_min += _tasting["delta"] / 60.0
             _tasting_before_after = (_before, dev_time_min * 60.0)
+        if _style_end is not None:
+            total_time_min += _style_end["development_s"] / 60.0 - dev_time_min
+            dev_time_min = _style_end["development_s"] / 60.0
         _grid_dry_time_min: float = dry_time_min
 
         heater_dry_base:float = roast_constraints.heater_cmfc[0]*100
@@ -5592,7 +5605,8 @@ class RoastPlanEngine:
         # is a reference window only, used here for a sanity note on the front
         # of the roast (drying + Maillard), not to steer development.
         dtr_achieved: float = (dev_time_min / drop_time_min) if drop_time_min > 0 else 0.0
-        if not (roast_constraints.dtr_pct[0] <= dtr_achieved <= roast_constraints.dtr_pct[1]):
+        # A style's short finish is meant: its ratio says nothing of when first crack comes.
+        if _style_end is None and not (roast_constraints.dtr_pct[0] <= dtr_achieved <= roast_constraints.dtr_pct[1]):
             _logd.warning(
                 f"RoastPlan: development ratio {dtr_achieved*100:.1f}% falls outside "
                 f"the usual window {roast_constraints.dtr_pct[0]*100:.0f}-"
@@ -5664,6 +5678,10 @@ class RoastPlanEngine:
         drop_ror_source = _drop.drop_ror_source
         if _drop.notes:
             _plan_notes += _drop.notes
+        if _style_end is not None:
+            drop_bt_temperature = fc_bt + float(_style_end["drop_above_fc_c"])
+            dev_ror = float(_style_end["drop_above_fc_c"]) / dev_time_min
+            drop_ror = min(drop_ror, max(0.3, dev_ror - 0.3))
 
         # Le TP annoncé est celui que la courbe DESSINE — un seul modèle.
         # Il y avait ici un second calcul indépendant, `charge − 30 × (1,5 −
@@ -5699,7 +5717,7 @@ class RoastPlanEngine:
         # humidity grid base, learned heater profile adoption policy, the
         # Maillard energy floor, and the learned pre-FC setpoint).
         ## Cohorte : même process, même gabarit de lot, toutes origines (lot 5).
-        _cohort_dry, _cohort_n = self._cohort_charge_burner(
+        _cohort_dry, _cohort_n = (None, 0) if _style is not None else self._cohort_charge_burner(
             process_type=process_type, charge_weight_g=charge_weight)
         _burner = self._resolve_burner_setpoints(
             moisture=_moisture, structure=_structure,
@@ -5738,7 +5756,10 @@ class RoastPlanEngine:
         _floor = _burner.floor
         _heater_max_pct = _burner.heater_max_pct
         _h_dev_free = _burner.dev_free_pct
-        if _burner.notes:
+        if _style is not None:
+            heater_dry = heater_tp = float(_style["start"]["burner"])
+            _soak_dheater = 0   # the style's start is set: a hot drum lowers the charge only, and the plan says so
+        elif _burner.notes:
             _plan_notes += _burner.notes
         if history and history.get("fc_burner_tried") is not None:
             _plan_notes.append(_tr(QT_TRANSLATE_NOOP(
@@ -5812,6 +5833,7 @@ class RoastPlanEngine:
         # Development Ramp's burner-hold/air-support coupling).
         _airflow_ext = self._resolve_airflow_extraction(
             airwave_present=self._airwave_present,
+            extractor_by_phase=machine_value(ctx, "extractor_by_phase"),
             airflow_dependency_index=_airflow_dep_idx, aw=_aw, tech=_tech,
             inlet_air_mode=(getattr(ctx, "inlet_air_mode", "push") if ctx is not None else "push"),
             airflow_resolution_pct=(ctx.airflow_resolution_pct if ctx else 5.0),
@@ -5841,6 +5863,14 @@ class RoastPlanEngine:
             heater_dev = float(_dev_heater_steps[-1])
             heater[2] = f"{heater_dev:.0f}%"
 
+        _style_levers: dict[str, Any] = {}
+        if _style is not None:
+            _style_levers = style_levers(
+                _style, tp_c=_tp_bt_c, dry_c=dry_bt_temperature, fc_c=fc_bt, drop_c=drop_bt_temperature,
+                extractor=self._airwave_present, to_native=_to_native)
+            heater_pre_fc = float(_style_levers["Heater Ramp"][-1]["heater"])
+            _heater_authority = []   # worded for the plan's own burner, which the style replaced
+
         # Generate planned BT curve waypoints (PCHIP interpolation) ---
         # All anchors are °C (internal frame); the curve comes back °C-pure.
         bt_plan_curve = self.generate_bt_curve_waypoints(
@@ -5862,10 +5892,13 @@ class RoastPlanEngine:
         # Étape strictement DIAGNOSTIQUE, extraite en méthode pure — voir
         # _verify_maillard_ror pour la doctrine complète (aucune durée n'est
         # jamais dérivée d'un RoR).
+        # A style has already lowered the burner during drying: Maillard starts from its own first step.
+        _mai_heater_from = (heater_dry if _style is None else
+                            float(next(step["heater"] for step in _style["steps"]["mai"] if "heater" in step)))
         ror_fc_c, _mai_conflict, _mai_note = self._verify_maillard_ror(
             curve=bt_plan_curve, dry_time_min=dry_time_min,
             maillard_time_min=maillard_time_min, ma_bt_temperature=ma_bt_temperature,
-            ror_maillard=ror_maillard, heater_dry=heater_dry, heater_pre_fc=heater_pre_fc,
+            ror_maillard=ror_maillard, heater_dry=_mai_heater_from, heater_pre_fc=heater_pre_fc,
             ror_scale=_ror_scale, mode=self.mode,
             decay_k=(float(ctx.maillard_ror_decay) if ctx is not None else 2.0),
             env_fc_entry_ror_c=(_env_timing.fc_entry_ror_c if _env_timing is not None else None))
@@ -5918,6 +5951,8 @@ class RoastPlanEngine:
             "pre_de_step_pct":  _de_step_pct,
             "replans":         [],
         }
+        if _style is not None:
+            _replan_ctx |= {"style": _style, "style_end": _style_end, "extractor": self._airwave_present}
 
         # ── OUTPUT BOUNDARY (°F) ─────────────────────────────────────────────
         # Single conversion point: temperatures via _to_native, RoR ×1.8.
@@ -6079,6 +6114,9 @@ class RoastPlanEngine:
             "bt_plan_curve": bt_plan_curve,          # PCHIP planned BT curve + waypoints
             "_replan_ctx": _replan_ctx,              # °C state consumed by replan_from_milestone
             "_airwave_present": "yes" if self._airwave_present else "no",   # Whether AirWave extraction control is available (for UI and alarm logic)
+            # The style asked for: "used", or why the plan is the usual one ('machine' | 'levers' | 'weight' | 'level').
+            **({"Roast Style": {"key": style, "status": _style_status}} if style else {}),
+            **_style_levers,
         }, history["graph"] if history else None, history["crashes"] if history else None, history["flicks"] if history else None
 
     # ── Mid-roast re-anchoring (« plan vivant ») ─────────────────────────────
@@ -6411,11 +6449,17 @@ class RoastPlanEngine:
             else:  # fc_start
                 # Plausibility: same 175–212 °C window as the FC learning gate,
                 # and the drop target must still be meaningfully above.
+                drop_c = float(a_drop["bt"])
+                if ctx.get("style_end"):
+                    # A style's short finish drops a set rise above first crack: a late crack takes the drop up with
+                    # it. Never down: a crack marked too early must not bring AUTO's drop forward.
+                    drop_c = max(drop_c, round(bt_c + float(ctx["style_end"]["drop_above_fc_c"]), 1))
                 if not (175.0 <= bt_c <= 212.0
                         and float(a_dry["time_min"]) + 0.25 < t_min <= 25.0
-                        and bt_c <= float(a_drop["bt"]) - 2.0):
+                        and bt_c <= drop_c - 2.0):
                     _logd.info(f"replan[fc_start]: implausible anchor t={t_min:.2f}min bt={bt_c:.1f}°C — skipped")
                     return plan
+                a_drop["bt"] = drop_c
                 a_fc["time_min"], a_fc["bt"] = round(t_min, 2), round(bt_c, 1)
                 warning = self._refit_development(ctx, t_min, bt_c)
 
@@ -6546,6 +6590,11 @@ class RoastPlanEngine:
                      if "_ade" in _e else
                      {**_e, "bt": round(_nat(_mid_c + (_pfc_c - _mid_c) * float(_e.get("_af", 0.5))), 1)})
                     for _e in plan["Air Ramp"]]
+            if ctx.get("style"):
+                new_plan["Drop Temp"] = f"{_nat(float(a_drop['bt'])):.0f}"
+                new_plan.update(style_levers(
+                    ctx["style"], tp_c=float(a_tp["bt"]), dry_c=float(a_dry["bt"]), fc_c=float(a_fc["bt"]),
+                    drop_c=float(a_drop["bt"]), extractor=bool(ctx["extractor"]), to_native=_nat))
             new_plan["Replan Source"]  = f"{milestone}@{self.format_time(t_min)}"
             new_plan["Replan Note"]    = note
             new_plan["Replan Warning"] = warning

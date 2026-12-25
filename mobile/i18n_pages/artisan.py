@@ -34,7 +34,6 @@ WORDS = (
     QT_TRANSLATE_NOOP("Tooltip", "Charge"),
     QT_TRANSLATE_NOOP("Tooltip", "Drop"),
     QT_TRANSLATE_NOOP("ComboBox", "Burner"),
-    QT_TRANSLATE_NOOP("Label", "Filter"),
     QT_TRANSLATE_NOOP("Label", "Ground"),
     QT_TRANSLATE_NOOP("Label", "Green"),
     QT_TRANSLATE_NOOP("Button", "Tare"),

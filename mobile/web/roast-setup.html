@@ -46,9 +46,17 @@
 .pchoice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pchoice .k{width:190px;flex:none;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600}
 .pchoice .opts{display:flex;gap:6px;flex-wrap:wrap}
 .chip{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-size:14px;color:var(--sub)}.chip.on{background:var(--blue);border-color:var(--blue);color:var(--bg);font-weight:700}
+/* the roasting style: one tile each, its burner and air sketched */
+.styles{flex:1;min-width:0;max-width:740px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.style{display:flex;align-items:center;gap:14px;min-width:0;min-height:72px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--overlay);background:var(--surface);text-align:left}
+.style svg{flex:none;width:104px;height:52px}.style span{min-width:0}.style .sn{display:block;font-size:15px;font-weight:650}.style .sa{display:block;font-size:12.5px;line-height:1.35;color:var(--sub)}
+.style .sa b{color:var(--peach);font-weight:600}.style .sa i{color:var(--teal);font-style:normal;font-weight:600}
+.style.on{border-color:var(--blue);background:rgba(137,180,250,.11)}.style.on .sn{color:var(--blue)}
+.style:disabled{border-style:dashed}.style:disabled svg{filter:grayscale(1);opacity:.35}.style:disabled .sn{color:var(--muted)}.style:disabled .sa{color:var(--peach)}
+.pn-style,.pn-back{display:flex;gap:8px;align-items:flex-start}.pn-style svg,.pn-back svg{flex:none;width:18px;height:18px}.pn-style svg{color:var(--green)}.pnote.pn-back{color:var(--peach)}
 .pcols{flex:1;min-height:0;display:flex;gap:14px}
 .prm{width:480px;flex:none;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
-.rmcard{background:var(--surface);border:1px solid var(--overlay);border-radius:16px;overflow:hidden}
+.rmcard{flex:none;background:var(--surface);border:1px solid var(--overlay);border-radius:16px;overflow:hidden}
 .rmrow{display:grid;grid-template-columns:12px 112px 86px 56px 1fr;align-items:center;gap:8px;padding:0 14px;min-height:54px;border-top:1px solid var(--overlay)}
 .rmrow:first-child{border-top:0}.rmrow i{width:10px;height:10px;border-radius:5px}
 .rmrow .n{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--sub)}.rmrow .t{font-family:ui-monospace,monospace;font-size:22px;font-weight:600}
@@ -83,6 +91,9 @@
  :where(.phone) .pbody{gap:8px;padding:8px 12px;overflow-y:auto}
  :where(.phone) .pchoice{gap:8px;flex-wrap:nowrap}:where(.phone) .pchoice .k{width:auto}:where(.phone) .pchoice .opts{flex-wrap:nowrap;overflow-x:auto;min-width:0} /* each choice on one line that slides */
  :where(.phone) .chip{height:32px;padding:0 10px;font-size:13px;border-radius:10px;flex:none}
+ .phone .pchoice.with-style .k{width:92px;letter-spacing:.08em}.phone .pchoice.with-style .opts{flex:none} /* the tiles share the row of the coffee's use */
+ .phone .styles{gap:8px;margin-left:6px}.phone .style{min-height:42px;height:42px;padding:3px 10px;gap:10px;border-radius:12px}.phone .style svg{width:64px;height:32px}
+ .phone .style .sn{font-size:14px;line-height:1.2;white-space:nowrap}.phone .style .sa{font-size:11.5px;white-space:nowrap}.phone .style:not(:disabled) .sa{display:none}
  :where(.phone) .pcols{gap:10px;flex:none;height:max(220px,calc(100% - 90px))} /* the roadmap and the curve keep a usable height; the tab scrolls under them */
  :where(.phone) .prm{width:290px;gap:8px}
  :where(.phone) .rmrow{grid-template-columns:10px 84px 1fr 44px;gap:2px 6px;padding:0 10px;min-height:40px}
@@ -253,13 +264,30 @@ function chartSvg(p, W, H) {
     (b ? '<span><i style="background:var(--blue);opacity:.35;height:9px"></i>' + trh("Past roasts, min–max and mean") + "</span>" : "") +
     '</div><svg width="100%" height="100%" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none">' + s + "</svg>";
 }
+function styleSketch(s) {
+  function path(steps) { return steps.map(function (p, i) { var x = (4 + p[0] * 96).toFixed(1), y = (50 - (p[1] - 25) * .78).toFixed(1); return i ? "H" + x + "V" + y : "M" + x + " " + y; }).join("") + "H100"; }
+  function line(steps, colour) { return '<path d="' + path(steps) + '" fill="none" stroke="var(--' + colour + ')" stroke-width="2.6" stroke-linejoin="round"/>'; }
+  return '<svg viewBox="0 0 104 52" aria-hidden="true"><path d="M55 3V50M92 3V50" stroke="var(--line)" stroke-dasharray="2 3"/>' + line(s.air, "teal") + line(s.burner, "peach") + "</svg>";
+}
+// The core words the tiles; its <b> and <i> mark the burner and the air
+function styleTiles() {
+  return '<div class="styles">' + plan.styles.map(function (s) {
+    var about = s.reason ? esc(s.reason) : esc(s.about).replace(/&lt;(\/?[bi])&gt;/g, "<$1>");
+    return '<button class="style' + (s.key === plan.style ? " on" : "") + '" data-style="' + esc(s.key) + '" aria-pressed="' + (s.key === plan.style) + '"' + (s.reason ? " disabled" : "") + ">" +
+      styleSketch(s.sketch) + '<span><span class="sn">' + esc(s.name) + '</span><span class="sa">' + about + "</span></span></button>"; }).join("") + "</div>";
+}
+var NOTE_ICONS = {
+  style: '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 2l5.5 2v4.5c0 3.6-2.3 6-5.5 7.5-3.2-1.5-5.5-3.9-5.5-7.5V4z"/><path d="M6.5 9l1.8 1.8L11.6 7.4"/></svg>',
+  back: '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7a3.5 3.5 0 0 1 0 7H7M7 4L4 7l3 3"/></svg>' };
 function renderPlan() {
   var box = $("plan");
   if (!plan) { box.innerHTML = '<div class="phint">' + trh("⟳ Building the roadmap…") + "</div>"; return; }
+  var styled = plan.styles.length > 0, phone = document.documentElement.classList.contains("phone");
   var html = '<div class="pchoice"><span class="k">' + esc(caps(tr("Roast level"))) + '</span><div class="opts">' + plan.levels.map(function (l) {
       return '<button class="chip' + (l === plan.level ? " on" : "") + '" data-level="' + esc(l) + '">' + esc(levelName(l)) + "</button>"; }).join("") + "</div></div>" +
-    '<div class="pchoice"><span class="k">' + esc(caps(tr("What is this coffee for?"))) + '</span><div class="opts">' + plan.destinations.map(function (d) {
-      return '<button class="chip' + (d === plan.destination ? " on" : "") + '" data-use="' + d + '">' + esc(USES[d] || d) + "</button>"; }).join("") + "</div></div>";
+    '<div class="pchoice' + (styled && phone ? " with-style" : "") + '"><span class="k">' + esc(caps(tr("What is this coffee for?"))) + '</span><div class="opts">' + plan.destinations.map(function (d) {
+      return '<button class="chip' + (d === plan.destination ? " on" : "") + '" data-use="' + d + '">' + esc(USES[d] || d) + "</button>"; }).join("") + "</div>" + (styled && phone ? styleTiles() : "") + "</div>" +
+    (styled && !phone ? '<div class="pchoice"><span class="k">' + esc(caps(tr("Roasting style"))) + "</span>" + styleTiles() + "</div>" : "");
   var hint = { no_coffee: tr("Choose the coffee first."), no_machine: tr("Choose your machine in Settings › General to see the plan."),
     no_level: tr("Choose a roast level above to see the roadmap."), no_weight: tr("Weigh the batch to compute the plan, before starting the roast.") }[plan.state];
   if (hint) html += '<div class="phint">' + esc(hint) + "</div>";
@@ -271,7 +299,7 @@ function renderPlan() {
       plan.notes.map(function (n) {
         if (n.kind === "reference") // the desktop's ★ line, or ☆ when the reference is not used
           return '<div class="pref' + (n.used ? "" : " off") + '"><span class="pstar">' + (n.used ? "★" : "☆") + "</span><span>" + esc(n.text) + "</span></div>";
-        return '<div class="pnote pn-' + n.kind + '">' + esc(n.text) + "</div>"; }).join("") +
+        return '<div class="pnote pn-' + n.kind + '">' + (NOTE_ICONS[n.kind] || "") + "<span>" + esc(n.text) + "</span></div>"; }).join("") +
       "</div><div class=\"pchart\" id=\"pchart\"></div></div>";
   }
   box.innerHTML = html;
@@ -281,6 +309,7 @@ function renderPlan() {
   }
   box.querySelectorAll("[data-level]").forEach(function (b) { b.onclick = function () { askPlan({ plan_level: b.dataset.level }); }; });
   box.querySelectorAll("[data-use]").forEach(function (b) { b.onclick = function () { askPlan({ roast_destination: b.dataset.use }); }; });
+  box.querySelectorAll("[data-style]").forEach(function (b) { b.onclick = function () { askPlan({ style: b.dataset.style }); }; });
   box.querySelectorAll("[data-auto]").forEach(function (b) { b.onclick = function () {
     send("set_auto_mark", JSON.stringify({ milestone: b.dataset.auto, on: !b.classList.contains("on"), green: typedGreen() })); }; });
 }

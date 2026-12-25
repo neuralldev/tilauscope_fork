@@ -113,6 +113,9 @@ class RoastDataBridge(QObject):
         """Appelé depuis toggle_start_stop()."""
         if not active:
             self._current_phase = "IDLE"
+            probe = getattr(getattr(self.aw, "bleTilauScopeDevice", None), "bme280", None)
+            if probe is not None:
+                probe.end_roast_count()   # its cracks never carry into the next roast
         self._last_bt_at = 0.0        # le compte à rebours repart au roast suivant
         self._bt_stale = False
         self.roast_state_changed.emit(active)

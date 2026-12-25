@@ -43,6 +43,7 @@ from tilauscope.tilauscope_types import (GreenBean, AGTRON_SCALES, AgtronScale, 
     format_batch_label)
 from tilauscope.theme_qss import style_combo_popup, tint, tooltip_qss
 from tilaucore.preheat import NEXT_BATCH_BELOW_C
+from tilaucore.roast_style import style_note
 from tilaucore.roast_colour import ColourModel, fit_colour_model, in_agtron_scale, roast_agtron
 from tilauscope.roasters import RoasterContext, machine_value, roast_context_for
 from tilauscope.probe_visibility import et_available_for
@@ -708,8 +709,7 @@ def _read_slider_pct(aw, idx: int):
 _AIRWAVE_COOLING_PCT: Final = 30
 
 
-_AIRWAVE_MODE_BY_PHASE = {"drying": "FAN", "maillard": "STD", "development": "EXT"}
-
+_PHASE_ORDER: Final = ("drying", "maillard", "development")   # the columns of extractor_by_phase
 
 
 def _milestone_suggestion(aw, which: str, max_age_s: float = 30.0) -> "dict | None":
@@ -801,8 +801,9 @@ def _extraction_status(aw, pct, phase: str = ""):
             val = f"{float(airwave.state.last_inlet):.0f}° / {pct}%"
         except (AttributeError, TypeError):
             pass
-        rec = _AIRWAVE_MODE_BY_PHASE.get(phase)
-        if rec:
+        if phase in _PHASE_ORDER:
+            rec = machine_value(getattr(aw, "_tilau_roast_context", None),
+                                "extractor_by_phase")["modes"][_PHASE_ORDER.index(phase)]
             sub = f"{sub} · " + QApplication.translate(
                 "tilauscope_roast_assistant", "recommend MODE {0}").format(rec)
     return val, sub, status
@@ -5624,15 +5625,12 @@ class RoastAssistantPanel(QWidget):
         # Nouveau roast → le veto d'apprentissage de la session précédente tombe
         # (il ne se reset PAS au stop : le toggle se pose au bilan EOR, après
         # l'arrêt de l'enregistrement, et doit survivre jusqu'au save).
-        self.aw.qmc.tilau_exclude_learning = False
+        # A roast made with a style is another hand's: vetoed once its plan is known.
+        style = self._roast_style(bean)
         # A plan snapshot belongs to one roast. Do not erase a completed roast
         # merely because the panel was reopened before RESET.
         if self.aw.qmc.timeindex[0] < 0:
             self.aw.qmc.tilau_roast_plan_snapshot = None
-        try:
-            self._page_drop._eor_btn_exclude.setChecked(False)
-        except (AttributeError, RuntimeError):
-            pass
         self._ror_hist.clear()
         self._bt_stale = False
         self._crash_detector.reset(mode=self.aw.qmc.mode)
@@ -5662,6 +5660,7 @@ class RoastAssistantPanel(QWidget):
                 bt_deviation=None,   # the roaster's own offsets, as in Roast Setup's plan
                 airwave_present=getattr(self.aw, "bleAirwaveDevice", None) is not None,
                 minutes_since_last_drop=self._minutes_since_last_drop(),
+                style=style,
             )
             self._plan = plan_dict
             self._publish_plan_fc()
@@ -5690,6 +5689,7 @@ class RoastAssistantPanel(QWidget):
             _page.quick_adjust.setVisible(not _curve_only)
         self._page_preheat.quick_adjust.setVisible(not _curve_only)
         self.is_active = True
+        self._veto_learning_of_a_style()
         self._refresh_alarm_banner()
         self._bean_header.set_coach_switch_available(self._auto_user_available, _ap_reason or "")
         self._setup_bar.set_active(True)
@@ -6071,6 +6071,12 @@ class RoastAssistantPanel(QWidget):
     def _on_roast_state(self, active: bool) -> None:
         if not active and self.aw.qmc.timeindex[0] > -1:
             self.aw._tilau_planned_room = None   # the next roast plans on its own room
+            if not getattr(self.aw, "_tilau_batch_mode", False):
+                self.aw._tilau_roast_style = None   # the next roast is the usual one; a series keeps its style
+        if active and getattr(self.aw, "_tilau_roast_style", None):
+            # Another hand's roast, with or without the assistant, whatever started the recording.
+            # An assistant started by Roast Setup set the veto before ON, whose reset cleared it.
+            self.aw.qmc.tilau_exclude_learning = self.style_followed()
         if not active and self.is_active:
             self._stop_assistant()
         elif active and not self.is_active and (
@@ -6080,6 +6086,34 @@ class RoastAssistantPanel(QWidget):
             self._start_assistant()
 
     # ── Régénération partielle du plan ─────────────────────────────────────────
+
+    def _roast_style(self, bean: GreenBean) -> str:
+        """The style Roast Setup chose for this coffee's roast, '' for the usual one."""
+        chosen = getattr(self.aw, "_tilau_roast_style", None)
+        return chosen[1] if chosen and chosen[0] == getattr(bean, "uuid", None) else ""
+
+    def style_followed(self) -> bool:
+        """Whether this roast is a style's: the plan says if it was used; without a plan, the choice made
+        for this coffee holds."""
+        if self.is_active and self._plan is not None:
+            return (self._plan.get("Roast Style") or {}).get("status") == "used"
+        chosen = getattr(self.aw, "_tilau_roast_style", None)
+        # A RESET, or a START after a preheat stopped before CHARGE, empties qmc.beans: the setup's own copy holds.
+        beans = getattr(self.aw.qmc, "beans", "") or getattr(self.aw, "_tilau_live_beans", "") or ""
+        return bool(chosen) and chosen[0] == _extract_uuid_from_beans_field(beans)
+
+    def _veto_learning_of_a_style(self) -> None:
+        """The learning veto, on the roast and its end-of-roast button, follows the plan in use. A roast its
+        plan made with the style never teaches: the button says why and cannot be undone."""
+        followed = self.style_followed()
+        self.aw.qmc.tilau_exclude_learning = followed
+        try:
+            button, locked = self._page_drop._eor_btn_exclude, followed and self._plan is not None
+            button.setChecked(followed)
+            button.setEnabled(not locked)
+            button.setToolTip(style_note(lambda pair: QApplication.translate(*pair)) if locked else "")
+        except (AttributeError, RuntimeError):
+            pass
 
     def _capture_prediction_snapshot(self, plan: dict) -> None:
         """Freeze the latest plan only while CHARGE is still unmarked. """
@@ -6129,11 +6163,13 @@ class RoastAssistantPanel(QWidget):
                 bt_deviation=None,
                 airwave_present=getattr(self.aw, "bleAirwaveDevice", None) is not None,
                 minutes_since_last_drop=self._minutes_since_last_drop(),
+                style=self._roast_style(self._bean),
             )
             self._plan = plan_dict
             self._publish_plan_fc()
             self._plan_initial = plan_dict
             self._capture_prediction_snapshot(plan_dict)                     # P2
+            self._veto_learning_of_a_style()   # the weight may have changed since the last plan
             self._build_soak_note()
             # Ré-applique les recalages jalons déjà actés (ex. TP pendant
             # DRY) — sinon la régénération ambiante les effacerait.
@@ -6483,7 +6519,10 @@ class RoastAssistantPanel(QWidget):
             self._bean_header.set_auto_state("blocked")
             self._ap_notice = (_reason, _S_WARN, time.monotonic() + 8)
             return
-        self._ap.arm(_pk)   # feedforward immédiat sur la phase courante (armement en cours de roast)
+        # Past the turning point only: the charge plunge crosses every threshold downwards.
+        _ctx = self._collect_qmc_context()
+        # feedforward immédiat sur la phase courante (armement en cours de roast)
+        self._ap.arm(_pk, _ctx["bt"] if _ctx["t_tp_sec"] > 0.0 else None)
 
     def _ap_plan_levers(self, phase_key: str) -> list[tuple[int, float]]:
         return cast('list[tuple[int, float]]', self._ap.plan_levers(phase_key))
@@ -7491,10 +7530,13 @@ class RoastAssistantPanel(QWidget):
         """Démarre l'assistant sans interaction utilisateur depuis le workflow guidé.
 
         Prérequis : populate_bean_list() a déjà identifié le grain et l'Agtron cible.
-        Sans-op si l'assistant est déjà actif ou si le grain/cible est absent.
+        Sans-op si le grain/cible est absent, ou une fois CHARGE marqué. Un setup
+        confirmé de nouveau avant CHARGE remplace le premier : le plan est refait.
         """
         if self.is_active:
-            return
+            if milestone_marked(self.aw.qmc.timeindex, 0):
+                return
+            self._stop_assistant()
         if self._setup_bar.selected_bean() is None or self._setup_bar.selected_agtron() is None:
             return
         self._bean_header.btn_toggle.setChecked(True)

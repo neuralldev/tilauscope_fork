@@ -217,6 +217,8 @@ def _convert(kind: Any, value: Any) -> Any:
         return value.strip().lower() not in _FALSE_WORDS
     if kind in _SCALARS:
         return kind(value)
+    if kind in (dict, list): # no declared content: kept as written in the file
+        return kind(value)
     if is_dataclass(kind):
         return from_dict(kind, value)
     if isinstance(kind, type) and issubclass(kind, Enum): # by value, as written in the file

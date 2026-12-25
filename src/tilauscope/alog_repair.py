@@ -53,6 +53,7 @@ from tilauscope.tilauscope_types import (
     RoastingPhase, marked, normalize_timeindex,
 )
 from tilaucore.bean_text import beans_text
+from tilaucore.roast_style import recorded_style
 from tilauscope.roasters import RoasterManager, canonical_roaster_name
 from tilauscope import alog_health as health
 from tilauscope.tilaupid import PIDConfig
@@ -266,9 +267,10 @@ def learning_state(data: dict) -> str:
 
     Exclusion wins over admission: a file carrying both keys (hand-edited, or a
     save that crossed a toggle) is the conservative case — the operator's veto
-    is the one that must survive.
+    is the one that must survive. A roast made with a style never teaches,
+    whatever its keys.
     """
-    if data.get(LEARNING_EXCLUDE_KEY) is True:
+    if data.get(LEARNING_EXCLUDE_KEY) is True or recorded_style(data):
         return LEARNING_EXCLUDED
     if data.get(LEARNING_ADMIT_KEY) is True:
         return LEARNING_ADMITTED
@@ -1435,6 +1437,8 @@ class AlogRepairDialog(QDialog):
         # se lisait comme une commande, et un clic sur un fichier non marqué le
         # faisait basculer dans l'état inverse de celui qu'on croyait poser.
         self._learn_btns[learning_state(data)].setChecked(True)
+        for state, btn in self._learn_btns.items():   # made with a style: excluded for good
+            btn.setEnabled(state == LEARNING_EXCLUDED or not recorded_style(data))
 
     def _populate_editor(self, data: dict) -> None:
         self._loading = True

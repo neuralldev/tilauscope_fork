@@ -1160,6 +1160,7 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
             self._batch_not_saved()
             return
         self.aw._tilau_batch_mode = False
+        self.aw._tilau_roast_style = None
         self.msg_lbl.setText(QApplication.translate(
             "tilauscope_window", "Roast saved — add weight and colour in BeanCave when you like."))
         host = getattr(self.aw, 'tilau_web_host', None)
@@ -1169,6 +1170,7 @@ class TilauScope(BuildMixin, ChromeMixin, LiveMixin, SlidersMixin, MilestonesMix
     def _batch_not_saved(self) -> None:
         """The silent save failed: the series ends on the result form, never on a lost roast."""
         self.aw._tilau_batch_mode = False
+        self.aw._tilau_roast_style = None
         self._open_roast_result_dialog()
 
     def _on_start_stop_clicked(self, _checked: bool = False) -> None:

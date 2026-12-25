@@ -293,6 +293,17 @@ SVG_EXIT_FULL_SCREEN: Final[str] = (
 
 # ── Public API ────────────────────────────────────────────────────────────────
 
+# A shield with a tick: what is protected. An arrow turning back: a choice taken back.
+SVG_SHIELD: Final[str] = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"
+  stroke="{color}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M9 2l5.5 2v4.5c0 3.6-2.3 6-5.5 7.5-3.2-1.5-5.5-3.9-5.5-7.5V4z"/><path d="M6.5 9l1.8 1.8L11.6 7.4"/>
+</svg>"""
+SVG_BACK: Final[str] = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"
+  stroke="{color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M4 7h7a3.5 3.5 0 0 1 0 7H7M7 4L4 7l3 3"/>
+</svg>"""
+
+
 def make_icon(
     svg_template: str,
     color: str,

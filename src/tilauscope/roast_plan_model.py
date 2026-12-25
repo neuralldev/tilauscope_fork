@@ -206,6 +206,7 @@ class TilauscopeAlarmFactory:
         # Time rows wait 1 s: Artisan skips the time check of a 0 s offset, so the row never fires.
         # The preheat is not started here: it stays the operator's gesture.
         self._add_row(alarms, 1, -1,-1, self.EVENTS.get("ON")   , 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("PopUp"), 0,    "Starting PLAN"   )
+        modes = machine_value(self._roaster_ctx, "extractor_by_phase")["modes"]
         fixed = machine_value(self._roaster_ctx, "plan_alarms")   # the machine's (roasters.json, P4-44)
         self._add_row(alarms, 1, -1,-1, self.EVENTS.get("ON")   , 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Air"), 0,    f"{fixed['on_air_pct']:g}"   )
         self._add_row(alarms, 1, -1,-1, self.EVENTS.get("START"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Air"), 0,    f"{fixed['start_air_pct']:g}"   )
@@ -218,10 +219,10 @@ class TilauscopeAlarmFactory:
             self._add_row(alarms, 1, -1,-1, self.EVENTS.get("CHARGE"), 2.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Drum"),   0,    f"{drums[0]}"   )
         if self._airwave_present:
             self._add_row(alarms, 1, -1,-1, self.EVENTS.get("CHARGE"), 3., -3, 2, 0.0, self.ACTION_LIST.get("Slider Damper"),          0, f"{extractions[0]}")
-            self._add_row(alarms, 1, -1,-1, self.EVENTS.get("CHARGE"), 4., -3, 2, 0.0, self.ACTION_LIST.get("Difluid Airwave command"), 0, "MODE FAN")
+            self._add_row(alarms, 1, -1,-1, self.EVENTS.get("CHARGE"), 4., -3, 2, 0.0, self.ACTION_LIST.get("Difluid Airwave command"), 0, f"MODE {modes[0]}")
 
         # At TP
-        self._add_row(alarms, 1, -1,-1, self.EVENTS.get("TP"),     1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Burner"), 0,    f"{self.plan["Heater at TP"]}"   )
+        tp_burner_row = self._add_row(alarms, 1, -1,-1, self.EVENTS.get("TP"),     1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Burner"), 0,    f"{self.plan["Heater at TP"]}"   )
 
         # Alerte fin de Séchage (DRY END)
         # Valeur d'ENTRÉE, pas la colonne Maillard : celle-ci est la MOYENNE
@@ -235,27 +236,44 @@ class TilauscopeAlarmFactory:
                     if float(s["bt"]) <= _de_bt]
         _de_burner = ((_de_held[-1] if _de_held else heaters[0])
                       if self.plan.get("Heater Ramp") else heaters[1])
-        self._add_row(alarms, 1, -1,-1, self.EVENTS.get("DRY END"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Burner"), 0,    f"{_de_burner}"   )
-        self._add_row(alarms, 1, -1,-1, self.EVENTS.get("DRY END"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Air"),    0,    f"{airflows[1]}"   )
+        de_burner_row = self._add_row(alarms, 1, -1,-1, self.EVENTS.get("DRY END"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Burner"), 0,    f"{_de_burner}"   )
+        de_air_row = self._add_row(alarms, 1, -1,-1, self.EVENTS.get("DRY END"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Air"),    0,    f"{airflows[1]}"   )
         # Doctrine tambour : aucune ligne tambour in-roast — posé une fois à la
         # CHARGE (setup), ne bouge qu'au DROP (refroidissement).
         if self._airwave_present:
             self._add_row(alarms, 1, -1,-1, self.EVENTS.get("DRY END"), 3., -3, 2, 0.0, self.ACTION_LIST.get("Slider Damper"),          0, f"{extractions[1]}")
-            self._add_row(alarms, 1, -1,-1, self.EVENTS.get("DRY END"), 5., -3, 2, 0.0, self.ACTION_LIST.get("Difluid Airwave command"), 0, "MODE STD")
+            self._add_row(alarms, 1, -1,-1, self.EVENTS.get("DRY END"), 5., -3, 2, 0.0, self.ACTION_LIST.get("Difluid Airwave command"), 0, f"MODE {modes[1]}")
         self._add_row(alarms, 1, -1,-1, self.EVENTS.get("DRY END"), 4.      , -3       , 2, 0.0, self.ACTION_LIST.get("TilauScope Ambient command"),   0,    "CAL"   )
         self._add_row(alarms, 1, -1,-1, self.EVENTS.get("DRY END"), 45.     , -3       , 2, 0.0, self.ACTION_LIST.get("TilauScope Ambient command"),   0,    "START"   )
+
+        # A milestone reached or marked late is already past the first ramp steps: they fire at once, and
+        # the milestone's own row, 1 s later, must not undo them. It yields to the first step it precedes.
+        def _yields_to(row: int, step_row: int) -> None:
+            if alarms["alarmnegguards"][row] == -1:
+                alarms["alarmnegguards"][row] = step_row
 
         # 2b. RAMPE HEATER ANTICIPÉE (Maillard → Dev)
         # Steps déclenchés sur seuil BT (source 1, cond 1 = "rises above"),
         # armés après DRY END. Le dernier step applique le heater de dev
         # AVANT le FC (anticipation ∝ inertie machine, calculée dans le plan).
         pre_fc_idx = -1
+        burner_rows: list[int] = []
+        air_rows: list[int] = []
         heater_ramp = self.plan.get("Heater Ramp") or []
+        # A style lowers the burner during drying too: those steps wait for the TP, since the charge
+        # plunge crosses them downwards.
+        _styled = (self.plan.get("Roast Style") or {}).get("status") == "used"
         for step in heater_ramp:
+            _armed = "TP" if _styled and float(step["bt"]) < _de_bt else "DRY END"
             pre_fc_idx = self._add_row(
-                alarms, 1, -1, -1, self.EVENTS.get("DRY END"), 0., 1, 1,
+                alarms, 1, -1, -1, self.EVENTS.get(_armed), 0., 1, 1,
                 float(step["bt"]), self.ACTION_LIST.get("Slider Burner"), 0,
                 f"{int(step['heater'])}")
+            burner_rows.append(pre_fc_idx)
+            if _armed == "TP":
+                _yields_to(tp_burner_row, pre_fc_idx)
+            elif float(step["bt"]) > _de_bt:
+                _yields_to(de_burner_row, pre_fc_idx)
 
         # 2c. RAMPE AIRFLOW DE MAILLARD (mi-Maillard → pre-FC)
         # Même mécanique que la rampe brûleur : seuil BT, armé après DRY END.
@@ -264,10 +282,13 @@ class TilauscopeAlarmFactory:
         # l'arrivée du brunissement, et le PDF, lui, dessinait bien la montée.
         air_ramp = self.plan.get("Air Ramp") or []
         for step in air_ramp:
-            self._add_row(
+            _row = self._add_row(
                 alarms, 1, -1, -1, self.EVENTS.get("DRY END"), 0., 1, 1,
                 float(step["bt"]), self.ACTION_LIST.get("Slider Air"), 0,
                 f"{int(step['airflow'])}")
+            air_rows.append(_row)
+            if float(step["bt"]) > _de_bt:
+                _yields_to(de_air_row, _row)
 
         # Alerte First Crack (FC START)
         # ── Valeurs d'ENTRÉE de phase, pas valeurs de fin ────────────────────
@@ -292,12 +313,17 @@ class TilauscopeAlarmFactory:
         # dernier step de la rampe — il ne tire que si le seuil BT anticipé
         # n'a jamais été atteint (FC précoce, sonde en retard). Offset +1 s :
         # une ligne temporelle à offset 0 ne tire jamais (bloc offset sauté).
-        self._add_row(alarms, 1, -1, pre_fc_idx, self.EVENTS.get("FC START"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Burner"), 0,    f"{_fc_burner}"   )
-        self._add_row(alarms, 1, -1,-1, self.EVENTS.get("FC START"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Air"),    0,    f"{_fc_air}"   )
+        fc_burner_row = self._add_row(alarms, 1, -1, pre_fc_idx, self.EVENTS.get("FC START"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Burner"), 0,    f"{_fc_burner}"   )
+        fc_air_row = self._add_row(alarms, 1, -1,-1, self.EVENTS.get("FC START"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Air"),    0,    f"{_fc_air}"   )
+        # First crack before the planned BT: the Maillard steps still ahead are over. Crossed
+        # later, they would raise the burner again and close the air.
+        for _rows, _fc_row in ((burner_rows, fc_burner_row), (air_rows, fc_air_row)):
+            for _row in _rows:
+                alarms["alarmnegguards"][_row] = _fc_row
         # Pas de ligne tambour à FC START (doctrine setup).
         if self._airwave_present:
             self._add_row(alarms, 1, -1,-1, self.EVENTS.get("FC START"), 3., -3, 2, 0.0, self.ACTION_LIST.get("Slider Damper"),          0, f"{_fc_ext}")
-            self._add_row(alarms, 1, -1,-1, self.EVENTS.get("FC START"), 5., -3, 2, 0.0, self.ACTION_LIST.get("Difluid Airwave command"), 0, "MODE EXT")
+            self._add_row(alarms, 1, -1,-1, self.EVENTS.get("FC START"), 5., -3, 2, 0.0, self.ACTION_LIST.get("Difluid Airwave command"), 0, f"MODE {modes[2]}")
         self._add_row(alarms, 1, -1,-1, self.EVENTS.get("FC START"), 4.      , -3       , 2, 0.0, self.ACTION_LIST.get("TilauScope Ambient command"),   0,    "STOP"   )
 
         # 2d. RAMPE DE DÉVELOPPEMENT (FC → drop)
@@ -314,10 +340,12 @@ class TilauscopeAlarmFactory:
                     continue
                 if _key == "extraction" and not self._airwave_present:
                     continue
-                self._add_row(
+                _row = self._add_row(
                     alarms, 1, -1, -1, self.EVENTS.get("FC START"), 0., 1, 1,
                     float(step["bt"]), self.ACTION_LIST.get(_action), 0,
                     f"{int(step[_key])}")
+                if _key == "airflow":
+                    _yields_to(fc_air_row, _row)
 
         # 3. ALERTE DE DROP ESTIMÉE (ANTICIPATION)
         # Seuil BT ≈ 20 s avant la température de drop planifiée (au RoR de

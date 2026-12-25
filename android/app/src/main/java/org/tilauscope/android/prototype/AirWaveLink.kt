@@ -59,6 +59,7 @@ class AirWaveLink(private val context: Context, private val onState: (JSONObject
     private var lastRx = 0L
     private var wantSpeed: Int? = null // asked by the operator, not yet confirmed
     private var wantAt = 0L
+    private var modeSpeed: Int? = null // to give again once the mode just sent has brought its own; null: no mode under way
     private var testEnd = 0L
     private var testSpeed = 0
     private var restoreSpeed = 0
@@ -76,6 +77,12 @@ class AirWaveLink(private val context: Context, private val onState: (JSONObject
             request(TEMPERATURE)
             handler.postDelayed(this, POLL_MS)
         }
+    }
+
+    private val giveSpeedAgain = Runnable {
+        val asked = modeSpeed
+        modeSpeed = null
+        if (ready && testEnd == 0L && asked != null && speed != asked) command(FAN, asked)
     }
 
     private val endTest = Runnable {
@@ -212,16 +219,19 @@ class AirWaveLink(private val context: Context, private val onState: (JSONObject
         val clamped = value.coerceIn(SPEED_MIN, SPEED_MAX)
         wantSpeed = clamped
         wantAt = SystemClock.elapsedRealtime()
+        if (modeSpeed != null) modeSpeed = clamped // the latest asked wins
         command(FAN, clamped)
         publish()
     }
 
-    /** The extractor applies the mode's own speed: the chosen speed is given again after it. */
+    /** The extractor applies the mode's own speed: the chosen speed is given again after it, the one just
+     *  asked when the extractor has not confirmed it yet (AUTO sends the speed, then the mode). */
     fun setMode(value: Int): Boolean = handler.post {
         if (!ready || testEnd != 0L || value !in 0..2) return@post
         command(POSITION, value)
-        val keepSpeed = speed
-        if (keepSpeed != null) handler.postDelayed({ if (ready && speed != keepSpeed) command(FAN, keepSpeed) }, MODE_SETTLE_MS)
+        modeSpeed = modeSpeed ?: wantSpeed ?: speed
+        handler.removeCallbacks(giveSpeedAgain)
+        handler.postDelayed(giveSpeedAgain, MODE_SETTLE_MS)
     }
 
     /** Changes the speed for the test, then puts speed and power back and lets go. */

@@ -55,6 +55,7 @@ from tilauscope.tilauscope_types import (THEME, literal_ampersand, standardizati
                                          TilauProgressRow, normalize_timeindex,
                                          RoastingPhase, show_styled_message)
 from tilaucore.roast_colour import roast_agtron
+from tilaucore.roast_style import recorded_style, style_note
 from tilauscope.roast_timeline import RoastReadyDialog
 from tilauscope.cave.common import (
     _log, _logd, _PLOT_PALETTE, _safe_filename,
@@ -1738,9 +1739,10 @@ class ViewerMixin:
         tasting = tasting_log.load(self.beancave_directory).entries.get(roast_uuid)
         bean = self.bean_from_profile(profile)
         is_reference = bean is not None and bean.reference_roast_uuid == roast_uuid
-        learned = bool(profile.get('tilau_shared')) and not profile.get('tilau_exclude_learning')
-        banner.set_reference(is_reference or (bean is not None and (learned or (tasting is not None
-                                                                              and tasting.verdict == 'yes'))),
+        shared, styled = bool(profile.get('tilau_shared')), bool(recorded_style(profile))
+        learned = shared and not styled and not profile.get('tilau_exclude_learning')
+        liked = tasting is not None and tasting.verdict == 'yes' and not (shared and styled)
+        banner.set_reference(is_reference or (bean is not None and (learned or liked)),
                              is_reference)
         if tasting is not None:
             labels = defect_labels()
@@ -1785,6 +1787,8 @@ class ViewerMixin:
             banner.show_state(QApplication.translate(
                 "tilauscope_beancave",
                 "Roasted on a {0}. Replay it on your roaster: the roast you make will teach your plan.").format(elsewhere), "")
+        elif recorded_style(profile):   # made with a roasting style: it never teaches, there is nothing to choose
+            banner.show_state(style_note(lambda pair: QApplication.translate(*pair)), "")
         elif profile.get('tilau_exclude_learning'):
             banner.show_state(QApplication.translate(
                 "tilauscope_beancave",

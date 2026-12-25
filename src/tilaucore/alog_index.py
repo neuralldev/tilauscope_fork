@@ -23,12 +23,13 @@ from typing import Any, Final
 
 from tilaucore.artisan_compat import (convertWeight, decodeLocalStrict, events_internal_to_external_value,
                                       weight_units)
+from tilaucore.roast_style import recorded_style
 
 _log: Final[logging.Logger] = logging.getLogger(__name__)
 
 # Bump on any change to the fields extracted below: a mismatch forces a full
 # rebuild rather than serving entries that lack the new data.
-INDEX_SCHEMA: Final[int] = 11
+INDEX_SCHEMA: Final[int] = 12
 
 # Read windows. The head must cover every scalar key, the event lists AND the
 # whole 'timex' array — the burner readings below turn event indices into times
@@ -50,7 +51,7 @@ _SCALAR_KEYS: Final[tuple[str, ...]] = (
     'roastbatchprefix', 'roastbatchnr', 'ground_color', 'whole_color', 'color_system',
     'roastertype', 'machinesetup', 'pidSource',
     'ambientTemp', 'ambient_humidity', 'ambient_pressure',
-    'tilau_exclude_learning', 'tilau_simulated', 'tilau_roast_destination',
+    'tilau_exclude_learning', 'tilau_simulated', 'tilau_roast_destination', 'tilau_roast_style',
 )
 _BLOCK_KEYS: Final[tuple[str, ...]] = ('weight', 'computed', 'tilau_roast_plan_snapshot', 'tilau_shared',
                                        'tilau_name_map')
@@ -83,7 +84,7 @@ class AlogMetadata:
     weight_out_g: float = 0.0  # roasted mass, idem
     ground_color: float = 0.0
     whole_color: float = 0.0
-    exclude_learning: bool = False
+    exclude_learning: bool = False   # the operator's veto, or a roast made with a style
     simulated: bool = False
     # Artisan's whole 'computed' block, verbatim. Kept whole rather than
     # cherry-picked so a new domain need does not cost a schema bump.
@@ -407,7 +408,7 @@ def read_alog_metadata(path: Path) -> "AlogMetadata | None":
         weight_out_g=_to_grams(raw_weight, 1),
         ground_color=_num('ground_color'),
         whole_color=_num('whole_color'),
-        exclude_learning=bool(values.get('tilau_exclude_learning') is True),
+        exclude_learning=values.get('tilau_exclude_learning') is True or bool(recorded_style(values)),
         simulated=bool(values.get('tilau_simulated') is True),
         shared=bool(values.get('tilau_shared')),
         recorded_by_tilauscope=values.get('tilau_name_map') is not None,

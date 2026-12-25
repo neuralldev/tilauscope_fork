@@ -1,4 +1,17 @@
 ## [5.1] 2026-12-21
+build 5
+* ⚡ [feat(auto)] : with an AirWave connected, AUTO switches it to FAN at charge, to STD at dry end and to EXT at first crack, on the computer and in the apps
+* ⚡ [feat(tablet)] : in the Android, iPad and iPhone apps, AUTO also sets the AirWave's speed at charge, dry end and first crack, as on the computer: 30 %, 30 % and 35 %
+* ⚡ [feat(roast_plan)] : on the Skywalker V2, a Roasting style choice on the Plan tab, on the computer and in the apps: Usual, or Modern style, a strong start where the air takes over from the burner after dry end; for batches up to 350 g, Very Light to Medium Light. It holds for one roast or a whole batch series, is followed by the guided mode, AUTO and the plan's alarms, and does not change your usual plans
+* 🐛 [fix(tablet)] : on phones, the Plan tab's roadmap is no longer cut off after dry end: it scrolls down to DROP
+* ⚡ [feat(i18n)] : the Roasting style choice, on the computer and in the apps, is translated into French, German, Spanish, Italian, Japanese, Korean, Dutch, Portuguese, Brazilian Portuguese and Chinese (simplified and traditional)
+* 🐛 [fix(translations)] : roasting terms are corrected in these 11 languages, on the computer and in the apps: milestones keep one name from screen to screen, baked no longer reads as burnt nor tipping as toppling, and the Chinese advice on the RoR is rewritten; in Traditional Chinese, the message shown when the link comes back no longer says it was cut
+* 🐛 [fix(roast_plan)] : on the computer, long milestone names in the Plan tab's roadmap are no longer cut off
+* 🐛 [fix(auto)] : on the computer and in the apps, AUTO switched on in the middle of a phase keeps the levers where the plan stands, instead of going back to the start of the phase, with the burner up in drying or the air down in Maillard
+* 🐛 [fix(auto)] : when dry end comes much hotter than planned, AUTO no longer puts the burner back up at the start of Maillard
+* 🐛 [fix(auto)] : with an AirWave connected, a hand on the burner, air or drum pauses AUTO at once, also in the first seconds after AUTO is switched on during a roast
+* 🐛 [fix(roast_plan)] : with the plan's alarms, an early first crack no longer raises the burner nor closes the air afterwards
+* 🐛 [fix(tablet)] : in the apps, the AirWave keeps the speed just asked for when its mode changes
 build 4
 * ⚡ [feat(docs)] : the user guide describes AUTO: how to switch it on, what it does in each phase, how to take over; The guided roast matches the current Guided screen, with 13 new screenshots
 build 3

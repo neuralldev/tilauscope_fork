@@ -230,6 +230,12 @@ class TilauAmbientBLE(ClientBLE, TilauAmbientProtocol, TilauAudioProtocol): # py
         self.pressure: float = 0
         
         self.crackcounterstarted:bool = False
+        # Set by a delivered START, cleared by any STOP request or calibration: a probe that
+        # rebooted has stopped counting and answers 0, so START goes out again on reconnect.
+        # The firmware ignores it when still counting.
+        self._counting_wanted:bool = False
+        self._resend_start:bool = False
+        self._count_lock = threading.Lock()   # a STOP never overtakes the resent START
         # link state set by on_connect/on_disconnect; shadows ClientBLE.is_connected() like the other fork BLE devices.
         # Set before start(): the BLE loop may connect, and set it True, before __init__ returns.
         self.is_connected:bool = False
@@ -283,6 +289,8 @@ class TilauAmbientBLE(ClientBLE, TilauAmbientProtocol, TilauAudioProtocol): # py
     def on_connect(self) -> None: # pylint: disable=no-self-use
         self.is_connected = True
         self.door_supported = None   # the probe may have been flashed meanwhile
+        # sent by the poller: a write from here, on the BLE loop, would wait on itself
+        self._resend_start = self._counting_wanted
         self.connected_signal.emit() # On émet le signal au lieu d'appeler un handler
  
     def on_disconnect(self) -> None: # pylint: disable=no-self-use
@@ -294,6 +302,8 @@ class TilauAmbientBLE(ClientBLE, TilauAmbientProtocol, TilauAudioProtocol): # py
             if not self.is_connected:
                 continue
             try:
+                if self._resend_start:
+                    self._resume_counting()
                 ambient = self._read_ambient()
                 with self._cache_lock:
                     self._ambient = (time.monotonic(), ambient)
@@ -304,6 +314,13 @@ class TilauAmbientBLE(ClientBLE, TilauAmbientProtocol, TilauAudioProtocol): # py
                 self._poll_door()
             except Exception:  # noqa: BLE001 - a dead poller would freeze the probe for the session
                 _logd.exception("TilauAmbient poll failed")
+
+    def _resume_counting(self) -> None:
+        """START again after a reconnect; tried at each poll until delivered."""
+        with self._count_lock:
+            if self._counting_wanted and not self._send_audio(COMMAND_START_SAMPLING, "crack count resume"):
+                return
+            self._resend_start = False
 
     def _cached(self, slot: str) -> object | None:
         with self._cache_lock:
@@ -413,8 +430,10 @@ class TilauAmbientBLE(ClientBLE, TilauAmbientProtocol, TilauAudioProtocol): # py
         Remet aussi le compteur de cracks a zero cote sonde. Prerequis a la phase
         MAILLARD : le firmware refuse la phase 2 tant que EMPTY n'est pas valide.
         """
-        if not self._send_audio(COMMAND_RUNCALIBRATION, "calibration"):
-            return False
+        with self._count_lock:   # no START resent by the poller in between
+            if not self._send_audio(COMMAND_RUNCALIBRATION, "calibration"):
+                return False
+            self._counting_wanted = False   # the probe stops counting to calibrate
         _logd.info("CALIB_START phase=EMPTY ts=%s", __import__('datetime').datetime.now().isoformat(timespec='seconds'))
         return True
 
@@ -426,8 +445,10 @@ class TilauAmbientBLE(ClientBLE, TilauAmbientProtocol, TilauAudioProtocol): # py
         "MAILLARD ... EMPTY manquante"), et la detection ne demarre qu'avec les
         deux profils valides.
         """
-        if not self._send_audio(COMMAND_RUN_MAILLARD_CALIBRATION, "maillard calibration"):
-            return False
+        with self._count_lock:
+            if not self._send_audio(COMMAND_RUN_MAILLARD_CALIBRATION, "maillard calibration"):
+                return False
+            self._counting_wanted = False   # the probe stops counting to calibrate
         _logd.info("CALIB_START phase=MAILLARD ts=%s", __import__('datetime').datetime.now().isoformat(timespec='seconds'))
         return True
 
@@ -439,18 +460,31 @@ class TilauAmbientBLE(ClientBLE, TilauAmbientProtocol, TilauAudioProtocol): # py
         return self._send_audio(COMMAND_CALIBRATIONSTATE, "calibration state")
 
     def startCountingCracks(self):
-        if not self._send_audio(COMMAND_START_SAMPLING, "crack count start"):
-            return False
+        with self._count_lock:
+            # The probe ignores START while it still counts: a count left by a closed app or a
+            # lost STOP would carry into this roast. Not when this app is already counting:
+            # a second START must not wipe the count.
+            if not self._counting_wanted and not self._send_audio(COMMAND_STOP_SAMPLING, "crack count reset"):
+                return False
+            if not self._send_audio(COMMAND_START_SAMPLING, "crack count start"):
+                return False
+            self._counting_wanted = True
         self.crackcounterstarted = True
         _logd.info("DETECT_START ts=%s", __import__('datetime').datetime.now().isoformat(timespec='seconds'))
         return True
 
     def stopCountingCracks(self):
-        if not self._send_audio(COMMAND_STOP_SAMPLING, "crack count stop"):
-            return False
+        self._counting_wanted = False   # even undelivered: no START on the next connection
+        with self._count_lock:
+            if not self._send_audio(COMMAND_STOP_SAMPLING, "crack count stop"):
+                return False
         self.crackcounterstarted = False
         _logd.info("DETECT_STOP ts=%s", __import__('datetime').datetime.now().isoformat(timespec='seconds'))
         return True
+
+    def end_roast_count(self) -> None:
+        """The roast is over: its count is not resumed, and the next START begins from zero. Sends nothing."""
+        self._counting_wanted = False
 
     def startDebug(self) -> bool:
         """Active la verbosité série étendue sur la sonde (COMMAND_DEBUG_ON)."""
@@ -469,7 +503,8 @@ class TilauAmbientBLE(ClientBLE, TilauAmbientProtocol, TilauAudioProtocol): # py
     def startSimulation(self) -> bool:
         """Probe sends simulated ambient values (COMMAND_AMBIENT_SIM_ON), BME280 or not.
 
-        Off again on reboot: the firmware never simulates by itself.
+        Off again on reboot and when the last BLE client disconnects: the firmware
+        never simulates by itself, and SIM is not sent again on reconnect.
         """
         if not self._send_audio(COMMAND_AMBIENT_SIM_ON, "startSimulation"):
             return False

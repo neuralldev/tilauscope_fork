@@ -193,6 +193,39 @@ weight was *weighed on the scale*, *entered by hand* or is still the *last batch
 **What is this coffee for?**, and the **roast level**. They are the same settings as on the other
 tabs: changing one here changes it there.
 
+### Choosing a roasting style
+
+On a roaster that offers it — today the Skywalker V2 — a fourth choice, **Roasting style**, sets how
+the burner and the air share the work:
+
+- **Usual** — the burner leads the roast up to first crack.
+- **Modern style** — a strong start, burner at 80 % and air at 40 %. From dry end the burner steps
+  down while the air opens, and before first crack the air is above the burner. The roast ends with
+  the air at 80 %. *Very Light* and *Light* end with the burner at 40 % and are dropped soon after first
+  crack, about 45 seconds; *Medium Light* keeps the development of the usual plan and ends with the
+  burner at 45 %.
+
+Modern style is for batches **up to 350 g** and for the *Very Light*, *Light* and *Medium Light*
+[levels](glossary.md#roast-level). Outside these limits its tile is greyed and says which one is
+passed. If the weight or the level changes after Modern style was chosen, the plan goes back to Usual
+and a line under the roadmap says why.
+
+The roadmap, the PDF, the plan's alarms, the guided assistant and AUTO all follow the style chosen.
+The choice holds **for this roast, or for the whole series in batch mode**; the next roast starts on
+Usual again.
+
+A roast made in Modern style **does not change your usual plans**: it is saved as excluded from
+learning, and a line under the roadmap recalls it.
+
+The Android, iPad and iPhone apps offer the same choice on the **Plan** tab of their Roast Setup.
+With BeanCave alone, without TilauScope's roasting window, the choice is not shown.
+
+<!-- CAPTURE 5.20 [scene:setup_style] — the ⓘ PLAN tab, 340 g, Light, Modern style chosen: the two tiles, the roadmap and the line saying the usual plans do not change -->
+
+![The PLAN tab with Modern style chosen](assets/preparing-a-roast-5.20.png)
+
+### Reading the roadmap
+
 **Roadmap** is the plan in four lines — CHARGE, DRY END, FC START and DROP — each with its bean
 temperature, the time it should arrive and the burner, air and drum settings to have in place
 as the roast reaches it. A last line gives the [weight loss](glossary.md#weight-loss) to aim for

@@ -19,6 +19,10 @@
         "plan_model_version": "skywalker-v2-p2.1",
         "preheat_max_burner_pct": 80.0,
         "cooling_air_pct": 80.0,
+        "extractor_by_phase": {
+            "speed_pct": [30, 30, 35],
+            "modes": ["FAN", "STD", "EXT"]
+        },
         "plan_alarms": {
             "on_air_pct": 0,
             "start_air_pct": 20,
@@ -202,7 +206,41 @@
             "drop_fall_c": 3.0,
             "drop_probe_lag_s": 6.0,
             "thermal_model_kernel": "triangular",
-            "thermal_model_sigma": 1.0
+            "thermal_model_sigma": 1.0,
+            "roast_styles": {
+                "modern": {
+                    "name": "Modern style",
+                    "_comment": "Keben's hand, 7 roasts of May-August 2026 (wiki/RoastStyle-Spec.md). f = fraction of the phase.",
+                    "weight_max_g": 350,
+                    "levels": ["Very Light", "Light", "Medium Light"],
+                    "start": {"burner": 80, "air": 40},
+                    "steps": {
+                        "dry": [
+                            {"f": 0.12, "heater": 75},
+                            {"f": 0.55, "heater": 70}
+                        ],
+                        "mai": [
+                            {"f": 0.02, "heater": 65, "airflow": 45},
+                            {"f": 0.10, "airflow": 50},
+                            {"f": 0.21, "airflow": 55},
+                            {"f": 0.27, "heater": 60},
+                            {"f": 0.52, "airflow": 60},
+                            {"f": 0.65, "heater": 55},
+                            {"f": 0.74, "airflow": 65},
+                            {"f": 0.82, "heater": 50, "airflow": 70},
+                            {"f": 0.90, "heater": 45},
+                            {"f": 0.98, "heater": 40}
+                        ],
+                        "dev": [
+                            {"f": 0.20, "heater": 40, "airflow": 75},
+                            {"f": 0.60, "airflow": 80}
+                        ]
+                    },
+                    "short_end": {"levels": ["Very Light", "Light"], "development_s": 45, "drop_above_fc_c": 5.0},
+                    "burner_min_by_level": {"Medium Light": 45},
+                    "air_reduction_with_extractor_pct": 0
+                }
+            }
         },
         {
             "manufacturer": "Skywalker",

@@ -17,6 +17,7 @@ from tilaucore.roast_colour import AGTRON_SCALES, set_whole_to_ground_offset
 from tilaucore.roast_plan import ROAST_DESTINATION_KEYS, RoastPlanEngine
 from tilaucore.roast_plan_view import (confidence, control_trajectories, entry_levels, plan_cooled_weight,
                                       reference_line, tasting_change_text)
+from tilaucore.roast_style import style_note
 from tilaucore.roasters import RoasterManager, roaster_display_name
 
 from .catalogue import MACHINES
@@ -88,19 +89,23 @@ def apply_colour_gap(machine: str | None) -> None:
     set_whole_to_ground_offset(getattr(context, "whole_to_ground_agtron_offset", 0.0))
 
 
-def generate(engine: TabletPlan, bean, level: str, green_g: float, room: tuple) -> dict:
-    """The coffee's plan as the desktop's engine makes it: what the Plan tab shows and a roast follows."""
+def generate(engine: TabletPlan, bean, level: str, green_g: float, room: tuple, extractor: bool = False,
+             style: str = "") -> dict:
+    """The coffee's plan as the desktop's engine makes it: what the Plan tab shows and a roast follows.
+    `extractor`: an AirWave is in the setup, the plan then gives its speed per phase. `style`: the roasting style."""
     scale = next(s for s in AGTRON_SCALES if s.name == level)
     temperature, humidity, altitude, pressure = room
-    plan = engine.generate_roast_plan(bean, scale, temperature, humidity, green_g, altitude, None, False, None,
-                                      station_pressure=pressure)
+    plan = engine.generate_roast_plan(bean, scale, temperature, humidity, green_g, altitude, None, extractor, None,
+                                      station_pressure=pressure, style=style)
     return plan[0] if isinstance(plan, tuple) else plan
 
 
-def view(engine: TabletPlan, bean, level: str, green_g: float, room: tuple, unit: str = "C") -> dict:
-    """The Plan tab: the desktop's roadmap and notes, the planned curve and the band of past roasts."""
+def view(engine: TabletPlan, bean, level: str, green_g: float, room: tuple, unit: str = "C", style: str = "",
+         style_back: str = "") -> dict:
+    """The Plan tab: the desktop's roadmap and notes, the planned curve and the band of past roasts.
+    `style_back`: why the style chosen went back to the usual one."""
     scale = next(s for s in AGTRON_SCALES if s.name == level)
-    plan = generate(engine, bean, level, green_g, room)
+    plan = generate(engine, bean, level, green_g, room, style=style)
     levels = entry_levels(plan)
     dev_pct = f"{float(plan.get('Development Phase %')):.0f}"
     rows = [
@@ -114,6 +119,10 @@ def view(engine: TabletPlan, bean, level: str, green_g: float, room: tuple, unit
          "levers": translate("tilauscope_beancave", "Development {0}").format(f"{_mmss(plan.get('Development Phase'))} ({dev_pct} %)")},
     ]
     notes = []
+    if (plan.get("Roast Style") or {}).get("status") == "used":
+        notes.append({"kind": "style", "text": style_note(_said)})
+    elif style_back:
+        notes.append({"kind": "back", "text": style_back})
     if plan.get("Tasting Change"):
         change = plan["Tasting Change"] # the plan works in °C: a temperature change is worded in the unit shown
         if unit == "F" and not (change["lever"].startswith("burner_") or change["lever"] == "development_s"):

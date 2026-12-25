@@ -16278,6 +16278,8 @@ class ApplicationWindow(QMainWindow):
             ## decision the operator recorded in the ALog repair window, and it
             ## must survive an open/re-save exactly like the veto above
             self.qmc.tilau_learning_admitted = bool(profile.get('tilau_learning_admitted', False)) if profile else False
+            ## TILAU ## — the roasting style a tablet roast was made with: it never teaches the plan, re-saved or not
+            self.qmc.tilau_roast_style_loaded = str(profile.get('tilau_roast_style') or '') if profile else ''
             self.qmc.tilau_roast_plan_snapshot = copyd.deepcopy(
                 profile.get('tilau_roast_plan_snapshot')) if profile else None  ## TILAU ## P2 round-trip
             ## TILAU ## — round-trip the preheat SV so re-saving a loaded PID roast keeps it
@@ -17767,6 +17769,9 @@ class ApplicationWindow(QMainWindow):
             ## the veto above, so it is only written when no veto is in force
             elif getattr(self.qmc, 'tilau_learning_admitted', False):
                 profile['tilau_learning_admitted'] = True
+            ## TILAU ## — the roasting style of a loaded tablet roast, kept on re-save
+            if getattr(self.qmc, 'tilau_roast_style_loaded', ''):
+                profile['tilau_roast_style'] = self.qmc.tilau_roast_style_loaded
             ## TILAU ## — preheat set-point actually used (°C, canonical internal unit),
             ## stamped when the TilauPID preheat ran this roast. Robust learning key:
             ## the SV survives independently of the type-4 "Preheat started" marker.

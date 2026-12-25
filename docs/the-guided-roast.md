@@ -192,9 +192,9 @@ AUTO does not mark CHARGE.
 
 | Stage | What AUTO does |
 |---|---|
-| **Charge** | Sets the plan's burner, air and drum, and the AirWave if one is connected. On a roaster whose drum speed must not change mid-roast, such as the Skywalker, the drum then stays where it is. |
-| **Drying and Maillard** | Lowers the burner step by step after the [turning point](glossary.md#tp--turning-point), then opens the air gradually from the middle of Maillard. Marks dry end and first crack. |
-| **Development** | Lowers the burner gently, by no more than 5 % a minute just after first crack, and raises the air. |
+| **Charge** | Sets the plan's burner, air and drum. An AirWave, if one is connected, goes to FAN at 30 %. On a roaster whose drum speed must not change mid-roast, such as the Skywalker, the drum then stays where it is. |
+| **Drying and Maillard** | Lowers the burner step by step after the [turning point](glossary.md#tp--turning-point), then opens the air gradually from the middle of Maillard. Marks dry end and first crack. With an AirWave connected, switches it to STD at dry end, when the smoke starts, still at 30 %. |
+| **Development** | Lowers the burner gently, by no more than 5 % a minute just after first crack, and raises the air. With an AirWave connected, switches it to EXT at 35 % at first crack. |
 | **Drop** | Once the bean temperature holds at the plan's drop temperature, beeps, counts down 10 seconds, then marks DROP. |
 | **Cooling** | Cuts the burner and sets the cooling known for your roaster, then switches itself off. |
 

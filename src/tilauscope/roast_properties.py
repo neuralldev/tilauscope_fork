@@ -30,7 +30,10 @@ from tilaucore.bean_text import beans_text, roast_title
 from tilaucore.roast_plan import station_pressure_hpa
 from tilauscope.roast_insights import build_insights
 from tilaucore.roast_plan_view import confidence, reference_line, tasting_change_text
+from tilaucore.roast_style import style_choices, style_note
+from tilauscope.roast_style_tiles import StyleTiles
 from tilauscope import auto_marks
+from tilauscope.header_icons import SVG_BACK, SVG_SHIELD, make_icon
 from tilaucore.guidance_phase import milestone_marked
 from tilauscope.roast_debrief import roast_colour_agtron
 from tilauscope.theme_qss import base_qss, apply_tilau_theme, tooltip_qss, tint, mono_family
@@ -1698,8 +1701,11 @@ class _RoastInsightsPanel(QWidget):
     def request(self, *, bean, density, moisture, green_weight, bean_temp,
                 ctx, mode, ambient_temp, ambient_humidity, altitude,
                 plan_parent, target_scale=None, run_plan=True,
-                station_pressure=None) -> None:  # noqa: ANN001
-        """Queue a (debounced) recompute with the current setup values."""
+                station_pressure=None, style="", style_back="") -> None:  # noqa: ANN001
+        """Queue a (debounced) recompute with the current setup values.
+
+        `style`: the roasting style chosen; `style_back`: why it went back to the usual one.
+        """
         if self._destroyed:
             return
         self._target_scale = target_scale
@@ -1708,7 +1714,7 @@ class _RoastInsightsPanel(QWidget):
             green_weight=green_weight, bean_temp=bean_temp, ctx=ctx, mode=mode,
             ambient_temp=ambient_temp, ambient_humidity=ambient_humidity,
             altitude=altitude, station_pressure=station_pressure, plan_parent=plan_parent,
-            target_scale=target_scale, run_plan=run_plan,
+            target_scale=target_scale, run_plan=run_plan, style=style, style_back=style_back,
         )
         self._pending = self._last_setup
         if not green_weight or green_weight <= 0:
@@ -1769,7 +1775,7 @@ class _RoastInsightsPanel(QWidget):
                 agtron_target=s["target_scale"],
                 ambient_temp=s["ambient_temp"], ambient_humidity=s["ambient_humidity"],
                 charge_weight=s["green_weight"], altitude=s["altitude"],
-                station_pressure=s.get("station_pressure"),
+                station_pressure=s.get("station_pressure"), style=s["style"],
                 # Same reading as the assistant: a paired AirWave puts the
                 # extraction path into the plan, its PDF and its alarms.
                 airwave_present=getattr(s["plan_parent"], "bleAirwaveDevice", None) is not None,
@@ -1805,6 +1811,7 @@ class _RoastInsightsPanel(QWidget):
                     bt_deviation=None,
                     station_pressure=plan_params.get("station_pressure"),
                     airwave_present=plan_params.get("airwave_present", False),
+                    style=plan_params["style"],
                 )
                 # generate_roast_plan returns (plan_dict, graph, crashes, flicks)
                 full = result if isinstance(result, tuple) else (result, {}, [], [])
@@ -2089,6 +2096,10 @@ class _RoastInsightsPanel(QWidget):
             pass
         if self._target_scale is not None:
             parts.append(str(getattr(self._target_scale, 'name', '')))
+        if (plan.get("Roast Style") or {}).get("status") == "used":
+            parts.append(next((c["name"] for c in style_choices(
+                (self._last_setup or {}).get("ctx"), 0, "", lambda pair: QApplication.translate(*pair))
+                if c["key"] == plan["Roast Style"]["key"]), ""))
         return " · ".join(p for p in parts if p)
 
     def _reference_line(self, plan: dict) -> "tuple[str, bool] | None":
@@ -2165,6 +2176,7 @@ class _RoastInsightsPanel(QWidget):
                 lay.addWidget(self._roadmap_card(plan, mode))
         except Exception:  # noqa: BLE001
             _log.exception("RoastInsights: roadmap render failed")
+        self._add_style_line(lay, plan)
         change = plan.get("Tasting Change")
         if change:
             try:
@@ -2186,6 +2198,26 @@ class _RoastInsightsPanel(QWidget):
             cb.setChecked(self._load_alarms)
             cb.toggled.connect(self._on_load_alarms_toggled)
             lay.addWidget(cb)
+
+    def _add_style_line(self, lay: QVBoxLayout, plan: dict) -> None:
+        """Under the roadmap: a styled roast teaches nothing, or why the plan is back to the usual one."""
+        back = (self._last_setup or {}).get("style_back")
+        if (plan.get("Roast Style") or {}).get("status") == "used":
+            text, colour, svg, glyph = (style_note(lambda pair: QApplication.translate(*pair)), THEME['SUBTEXT'],
+                                        SVG_SHIELD, THEME['SUCCESS'])
+        elif back:
+            text, colour, svg, glyph = back, THEME['WARNING'], SVG_BACK, THEME['WARNING']
+        else:
+            return
+        line = QWidget()
+        row = QHBoxLayout(line)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(8)
+        icon = QLabel()
+        icon.setPixmap(make_icon(svg, glyph).pixmap(18, 18))
+        row.addWidget(icon, 0, Qt.AlignmentFlag.AlignTop)
+        row.addWidget(self._hint_label(text, colour), 1)
+        lay.addWidget(line)
 
     def _roadmap_card(self, plan: dict, mode: str) -> QFrame:
         from tilauscope.roast_plan_model import BuildPRoastPlanPDF, plan_cooled_weight  # noqa: PLC0415
@@ -2232,6 +2264,7 @@ class _RoastInsightsPanel(QWidget):
         cv = QVBoxLayout(card)
         cv.setContentsMargins(0, 0, 0, 0)
         cv.setSpacing(0)
+        name_lbls = []
         for i, (name, colour, temp, when, levers) in enumerate(rows):
             row = QFrame()
             row.setObjectName("roadmapRow")
@@ -2244,7 +2277,7 @@ class _RoastInsightsPanel(QWidget):
             name_lbl = QLabel(f"<span style='color:{colour};'>●</span>&nbsp;&nbsp;{name}")
             name_lbl.setStyleSheet(
                 f"color: {THEME['SUBTEXT']}; font-size: 11px; font-weight: bold; letter-spacing: 1px; border: none;")
-            name_lbl.setFixedWidth(104)
+            name_lbls.append(name_lbl)
             temp_lbl = QLabel(f"{temp} {unit}")
             temp_lbl.setStyleSheet(
                 f"color: {THEME['TEXT']}; font-family: '{mono}'; font-size: 16px; font-weight: bold; border: none;")
@@ -2260,6 +2293,12 @@ class _RoastInsightsPanel(QWidget):
             h.addWidget(when_lbl)
             h.addWidget(lever_lbl, 1)
             cv.addWidget(row)
+        # One column for the four milestones, as wide as the longest name in the interface's language.
+        for lbl in name_lbls:
+            lbl.ensurePolished()
+        name_w = max(104, *(lbl.sizeHint().width() for lbl in name_lbls))
+        for lbl in name_lbls:
+            lbl.setFixedWidth(name_w)
 
         cooled = plan_cooled_weight(plan)
         loss = plan.get("Target Weight Loss")
@@ -2661,6 +2700,7 @@ class RoastSetupDialog(QDialog):
     def _set_confirmed_weight(self, text: str, source: str) -> None:
         self._weight_confirmed = True
         self._weight_source = source
+        self._on_weight_entered()
         self._green_weight_edit.setText(text)
         self._update_ok_button_state()
 
@@ -2668,7 +2708,13 @@ class RoastSetupDialog(QDialog):
     def _on_weight_typed(self, _text: str) -> None:
         self._weight_confirmed = True
         self._weight_source = "typed"
+        self._weight_typing = True
         self._update_ok_button_state()
+
+    @pyqtSlot()
+    def _on_weight_entered(self) -> None:
+        """The weight typed is final: a style it refused does not come back by itself."""
+        self._weight_typing, self._style_typed_over = False, ""
 
     def _last_batch_weight(self) -> float | None:
         """Green weight of the most recent roast of this coffee, from BeanCave's roast index."""
@@ -2955,6 +3001,7 @@ class RoastSetupDialog(QDialog):
         t4.setContentsMargins(0, 14, 0, 0)
         t4.setSpacing(10)
         t4.addWidget(self._build_plan_choices())
+        t4.addWidget(self._build_style_choice())
         self._insights_panel = _RoastInsightsPanel(self._aw, self)
         t4.addWidget(self._insights_panel, 1)
 
@@ -2989,6 +3036,7 @@ class RoastSetupDialog(QDialog):
 
         self._green_weight_edit.textChanged.connect(self._update_ok_button_state)
         self._green_weight_edit.textEdited.connect(self._on_weight_typed)
+        self._green_weight_edit.editingFinished.connect(self._on_weight_entered)
         # Recompute insights when any physical / setup input changes (debounced)
         for _w in (self._green_weight_edit, self._density_edit,
                    self._moisture_edit, self._bean_temp_edit):
@@ -3168,6 +3216,47 @@ class RoastSetupDialog(QDialog):
         _column(QApplication.translate("tilauscope_common", "Roast level"), self._plan_level_combo)
         return host
 
+    def _build_style_choice(self) -> QWidget:
+        """The roasting style of this roast; each new Roast Setup opens on the usual one."""
+        self._style = ""
+        self._style_dropped = ""   # the style the weight or the level took back
+        self._style_typed_over = ""   # the one a weight still being typed took back: it may only be passing through
+        self._weight_typing = False
+        self._style_row = QWidget()
+        col = QVBoxLayout(self._style_row)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(5)
+        cap = QLabel(QApplication.translate("tilauscope_common", "Roasting style").upper())
+        cap.setStyleSheet(f"color: {THEME['SUBTEXT']}; font-size: 10px; letter-spacing: 1.5px;")
+        col.addWidget(cap)
+        self._style_tiles = StyleTiles()
+        self._style_tiles.picked.connect(self._on_style_picked)
+        col.addWidget(self._style_tiles)
+        return self._style_row
+
+    @pyqtSlot(str)
+    def _on_style_picked(self, key: str) -> None:
+        self._style, self._style_dropped, self._style_typed_over = key, "", ""
+        self._refresh_insights()
+
+    def _refresh_style(self, weight: float, level: str) -> str:
+        """The tiles for this weight and level; returns why the chosen style was taken back, '' when it was not."""
+        # With BeanCave alone Artisan records the roast, and could not mark it as made with a style.
+        choices = [] if getattr(self._aw, 'tilau_standalone', False) else style_choices(
+            self._roaster_ctx, weight, level, lambda pair: QApplication.translate(*pair))
+        by_key = {c["key"]: c for c in choices}
+        if self._style and by_key.get(self._style, {"reason": "gone"})["reason"]:
+            self._style, self._style_dropped = "", self._style
+            self._style_typed_over = self._style_dropped if self._weight_typing else ""
+        back = by_key.get(self._style_dropped, {"back": ""})["back"]
+        if not back:
+            if self._style_typed_over in by_key:
+                self._style = self._style_typed_over or self._style
+            self._style_dropped = self._style_typed_over = ""
+        self._style_row.setVisible(bool(choices))
+        self._style_tiles.show_choices(choices, self._style)
+        return back
+
     def _refresh_plan_weight(self, val: float) -> None:
         if not hasattr(self, "_plan_weight_btn"):
             return
@@ -3326,12 +3415,14 @@ class RoastSetupDialog(QDialog):
         data = self._profile_combo.itemData(self._profile_combo.currentIndex())
         target_scale = data.get('profile') if isinstance(data, dict) else None
 
+        green_weight = _f(self._green_weight_edit, 0.0)
+        style_back = self._refresh_style(green_weight, str(getattr(target_scale, 'name', '')))
         bt_txt = self._bean_temp_edit.text().strip()
         panel.request(
             bean=self._bean,
             density=_f(self._density_edit, self._bean.density),
             moisture=_f(self._moisture_edit, self._bean.last_humidity),
-            green_weight=_f(self._green_weight_edit, 0.0),
+            green_weight=green_weight,
             bean_temp=_f(self._bean_temp_edit) if bt_txt else None,
             ctx=self._roaster_ctx,
             mode=self._temp_unit(),
@@ -3342,6 +3433,7 @@ class RoastSetupDialog(QDialog):
             plan_parent=self._aw,
             target_scale=target_scale,
             run_plan=True,
+            style=self._style, style_back=style_back,
         )
 
     def _on_ambient_reading(self) -> None:
@@ -4335,13 +4427,24 @@ class RoastSetupDialog(QDialog):
 
         # Expert: the plan's alarms replace the operator's own — written only now
         # that the roast is confirmed, never while the plan is merely looked at.
+        plan_alarms_loaded = False
         if self._insights_panel.load_alarms_requested():
             try:
                 alarms_path = self._insights_panel.write_plan_alarms()
                 if alarms_path:
                     self._aw.loadAlarms(alarms_path)
+                    plan_alarms_loaded = True
             except Exception as exc:  # noqa: BLE001
                 _log.warning("RoastSetupDialog: plan alarms not loaded: %s", exc)
+
+        # The style holds for this roast, or each batch of the series; a replay follows its own roast,
+        # unless the style's alarms were loaded with it: they set its levers.
+        styled = self._style and (plan_alarms_loaded or not replay_wanted)
+        self._aw._tilau_roast_style = (self._bean.uuid, self._style) if styled else None
+        if styled and self._aw.qmc.flagstart:
+            # Confirmed during the preheat: START is past and the reset above cleared the veto it had set.
+            # In Guided the assistant restarts on this setup and decides on its plan.
+            self._aw.qmc.tilau_exclude_learning = True
 
         # The window reads both at the end of each roast of the series.
         self._aw._tilau_batch_mode = self._batch_mode_switch.isChecked()

@@ -22,10 +22,12 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Hashable
+from itertools import pairwise
 from typing import Any, Final, Protocol
 
 from tilaucore.guidance_steps import DEV_STAGE
 from tilaucore.milestones import MILESTONE_HALF_C
+from tilaucore.roasters import machine_value
 
 _log = logging.getLogger("tilaucore.autopilot")
 
@@ -86,6 +88,24 @@ def plan_heater_pct(plan: dict | None, phase: str) -> float | None:
         return float(parts[col].strip().rstrip("%"))
     except (ValueError, IndexError, TypeError):
         return None
+
+
+def ramp_held(plan: dict | None, key: str, value: str, bt: float) -> float | None:
+    """What ramp `key` holds for `value` ('heater' | 'airflow') at bt, None before its first step."""
+    held: float | None = None
+    try:
+        for step in (plan or {}).get(key) or []:
+            if value in step and float(step["bt"]) <= bt:
+                held = float(step[value])
+    except (TypeError, ValueError, KeyError):
+        return None
+    return held
+
+
+def ramp_only_descends(plan: dict | None) -> bool:
+    """Whether the `Heater Ramp` never raises the burner."""
+    heats = [step.get("heater", 0) for step in (plan or {}).get("Heater Ramp") or []]
+    return all(b <= a for a, b in pairwise(heats))
 
 
 def next_ramp_bt(plan: dict | None, keys: tuple[str, ...], bt: float) -> float | None:
@@ -178,8 +198,10 @@ class AutoPilot:
         self.state: str = "off"
         self.expected: dict[Hashable, float] = {}     # lever -> value AUTO set (its echo)
         self.slider_last: dict[Hashable, float] = {}  # last value seen (operator takeover)
+        self.ramp_low: float | None = None            # lowest burner the Heater Ramp has given this roast
         self.bt_prev: float | None = None             # previous tick's BT (ramp crossed going up)
         self.settle_until: float = 0.0                # milestone seam: grace window, no pause
+        self.extractor_settle_until: float = 0.0      # the same after a mode, for the extractor's speed alone
         self.tick_failures: int = 0
         self.automark_done: set[str] = set()          # "DE"/"FC", once each
         self.cool_end_c: float | None = None          # COOL END threshold after AUTO's cooling, °C
@@ -197,6 +219,7 @@ class AutoPilot:
     def reset_session(self) -> None:
         """A new assistant session: nothing carried over from the last roast."""
         self.automark_done.clear()
+        self.ramp_low = None
         self.cool_end_c = None
         self.drop_deadline = None
         self.drop_confirm = 0
@@ -242,9 +265,10 @@ class AutoPilot:
             if v is not None:
                 self.slider_last[lever] = v
 
-    def arm(self, phase: str | None) -> str | None:
+    def arm(self, phase: str | None, bt: float | None = None) -> str | None:
         """Select AUTO: 'resumed' from a pause (levers left as they are), 'armed' from off (the
         current phase's levers set at once, after the 'armed' report), None when already armed.
+        `bt`: the bean's, past the turning point, so the ramp steps already behind it hold.
         The screen checks its own gates (an active session, a plan) before calling."""
         if self.state == "armed":
             return None
@@ -262,7 +286,7 @@ class AutoPilot:
         self.host.report("armed")
         _log.info("AutoPilot: armed")
         if phase is not None:
-            self.apply_phase(phase)
+            self.apply_phase(phase, bt)
             self.start_phase(phase)   # armed during the roast
         return "armed"
 
@@ -314,8 +338,8 @@ class AutoPilot:
         except Exception:  # noqa: BLE001 - a failed anchor must not stop the milestone
             _log.warning("AutoPilot: start_phase failed", exc_info=True)
 
-    def plan_levers(self, phase: str) -> list[tuple[Hashable, float]]:
-        """(lever, plan %) for the phase. The burner within the roaster's ceiling; the extractor
+    def plan_levers(self, phase: str, bt: float | None = None) -> list[tuple[Hashable, float]]:
+        """(lever, plan %) for the phase, at its opening or, with `bt`, part-way through it. The burner within the roaster's ceiling; the extractor
         only with one present; the drum set at charge then locked on machines whose speed jumps
         (context.drum_midroast_locked: on the Skywalker a 5 % step upsets the mass's inertia)."""
         out: list[tuple[Hashable, float]] = []
@@ -337,7 +361,10 @@ class AutoPilot:
                 continue   # air carried by the Dev Ramp; the extractor is set here, at FC
             try:
                 parts = str(plan.get(key, "")).split(" | ")
-                out.append((ids[lever], float(parts[col].strip().rstrip("%"))))
+                pct = float(parts[col].strip().rstrip("%"))
+                if lever == "air" and phase == "MAI" and bt is not None:
+                    pct = max(pct, ramp_held(plan, "Air Ramp", "airflow", bt) or pct)
+                out.append((ids[lever], pct))
             except (ValueError, IndexError, TypeError):
                 continue
         # The burner follows the ramp from the turning point (Heater Ramp in Maillard, Dev Ramp in
@@ -346,6 +373,9 @@ class AutoPilot:
         if not heater_governed:
             h = plan_heater_pct(plan, phase)
             if h is not None:
+                if phase == "DRY" and bt is not None:
+                    held = ramp_held(plan, "Heater Ramp", "heater", bt)
+                    h = h if held is None else min(h, held)
                 out.append((ids["burner"], min(h, self.max_burner())))
         return out
 
@@ -357,12 +387,14 @@ class AutoPilot:
         self.expected[lever] = rb if rb is not None else pct
         return self.expected[lever]
 
-    def apply_phase(self, phase: str) -> None:
-        """The phase's plan levers, set at the milestone (event driven, never on the hot path)."""
+    def apply_phase(self, phase: str, bt: float | None = None) -> None:
+        """The phase's plan levers, set at the milestone or when armed at `bt` (event driven, never on the hot path)."""
         if self.state != "armed":
             return
+        if phase == "DRY":
+            self.ramp_low = ramp_held(self.host.plan, "Heater Ramp", "heater", bt) if bt is not None else None
         moves: list[tuple[Hashable, float]] = []
-        for lever, pct in self.plan_levers(phase):
+        for lever, pct in self.plan_levers(phase, bt):
             cur = self.host.read(lever)
             if cur is not None and abs(cur - pct) < 1.0:
                 continue
@@ -374,6 +406,14 @@ class AutoPilot:
                 self.host.moved(lever)
             self.host.report("phase", phase=phase, moves=moves)
             _log.info(f"AutoPilot: phase {phase} feedforward → {moves}")
+        # The extractor's mode follows the smoke, whatever the plan (Tilau, 2026-12-24).
+        if phase in PHASE_COL and self.host.has_extractor():
+            extractor_mode = machine_value(self.host.context, "extractor_by_phase")["modes"][PHASE_COL[phase]]
+            # After the levers: the host gives the extractor's speed again behind the mode, which
+            # brings back an older one for a moment. That echo is not the operator's hand.
+            self.extractor_settle_until = time.monotonic() + CHARGE_SETTLE_S
+            self.host.extractor_mode(extractor_mode)
+            _log.info(f"AutoPilot: extractor mode {extractor_mode}")
 
     def apply_dev_step(self, step: dict) -> bool:
         """One development ramp step (burner down, air up, extractor gently up), extractor only
@@ -536,6 +576,9 @@ class AutoPilot:
             elif lever == host.ids["extractor"] and abs(v - last) < 2.0:
                 # the AirWave PID's ±1 % dithering: automation noise, not a hand
                 continue
+            elif lever == host.ids["extractor"] and time.monotonic() < self.extractor_settle_until:
+                # the speed a mode just sent brings back by itself
+                continue
             elif time.monotonic() < self.settle_until:
                 # milestone seam: a handoff or a button action, not the operator: followed
                 continue
@@ -633,7 +676,12 @@ class AutoPilot:
                 heater = min(float(heater), self.max_burner())
                 burner = host.ids["burner"]
                 cur = host.read(burner)
-                if cur is not None and abs(cur - heater) >= 1.0 and self._pose(burner, heater) is not None:
+                # A dry end marked late moves the steps already played ahead of the bean: a ramp
+                # that only descends never gives the burner back.
+                replayed = self.ramp_low is not None and heater > self.ramp_low and ramp_only_descends(plan)
+                if not replayed:
+                    self.ramp_low = heater
+                if not replayed and cur is not None and abs(cur - heater) >= 1.0 and self._pose(burner, heater) is not None:
                     host.report("ramp", burner=heater, at=thr)
                     host.moved(burner)
                     ramp_acted = True

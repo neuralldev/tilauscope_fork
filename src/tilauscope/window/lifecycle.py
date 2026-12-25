@@ -626,6 +626,7 @@ class LifecycleMixin:
             if not self._reset_with_session(title, beans, green_w, w_unit, greens):
                 return
             self.aw._tilau_batch_mode = False   # a series set up but never charged: its coffee's stock is not this one's
+            self.aw._tilau_roast_style = None
             self.aw.loadAndRedrawBackgroundUUID(path)
 
             # A target set up for another coffee must not start the plan for this

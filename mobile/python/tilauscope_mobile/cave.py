@@ -123,7 +123,8 @@ def roast_setup(bean: GreenBean) -> dict:
     """What Roast Setup proposes for a coffee, as the desktop fills it from the record."""
     return {"title": roast_title(bean), "green": None, "decrease": True, "density": bean.density,
             "moisture": bean.last_humidity, "greens_temp": 0.0,
-            "beansize": list(SCREEN_SIZE_RANGES.get(bean.screen_size or "", (0, 0)))}
+            "beansize": list(SCREEN_SIZE_RANGES.get(bean.screen_size or "", (0, 0))),
+            "style": "", "style_dropped": ""} # the usual hand each time a coffee is chosen
 
 
 class Cave:

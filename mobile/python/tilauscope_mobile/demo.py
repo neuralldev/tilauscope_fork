@@ -30,6 +30,7 @@ from tilaucore import tasting_log
 from tilaucore.flavour_wheel import FLAVOR_WHEEL_DATA
 from tilaucore.roast_colour import get_agtron_color, roast_agtron, whole_from_ground
 from tilaucore.roast_memory import last_roast
+from tilaucore.roast_style import style_choices, style_status
 from tilaucore.roast_plan_view import english
 from tilaucore.stock_from_roasts import recount_roasts
 from tilaucore.roast_colour import AGTRON_SCALES
@@ -235,7 +236,7 @@ class Demo:
         self._extractor_up = False # the AirWave's link, as the app reports it (extractor_link)
         self._auto_event = {"seq": 0, "kind": None, "milestone": None} # the latest, for the screen's toast
         self._plan_targets: dict | None = None # Dry end and FC this roast follows; None by hand
-        self._live_plan: dict | None = None # the plan this roast follows, re-anchored at Dry end and FC (GUIDED-SPEC)
+        self._live_plan: dict | None = None # the plan this roast follows, re-anchored at TP, Dry end and FC (GUIDED-SPEC)
         self.guide: Guide | None = None # the guided bubble, and the crash in every mode
         self.pilot: Pilot | None = None # AUTO, chosen at START
         self._bubble: dict | None = None
@@ -310,7 +311,20 @@ class Demo:
             self._save_choice()
         return self._new_session()
 
+    def _style_spent(self) -> bool:
+        """The style chosen is the charged roast's own: the next one is the usual one, unless in a batch series
+        or chosen again since."""
+        session = getattr(self, "session", None)
+        return bool(session is not None and "charge" in session.milestones and self.setup and self.setup.get("style")
+                    and not self.setup.get("batch") and not self.setup.get("style_for_next"))
+
     def _new_session(self) -> str:
+        if self._style_spent() and self.session.state == "stopped":
+            self.setup["style"] = "" # the next roast is the usual one; a batch series keeps its style
+            self._save_choice()
+        if self.setup and self.setup.get("style_for_next"):
+            self.setup["style_for_next"] = False
+            self._save_choice()
         self._end_preheat("operator_abort")
         self.preheat = None
         self.alarms = None
@@ -516,6 +530,9 @@ class Demo:
         if self.coffee:
             self.session.title, self.session.beans = self.setup["title"], self.coffee["beans"]
             self.session.greens = {k: self.setup[k] for k in ("density", "moisture", "greens_temp", "beansize")}
+            green, style = float(self.setup.get("green") or 0), self.setup.get("style") or ""
+            if style and mode != "roast" and style_status(style, self._roast_context(), green, self._plan_settings()["plan_level"])[0]:
+                self.session.greens["style"] = style # in the journal: the roast keeps its mark if the app restarts
         if self.journal_path:
             self.journal = Journal(self.journal_path, simulated=self.session.simulated, uuid=self.session.uuid,
                                    epoch=self.session.started_epoch, tz_offset=self.session.tz_offset,
@@ -598,6 +615,7 @@ class Demo:
             elif self.config is not None:
                 self.config = configuration.validate({**self.config, **choice})
         self.setup = clean
+        self._settle_style(float(green or 0))
         self._save_choice()
         return self.snapshot()
 
@@ -1169,6 +1187,9 @@ class Demo:
         destination = str(getattr(bean, "destination", "") or "").strip().lower()
         profile["tilau_roast_destination"] = destination if destination in ROAST_DESTINATION_KEYS \
             else self._plan_settings()["roast_destination"]
+        style = (self.session.greens or {}).get("style")
+        if style: # another hand's roast: it teaches the usual plans nothing, here or on the computer
+            profile["tilau_roast_style"], profile["tilau_exclude_learning"] = style, True
         number = self._batch_number()
         if number:
             profile["roastbatchprefix"], profile["roastbatchnr"] = "#", number
@@ -1337,6 +1358,7 @@ class Demo:
         self.session.set_weight(kind, grams)
         if kind == "green" and self.setup and self.session.state == "idle":
             self.setup["green"] = grams # the weight the roast starts with, kept for the next one
+            self._settle_style(float(grams or 0))
             self._save_choice()
         if self.journal:
             self.journal.weight(kind, grams, self.now)
@@ -1434,6 +1456,7 @@ class Demo:
         bean = self._bean()
         typed = json.loads(data or "{}").get("green")
         green = float(typed if typed is not None else (self.setup or {}).get("green") or 0)
+        reply["styles"], reply["style"], style_back = self._style_view(green, settings["plan_level"])
         if bean is None:
             reply["state"] = "no_coffee"
         elif not (self.config or {}).get("machine"): # without the machine's offsets the plan would be wrong
@@ -1448,16 +1471,44 @@ class Demo:
                 recount_roasts([bean], [meta for _, meta in self.roasts.records()]) # the plan's confidence counts the folder
             reply.update(plan_view(self._plan_engine(), bean, settings["plan_level"], green,
                                    (temperature, humidity, altitude, (self.room() or {}).get("pressure_hpa")),
-                                   (self.config or {}).get("unit", "C")))
+                                   (self.config or {}).get("unit", "C"), reply["style"], style_back))
             reply.update(state="ready", green=green,
                          room={"temperature": temperature, "humidity": humidity, "altitude": altitude, "probe": probe})
         reply["follow"] = self._follow_view(bean)
         reply.update(auto=(self.config or {}).get("auto_marks") or [])
         return json.dumps(reply)
 
+    def _style_view(self, green: float, level: str) -> tuple[list[dict], str, str]:
+        """The roasting styles offered, the one this weight and level give, and why the one chosen went back to
+        the usual. A weight only typed changes nothing: the choice is dropped once applied (`_settle_style`)."""
+        if not self.setup:
+            return [], "", ""
+        choices = style_choices(self._roast_context(), green, level, lambda text: translate(*text), level_name)
+        by_key = {choice["key"]: choice for choice in choices}
+        style = "" if self._style_spent() else self.setup.get("style") or ""
+        refused = bool(style) and bool(by_key.get(style, {"reason": "gone"})["reason"])
+        back = by_key.get(style if refused else self.setup.get("style_dropped"), {"back": ""})["back"]
+        return choices, "" if refused else style, back
+
+    def _settle_style(self, green: float) -> None:
+        """The style chosen goes for good when the weight or level just applied refuses it. `green` 0: the level alone."""
+        if self._style_spent():
+            return # the charged roast keeps its own; New roast clears it
+        style, dropped = self.setup.get("style") or "", self.setup.get("style_dropped") or ""
+        _, kept, back = self._style_view(green, self._plan_settings()["plan_level"])
+        if style and not kept:
+            self.setup.update(style="", style_dropped=style)
+        elif dropped and not back:
+            self.setup["style_dropped"] = ""
+
     def set_plan_choice(self, data: str) -> str:
-        """The level and the use of the coffee, kept for the next roasts, as on the desktop."""
+        """The level and the use of the coffee, kept for the next roasts, as on the desktop; the style, for this roast."""
         request = json.loads(data)
+        if "style" in request and self.setup:
+            # chosen during or after a roast, it is the next one's: New roast keeps it, even if the app restarts before
+            self.setup.update(style=str(request["style"]), style_dropped="",
+                              style_for_next=self.session.state != "idle")
+            self._save_choice()
         choice = {key: value for key, value in request.items() if key in self._plan_choice}
         if self.config is not None and self.config_path:
             self.config = configuration.save(self.config_path, {**self.config, **choice})
@@ -1465,6 +1516,9 @@ class Demo:
             self._plan_choice = {key: value for key, value in
                                  configuration.validate({**configuration.default(), **choice}).items()
                                  if key in self._plan_choice}
+        if "plan_level" in choice and self.setup:
+            self._settle_style(0)
+            self._save_choice()
         return self.get_plan(json.dumps({"green": request.get("green")}))
 
     def _send(self, commands: list[str]) -> None:
@@ -2003,8 +2057,10 @@ class Demo:
 
     def _tp_step(self) -> None:
         if (self._tp.index is None or self._tp.searching) and "charge" in self.session.milestones: # a low confirmed past the clock's anchor is still drawn
-            samples = self.session.samples
+            samples, known = self.session.samples, self._tp.found
             self._tp.update([s.elapsed_s for s in samples], [s.bt_c for s in samples], timeindex(self.session.milestones))
+            if known is None and self._tp.found is not None: # the drying steps start from the real one, as on the desktop
+                self._replan("tp", self._tp.found)
 
     def _tp_view(self) -> dict | None:
         """The turning point for the curve: live while recording, else the lowest BT as the roast file has it."""
@@ -2177,7 +2233,8 @@ class Demo:
             return None
         temperature, humidity, altitude, _probe = self._plan_room()
         return plan_generate(self._plan_engine(), bean, self._plan_settings()["plan_level"], green,
-                             (temperature, humidity, altitude, (self.room() or {}).get("pressure_hpa")))
+                             (temperature, humidity, altitude, (self.room() or {}).get("pressure_hpa")),
+                             extractor="extractor" in self.lever_setup, style=(self.setup or {}).get("style") or "")
 
     def _roast_context(self):
         entry = catalogue.MACHINES.get(self._machine() or "")
@@ -2252,21 +2309,27 @@ class Demo:
             return None
         return " · ".join(self.guide.crash_text)
 
+    def _replan(self, key: str, index: int) -> None:
+        """The live plan re-anchored on the BT and time of sample `index`: "tp", "dry_end" or "fc_start"."""
+        if self._live_plan is None or self.session.state != "recording":
+            return
+        try:
+            samples = self.session.samples
+            minutes = (samples[index].elapsed_s - samples[self.session.milestones["charge"]].elapsed_s) / 60.0
+            plan = self._plan_engine().replan_from_milestone(self._live_plan, key, minutes, samples[index].bt_c)
+            self._live_plan = self.guide.plan = plan
+            if self.pilot is not None:
+                self.pilot.plan = plan
+        except Exception as error: # noqa: BLE001 - a plan not re-anchored still guides
+            print(f"TilauScope replan {key} skipped: {error}")
+
     def _after_mark(self, milestone: str) -> None:
         """A milestone marked, by touch, a detector or AUTO: the live plan re-anchored on it, then AUTO's levers."""
         if self.guide is not None:
             self.guide.crash.reset("C")
         key = {"dry_end": "dry_end", "first_crack": "fc_start"}.get(milestone)
-        if key is not None and self._live_plan is not None and self.session.state == "recording":
-            try:
-                index = self.session.milestones[milestone]
-                bt = self.session.samples[index].bt_c
-                plan = self._plan_engine().replan_from_milestone(self._live_plan, key, self._since_charge(milestone) / 60.0, bt)
-                self._live_plan = self.guide.plan = plan
-                if self.pilot is not None:
-                    self.pilot.plan = plan
-            except Exception as error: # noqa: BLE001 - a plan not re-anchored still guides
-                print(f"TilauScope replan {key} skipped: {error}")
+        if key is not None:
+            self._replan(key, self.session.milestones[milestone])
         if self.pilot is not None and self.session.state == "recording":
             phase = {"charge": "DRY", "dry_end": "MAI", "first_crack": "DEV", "drop": "DROP"}.get(milestone)
             if phase is not None:

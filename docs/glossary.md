@@ -245,6 +245,12 @@ Light (101 and above), Light (71–100), Medium Light (61–70), Medium (51–60
 (41–50), Dark (35–40), Very Dark (26–34) and Extremely Dark (below 26). The 30 mm roast label
 prints it beside a gauge of eight cells, filled one more for each band darker.
 
+#### Roasting style
+
+How the burner and the air share the work during a roast. In *Usual*, the burner leads up to first
+crack; in *Modern style*, the start is stronger and the air takes over from dry end. See
+[Choosing a roasting style](preparing-a-roast.md#choosing-a-roasting-style).
+
 #### SCA score
 
 A cupping score out of 100 following the Specialty Coffee Association protocol, used as the

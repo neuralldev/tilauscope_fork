@@ -23,7 +23,9 @@ batch is tried out before it is roasted.
 
 The plan is built from three choices kept at the top of the tab — the **batch weight**, **What is
 this coffee for?** (*Filter*, *[Omni](glossary.md#omni)* or *Espresso*) and the **roast level** —
-and from the room. The use is the same setting as in the guided assistant: change it in either
+and from the room. On a roaster that offers it, a fourth choice, the
+[roasting style](preparing-a-roast.md#choosing-a-roasting-style), decides how the burner and the air
+share the work. The use is the same setting as in the guided assistant: change it in either
 place and both follow. It sets the development time (filter the shortest, espresso the longest,
 omni between the two) and carries through to the drop temperature and the weight loss to aim
 for. The room comes from the ambient probe, or, without one, from the online weather or values
