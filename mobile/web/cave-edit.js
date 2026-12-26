@@ -272,9 +272,11 @@ var CaveEdit = (function () {
       devices = { scale: d.scale && d.scale.enabled ? d.scale : null, water: d.water && d.water.enabled ? d.water : null,
         moisture: d.moisture && d.moisture.enabled ? d.moisture : null };
     },
-    open: function (zone, coffee) {
+    /** `known`: what a new coffee already has (the country touched on the map). */
+    open: function (zone, coffee, known) {
       var values = coffee ? coffee.edit : JSON.parse(JSON.stringify(cave.blank));
       if (!coffee) values.crop = new Date().getFullYear(); // as the desktop proposes for a new bean
+      if (known) Object.assign(values, known);
       ed = { zone: zone, coffee: coffee, v: load(values), got: {}, bad: {}, density: false, volume: 100 };
       var box = document.createElement("div");
       box.id = "ce";

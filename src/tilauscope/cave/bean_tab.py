@@ -235,18 +235,37 @@ class BeanTabMixin:
         # The whole tab content, not just the "Origin & Identity" box: hiding
         # that one left Botany, Blend, Physical measures, Computed and the notice
         # bar on screen, with the empty-state message underneath them.
+        on_map = getattr(self, '_map_shown', False) and self.is_directory_defined
+        if hasattr(self, 'coffee_map'):
+            self.coffee_map.setVisible(on_map)
         if hasattr(self, '_main_splitter'):
-            self._main_splitter.setVisible(show_form)
+            self._main_splitter.setVisible(show_form and not on_map)
         self.form_group_box.setVisible(show_form)
         # Lot 5: visibility drives the rich list; datatable stays hidden
         self.catalogue_list.setVisible(show_form)
         self.empty_state_label.setVisible(not show_form)
         if hasattr(self, '_empty_state'):
-            self._empty_state.setVisible(not show_form)
+            self._empty_state.setVisible(not show_form and not on_map)
+            self.empty_view_switch.setVisible(self.is_directory_defined)
             self.empty_new_bean_tool.setVisible(self.is_directory_defined and not has_beans)
         if hasattr(self, '_notice_bar'):
             self._notice_bar.setVisible(show_form and self._right_stack.currentIndex() == 1)
 
+
+    @pyqtSlot(bool)
+    def _show_coffee_map(self, shown: bool) -> None:
+        """Switch the tab between the catalogue and the world map."""
+        self._map_shown = shown
+        self.update_ui_visibility()
+
+    @pyqtSlot(int)
+    def _open_coffee_from_map(self, index: int) -> None:
+        self._show_coffee_map(False)
+        self._on_catalogue_row_activated(index)
+
+    @pyqtSlot(str)
+    def _new_bean_from_country(self, country: str) -> None:
+        self._run_new_bean_wizard(country)
 
     @pyqtSlot()
     def _open_sack_labels(self) -> None:
@@ -257,9 +276,12 @@ class BeanTabMixin:
     # New-sack guided assistant (design v4 §5) — Green Beans header button
     @pyqtSlot()
     def _open_new_sack_wizard(self) -> None:
+        self._run_new_bean_wizard()
+
+    def _run_new_bean_wizard(self, country: str = '') -> None:
         try:
             from tilauscope.beancave_sack_wizard import NewSackWizard
-            wiz = NewSackWizard(self)
+            wiz = NewSackWizard(self, country=country)
             wiz.adjustSize()
             parent_geo = self.geometry()
             wiz.move(parent_geo.center().x() - wiz.width() // 2,
@@ -596,6 +618,7 @@ class BeanTabMixin:
             return
         try:
             self.tab_widget.setCurrentWidget(self.main_tab)
+            self._show_coffee_map(False)
             self.select_bean_by_uuid(uuid_str)
             self.raise_()
             self.activateWindow()

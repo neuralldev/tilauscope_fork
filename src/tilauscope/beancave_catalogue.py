@@ -132,6 +132,21 @@ def to_roast_order(bean, memory: RoastMemory | None) -> tuple:
     return (out, risk, crop, last, (bean.name or '').lower())
 
 
+def search_text(bean) -> str:
+    """What the live search looks into, lower-cased."""
+    return " ".join(str(getattr(bean, a, '') or '') for a in ('name', 'country', 'farm', 'supplier')).lower()
+
+
+def batches_left(bean, memory: RoastMemory | None) -> str:
+    """'≈ 3 batches' at the size of its last roast; '' when it was never weighed in."""
+    batch = memory.weight_in_g if memory is not None else 0.0
+    if batch <= 0:
+        return ''
+    n = round(float(getattr(bean, 'weight_left', 0.0) or 0.0) / batch)
+    return (QApplication.translate("tilauscope_beancave", "≈ 1 batch") if n == 1 else
+            QApplication.translate("tilauscope_beancave", "≈ {0} batches").format(n))
+
+
 class _BeanRow(QFrame):
     """One catalogue entry: 3 lines, selectable, dimmed when out of stock."""
 
@@ -144,9 +159,7 @@ class _BeanRow(QFrame):
         self._index = index
         self._selected = False
         self._out = (getattr(bean, 'weight_left', 0.0) or 0.0) <= 0
-        # lower-cased haystack for the live search filter
-        self.haystack = " ".join(str(getattr(bean, a, '') or '') for a in
-                                 ('name', 'country', 'farm', 'supplier')).lower()
+        self.haystack = search_text(bean)
         self.in_stock = not self._out
         self.order = to_roast_order(bean, memory)
         self.name_key = (bean.name or '').lower()
@@ -208,15 +221,9 @@ class _BeanRow(QFrame):
             f"border:1px solid {tint_hex(pill_col, 0.5)};border-radius:4px;"
             f"padding:0px 6px;background:transparent;")
         l3.addWidget(pill)
-        stock = float(getattr(bean, 'weight_left', 0.0) or 0.0)
-        if not self._out:
-            batch = memory.weight_in_g if memory is not None else 0.0
-            if batch > 0:
-                n = round(stock / batch)
-                l3.addWidget(self._small(
-                    QApplication.translate("tilauscope_beancave", "≈ 1 batch") if n == 1 else
-                    QApplication.translate("tilauscope_beancave", "≈ {0} batches").format(n),
-                    THEME['TEXT']))
+        batches = '' if self._out else batches_left(bean, memory)
+        if batches:
+            l3.addWidget(self._small(batches, THEME['TEXT']))
         when = (QApplication.translate("tilauscope_beancave", "last roast {0}").format(short_date(memory.epoch))
                 if memory is not None and memory.epoch > 0 else
                 QApplication.translate("tilauscope_beancave", "not roasted yet"))
@@ -277,6 +284,7 @@ class CatalogueListWidget(QWidget):
 
     rowActivated = pyqtSignal(int)  # noqa: N815 — Qt signal naming
     rowDoubleClicked = pyqtSignal(int)  # noqa: N815
+    beansSet = pyqtSignal(list, dict)  # noqa: N815 — the beans shown, and uuid → memory of the last roast
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -423,6 +431,7 @@ class CatalogueListWidget(QWidget):
             row.clicked.connect(self._on_row_clicked)
             row.double_clicked.connect(self.rowDoubleClicked)
             self._rows.append(row)
+        self.beansSet.emit(beans, memories)
         self._place_rows()
         row = self._row_for(self._selected)
         if row is None:

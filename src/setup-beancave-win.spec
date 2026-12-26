@@ -76,7 +76,7 @@ copy_tree(QT_TRANSL, TARGET / 'translations', 'qtbase_*.qm')
 for folder in ('Icons', 'Themes', 'Machines'):
     copy_tree(SOURCE / 'includes' / folder, TARGET / folder)
 for data in ('tilaucore/data/beancave_beans.json', 'tilaucore/data/roasters.json',
-             'tilaucore/data/label_metrics.json',
+             'tilaucore/data/label_metrics.json', 'tilaucore/data/coffee_map.json',
              'tilauscope/JetBrainsMono-Bold.ttf', 'tilauscope/JetBrainsMono-Regular.ttf'):
     destination = TARGET / '_internal' / Path(data).parent
     destination.mkdir(parents=True, exist_ok=True)

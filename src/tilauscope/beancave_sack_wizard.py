@@ -215,9 +215,10 @@ class NewSackWizard(QDialog):
     # appended last so the indices above keep their historical values
     _PAGE_NEWCROP: Final[int] = 7
 
-    def __init__(self, host, source_bean: GreenBean | None = None) -> None:
+    def __init__(self, host, source_bean: GreenBean | None = None, country: str = '') -> None:
         # host: BeancaveDlg — catalogue, save/refresh, AI config, Niimbot.
         # source_bean: skip straight to the new-crop flow for that record.
+        # country: the origin the new bean starts from.
         super().__init__(host)
         # frameless translucent window: ground=False, else the grounded base
         # paints the rectangle opaque and squares off the rounded card.
@@ -233,6 +234,7 @@ class NewSackWizard(QDialog):
         self._prefill_shown: dict[str, str] = {}   # identity lists as the copy left them
         # locked source record: set only by the "New crop" shortcut
         self._source_bean: GreenBean | None = source_bean
+        self._country = country
         self._aw_win: QDialog | None = None
         self._moisture_win: MoistureFloatWindow | None = None
         # ⚖ Acaia capture — _ScaleFloatWindow reads `_aw` (tare) and calls
@@ -602,6 +604,8 @@ class NewSackWizard(QDialog):
         self.name_edit = QLineEdit()
         self.country_combo = QComboBox()
         self.country_combo.addItems(getattr(self._host, 'coffee_producing_countries', []) or [])
+        if self._country:
+            select_listed_or_other(self.country_combo, self._country)
         self.crop_spin = QSpinBox()
         self.crop_spin.setRange(2000, 2100)
         self.crop_spin.setValue(datetime.now().astimezone().year)

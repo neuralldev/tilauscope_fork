@@ -40,6 +40,7 @@ from tilauscope.theme_qss import style_combo_popup, tint, tooltip_qss
 from tilauscope.tilauscope_types import (THEME)
 from tilauscope.sack_manager import SackChipsRow  # sack labels (Lot 1, §9.3)
 from tilauscope.beancave_catalogue import CatalogueListWidget, svg_icon  # rich catalogue list (Lot 5)
+from tilauscope.beancave_map import CoffeeMapPage, ViewSwitch
 from tilauscope.beancave_bean_sheet import BeanSheetWidget  # read-first bean sheet (Lot 5)
 from tilauscope.cave.viewer_detail import PaletteIconButton, button_action, menu_qss, palette_group
 from tilauscope.cave.common import (
@@ -877,6 +878,9 @@ class BeanTabBuildMixin:
         self.catalogue_list.rowActivated.connect(self._on_catalogue_row_activated)
         self.catalogue_list.rowDoubleClicked.connect(self._on_catalogue_row_double_clicked)
         self.catalogue_list.lead_tools.insertWidget(0, self.new_sack_tool)
+        _to_map = ViewSwitch(map_shown=False)
+        _to_map.mapRequested.connect(self._show_coffee_map)
+        self.catalogue_list.lead_tools.addWidget(_to_map)
         _left_layout.addWidget(self.catalogue_list, 1)
         _left_layout.addWidget(self.datatable)
         self.datatable.hide()
@@ -889,6 +893,9 @@ class BeanTabBuildMixin:
         self.empty_new_bean_tool = _new_bean_tool()
         self._empty_state = QWidget()
         _empty_layout = QVBoxLayout(self._empty_state)
+        self.empty_view_switch = ViewSwitch(map_shown=False)
+        self.empty_view_switch.mapRequested.connect(self._show_coffee_map)
+        _empty_layout.addWidget(self.empty_view_switch, 0, Qt.AlignmentFlag.AlignRight)
         _empty_layout.addStretch(1)
         _empty_layout.addWidget(self.empty_state_label)
         _empty_layout.addWidget(self.empty_new_bean_tool, 0, Qt.AlignmentFlag.AlignHCenter)
@@ -910,12 +917,35 @@ class BeanTabBuildMixin:
         # not one group box inside it.
         self._main_splitter = _splitter
 
+        # ── The same coffees on the world map ───────────────────────────────
+        self._map_shown = False
+        self.coffee_map = CoffeeMapPage(self.coffee_producing_countries)
+        self.coffee_map.lead_tools.insertWidget(0, _new_bean_tool())
+        _to_list = ViewSwitch(map_shown=True)
+        _to_list.mapRequested.connect(self._show_coffee_map)
+        self.coffee_map.lead_tools.addWidget(_to_list)
+        self.coffee_map.lead_tools.addStretch(1)
+        self.coffee_map.first_coffee_lay.addWidget(_new_bean_tool(), 0, Qt.AlignmentFlag.AlignHCenter)
+        self.coffee_map.beanOpened.connect(self._open_coffee_from_map)
+        self.coffee_map.newBeanRequested.connect(self._new_bean_from_country)
+        self.catalogue_list.beansSet.connect(self.coffee_map.set_beans)
+        # One search for both views.
+        _search = self.catalogue_list.search_edit
+        self.coffee_map.search_edit.setPlaceholderText(_search.placeholderText())
+        self.coffee_map.search_edit.setClearButtonEnabled(True)
+        self.coffee_map.search_edit.setFixedHeight(_search.height())
+        self.coffee_map.search_edit.setStyleSheet(_search.styleSheet())
+        _search.textChanged.connect(self.coffee_map.search_edit.setText)
+        self.coffee_map.search_edit.textChanged.connect(_search.setText)
+        self.coffee_map.hide()
+
         # ── Root layout ─────────────────────────────────────────────────────
         main_tab_layout = QVBoxLayout()
         main_tab_layout.setContentsMargins(0, 0, 0, 0)
         main_tab_layout.setSpacing(0)
         main_tab_layout.addWidget(_splitter, 1)
         main_tab_layout.addWidget(self._empty_state, 1)
+        main_tab_layout.addWidget(self.coffee_map, 1)
 
         # ── Overlays ────────────────────────────────────────────────────────
         self.aw_overlay = AwReadingOverlay(self)

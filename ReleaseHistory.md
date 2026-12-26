@@ -1,4 +1,9 @@
 ## [5.1] 2026-12-21
+build 7
+* ⚡ [feat(beancave)] : on the computer, Green Beans can show your coffees on a world map: the stock of each country, a closer view of each region, the coffees of the country you pick, and a new bean started from it
+* ⚡ [feat(tablet)] : in the Android, iPad and iPhone apps, BeanCave's Coffees tab has the same world map: touch a country to bring it closer and see its coffees, or start a new coffee from it
+* 🐛 [fix(tablet)] : in the Android, iPad and iPhone apps, the captions of a coffee's stock, crop, SCA and roasts no longer run out of their tiles in French, German, Dutch, Italian, Spanish and Portuguese
+* ⚡ [feat(i18n)] : the world map of BeanCave, on the computer and in the apps, is translated into French, German, Spanish, Italian, Japanese, Korean, Dutch, Portuguese, Brazilian Portuguese and Chinese (simplified and traditional)
 build 6
 * ⚡ [feat(devices)] : on a Skywalker V1, TilauScope tells before charge when the Bluetooth box is too old (before 1.3.0), as newer V1 roasters can then lose their heat, on the computer and in the apps; Check the roaster gives the version of the box
 * ⚡ [feat(devices)] : the Trident box of the Skywalker V1 is recognised over Bluetooth, on the computer and in the apps; it keeps heating when the link drops, so stay beside the roaster

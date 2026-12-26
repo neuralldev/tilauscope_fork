@@ -408,6 +408,7 @@ WORDS = (
     QT_TRANSLATE_NOOP("tilauscope_tablet", "No roast yet: the plan starts from its bean family"),
     QT_TRANSLATE_NOOP("tilauscope_tablet", "in stock"),
     QT_TRANSLATE_NOOP("tilauscope_tablet", "+ New coffee"),
+    QT_TRANSLATE_NOOP("tilauscope_tablet", "New coffee from {0}"),
     QT_TRANSLATE_NOOP("tilauscope_tablet", "Mine"),
     QT_TRANSLATE_NOOP("tilauscope_tablet", "Storage room sensor"),
     QT_TRANSLATE_NOOP("tilauscope_tablet", "Search a name, a country, a process…"),

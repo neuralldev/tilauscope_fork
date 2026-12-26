@@ -67,6 +67,57 @@ word that says why, grey when it was never measured. Badges answer the remaining
     An empty list after filtering says so — *No bean matches the current filter.* — rather than
     looking like an empty database.
 
+### Your coffees on the world map
+
+Two icons beside the search switch the tab between the list and a world map of the same coffees.
+BeanCave always opens on the list.
+
+- A country you have in stock is green, with the weight left. One whose coffees are all finished
+  stays on the map, in grey, marked *empty*. The other coffee-growing countries of BeanCave's list are a darker
+  grey, and can be picked too.
+- **World**, **Central America**, **South America**, **Africa** and **Asia** bring a region closer.
+  Pointing at a country shows its name at the top of the map.
+- Click a country to keep only its coffees under the map; click it again, or *All countries*, to
+  see them all. Click a coffee to open its record.
+- A country you have no coffee from offers **New bean from …**, which opens the assistant with that
+  country already chosen.
+
+Above the map, on the right: the number of countries in stock and the total weight in the cave. The
+search is shared with the list, but the map ignores *Show: in stock*. A coffee whose country is
+*Other*, or not filled in, is not on the map; its card is still under it.
+
+When a country is too crowded for its label to fit, it keeps a dot: point at it, or pick its region.
+
+#### On the tablet and the phone
+
+The Android, iPad and iPhone apps have the same map: in BeanCave, **Coffees** tab, touch the map icon at
+the top right. Touch it again to go back to the list.
+
+<!-- CAPTURE 3.16 [scene:tablet_map] — BeanCave › Coffees on a tablet with the map icon lit, no country picked: labels with the
+     weights, one of them empty, and the coffees under the map. -->
+
+![The coffees on the world map, on a tablet: each country with its weight, and the coffees under the map.](assets/beancave-3.16.png)
+
+- Touch a country, or its label: the map moves closer and shows its coffees, under the map on a
+  tablet, beside it on a phone. Small countries can be touched slightly to the side; if the wrong one
+  is picked, touch the right one on the closer map.
+- **World**, or a touch on the sea, goes back to the whole map.
+- Touch a coffee to open its sheet in the list.
+- A country without coffee offers **New coffee from …** (**New coffee** on a phone), with the
+  country already filled in. The button is absent when the coffees are managed on the computer.
+
+<!-- CAPTURE 3.17 [scene:phone_map] — the same on a phone, in landscape, with Ethiopia picked: the map closer to Africa, the two
+     coffees of the country beside it. -->
+
+![The map on a phone: Ethiopia picked and brought closer, its two coffees beside it.](assets/beancave-3.17.png)
+
+The colours, the weights and the *empty* mark read as on the computer. The search stays in the
+list, and a country without room for its label keeps a dot that can be touched.
+
+<!-- CAPTURE 3.15 [scene:cave_map] — the Green Beans tab on the world map, World region, no country picked: labels with the weights, one of them empty, and the coffees under the map. -->
+
+![Green Beans on the world map: the countries in stock in green with their weight, and the coffees under the map.](assets/beancave-3.15.png)
+
 <!-- CAPTURE 3.2 [scene:cave_catalogue] — the catalogue with a search typed in, narrowed to the matching coffees. CAPTURE 3.3 [scene:cave_badges] — the catalogue rows, cropped, so the badges are legible: blend, old harvest, to taste, out of stock. -->
 
 ![The catalogue with the search field in use](assets/beancave-3.2.png)

@@ -268,6 +268,7 @@ make_dir(TARGETSTR + '_internal\\tilaucore\\data')
 copy_file(SOURCE / 'tilaucore' / 'data' / 'beancave_beans.json', TARGETSTR + '_internal\\tilaucore\\data')
 copy_file(SOURCE / 'tilaucore' / 'data' / 'roasters.json', TARGETSTR + '_internal\\tilaucore\\data')
 copy_file(SOURCE / 'tilaucore' / 'data' / 'label_metrics.json', TARGETSTR + '_internal\\tilaucore\\data')
+copy_file(SOURCE / 'tilaucore' / 'data' / 'coffee_map.json', TARGETSTR + '_internal\\tilaucore\\data')
 # Fonts loaded at runtime via QFontDatabase.addApplicationFont, resolved
 # against os.path.dirname(__file__) → the 'tilauscope' package folder.
 copy_file(SOURCE / 'tilauscope' / 'JetBrainsMono-Bold.ttf', TARGETSTR + '_internal\\tilauscope')

@@ -26,7 +26,7 @@ from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
 from datetime import date
 from tilaucore.beans import GreenBean, RoastTasting
 from tilaucore.currency import CURRENCIES
-from tilaucore import tasting_log
+from tilaucore import coffee_map, tasting_log
 from tilaucore.flavour_wheel import FLAVOR_WHEEL_DATA
 from tilaucore.roast_colour import get_agtron_color, roast_agtron, whole_from_ground
 from tilaucore.roast_memory import last_roast
@@ -732,6 +732,11 @@ class Demo:
                            "lists": lists(), "limits": NUMBERS, "required": REQUIRED_TO_CREATE,
                            "zones": ZONES, "blank": {key: getattr(GreenBean(), key) for zone in ZONES.values() for key in zone},
                            "wheel": FLAVOR_WHEEL_DATA})
+
+    def get_coffee_map(self) -> str:
+        """The world map of BeanCave › Coffees: the outlines, and the countries of the coffee records' list."""
+        return json.dumps({"countries": [{"name": c.name, "at": c.at, "rings": c.rings} for c in coffee_map.countries().values()],
+                           "producers": [name for name in lists()["countries"] if name in coffee_map.countries()]})
 
     def get_storage(self) -> str:
         """BeanCave › Storage (CAVE-SPEC §9): the coffees in stock, the riskiest first, and the storage room."""

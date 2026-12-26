@@ -40,6 +40,7 @@
 .sb{font-size:13px;color:var(--sub);line-height:1.45}
 .tl{display:grid;gap:6px}.tl div{border:1px solid var(--overlay);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;min-width:0}
 .tl b{font-size:16px;font-family:ui-monospace,monospace;font-weight:600;white-space:nowrap}.tl span{font-size:9px;letter-spacing:.1em;color:var(--muted)} /* in capitals through caps() */
+.tl.words{display:flex;flex-wrap:wrap}.tl.words div{flex:1 1 0;min-width:min-content}.tl.words div:first-child{flex-grow:1.4} /* a tile is never narrower than its word; without room for four, the last goes under */
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
 .chips span.f{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
 .dim{font-size:13px;color:var(--muted);font-style:italic}
@@ -184,6 +185,33 @@
 .facts{display:flex;flex-wrap:wrap;gap:6px}.facts span{background:var(--overlay);border-radius:8px;padding:3px 8px;font-size:13px}.facts b{font-family:ui-monospace,monospace}
 .last{font-size:16px;font-weight:600}.eb{font-size:11px;letter-spacing:.1em;color:var(--sub);font-weight:700}
 .zh a,.zh .lnk{margin-left:auto;color:var(--blue);letter-spacing:0;font-size:13px;font-weight:600}
+/* Coffees on the world map (coffee-map.js) */
+#mapview{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:0 16px 16px}
+.cm-box{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden;border-radius:16px;background:var(--surface)}
+.cm-svg,.cm-lines{position:absolute;inset:0;width:100%;height:100%;display:block}.cm-lines{pointer-events:none}
+#cm-land{transform-origin:0 0;transition:transform .3s ease-out}
+#cm-land path{fill:#292A3B;stroke:var(--surface);stroke-width:1;vector-effect:non-scaling-stroke}
+#cm-land .cm-belt{fill:rgba(137,180,250,.04)}#cm-land .grows{fill:var(--line)}#cm-land .out{fill:var(--muted)}#cm-land .has{fill:#6F9473}
+#cm-land .sel{fill:var(--blue);stroke:var(--text)}
+#cm-labels.late{animation:cm-in .2s ease-out .3s backwards}@keyframes cm-in{from{opacity:0}}
+.cm-lines path{stroke:#9399B2;stroke-width:1.2;fill:none}.cm-lines circle{fill:var(--text)}
+.cm-label{position:absolute;height:36px;padding:0 12px;border-radius:18px;border:1px solid #585B70;background:var(--bg);font-size:13px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.cm-label::after{content:"";position:absolute;inset:-5px 0} /* a finger's height */
+.cm-label b{font-weight:700;color:var(--green)}.cm-label.out b{color:var(--sub)}
+.cm-label.sel{background:var(--blue);border-color:var(--blue);color:var(--bg)}.cm-label.sel b{color:var(--bg)}
+.cm-world{position:absolute;left:10px;bottom:10px;height:44px;padding:0 16px 0 8px;border-radius:22px;background:var(--overlay);font-size:15px;font-weight:600;display:flex;align-items:center;gap:2px}
+.cm-side{flex:none;height:172px;display:flex;flex-direction:column;gap:10px}
+.cm-head{height:44px;flex:none;display:flex;align-items:center;gap:18px}.cm-head h2{flex:1;min-width:0;margin:0;font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-tot{font-size:15px;color:var(--sub);white-space:nowrap}.cm-tot b{font-size:20px;color:var(--text)}
+.cm-cards{flex:1;min-height:0;display:flex;gap:12px;overflow-x:auto}
+.cm-card{flex:0 0 236px;min-width:0;padding:12px 16px;border-radius:16px;border:1px solid var(--overlay);background:var(--surface);text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.cm-card .n{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:100%}.cm-card b{font-size:17px;font-weight:600}.cm-card small{font-size:13px;color:var(--sub)}
+.cm-card b,.cm-card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-card .g{display:block;height:6px;border-radius:3px;background:var(--overlay)}.cm-card .g i{display:block;height:6px;border-radius:3px;background:var(--green)}
+.cm-card .s{font-size:18px;font-weight:700;color:var(--green);white-space:nowrap}.cm-card .s.out{font-size:14px;font-weight:400;color:var(--sub)}
+.cm-none{flex:1;border:1px dashed #585B70;border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:17px;color:#BAC2DE;text-align:center}
+.cm-none button{height:48px;padding:0 18px;border-radius:14px;background:var(--blue);color:var(--bg);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#cm-land{transition:none}#cm-labels.late{animation:none}}
 /* Library tab, and the coffee sheet (library.js) */
 .ico{display:inline-flex;align-items:center;gap:10px}
 .go.ico{justify-content:center}
@@ -332,6 +360,14 @@
  :where(.phone) header{height:44px;padding:0 12px;gap:8px}
  :where(.phone) #back{height:36px;font-size:14px}:where(.phone) .gl{width:36px;height:36px}
  :where(.phone) .tabs button{height:32px;padding:0 12px;display:inline-flex;align-items:center}
+ /* Coffees on the map: the country's coffees beside it, height being what a phone lacks; the whole width for the world */
+ :where(.phone) #mapview{flex-direction:row;padding:0 12px 12px}
+ :where(.phone) .cm-side{display:none;width:264px;height:auto;gap:8px}:where(.phone) .cm-side.near{display:flex}
+ :where(.phone) .cm-head{height:36px}:where(.phone) .cm-head h2{font-size:19px}:where(.phone) .cm-tot{display:none}
+ :where(.phone) .cm-cards{flex-direction:column;gap:8px;overflow:hidden auto}
+ :where(.phone) .cm-card{flex:none;min-height:58px;padding:9px 14px;border-radius:14px;flex-direction:row;align-items:center;gap:10px}
+ :where(.phone) .cm-card .n{flex:1}:where(.phone) .cm-card b{font-size:16px}:where(.phone) .cm-card .g{display:none}
+ :where(.phone) .cm-none{flex-direction:column;gap:14px;font-size:15px}
  :where(.phone) .cave{gap:10px;padding:0 12px 8px}
  :where(.phone) .master{width:250px;gap:8px}
  :where(.phone) #search{height:38px;font-size:14px}
@@ -387,6 +423,7 @@
  :where(.phone) .st-chip{height:36px;padding:0 10px;font-size:13px}:where(.phone) .st-hist{min-height:200px}
 
 /* The narrowest phones: a destination is told by its pictogram (as in the legend above), its words keep the room */
+@media (max-width:760px){:where(.phone) .cm-side{width:220px}}
 @media (max-width:700px){:where(.phone) .pl-th em{display:none}}
 </style>
 </head>
@@ -396,6 +433,7 @@
 <script src="wheel.js"></script>
 <script src="device-cards.js"></script>
 <script src="cave-edit.js"></script>
+<script src="coffee-map.js"></script>
 <script src="flavour-dial.js"></script>
 <script src="label-metrics.js"></script>
 <script src="label.js"></script>
@@ -412,7 +450,8 @@
   <span class="tabs" id="tabs"><button data-t="coffees" class="on">Coffees</button><button data-t="roasts">Roasts</button><button data-t="planning">Planning</button><button data-t="library">Library</button><button data-t="storage">Storage</button></span>
   <span style="flex:1"></span>
   <button class="st-room hidden" id="st-room" data-i18n-a aria-label="Storage room sensor"></button>
-  <span class="gl on" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 512 512"><g transform="rotate(-28 256 256)"><path fill="currentColor" d="M 256,51 C 338.8,51 406,142.8 406,256 C 406,369.2 338.8,461 256,461 C 173.2,461 106,369.2 106,256 C 106,142.8 173.2,51 256,51 Z"/></g></svg></span>
+  <button class="gl hidden" id="mapbtn" data-i18n-a aria-label="My coffees on the world map" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <span class="gl on" id="chip" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 512 512"><g transform="rotate(-28 256 256)"><path fill="currentColor" d="M 256,51 C 338.8,51 406,142.8 406,256 C 406,369.2 338.8,461 256,461 C 173.2,461 106,369.2 106,256 C 106,142.8 173.2,51 256,51 Z"/></g></svg></span>
   <button class="gl" id="gear" data-i18n-a aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-2.9-1.2l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00-1.2-2.9H3a2 2 0 110-4h.1a1.7 1.7 0 001.2-2.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 002.9-1.2V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 001.2 2.9H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" fill="none" stroke="#A6ADC8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </header>
  <div class="cave">
@@ -424,6 +463,7 @@
   </div>
   <div class="sheet" id="sheet"></div>
  </div>
+ <div id="mapview" class="hidden"></div>
  <div id="libview" class="hidden">
   <div id="lb-state" class="hidden"></div>
   <div id="lb-browse" class="hidden">
@@ -445,6 +485,7 @@
 <script>
 "use strict";
 var cave = null, filter = "stock", selected = null, recording = false, asked = false;
+var mapOn = false, tab = "coffees"; // Coffees as a list or on the world map
 var LEVEL = { warning: "var(--peach)", critical: "var(--red)" };
 var BLEND = ["#CBA6F7", "#94E2D5", "#F5C2E7"];
 
@@ -477,6 +518,7 @@ window.onSnapshot = function (method, d) {
   if (method === "get_storage" || method === "get_storage_room" || method === "save_storage") { StorageTab.reply(method, d && d.reply); return; }
   if (method === "get_planning") { PlanningTab.reply(d && d.reply); return; }
   if (method === "library_publish_check") { LibraryTab.publishSheet(d && d.reply); return; }
+  if (method === "get_coffee_map") { CoffeeMap.reply(d && d.reply); return; }
   if (method === "coffee_preview") { LibraryTab.sheet(d && d.reply); return; }
   if (method === "coffee_theirs") { LibraryTab.theirsArrived(d && d.reply); if (cave && $("theirs")) render(); return; }
   if (method === "coffee_send") { if (!d || !d.reply) toast(tr("This coffee could not be prepared to send")); return; }
@@ -485,7 +527,7 @@ window.onSnapshot = function (method, d) {
     if (!d || !d.reply) { toast(tr("This coffee could not be imported")); return; }
     var name = d.reply.name;
     LibraryTab.forgetTheirs();
-    cave = d.reply; CaveEdit.setCave(cave); selected = cave.imported; filter = "all"; $("search").value = "";
+    cave = d.reply; CaveEdit.setCave(cave); selected = cave.imported; filter = "all"; $("search").value = ""; mapOn = false;
     showTab("coffees"); render();
     var row = document.querySelector('#list .it[data-u="' + selected + '"]');
     if (row && row.scrollIntoView) row.scrollIntoView({ block: "nearest" });
@@ -512,6 +554,7 @@ window.onSnapshot = function (method, d) {
     var mine = cave.coffees.filter(function (c) { return c.uuid === selected; })[0];
     if (mine && !inStock(mine)) filter = "all";
     render();
+    if (mapOn) CoffeeMap.focus(mine);
     return;
   }
   if (method === "get_coffees") {
@@ -542,7 +585,19 @@ function shown() {
   });
 }
 
+// The Coffees tab shows its list or the map; a cave that is not there yet has nothing to put on it.
+function showCoffees() {
+  var can = !!cave && cave.present && (cave.editable || cave.coffees.length > 0), on = mapOn && can;
+  $("mapbtn").classList.toggle("hidden", tab !== "coffees" || !can);
+  $("chip").classList.toggle("hidden", tab === "coffees" && can);
+  $("mapbtn").classList.toggle("on", on); $("mapbtn").setAttribute("aria-pressed", on);
+  document.querySelector(".cave").classList.toggle("hidden", tab !== "coffees" || on);
+  $("mapview").classList.toggle("hidden", tab !== "coffees" || !on);
+  if (tab === "coffees" && on) CoffeeMap.show(); else CoffeeMap.hide();
+}
+
 function render() {
+  CoffeeMap.setCave(cave); showCoffees();
   $("add").classList.toggle("hidden", !(cave.present && cave.editable));
   if (!cave.present || !cave.coffees.length) { renderNone(); return; }
   var stock = cave.coffees.filter(inStock).length;
@@ -592,7 +647,7 @@ function renderSheet(c) {
     (c.shared ? '<span class="blendtag">' + trh("SHARED") + LibraryTab.theirsDay(c) + "</span>" : "") +
     '<button class="gl" id="sendcoffee" aria-label="' + trh("Send this coffee and its roasts to the computer") + '">' + LibraryTab.ICON.send + "</button></span><span class=\"sb\">" +
     esc([c.country, c.process, c.supplier].filter(Boolean).join(" · ") || "—") + "</span>" +
-    '<div class="tl" style="grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))">' +
+    '<div class="tl words">' +
     tile(Math.round(c.stock_g) + " g", tr("Stock"), c.stock_g > 0 ? "var(--green)" : "var(--muted)") +
     tile(c.crop > 0 ? c.crop : "—", tr("Crop"), age >= 3 ? "var(--red)" : age === 2 ? "var(--peach)" : "") +
     tile(c.sca > 0 ? c.sca.toFixed(1) : "—", tr("SCA")) + tile(c.roasts, tr("Roasts")) + "</div>" +
@@ -629,7 +684,7 @@ function renderSheet(c) {
 function showTab(t, coffee, roast) {
   document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
   if (PHONE.matches) document.querySelector("header .brand").textContent = document.querySelector('#tabs [data-t="' + t + '"]').title; // the tab's name, its button being an icon
-  document.querySelector(".cave").classList.toggle("hidden", t !== "coffees");
+  tab = t; showCoffees();
   $("roastsview").classList.toggle("hidden", t !== "roasts");
   $("libview").classList.toggle("hidden", t !== "library");
   $("storeview").classList.toggle("hidden", t !== "storage");
@@ -695,8 +750,15 @@ if (PHONE.matches) document.querySelector("header .brand").textContent = TAB_NAM
 RoastsTab.init(function (uuid, onlyAsk) { // open a coffee from a roast; onlyAsk: is it in the BeanCave?
   var c = cave && cave.coffees.filter(function (x) { return x.uuid === uuid; })[0];
   if (onlyAsk) return !!c;
-  selected = uuid; filter = "all"; showTab("coffees"); render();
+  selected = uuid; filter = "all"; mapOn = false; showTab("coffees"); render();
 });
+CoffeeMap.init(function (uuid) { // a coffee touched on the map opens its sheet, in the list
+  var c = cave.coffees.filter(function (x) { return x.uuid === uuid; })[0];
+  selected = uuid; if (!inStock(c)) filter = "all"; $("search").value = ""; mapOn = false; render();
+  var row = document.querySelector("#list .it.sel");
+  if (row && row.scrollIntoView) row.scrollIntoView({ block: "nearest" });
+}, function (country) { CaveEdit.open("all", null, { country: country }); });
+$("mapbtn").onclick = function () { mapOn = !mapOn; showCoffees(); };
 LibraryTab.init();
 PlanningTab.init(function (origin, name) { showTab("roasts", null, origin + "/" + name); }); // Details: the roast in the Roasts tab
 StorageTab.init(function (uuid) { // the water activity: the record's editor, with the AquaGauge

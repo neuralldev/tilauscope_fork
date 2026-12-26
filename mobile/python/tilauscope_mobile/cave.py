@@ -21,7 +21,7 @@ import tempfile
 import time
 import uuid
 
-from tilaucore import bean_edit, bean_measures, tasting_log
+from tilaucore import bean_edit, bean_measures, coffee_map, tasting_log
 from tilaucore.data_files import BEANCAVE_LISTS_JSON
 
 from tilaucore.bean_qualifiers import SCREEN_SIZE_OPTIONS, SCREEN_SIZE_RANGES, family_pace, physical_qualifier
@@ -89,7 +89,9 @@ def view(bean: GreenBean) -> dict:
         blend += [[n or "?", r] for n, r in ((bean.bean2_name, bean.bean2_ratio), (bean.bean3_name, bean.bean3_ratio)) if n or r > 0]
     family, words = family_pace(bean.varieties)
     return {
-        "uuid": bean.uuid, "name": bean.name, "country": bean.country, "process": bean.process,
+        "uuid": bean.uuid, "name": bean.name, "country": bean.country,
+        "countries": coffee_map.countries_of(bean.country or "", coffee_map.countries()), # where the map shows it
+        "process": bean.process,
         "category": bean.category, "supplier": bean.supplier, "crop": bean.crop, "sca": bean.sca,
         "roasts": bean.count, "stock_g": bean.weight_left, "is_blend": bean.is_blend, "blend": blend,
         "flavours": [p.strip() for p in bean.flavour_notes.split(",") if p.strip()][:8],
