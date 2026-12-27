@@ -10,6 +10,7 @@
   "ComboBox": {
    "Air": "風量",
    "Burner": "火電",
+   "Damper": "風門",
    "Drum": "滾筒"
   },
   "HelpDlg": {
@@ -1109,10 +1110,10 @@
   "Tare": "皮重",
   "Tare the empty container, then fill it to the line.": "先歸零空容器，再加到刻度線。",
   "Target": "面積值目標",
-  "Taste": "味道",
   "Tasted {0}:": "已品嚐 {0}：",
   "Tasted:": "已品嚐：",
   "Tasted: {0}": "試飲：{0}",
+  "Taste…": "試飲…",
   "Tasting": "試飲",
   "Tastings": "品評",
   "Temperature": "溫度",

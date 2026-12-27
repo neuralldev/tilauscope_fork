@@ -10,6 +10,7 @@
   "ComboBox": {
    "Air": "Air",
    "Burner": "Brûleur",
+   "Damper": "Vanne",
    "Drum": "Tambour"
   },
   "HelpDlg": {
@@ -234,8 +235,8 @@
    "Back to Usual. {0} is for batches up to {1} g.": "Retour au style habituel. {0} : pour les lots jusqu’à {1} g.",
    "Back to Usual. {0} is for levels up to {1}.": "Retour au style habituel. {0} : pour les niveaux jusqu’à {1}.",
    "Based on your reference roast of this coffee": "D'après votre torréfaction de référence de ce café",
-   "Based on your reference roast of {0}, with the change asked by the last tasting.": "D'après votre torréfaction de référence de {0}, avec le changement demandé par la dernière dégustation.",
-   "Based on your reference roast of {0}.": "D'après votre torréfaction de référence de {0}.",
+   "Based on your reference roast of {0}, with the change asked by the last tasting.": "D'après votre torréfaction de référence du {0}, avec le changement demandé par la dernière dégustation.",
+   "Based on your reference roast of {0}.": "D'après votre torréfaction de référence du {0}.",
    "Based on {0} roasts of this coffee": "D'après {0} torréfactions de ce café",
    "Built on the {0} harvest ({1} roasts)": "Construit sur la récolte {0} ({1} torréfactions)",
    "Burner {0} %": "Brûleur {0} %",
@@ -1109,10 +1110,10 @@
   "Tare": "Tarer",
   "Tare the empty container, then fill it to the line.": "Tarez le contenant vide, puis remplissez-le jusqu'au trait.",
   "Target": "Cible",
-  "Taste": "Goût",
   "Tasted {0}:": "Dégusté le {0} :",
   "Tasted:": "Dégusté :",
   "Tasted: {0}": "Dégusté : {0}",
+  "Taste…": "Goûter…",
   "Tasting": "Dégustation",
   "Tastings": "Dégustations",
   "Temperature": "Température",

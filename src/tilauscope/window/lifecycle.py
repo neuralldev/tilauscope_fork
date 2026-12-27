@@ -1039,6 +1039,7 @@ class LifecycleMixin:
         else:
             # update roasting flag
             self.is_roasting = False
+            self.aw._tilau_sv_by_hand = False   # a set point moved by hand is for one roast
             self._update_timer_style("idle")   # back to grey pulse
             self.roast_bridge.notify_roast_state(False)   # stops the assistant
             self._hide_automation_banner()   # clear automation notice at roast end

@@ -133,6 +133,19 @@ class SlidersMixin:
         except Exception:
             return False
 
+    def preheat_set_point(self) -> int:
+        """The target PID ON preheats to, in display units.
+
+        The plan's charge temperature, the one the preheat page shows. The SV slider
+        wins when it carries this roast's own target: set by Roast Setup with TilauPID
+        enabled, or moved by the operator. Otherwise it holds an earlier roast's.
+        """
+        if not getattr(self.aw, '_tilau_sv_by_hand', False) and not self._tilaupid_armed():
+            charge = self.roast_assistant.planned_charge_temperature()
+            if charge is not None:
+                return int(round(charge))
+        return int(self.aw.sliderSV.value())
+
     # build a string with the current pid status depending on artisan or tilaupid usage
     def get_pid_status(self, with_badge: bool = True):
             # Aucun PID en jeu → "with no PID"
@@ -417,6 +430,7 @@ class SlidersMixin:
             self.aw.recordsliderevent(n)
         else:
             slidervalue = self.sld_list[n].value()
+            self.aw._tilau_sv_by_hand = True   # PID ON keeps this target, see preheat_set_point
             self.aw.pidcontrol.setSV(slidervalue,True)
             # setSV only reaches Artisan's own SV slider when Artisan's PID
             # path is configured (external PID, ArduinoTC4, Kaleido or the Control

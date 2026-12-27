@@ -24239,7 +24239,7 @@ Ouvrir réglages → TilauScope → Configurer Fournisseur IA.</translation>
         <location filename="../tilauscope/cave/viewer.py" line="192" />
         <location filename="../tilauscope/beancave_bean_sheet.py" line="530" />
         <source>Taste…</source>
-        <translation type="unfinished">Goût...</translation>
+        <translation>Goûter…</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_bean_sheet.py" line="556" />
@@ -40034,7 +40034,7 @@ puis, cliquez sur  ▶  pour démarrer l'assistant.</translation>
     <message>
         <location filename="../tilauscope/roast_asssistant.py" line="1989" />
         <source>PID ramping to SV — let it work, charge when BT is stable ± 2°.</source>
-        <translation type="unfinished">PID monte vers SV — laissez-le marcher, chargez qsuand TG se stabilise autour à ± 2°.</translation>
+        <translation type="unfinished">PID monte vers SV — laissez-le marcher, chargez quand TG est stable à ± 2°.</translation>
     </message>
     <message>
         <location filename="../tilauscope/roast_asssistant.py" line="1990" />
@@ -40049,7 +40049,7 @@ puis, cliquez sur  ▶  pour démarrer l'assistant.</translation>
     <message>
         <location filename="../tilauscope/roast_asssistant.py" line="1992" />
         <source>Heat rate normal — wait for ET to stabilize, then charge.</source>
-        <translation type="unfinished">Chauffae normal — attendza que TE/TG se stabilisent puis chargez.</translation>
+        <translation type="unfinished">Chauffe normale — attendez que TE se stabilise, puis chargez.</translation>
     </message>
     <message>
         <location filename="../tilauscope/roast_asssistant.py" line="1993" />
@@ -40508,7 +40508,7 @@ puis, cliquez sur  ▶  pour démarrer l'assistant.</translation>
     <message>
         <location filename="../tilauscope/roast_asssistant.py" line="2985" />
         <source>available at any time</source>
-        <translation type="unfinished">disponible à tout moment</translation>
+        <translation type="unfinished">à tout moment</translation>
     </message>
     <message>
         <location filename="../tilauscope/roast_asssistant.py" line="2987" />
@@ -42964,7 +42964,7 @@ de commande sur l'événement START</translation>
     <message>
         <location filename="../tilauscope/roast_properties.py" line="4036" />
         <source>Load a background curve first (Roast &gt; Background)</source>
-        <translation type="unfinished">Chager une courbe d'arrîère plan avant (Torréfaction &gt; Arrière plan)</translation>
+        <translation type="unfinished">Chargez d'abord une courbe d'arrière-plan (Torréfaction &gt; Arrière-plan)</translation>
     </message>
     <message>
         <location filename="../tilauscope/roast_properties.py" line="4040" />
@@ -43445,7 +43445,7 @@ Vous pouvez cliquer sur la valeur pour compléter le champ automatiquement.</tra
         <location filename="../tilaucore/roast_plan_view.py" line="261" />
         <location filename="../tilaucore/roast_plan_view.py" line="250" />
         <source>Based on your reference roast of {0}.</source>
-        <translation>D'après votre torréfaction de référence de {0}.</translation>
+        <translation>D'après votre torréfaction de référence du {0}.</translation>
     </message>
     <message>
         <location filename="../tilaucore/roast_plan_view.py" line="252" />
@@ -43455,7 +43455,7 @@ Vous pouvez cliquer sur la valeur pour compléter le champ automatiquement.</tra
     <message>
         <location filename="../tilaucore/roast_plan_view.py" line="257" />
         <source>Based on your reference roast of {0}, with the change asked by the last tasting.</source>
-        <translation>D'après votre torréfaction de référence de {0}, avec le changement demandé par la dernière dégustation.</translation>
+        <translation>D'après votre torréfaction de référence du {0}, avec le changement demandé par la dernière dégustation.</translation>
     </message>
     <message>
         <location filename="../tilaucore/roast_plan_view.py" line="265" />

@@ -106,8 +106,12 @@ def turning_point(profile: dict, marks: dict[str, int]) -> int | None:
     return None
 
 
-def lanes(profile: dict, marks: dict[str, int], colours: Mapping[int, str]) -> list[Lane]:
-    """Each setting played between CHARGE and DROP, with the value it had at CHARGE; `colours` by event type."""
+def lanes(profile: dict, marks: dict[str, int], colours: Mapping[int, str],
+          words: Mapping[str, str] | None = None) -> list[Lane]:
+    """Each setting played between CHARGE and DROP, with the value it had at CHARGE; `colours` by event type.
+
+    `words` says Artisan's standard English names in the reader's language: a shared roast carries the names
+    of the app that recorded it. A name of the operator's own is kept."""
     times = profile.get('timex') or []
     names = profile.get('etypes') or []
     charge, drop = marks['charge'], marks['drop']
@@ -129,7 +133,7 @@ def lanes(profile: dict, marks: dict[str, int], colours: Mapping[int, str]) -> l
         played = ([(0.0, before[kind])] if kind in before else []) + steps.get(kind, [])
         name = decode_escaped(names[kind]).strip() if kind < len(names) else ''
         if played and name:
-            result.append(Lane(kind, name, colours[kind], played))
+            result.append(Lane(kind, (words or {}).get(name, name), colours[kind], played))
     return result
 
 

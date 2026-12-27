@@ -10,6 +10,7 @@
   "ComboBox": {
    "Air": "Aria",
    "Burner": "Bruciatore",
+   "Damper": "Smorzatore",
    "Drum": "Tamburo"
   },
   "HelpDlg": {
@@ -1109,10 +1110,10 @@
   "Tare": "Tara",
   "Tare the empty container, then fill it to the line.": "Tara il contenitore vuoto, poi riempilo fino alla linea.",
   "Target": "Bersaglio",
-  "Taste": "Gusto",
   "Tasted {0}:": "Assaggiato {0}:",
   "Tasted:": "Assaggiato:",
   "Tasted: {0}": "Degustato: {0}",
+  "Taste…": "Assaggia…",
   "Tasting": "Degustazione",
   "Tastings": "Degustazioni",
   "Temperature": "Temperatura",

@@ -20,6 +20,7 @@ desktop keys them by slider index and the tablet by name.
 from __future__ import annotations
 
 import logging
+import math
 import time
 from collections.abc import Hashable
 from itertools import pairwise
@@ -648,7 +649,7 @@ class AutoPilot:
             if self.drop_deadline is not None:
                 left = self.drop_deadline - now
                 if left > 0:
-                    host.report("drop_in", seconds=int(left) + 1)
+                    host.report("drop_in", seconds=math.ceil(left))
                 elif at_target:
                     self.drop_deadline = None
                     self.drop_cancelled = True   # once

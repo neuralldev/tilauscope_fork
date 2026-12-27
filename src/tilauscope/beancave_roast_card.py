@@ -392,7 +392,11 @@ class RoastSocialCard(CardPainter):
         try:
             self._header(p, profile, bean, marks, energy)
             if rc.has_frame(profile, marks):
-                lanes = rc.lanes(profile, marks, self._lane_colours(lane_colors))
+                lanes = rc.lanes(profile, marks, self._lane_colours(lane_colors), {
+                    'Air': QApplication.translate('ComboBox', 'Air'),
+                    'Drum': QApplication.translate('ComboBox', 'Drum'),
+                    'Damper': QApplication.translate('ComboBox', 'Damper'),
+                    'Burner': QApplication.translate('ComboBox', 'Burner')})
                 self._chart(p, profile, marks, ror, lanes)
                 self._moments(p, profile, marks, ror, lanes)
             else:

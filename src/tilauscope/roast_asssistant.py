@@ -6092,6 +6092,16 @@ class RoastAssistantPanel(QWidget):
         chosen = getattr(self.aw, "_tilau_roast_style", None)
         return chosen[1] if chosen and chosen[0] == getattr(bean, "uuid", None) else ""
 
+    def planned_charge_temperature(self) -> float | None:
+        """The charge temperature of the roast under way's plan, in display units."""
+        if not self.is_active or not self._plan:
+            return None
+        try:
+            charge = float(self._plan["Charge Temp"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        return charge if charge > 0 else None
+
     def style_followed(self) -> bool:
         """Whether this roast is a style's: the plan says if it was used; without a plan, the choice made
         for this coffee holds."""
@@ -6440,7 +6450,10 @@ class RoastAssistantPanel(QWidget):
         elif kind == "ramp":
             text = self._tpl_ap_ramp.format(f"{data['burner']:.0f}", f"{data['at']:.0f}")
         elif kind == "dev_step":
-            text = self._tpl_ap_dev_ramp.format(moves(data["moves"]))
+            # The Maillard air ramp reports through the same kind as the development ramp.
+            text = (self._tpl_ap_phase.format(self._cp_phase_words[self._PHASE_MAI], moves(data["moves"]))
+                    if self._current_phase == self._PHASE_MAI
+                    else self._tpl_ap_dev_ramp.format(moves(data["moves"])))
         elif kind == "devfire":
             text = self._tpl_ap_devfire.format(f"{data['burner']:.0f}")
         elif kind == "marked":
@@ -6465,6 +6478,8 @@ class RoastAssistantPanel(QWidget):
         self, now_s: float, levers: list[GuidanceLever],
     ) -> None:
         """Atomically remove actuator authority and open response observation."""
+        if self._ap_state == "armed" and self._ap.host.phase() is None:
+            return   # the preheat's PID moves the burner: AUTO only watches until CHARGE
         lag_s = response_window_s(levers, self._heater_lag_s)
         if self._ap_state == "armed":
             # _ap_set_state owns both the actuator state and guidance transfer.

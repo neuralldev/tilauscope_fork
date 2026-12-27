@@ -10,6 +10,7 @@
   "ComboBox": {
    "Air": "Lucht",
    "Burner": "Brander",
+   "Damper": "Demper",
    "Drum": "Trommel"
   },
   "HelpDlg": {
@@ -1109,10 +1110,10 @@
   "Tare": "Tarra",
   "Tare the empty container, then fill it to the line.": "Tarra de lege houder, vul hem dan tot de lijn.",
   "Target": "Doelwit",
-  "Taste": "Smaak",
   "Tasted {0}:": "Geproefd {0}:",
   "Tasted:": "Geproefd:",
   "Tasted: {0}": "Geproefd: {0}",
+  "Taste…": "Proeven…",
   "Tasting": "Proeving",
   "Tastings": "Proevingen",
   "Temperature": "Temperatuur",

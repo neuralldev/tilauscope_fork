@@ -10,6 +10,7 @@
   "ComboBox": {
    "Air": "空気",
    "Burner": "バーナー",
+   "Damper": "Damper",
    "Drum": "ドラム"
   },
   "HelpDlg": {
@@ -1109,10 +1110,10 @@
   "Tare": "風袋",
   "Tare the empty container, then fill it to the line.": "空の容器を風袋引きし、目盛りまで満たしてください。",
   "Target": "目標",
-  "Taste": "Taste",
   "Tasted {0}:": "{0}の試飲:",
   "Tasted:": "試飲:",
   "Tasted: {0}": "試飲: {0}",
+  "Taste…": "味を記録…",
   "Tasting": "テイスティング",
   "Tastings": "試飲",
   "Temperature": "温度単位",

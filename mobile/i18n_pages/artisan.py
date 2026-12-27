@@ -96,7 +96,6 @@ WORDS = (
     QT_TRANSLATE_NOOP("CheckBox", "Beep"),
     QT_TRANSLATE_NOOP("Label", "Power"),
     QT_TRANSLATE_NOOP("ComboBox", "Fan"),
-    QT_TRANSLATE_NOOP("Textbox", "Taste"),
     QT_TRANSLATE_NOOP("HelpDlg", "Print"),
     QT_TRANSLATE_NOOP("Label", "Mode"),
 )

@@ -1,4 +1,18 @@
 ## [5.1] 2026-12-21
+build 8
+* 🐛 [fix(preheat)] : on the computer, PID ON preheats to the charge temperature of the roast's plan, no longer to an SV left over from an earlier roast; an SV you move by hand during the roast is kept
+* 🐛 [fix(auto)] : on the computer, when AUTO opens the air during Maillard, its message names Maillard, no longer development
+* 🐛 [fix(translations)] : in French, on the computer, typing mistakes are corrected in two preheat messages and in the one asking for a background curve
+* 🐛 [fix(roast_plan)] : on the computer and in the apps, the plan's line about your reference roast no longer ends with two full stops when the short month carries its own, as in the French "17 oct."; in French it now reads "du 17 oct."
+* 🐛 [fix(translations)] : in French, on the computer, the Drop button of the roast assistant shows its second line in full ("à tout moment") when the AirWave button is beside it
+* 🐛 [fix(auto)] : on the computer, AUTO switched on during the preheat no longer pauses by itself when TilauPID lowers the burner: it is still on at charge and sets the plan's levers
+* 🐛 [fix(auto)] : on the computer and in the apps, AUTO's countdown to the drop starts at 10 seconds, no longer at 11
+* 🐛 [fix(curve)] : on the computer, the names of the levers beside the roast curve are shown whole, such as "BRÛLEUR" and "TAMBOUR" in French
+* 🐛 [fix(roast_card)] : the roast card, shown in the library on the computer and shared as an image from the computer and the apps, names air, drum, damper and burner in your language when the roast was recorded in English
+* 🐛 [fix(translations)] : in French, on the computer, the button that opens the tasting of a coffee reads "Goûter…"
+* 🐛 [fix(tablet)] : in the Android, iPad and iPhone apps, the names of the burner, air, drum and extractor stand beside their lines in the Library and Roasts charts, no longer crossed by them
+* 🐛 [fix(translations)] : the button that opens the tasting of a roast is translated in Japanese and Korean, and names the action in the other languages, no longer the flavour, on the computer and in the apps
+* 🐛 [fix(phone)] : on a phone, in the Android and iPhone apps, the buttons under a roast made in the app hold on one line in the Roasts tab
 build 7
 * ⚡ [feat(beancave)] : on the computer, Green Beans can show your coffees on a world map: the stock of each country, a closer view of each region, the coffees of the country you pick, and a new bean started from it
 * ⚡ [feat(tablet)] : in the Android, iPad and iPhone apps, BeanCave's Coffees tab has the same world map: touch a country to bring it closer and see its coffees, or start a new coffee from it

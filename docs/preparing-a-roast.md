@@ -303,6 +303,9 @@ it instead, as *Plan recommends 186 °C*, with **use** to go back to it in one c
 recommendation only appears while the two differ.
 During preheating, the joined **PID ON / PID OFF** control in the graph toolbar lets you
 temporarily enable or disable TilauPID; it disappears once CHARGE is marked.
+**PID ON** aims at the charge temperature of the roast's plan, unless you have moved the SV
+slider yourself during this roast: your own value is then kept. When TilauPID was enabled in
+Roast Setup, or when no plan is being followed, it aims at the SV slider.
 Choosing **PID OFF** also removes TilauPID from the preheating status immediately.
 
 Under *Roast automation*, four milestones can be marked automatically. The boxes start from the

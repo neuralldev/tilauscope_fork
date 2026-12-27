@@ -10,6 +10,7 @@
   "ComboBox": {
    "Air": "Aire",
    "Burner": "Quemador",
+   "Damper": "Válvula",
    "Drum": "Tambor"
   },
   "HelpDlg": {
@@ -1109,10 +1110,10 @@
   "Tare": "Tara",
   "Tare the empty container, then fill it to the line.": "Tare el recipiente vacío y luego llénelo hasta la línea.",
   "Target": "Objetivo",
-  "Taste": "Gusto",
   "Tasted {0}:": "Probado {0}:",
   "Tasted:": "Probado:",
   "Tasted: {0}": "Degustado: {0}",
+  "Taste…": "Degustar…",
   "Tasting": "Degustación",
   "Tastings": "Catas",
   "Temperature": "Temperatura",

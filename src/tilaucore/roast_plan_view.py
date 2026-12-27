@@ -232,6 +232,12 @@ def reference_line(plan: dict, level: str, translate: Callable[[Text], str],
     def _name(ref: dict) -> str:
         return roast_name(int(ref.get("epoch") or 0), str(ref.get("batch") or ""), in_sentence=True, short_date=short_date)
 
+    def _based_on(name: str) -> str:
+        text = translate(QT_TRANSLATE_NOOP("tilauscope_roast_setup", "Based on your reference roast of {0}."))
+        if name.endswith("."):   # a short month carries its own full stop: "17 oct."
+            text = text.replace("{0}.", "{0}")
+        return text.format(name)
+
     ref = plan.get("Reference Roast") or {}
     status = ref.get("status")
     if not status:
@@ -247,8 +253,7 @@ def reference_line(plan: dict, level: str, translate: Callable[[Text], str],
     name = _name(ref)
     if status == "used":
         if ref.get("tasting_change_skipped"):
-            return (translate(QT_TRANSLATE_NOOP("tilauscope_roast_setup",
-                                                "Based on your reference roast of {0}.")).format(name) + " "
+            return (_based_on(name) + " "
                     + translate(QT_TRANSLATE_NOOP(
                         "tilauscope_roast_setup",
                         "The change asked by the last tasting is not applied: "
@@ -258,8 +263,7 @@ def reference_line(plan: dict, level: str, translate: Callable[[Text], str],
                 "tilauscope_roast_setup",
                 "Based on your reference roast of {0}, with the change asked by the last tasting.")).format(
                     name), True
-        return translate(QT_TRANSLATE_NOOP(
-            "tilauscope_roast_setup", "Based on your reference roast of {0}.")).format(name), True
+        return _based_on(name), True
     reason = ref.get("reason")
     if reason == "missing":
         text = translate(QT_TRANSLATE_NOOP(

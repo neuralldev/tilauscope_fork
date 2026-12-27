@@ -520,7 +520,7 @@ Roasts tab. See [Labels and QR](labels-and-qr.md#what-each-label-carries).
 
 A roast is judged in the cup, once it has rested. When a roast in the Roasts tab has rested
 long enough, a line under its figures asks *Rested and ready — how did it taste?* with
-**Taste**; the **Taste…** icon opens the same form at any time.
+**Taste…**; the **Taste…** icon opens the same form at any time.
 
 The form asks one question per block. First *Would you roast it the same way again?* —
 **👍 Yes**, **🤏 Almost** or **👎 No**. When the coffee has an

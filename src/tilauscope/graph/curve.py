@@ -95,7 +95,8 @@ _TAIL_OUT: Final[float] = 60.0    # ...and ends one minute after drop
 # chart that changes bounds between the two screens is read wrong on one of them.
 
 # ── layout ───────────────────────────────────────────────────────────────────
-_MARGIN_LEFT: Final[int] = 68      # room for temp axis labels, and for the lane names
+_MARGIN_LEFT: Final[int] = 68      # room for temp axis labels, and for most lane names
+_MARGIN_LEFT_MAX: Final[int] = 110  # a longer lane name widens it up to here, then is cut with …
 _MARGIN_RIGHT: Final[int] = 68     # room for RoR axis labels
 _MARGIN_TOP: Final[int] = 36       # unit captions, and the view selector above the plot
 _MARGIN_BOTTOM: Final[int] = 62    # time axis labels, then the legend row beneath them
@@ -583,6 +584,7 @@ class RoastCurveWidget(QWidget):
         self._crack_cache: list[float] = []
         self._frame: QPixmap | None = None
         self._frame_key: tuple[Any, ...] | None = None
+        self._margin_left: int = _MARGIN_LEFT
 
         # Time window. While the roast runs it is charge -1:00 .. 14:00, the
         # fixed scale the spec settles on with a minute of lead-in; 'closeup'
@@ -990,9 +992,8 @@ class RoastCurveWidget(QWidget):
         try:
             if enabled:
                 self._aw._tilaupid_user_disabled = False
-                slider_sv = getattr(self._aw, 'sliderSV', None)
-                sv = int(slider_sv.value()) if slider_sv is not None else None
-                pid.start(sv)
+                scope = getattr(self._aw, 'tilauscope_main', None)
+                pid.start(scope.preheat_set_point() if scope is not None else None)
             else:
                 self._aw._tilaupid_user_disabled = True
                 pid.stop(reason='operator_toggle')
@@ -1341,10 +1342,11 @@ class RoastCurveWidget(QWidget):
 
     def _layout(self) -> None:
         w, h = self.width(), self.height()
-        width = float(max(1, w - _MARGIN_LEFT - _MARGIN_RIGHT))
+        channels = self._visible_channels()
+        self._margin_left = self._left_margin(channels)
+        width = float(max(1, w - self._margin_left - _MARGIN_RIGHT))
         available = float(max(2, h - _MARGIN_TOP - _MARGIN_BOTTOM))
 
-        channels = self._visible_channels()
         # Each row asks for a number of "units"; the block is then scaled to fit
         # the share the lanes are allowed, so switching modes never steals the
         # roast plot's height.
@@ -1377,15 +1379,15 @@ class RoastCurveWidget(QWidget):
             band = max(_RESIDUAL_MIN_HEIGHT, available * _RESIDUAL_SHARE)
             band = min(band, main_h * 0.4)
             main_h = max(1.0, main_h - band - _LANE_GAP)
-            self._residual_rect = QRectF(float(_MARGIN_LEFT),
+            self._residual_rect = QRectF(float(self._margin_left),
                                          float(_MARGIN_TOP) + main_h + _LANE_GAP,
                                          width, band)
-        self._plot_rect = QRectF(float(_MARGIN_LEFT), float(_MARGIN_TOP), width, main_h)
+        self._plot_rect = QRectF(float(self._margin_left), float(_MARGIN_TOP), width, main_h)
 
         self._lane_rows = []
         y = float(_MARGIN_TOP) + main_h + _LANE_GAP
         for (n, kind), row_h in zip(plan, heights, strict=True):
-            self._lane_rows.append((n, QRectF(float(_MARGIN_LEFT), y, width, row_h), kind))
+            self._lane_rows.append((n, QRectF(float(self._margin_left), y, width, row_h), kind))
             y += row_h + _LANE_ROW_GAP
         self._frame_key = None   # paintEvent rebuilds with the current window
         self._place_view_button()
@@ -1922,7 +1924,7 @@ class RoastCurveWidget(QWidget):
             p.setPen(grid_pen)
             p.drawLine(QPointF(r.left(), y), QPointF(r.right(), y))
             p.setPen(text_pen)
-            label_rect = QRectF(0.0, y - 9.0, float(_MARGIN_LEFT) - 8.0, 18.0)
+            label_rect = QRectF(0.0, y - 9.0, float(self._margin_left) - 8.0, 18.0)
             p.drawText(label_rect, int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter),
                        str(round(convertTemp(temp, 'C', self._mode))))
             temp += self._temp_step
@@ -1942,17 +1944,17 @@ class RoastCurveWidget(QWidget):
 
         # One ground per channel, and its name written beside it: a lane that
         # carries its own label needs no legend entry.
-        lane_font = QFont()
-        lane_font.setPointSize(_LEGEND_FONT_PT)
-        lane_font.setBold(True)
+        lane_font = self._lane_name_font()
+        lane_metrics = QFontMetricsF(lane_font)
         for n, lane, _kind in self._lane_rows:
             p.fillRect(lane, QColor(THEME['SURFACE']))
             p.setFont(lane_font)
             colour = self._channel_colour(n)
             p.setPen(QPen(colour))
-            p.drawText(QRectF(0.0, lane.top(), float(_MARGIN_LEFT) - 8.0, lane.height()),
+            p.drawText(QRectF(0.0, lane.top(), float(self._margin_left) - 8.0, lane.height()),
                        int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter),
-                       self._channel_name(n).upper())
+                       lane_metrics.elidedText(self._channel_name(n).upper(), Qt.TextElideMode.ElideRight,
+                                               float(self._margin_left) - 8.0))
         p.setFont(font)
 
         # plot borders
@@ -1965,7 +1967,7 @@ class RoastCurveWidget(QWidget):
 
         # unit captions
         p.setPen(text_pen)
-        p.drawText(QRectF(0.0, 2.0, float(_MARGIN_LEFT) - 4.0, 16.0),
+        p.drawText(QRectF(0.0, 2.0, float(self._margin_left) - 4.0, 16.0),
                    int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter),
                    QApplication.translate('tilauscope_graph', '°F') if self._mode == 'F'
                    else QApplication.translate('tilauscope_graph', '°C'))
@@ -2627,6 +2629,19 @@ class RoastCurveWidget(QWidget):
             return str(self._aw.qmc.etypes[n])
         except (AttributeError, IndexError, TypeError):
             return ''       # channel not configured
+
+    @staticmethod
+    def _lane_name_font() -> QFont:
+        font = QFont()
+        font.setPointSize(_LEGEND_FONT_PT)
+        font.setBold(True)
+        return font
+
+    def _left_margin(self, channels: list[int]) -> int:
+        """The left margin that shows every lane name whole, within its bounds."""
+        metrics = QFontMetricsF(self._lane_name_font())
+        widest = max((metrics.horizontalAdvance(self._channel_name(n).upper()) for n in channels), default=0.0)
+        return min(_MARGIN_LEFT_MAX, max(_MARGIN_LEFT, math.ceil(widest) + 12))
 
     # ── legends ──────────────────────────────────────────────────────────
     @staticmethod

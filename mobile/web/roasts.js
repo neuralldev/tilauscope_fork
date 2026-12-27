@@ -207,7 +207,10 @@ var RoastsTab = (function () {
   function curve(d, W, H) {
     var c = d.colours, pts = d.curve, end = Math.max(60, (d.marks.drop || (pts.length ? pts[pts.length - 1][0] : 600)) + 60);
     var levers = Object.keys(d.lanes).filter(function (k) { return c.levers[k]; }), laneH = 30, gap = 6;
-    var L = 40, R = 40, T = 54, B = 22 + levers.length * (laneH + gap), pw = W - L - R, ph = H - T - B; // two rows of chips above
+    // The lanes' names stand in the left margin, never on a line: it widens for the longest one
+    var names = levers.map(function (k) { return caps(LEVER_NAMES[k] || k); });
+    var L = Math.max.apply(null, [40].concat(names.map(function (n) { return Math.ceil(nameWidth(n)) + 12; })));
+    var R = 40, T = 54, B = 22 + levers.length * (laneH + gap), pw = W - L - R, ph = H - T - B; // two rows of chips above
     function X(t) { return L + Math.max(0, t) / end * pw; }
     function Y(v) { return T + (1 - (v - 50) / 200) * ph; }
     function RY(r) { return T + (1 - r / 25) * ph; }
@@ -245,7 +248,7 @@ var RoastsTab = (function () {
       seq.forEach(function (s, i) { var y = top + laneH - s[1] / 100 * laneH; path += (i ? " H" + X(s[0]).toFixed(1) + " V" : "M" + X(s[0]).toFixed(1) + " ") + y.toFixed(1); });
       if (seq.length) path += " H" + X(d.marks.drop != null ? d.marks.drop : end).toFixed(1);
       svg += '<rect x="' + L + '" y="' + top + '" width="' + pw + '" height="' + laneH + '" rx="6" fill="#1E1E2E"/><path d="' + path + '" fill="none" stroke="' + c.levers[k] + '" stroke-width="1.8"/>' +
-        '<text x="' + (L + 6) + '" y="' + (top + 11) + '" font-size="10" font-weight="700" fill="' + c.levers[k] + '">' + caps(LEVER_NAMES[k] || k) + "</text>";
+        '<text class="lane" x="' + (L - 6) + '" y="' + (top + laneH / 2 + 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="' + c.levers[k] + '">' + names[n] + "</text>";
     });
     return '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">' + svg + "</svg>";
   }
@@ -253,6 +256,8 @@ var RoastsTab = (function () {
   // and time; chips that would overlap take the second row, then give up their time, then their temperature.
   var MILESTONE_NAMES = { charge: tr("CHARGE"), tp: tr("TP"), dry_end: tr("DRY END"), first_crack: tr("FIRST CRACK"), drop: tr("DROP") };
   var LEVER_NAMES = { burner: tr("Burner"), air: tr("Air"), drum: tr("Drum"), extractor: tr("Extractor") };
+  // At most: bold capitals of 10 px, a Chinese, Japanese or Korean character being square
+  function nameWidth(name) { return Array.from(name).reduce(function (w, ch) { return w + (ch > "\u2E7F" ? 10 : 7.8); }, 0); }
   function milestoneChips(points, X, Y, left, right, T, c) {
     var svg = "", rows = [left - 1, left - 1];
     points.forEach(function (p) {
@@ -284,7 +289,7 @@ var RoastsTab = (function () {
   function actions(d) {
     var hasCoffee = d.bean_uuid && onOpenCoffee && onOpenCoffee(d.bean_uuid, true);
     return '<div class="acts">' + (hasCoffee ? '<button class="btn" id="rcoffee">' + trh("Open the coffee") + '</button>' : "") +
-      (!d.tasting && d.roast_uuid ? '<button class="btn" id="rtaste">' + trh("Taste") + '</button>' : "") +
+      (!d.tasting && d.roast_uuid ? '<button class="btn" id="rtaste">' + trh("Taste…") + '</button>' : "") +
       '<button class="rsim" id="rsim" aria-label="' + trh("Replay as a simulation") + '"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></button>' +
       '<button class="rfollow" id="rfollow" aria-label="' + trh("Follow this roast") + '"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       (printable(d) ? '<button class="rprint" id="rprint" aria-label="' + trh("Print label") + '"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' +

@@ -13,6 +13,14 @@ At launch, TilauScope opens directly as the main roasting window, and it is the 
 closing it closes TilauScope. The Artisan window it is built on stays behind it and is not
 something you need to visit.
 
+!!! tip "Prefer to watch?"
+    The video tutorials follow a first roast step by step, from picking a coffee to choosing
+    your mode. They have no voice-over: the explanations are on screen.
+
+    - [Tutorials in English](https://www.youtube.com/playlist?list=PLWUijqd409MM)
+    - [Tutoriels en français](https://www.youtube.com/playlist?list=PLS0xDZDwTB58)
+    - [All videos on the YouTube channel](https://www.youtube.com/@tilauscope)
+
 ---
 
 ## The TilauScope menu

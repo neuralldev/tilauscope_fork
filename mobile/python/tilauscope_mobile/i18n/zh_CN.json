@@ -10,6 +10,7 @@
   "ComboBox": {
    "Air": "气流",
    "Burner": "火力",
+   "Damper": "风门",
    "Drum": "滚筒"
   },
   "HelpDlg": {
@@ -1109,10 +1110,10 @@
   "Tare": "皮重",
   "Tare the empty container, then fill it to the line.": "先去皮空容器，然后加注到刻线。",
   "Target": "目标",
-  "Taste": "味道",
   "Tasted {0}:": "品尝过 {0}：",
   "Tasted:": "品尝过：",
   "Tasted: {0}": "品鉴结果：{0}",
+  "Taste…": "品鉴…",
   "Tasting": "品鉴",
   "Tastings": "品鉴记录",
   "Temperature": "温度",

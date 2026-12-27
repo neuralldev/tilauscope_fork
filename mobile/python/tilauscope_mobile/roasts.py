@@ -143,7 +143,9 @@ def card_data(profile: dict, bean=None, ror_settings: RoRSettings | None = None)
     tp = rc.turning_point(profile, marks)
     moments = [("charge", charge)] + ([("tp", tp)] if tp is not None else [])
     moments += [(k, marks[k]) for k in ("dry", "fc") if k in marks] + [("drop", drop)]
-    played = rc.lanes(profile, marks, {kind: LEVER_COLOURS[lever] for lever, kind in EVENT_TYPE.items()})
+    played = rc.lanes(profile, marks, {kind: LEVER_COLOURS[lever] for lever, kind in EVENT_TYPE.items()}, {
+        "Air": translate("ComboBox", "Air"), "Drum": translate("ComboBox", "Drum"),
+        "Damper": translate("ComboBox", "Damper"), "Burner": translate("ComboBox", "Burner")})
     peak = rc.peak_rise(profile, marks, ror)
     rows = []
     for row in rc.key_moments(profile, marks, played):

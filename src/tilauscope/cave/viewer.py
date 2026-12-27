@@ -1769,7 +1769,7 @@ class ViewerMixin:
                 if epoch > 0 else -1)
         if days >= 0 and rest_window(colour, days).status != RestStatus.FRESH:
             banner.show_state(QApplication.translate("tilauscope_beancave", "Rested and ready — how did it taste?"),
-                              QApplication.translate("Textbox", "Taste"))
+                              QApplication.translate("tilauscope_beancave", "Taste…"))
         else:
             banner.hide()
 

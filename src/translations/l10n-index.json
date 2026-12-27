@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated": "2026-12-26T10:05:38Z",
+  "generated": "2026-12-27T14:17:22Z",
   "app_version": "5.1",
-  "source_revision": "331034dd2",
+  "source_revision": "cd0e7cd95",
   "string_count": 5026,
   "sections": [
     {
@@ -269,10 +269,10 @@
       "native": "Français",
       "rtl": false,
       "total": 5026,
-      "done": 2278,
-      "draft": 2748,
+      "done": 2279,
+      "draft": 2747,
       "empty": 0,
-      "bytes": 2544032
+      "bytes": 2543993
     },
     {
       "code": "de",
