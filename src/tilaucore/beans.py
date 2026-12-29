@@ -195,6 +195,53 @@ class ReferenceProfile:
 
 
 @dataclass
+class BlendIngredient:
+    """One coffee of a blend's recipe, the colour its roast should have, and its share."""
+    bean_uuid: str = ''
+    name: str = ''
+    colour: float = 0.0     # Agtron; 0 = the roast had none
+    share: int = 0          # whole percent
+
+
+@dataclass
+class BlendRoast:
+    """One roast that went into a mix, with what the blend label prints: the roast's file
+    or its coffee may be gone the day the label is printed again."""
+    roast_uuid: str = ''
+    bean_uuid: str = ''
+    name: str = ''
+    country: str = ''
+    notes: list[str] = field(default_factory=list)
+    roast_date: str = ''    # ISO day
+    colour: float = 0.0     # Agtron; 0 = not measured
+    destination: str = ''
+    share: int = 0
+
+
+@dataclass
+class BlendMade:
+    """A blend mixed once: its roasts, and what the operator thought of the cup."""
+    uuid: str = ''
+    iso_date: str = ''
+    roasts: list[BlendRoast] = field(default_factory=list)
+    verdict: str = ''       # '' | 'yes' | 'almost' | 'no'
+    tasted_notes: list[str] = field(default_factory=list)
+    notes: str = ''
+
+
+@dataclass
+class Blend:
+    """Roasts mixed after roasting: the recipe, and each time it was made, the latest first.
+
+    Not GreenBean.is_blend, which is a green lot bought already mixed.
+    """
+    uuid: str = ''
+    name: str = ''
+    ingredients: list[BlendIngredient] = field(default_factory=list)
+    made: list[BlendMade] = field(default_factory=list)
+
+
+@dataclass
 class BeanCaveContainer:
     green_beans: list[GreenBean] = field(default_factory=list)
     reference_profiles: list[ReferenceProfile] = field(default_factory=list)
@@ -203,6 +250,8 @@ class BeanCaveContainer:
     # BeanCave alone: roastUUIDs saved by Artisan with no coffee of the library since it
     # first ran. Linking one takes its green weight from that coffee's stock, once.
     stock_awaiting_link: list[str] = field(default_factory=list)
+    # Blends of roasts mixed after roasting; see tilaucore.blends.
+    blends: list[Blend] = field(default_factory=list)
 
 
 T = TypeVar('T')

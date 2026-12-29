@@ -28,11 +28,12 @@ from tilauscope.cave.ambient import AmbientMixin
 from tilauscope.cave.analysis import AnalysisMixin
 from tilauscope.cave.bean_tab import BeanTabMixin
 from tilauscope.cave.bean_tab_build import BeanTabBuildMixin
+from tilauscope.cave.blends import BlendsMixin
 from tilauscope.cave.lifecycle import LifecycleMixin
 from tilauscope.cave.printing import PrintingMixin
 from tilauscope.cave.viewer import ViewerMixin
 from tilauscope.cave.viewer_multi import ViewerMultiMixin
 from tilauscope.cave.viewer_plot import ViewerPlotMixin
 
-__all__ = ['AmbientMixin', 'AnalysisMixin', 'BeanTabBuildMixin', 'BeanTabMixin', 'LifecycleMixin',
+__all__ = ['AmbientMixin', 'AnalysisMixin', 'BeanTabBuildMixin', 'BeanTabMixin', 'BlendsMixin', 'LifecycleMixin',
            'PrintingMixin', 'ViewerMixin', 'ViewerMultiMixin', 'ViewerPlotMixin']

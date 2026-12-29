@@ -68,6 +68,7 @@ from tilauscope.cave.roast_list import (
     SORT_COFFEE, SORT_OLDEST, SORT_RECENT, SVG_SEARCH, BeanFacts, RoastFilterProxy, RoastListModel,
     RoastListView, RoastRow, RoastRowDelegate, RoastSearchField, fold, roast_count_text)
 from tilauscope.widgets.controls import SegmentedControl
+from tilauscope.cave.blends_view import SVG_BLEND
 from tilauscope.cave.viewer_detail import (
     DASH, CurveMessageLabel, KpiTile, PaletteIconButton, PrinterPaletteButton, ResultBanner, SharedBanner, TastingBanner,
     comparison_tiles, custom_range_error, energy_tile, menu_qss, palette_group, roast_facts, roast_tiles)
@@ -178,9 +179,9 @@ class ViewerMixin:
             QApplication.translate("tilauscope_beancave", "Label (PDF)"), self.generate_and_print_pdf_label)
         self.print_label_action = _action(
             QApplication.translate("tilauscope_beancave", "Print label"), self.generate_and_print_label)
-        self.print_blend_label_action = _action(
-            QApplication.translate("tilauscope_beancave", "Blend label"), self.generate_and_print_blend_label)
-        self.print_blend_label_action.setEnabled(False)
+        self.blend_action = _action(
+            QApplication.translate("tilauscope_beancave", "Blend these roasts"), self.blend_selected_roasts)
+        self.blend_action.setEnabled(False)
         self.roast_card_action = _action(
             QApplication.translate("tilauscope_beancave", "Roast card (PNG)"), self.on_export_roast_card)
         self.curve_image_action = _action(
@@ -234,14 +235,10 @@ class ViewerMixin:
                               "M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4",
                               QApplication.translate("tilauscope_beancave", "Read the roast folder again")),
         ])
-        # Shown while 2–3 roasts are compared: one label for the blend they make.
-        # Two beans side by side; the printer's state dot follows the roast label's icon.
-        blend_button = PrinterPaletteButton(
-            self.print_blend_label_action,
-            "M11.7 4.5A5 8 20 1 1 6.3 19.5A5 8 20 1 1 11.7 4.5zM17.7 4.5A5 8 20 1 1 12.3 19.5A5 8 20 1 1 17.7 4.5z",
-            QApplication.translate("tilauscope_beancave", "One label for the roasts mixed after roasting"))
-        self.niimbot_overlay.follow_me(blend_button)
-        self.blend_palette = palette_group([blend_button])
+        # Shown while roasts are compared, for the 2 or 3 of them that make a blend.
+        self.blend_palette = palette_group([PaletteIconButton(
+            self.blend_action, SVG_BLEND,
+            QApplication.translate("tilauscope_beancave", "2 or 3 roasts mixed after roasting: their shares, a name, a label"))])
         self.blend_palette.setVisible(False)
         self.palette_divider = QFrame()
         self.palette_divider.setFixedSize(1, 22)
@@ -551,7 +548,11 @@ class ViewerMixin:
         plot_info_container.setLayout(plot_info_layout)
 
         splitter.addWidget(list_widget_container)
-        splitter.addWidget(plot_info_container)
+        # The saved blends take the same two places when Blends is chosen above the list.
+        self.roast_detail_stack = QStackedWidget()
+        self.roast_detail_stack.addWidget(plot_info_container)
+        self.roast_detail_stack.addWidget(self._build_blend_detail())
+        splitter.addWidget(self.roast_detail_stack)
         splitter.setSizes([340, 860]) # Initial split
 
         self.roast_viewer_layout.addWidget(splitter, 1)
@@ -585,14 +586,25 @@ class ViewerMixin:
         layout.setSpacing(8)
 
         head = QHBoxLayout()
-        title = QLabel(QApplication.translate("tilauscope_beancave", "Roasts"))
-        title.setProperty('variant', 'title')
+        self.roast_side_switch = SegmentedControl(
+            [QApplication.translate("tilauscope_beancave", "Roasts"),
+             QApplication.translate("tilauscope_beancave", "Blends")], compact=True)
+        self.roast_side_switch.set_current(0)
+        self.roast_side_switch.changed.connect(self._show_roast_side)
         self.roast_total_label = QLabel("")
         self.roast_total_label.setProperty('variant', 'caption')
-        head.addWidget(title)
+        head.addWidget(self.roast_side_switch)
         head.addStretch(1)
         head.addWidget(self.roast_total_label)
         layout.addLayout(head)
+        self.roast_side_stack = QStackedWidget()
+        layout.addWidget(self.roast_side_stack, 1)
+        roasts_side = QWidget()
+        layout = QVBoxLayout(roasts_side)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(8)
+        self.roast_side_stack.addWidget(roasts_side)
+        self.roast_side_stack.addWidget(self._build_blend_list())
 
         self.roast_search = RoastSearchField()
         self.roast_search.setPlaceholderText(
@@ -810,6 +822,7 @@ class ViewerMixin:
             return
         # Mirror the selection in the Roast Viewer tab and bring it to the front.
         try:
+            self._show_roast_side(0)
             if self.select_roast(fp.name):
                 self.load_roast_data_and_plot()
             tabs = getattr(self, 'tab_widget', None)
@@ -1401,6 +1414,7 @@ class ViewerMixin:
         uuid = getattr(bean, 'uuid', '') or ''
         if not uuid:
             return
+        self._show_roast_side(0)
         crop = int(getattr(bean, 'crop', 0) or 0)
         self._followed_bean_name = f"{bean.name} · {crop}" if crop > 0 else (bean.name or "")
         group = f"bean:{uuid}"
@@ -1570,8 +1584,9 @@ class ViewerMixin:
 
     @pyqtSlot()
     def _focus_roast_search(self) -> None:
-        self.roast_search.setFocus()
-        self.roast_search.selectAll()
+        search = self.blend_list.search if self.roast_side_switch.current() == 1 else self.roast_search
+        search.setFocus()
+        search.selectAll()
 
     # ── The detail head ──────────────────────────────────────────────────────
 
@@ -2264,7 +2279,7 @@ class ViewerMixin:
         # The printed label also needs the printer ready (heartbeat answered).
         self.print_label_action.setEnabled(mono and getattr(self, "_niimbot_connected", False))
         self.blend_palette.setVisible(multi)
-        self._update_blend_label_action()
+        self._update_blend_actions()
 
     def _if_current_comparison(self, gen: int, slot: Any, *args: Any) -> None:
         if gen == self._multi_load_gen:

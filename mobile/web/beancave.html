@@ -92,7 +92,7 @@
 .tvrow{display:flex;gap:10px}.tvb{flex:1;height:54px;border-radius:14px;border:1px solid var(--line);font-size:17px;font-weight:600;color:var(--sub)}.tvb.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .tstarb{width:54px;height:54px;flex:none;border-radius:14px;border:1px solid var(--line);font-size:24px;color:var(--muted)}.tstarb.on{border-color:var(--yellow);color:var(--yellow)}
 .tdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tdb{height:46px;border-radius:12px;border:1px solid var(--line);font-size:14px;color:var(--sub)}.tdb.on{border-color:var(--peach);background:rgba(250,179,135,.14);color:var(--text);font-weight:600}
-.tnotes{height:64px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px 12px;font:inherit;font-size:14px;color:var(--text);resize:none;-webkit-user-select:text;user-select:text}
+.tnotes{height:64px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px 12px;font:inherit;font-size:14px;color:var(--text);resize:none;-webkit-user-select:text;user-select:text}
 .tnext{border-radius:14px;background:var(--surface);padding:10px 14px;display:flex;flex-direction:column;gap:3px}.tnext span{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}.tnext b{font-size:16px}.tnext small{font-size:13px;color:var(--sub)}
 .tacts,.tconfirm{display:flex;justify-content:flex-end;align-items:center;gap:12px}.tconfirm{font-size:15px;color:var(--text)}
 .ce-scrim{position:fixed;inset:0;z-index:25;background:rgba(17,17,27,.62);display:flex;align-items:center;justify-content:center}
@@ -175,10 +175,33 @@
 .bl-h{position:absolute;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:26px;border:4px solid var(--bg);background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.45);touch-action:none}
 .bl-pre{display:flex;gap:10px;flex:none}.bl-pre button{height:48px;padding:0 20px;border-radius:24px;border:2px solid var(--line);font-family:ui-monospace,monospace;font-size:16px;font-weight:700;color:var(--text)}.bl-pre button.on{border-color:var(--accent);background:var(--overlay)}
 .bl-foot{flex:1;min-height:0;display:flex;gap:24px;align-items:center}
-.bl-prev{width:400px;height:250px;flex:none;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}.bl-prev img{width:100%;height:100%;display:block}
-#bprint{flex:1;height:84px;border-radius:42px;background:var(--yellow);color:#11111B;display:flex;align-items:center;justify-content:center;gap:14px}
-#bprint>span{display:flex;flex-direction:column;align-items:flex-start}#bprint b{font-size:22px;font-weight:800}#bprint small{font-size:13px;font-weight:600}
-#bprint.off{background:var(--overlay);color:var(--muted)}#bprint.working{animation:rpulse 1.8s ease-out infinite}
+.bl-prev{width:400px;height:250px;flex:none;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}.bl-prev img{width:100%;height:100%;display:block}.bl-prev img:not([src]){visibility:hidden}
+.bl-print{height:76px;flex:none;padding:0 24px;border-radius:38px;background:var(--yellow);color:#11111B;display:flex;align-items:center;justify-content:center;gap:14px}
+.bl-print>span{display:flex;flex-direction:column;align-items:flex-start}.bl-print b{font-size:20px;font-weight:800}.bl-print small{font-size:13px;font-weight:600}
+.bl-print.off{background:var(--overlay);color:var(--muted)}.bl-print.working{animation:rpulse 1.8s ease-out infinite}
+.bl-name{height:56px;flex:none;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font:inherit;font-size:20px;font-weight:600;color:var(--text);outline:none;-webkit-user-select:text;user-select:text}.bl-name:focus{border-color:var(--blue)}
+.bl-do{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.bl-save{height:60px;flex:none;padding:0 26px;border-radius:30px;border:2px solid var(--green);background:rgba(166,227,161,.14);color:var(--green);font-size:18px;font-weight:700;white-space:nowrap}.bl-save:disabled{opacity:.4}
+.bl-split{display:flex;flex-direction:column;gap:16px;flex:none}
+/* The saved blends: the list, one of them beside it, its tasting and the roasts to make it again with */
+#rside{align-self:stretch;flex:none}#rside button{flex:1}
+.bs-mini{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden;margin:2px 0}.bs-mini i{height:100%}
+.bs-th{font-size:22px;line-height:1;flex:none;min-width:30px;text-align:right}
+.bs-head{display:flex;align-items:center;gap:10px;flex:none}.bs-head h3{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rdetail .bs-head h3{font-size:24px}
+.bs-again{height:48px;padding:0 20px;border-radius:24px;border:2px solid var(--blue);background:rgba(137,180,250,.12);color:var(--blue);font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bs-ic{width:48px;height:48px;flex:none;border-radius:24px;border:2px solid var(--line);color:var(--sub);display:flex;align-items:center;justify-content:center}.bs-ic.taste{border-color:var(--accent);color:var(--accent)}
+.bs-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px}.bs-body>*{flex:none}
+.bs-two{display:flex;gap:14px;align-items:flex-start}.bs-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.bs-two .bl-prev{width:352px;height:220px;box-shadow:none}
+.bs-card{background:var(--bg);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.bs-taste{width:100%;min-height:64px;flex-direction:row;align-items:center;gap:14px;font-size:15px;color:var(--text)}.bs-taste p{margin:6px 0 0;color:var(--sub);font-size:14px}.bs-taste .go2{margin-left:auto;color:var(--accent);font-weight:700;white-space:nowrap}
+.bs-chips{display:flex;flex-wrap:wrap;gap:8px}.bs-chips span,.bs-chips button{border:1px solid var(--accent);background:rgba(203,166,247,.14);border-radius:18px;padding:5px 12px;font-size:14px;color:var(--text)}.bs-chips button{height:44px;border-radius:22px;padding:0 16px}.bs-chips .add2{background:none;border-style:dashed;color:var(--accent);font-weight:600}
+.bs-r{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;text-align:left}.bs-r>i{width:12px;height:12px;border-radius:6px;flex:none}.bs-r .n{flex:1;min-width:0;display:flex;flex-direction:column}.bs-r b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bs-r small{font-size:13px;color:var(--sub);white-space:nowrap}
+.bs-cap{font-size:13px;font-weight:600;color:var(--sub)}
+button.bs-r{padding:0 10px;border-radius:10px}button.bs-r.on{background:var(--overlay)}
+.tsheet.bs-make{width:900px}.bs-pick{border:1px solid var(--line);border-radius:14px;overflow:hidden;flex:none}.bs-pick.miss{border-color:var(--peach)}.bs-pick.miss>.bs-r small{color:var(--peach)}.bs-pick>.bs-r{min-height:56px;padding:0 14px;border-radius:0}
+.bs-alt{border-top:1px solid var(--line);max-height:216px;overflow-y:auto;padding:4px}
+.bs-make .bs-col{gap:12px}.bs-act{display:flex;justify-content:flex-end;align-items:center;gap:14px;flex:none;position:sticky;bottom:-20px;margin:0 -24px -20px;padding:10px 24px 20px;background:var(--bg)}.bs-act .bl-print{height:60px;border-radius:30px}
 #rview{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
 #rview .back{height:40px;padding:0 10px;color:var(--sub);font-size:15px}
 .rvbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:0 16px 16px}.mini.big{background:var(--surface)}
@@ -387,12 +410,17 @@
  :where(.phone) #rdetail{padding:10px 12px;gap:8px;overflow-y:auto}:where(.phone) #rdetail h3{font-size:17px}:where(.phone) .when{font-size:13px}
  :where(.phone) #rdetail .mini{flex:none;height:150px}
  :where(.phone) #roastsview.blending .rl{width:200px}:where(.phone) #rblend{width:46px;height:38px}:where(.phone) .rnum{width:28px;height:28px;font-size:14px}
- :where(.phone) .bl{gap:10px}:where(.phone) .bl-head{display:none}:where(.phone) .bl-wait{gap:14px;font-size:17px}:where(.phone) .bl-slot{width:72px;height:72px;font-size:28px;border-radius:18px}
+ :where(.phone) .bl{gap:8px}:where(.phone) .bl-wait{gap:14px;font-size:17px}:where(.phone) .bl-slot{width:72px;height:72px;font-size:28px;border-radius:18px}
  :where(.phone) .bl-bar{height:62px}:where(.phone) .bl-seg{padding:0 12px}:where(.phone) .bl-seg b{font-size:26px}:where(.phone) .bl-seg span{font-size:12px}
  :where(.phone) .bl-h{width:44px;height:44px;margin:-22px 0 0 -22px;border-width:3px}
  :where(.phone) .bl-pre{gap:8px}:where(.phone) .bl-pre button{height:40px;padding:0 14px;border-radius:20px;font-size:14px}
  :where(.phone) .bl-foot{gap:14px;align-items:flex-end}:where(.phone) .bl-prev{width:auto;height:100%;max-height:135px;aspect-ratio:384/240} /* the label shrinks to the room left under the split */
- :where(.phone) #roastsview.blending #rsorts,:where(.phone) #roastsview.blending .rt .l1 .w{display:none} /* the narrowed list keeps the names */:where(.phone) #bprint{height:64px;border-radius:32px;gap:10px}:where(.phone) #bprint b{font-size:18px}:where(.phone) #bprint small{font-size:12px}
+ :where(.phone) #roastsview.blending #rsorts,:where(.phone) #roastsview.blending .rt .l1 .w{display:none} /* the narrowed list keeps the names */:where(.phone) .bl-print{height:48px;border-radius:24px;gap:10px;padding:0 14px}:where(.phone) .bl-print b{font-size:15px;line-height:1.1}:where(.phone) .bl-print small{font-size:11px}:where(.phone) .bl-print svg{width:22px;height:22px}
+ :where(.phone) .bl-name{height:38px;font-size:15px;padding:0 12px;border-radius:10px}:where(.phone) .bl-do{gap:8px}:where(.phone) .bl-save{height:44px;border-radius:22px;font-size:15px;padding:0 16px}:where(.phone) .bl-split{gap:8px}
+ :where(.phone) #roastsview.blending #rside{display:none}
+ :where(.phone) .bs-again{height:40px;padding:0 12px;font-size:14px}:where(.phone) .bs-ic,:where(.phone) .bs-head .rprint{width:40px;height:40px}:where(.phone) #rdetail .bs-head h3{font-size:17px}:where(.phone) .bs-head{gap:6px}
+ :where(.phone) .bs-body{flex:none;overflow:visible;gap:8px}:where(.phone) .bs-two{gap:8px;flex-wrap:wrap}:where(.phone) .bs-two .bl-prev{width:220px;height:auto;aspect-ratio:384/240}:where(.phone) .bs-card{padding:8px 12px}:where(.phone) .bs-r{min-height:42px}
+ :where(.phone) .tsheet.bs-make{width:calc(100% - 24px);max-height:calc(100% - 12px);padding:12px 16px;gap:8px}:where(.phone) .bs-act{bottom:-12px;margin:0 -16px -12px;padding:6px 16px 10px}:where(.phone) .bs-act .bl-print{height:44px}
  /* the roast full screen: the curve fills the screen, its tiles below it */
  :where(.phone) .rvbody{overflow-y:auto;padding:0 12px 12px;gap:8px}:where(.phone) #rview .mini.big{flex:none;height:calc(100% - 4px)}
  :where(.phone) #rview header .brand{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:where(.phone) #rview header .sb{white-space:nowrap}
@@ -438,6 +466,7 @@
 <script src="label-metrics.js"></script>
 <script src="label.js"></script>
 <script src="roast-card.js"></script>
+<script src="blends.js"></script>
 <script src="roasts.js"></script>
 <script src="library.js"></script>
 <script src="storage.js"></script>
@@ -476,7 +505,7 @@
  <div id="storeview" class="hidden"></div>
  <div id="planview" class="hidden"></div>
  <div id="roastsview" class="hidden">
-  <div class="rl"><div class="rbar" id="rfilter"></div><div class="rsrow"><input id="rsearch" type="search" data-i18n-a placeholder="Search a coffee, a title…" autocomplete="off"><button id="rblend" class="hidden" data-i18n-a aria-label="Blend label" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.7 4.5A5 8 20 1 1 6.3 19.5A5 8 20 1 1 11.7 4.5zM17.7 4.5A5 8 20 1 1 12.3 19.5A5 8 20 1 1 17.7 4.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div class="rl"><div class="seg" id="rside"><button data-v="roasts" class="on" data-i18n>Roasts</button><button data-v="blends" data-i18n>Blends</button></div><div class="rbar" id="rfilter"></div><div class="rsrow"><input id="rsearch" type="search" data-i18n-a placeholder="Search a coffee, a title…" autocomplete="off"><button id="rblend" data-i18n-a aria-label="Blend 2 or 3 roasts" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.7 4.5A5 8 20 1 1 6.3 19.5A5 8 20 1 1 11.7 4.5zM17.7 4.5A5 8 20 1 1 12.3 19.5A5 8 20 1 1 17.7 4.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
    <div id="rsorts"></div><div id="rlist"></div></div>
   <div id="rdetail"></div>
  </div>
@@ -536,6 +565,7 @@ window.onSnapshot = function (method, d) {
   }
   if (method === "get_setup") { if (d && d.reply) { CaveEdit.setDevices(d.reply.config.devices); LibraryTab.setColours(d.reply.catalogue.colours); RoastsTab.setPrinter(d.reply.config.devices.printer); RoastsTab.setDevices(d.reply.config.devices); StorageTab.setBroker(d.reply.simulation ? null : d.reply.config.mqtt); } return; }
   if (method === "roast_label") { RoastsTab.label(d && d.reply); return; }
+  if (method === "blends") { BlendsTab.reply(d && d.reply); return; }
   if (method === "blend_label") { RoastsTab.blend(d && d.reply); return; }
   if (method === "roast_card") { RoastsTab.card(d && d.reply); return; }
   // The roast screen opens on the replay; refused while a roast is on screen

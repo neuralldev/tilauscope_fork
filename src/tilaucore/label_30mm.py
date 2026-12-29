@@ -191,21 +191,21 @@ def _hatch(x: int, y: int, w: int, h: int) -> list[Op]:
 
 # ── What the label says ─────────────────────────────────────────────────────
 
-def _roast_date(data: dict) -> date | None:
+def roast_date(data: dict) -> date | None:
     try:
         return date.fromisoformat(str(data.get("roastisodate") or "")[:10])
     except ValueError:
         return None
 
 
-def _agtron(data: dict) -> tuple[float, str]:
+def agtron_of(data: dict) -> tuple[float, str]:
     def number(key: str) -> float:
         value = data.get(key)
         return float(value) if isinstance(value, (int, float)) else 0.0
     return roast_agtron(number("ground_color"), number("whole_color"), str(data.get("color_system") or ""))
 
 
-def _destination(data: dict, bean: GreenBean) -> str:
+def destination(data: dict, bean: GreenBean) -> str:
     snapshot = data.get("tilau_roast_plan_snapshot")
     recorded = (snapshot.get("destination") if isinstance(snapshot, dict) else None) \
         or data.get("tilau_roast_destination") or ""
@@ -298,11 +298,11 @@ def layout(template: str, bean: GreenBean, data: dict, tasted_notes: list[str] |
     """
     template = template_of(template)
     roast_data, _qr, phases = label_data(bean, data, lambda: "")
-    agtron, basis = _agtron(data)
+    agtron, basis = agtron_of(data)
     scale = agtron_scale_for(agtron) if agtron > 0 else None
     level = translate(LEVEL_NAMES[scale.name]) if scale else ""
     filled = len(AGTRON_SCALES) - AGTRON_SCALES.index(scale) if scale else 0
-    roast_day = _roast_date(data)
+    roast_day = roast_date(data)
     origin = " · ".join(part for part in (bean.country, bean.farm) if part)
     notes = _notes(tasted_notes or [], bean)
 
@@ -326,7 +326,7 @@ def layout(template: str, bean: GreenBean, data: dict, tasted_notes: list[str] |
     elif template == "rest":
         head, y = _header(origin, bean.name, PAD, body_w, ("b22", "b20", "b18"))
         ops += head
-        window = rest_window(agtron, -1, _destination(data, bean) == "espresso")
+        window = rest_window(agtron, -1, destination(data, bean) == "espresso")
         if roast_day is not None:
             y += 6
             ops.append(_text(PAD, y, "14", fit(translate(_READY_FROM), ("14",), body_w)[0]))
@@ -430,6 +430,16 @@ _BLEND_READY = QT_TRANSLATE_NOOP("tilauscope_label", "ready {0}")
 BLEND_MIN, BLEND_MAX = 2, 3
 
 
+def blend_notes(bean: GreenBean, data: dict, tasted: list[str]) -> list[str]:
+    """The notes a roast has on a blend label: tasted, else the coffee's own, else the
+    cupping notes written in the roast itself."""
+    notes = _notes(tasted or [], bean)
+    if not notes:
+        cupping = str(data.get("cuppingnotes") or "").replace("\n", ",")
+        notes = _notes([n for n in cupping.split(",") if n.strip()], bean)
+    return notes
+
+
 def blend_layout(parts: list[tuple[GreenBean, dict, int, list[str]]],
                  translate: Callable[[Text], str] = _english) -> dict:
     """The label of roasts mixed after roasting: one row per roast — its coffee, its share
@@ -455,21 +465,18 @@ def blend_layout(parts: list[tuple[GreenBean, dict, int, list[str]]],
     roast_days: list[date] = []
     ready_days: list[date] = []
     for i, (bean, data, share, tasted) in enumerate(parts):
-        agtron, _basis = _agtron(data)
-        roast_day = _roast_date(data)
+        agtron, _basis = agtron_of(data)
+        roast_day = roast_date(data)
         if roast_day is not None:
             roast_days.append(roast_day)
-            window = rest_window(agtron, -1, _destination(data, bean) == "espresso")
+            window = rest_window(agtron, -1, destination(data, bean) == "espresso")
             ready_days.append(roast_day + timedelta(days=window.ready_day))
 
         share_txt = f"{int(share)} %"
         share_w = width(share_txt, share_font)
         name_w = body_w - share_w - 10
         name, name_font = fit(bean.name or "", name_fonts, name_w)
-        notes = ", ".join(_notes(tasted or [], bean))
-        if not notes:   # last resort: the cupping notes written in the roast itself
-            cupping = str(data.get("cuppingnotes") or "").replace("\n", ",")
-            notes = ", ".join(_notes([n for n in cupping.split(",") if n.strip()], bean))
+        notes = ", ".join(blend_notes(bean, data, tasted))
         country = (bean.country or "").strip()
         wanted = [t for t in (country, notes) if t] if n == 2 else [notes or country]
         details = [fit(t, detail_fonts, body_w) for t in wanted if t]

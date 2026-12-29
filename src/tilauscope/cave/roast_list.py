@@ -108,6 +108,7 @@ class RoastRow:
     roast_uuid: str = ''    # Artisan roastUUID, '' when the index does not know the file
     shared: bool = False    # another roaster's roast, imported with their coffee
     learning: bool = False  # a shared roast the plan was told to learn from
+    simulated: bool = False # a rehearsal: no coffee came out of it
 
     @property
     def missing_result(self) -> bool:
@@ -147,7 +148,8 @@ def make_row(fname: str, epoch: int, label: str, title: str,
                     indexed=meta is not None,
                     search=fold(' '.join(word for word in words if word)),
                     roast_uuid=getattr(meta, 'roast_uuid', '') or '',
-                    shared=bool(getattr(meta, 'shared', False)), learning=adopted(meta))
+                    shared=bool(getattr(meta, 'shared', False)), learning=adopted(meta),
+                    simulated=bool(getattr(meta, 'simulated', False)))
 
 
 def day_of(epoch: int) -> date | None:

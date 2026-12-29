@@ -183,7 +183,6 @@ WORDS = (
     QT_TRANSLATE_NOOP("tilauscope_common", "Replace"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Open BeanCave"),
     QT_TRANSLATE_NOOP("tilauscope_common", "My machine"),
-    QT_TRANSLATE_NOOP("tilauscope_common", "Blend label"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Coffee imported: {0}"),
     QT_TRANSLATE_NOOP("tilauscope_common", "BLEND"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Crop"),

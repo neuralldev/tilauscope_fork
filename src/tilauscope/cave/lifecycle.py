@@ -390,7 +390,7 @@ class LifecycleMixin:
                 THEME["SUBTEXT"]
             )
             self.print_label_action.setEnabled(False)
-            self._update_blend_label_action()
+            self._update_blend_actions()
             return
 
         # Créer NiimbotBLE et brancher ses signaux.
@@ -1731,8 +1731,10 @@ class LifecycleMixin:
         if time.monotonic() < getattr(self, "_focus_restore_blocked_until", 0.0):
             return
         if self.isVisible() and not self.isMinimized():
-            self.raise_()
-            self.activateWindow()
+            # A window still open over BeanCave (a blend being made or tasted) is the only one that answers.
+            window = QApplication.activeModalWidget() or self
+            window.raise_()
+            window.activateWindow()
 
     def _show_message(self, parent, title: str, message: str, icon=QMessageBox.Icon.Information, **kwargs):
         show_styled_message(parent, title, message, icon, **kwargs)

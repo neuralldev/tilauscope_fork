@@ -97,28 +97,32 @@ printer answers again.
 ### The blend label
 
 Roasts mixed after roasting — two or three of them, poured into one bag — get one label of their
-own. Select the two or three roasts in the **Roasts** tab: the comparison's icons then show a
-**Blend label** icon, two beans side by side, with the printer's state as a dot.
+own. Select the two or three roasts in the **Roasts** tab: the **Blend these roasts** icon, two
+beans side by side, then appears at the end of the icons.
 
-<!-- CAPTURE 4.20 [scene:cave_blend_icon] — the Roasts tab's head with two roasts compared and a B1 ready: the
-     two names and their colour chips, the comparison's icons with the Blend label icon
-     last, its dot green. -->
+<!-- CAPTURE 4.20 [scene:cave_blend_icon] — the Roasts tab's head with two roasts compared: the
+     two names and their colour chips, the comparison's icons with the blend icon last. -->
 
-![Two roasts compared in the Roasts tab: the Blend label icon, two beans side by side, at the end of the icons, with the printer ready.](assets/labels-and-qr-4.20.png)
+![Two roasts compared in the Roasts tab: the blend icon, two beans side by side, at the end of the icons.](assets/labels-and-qr-4.20.png)
 
 It opens **Your blend**:
 
-<!-- CAPTURE 4.21 [scene:cave_blend_dialog] — Your blend on two coffees split 60 / 40: the bar in the comparison's
-     colours, the 60 / 40 split lit under it, the label as it will print, one copy. -->
+<!-- CAPTURE 4.21 [scene:cave_blend_dialog] — Your blend on two coffees split 60 / 40, named Morning espresso: the bar in the
+     comparison's colours, the 60 / 40 split lit under it, the label as it will print, one copy, Print, Cancel and Save. -->
 
-![Your blend: the split bar at 60 / 40 in the curves' colours, three quick splits, the label as it will print, the copies and Print.](assets/labels-and-qr-4.21.png)
+![Your blend: its name, the split bar at 60 / 40 in the curves' colours, three quick splits, the label as it will print, the copies, Print and Save.](assets/labels-and-qr-4.21.png)
 
+- the blend's name, made from its coffees until you type your own. It names the blend in
+  BeanCave and is not printed;
 - a bar split into one segment per roast, in the colour its curve is drawn in, with its share in
   large type. Dragging a handle moves the share between the two roasts on either side of it, so
   the total always stays 100 %; any split from 1 % to 99 % is allowed. With the keyboard, Tab
   picks a handle and the arrow keys move it by 1 %. Three quick splits sit under the bar;
 - the label as it will print, drawn again with every change;
-- the number of copies, then **Print**.
+- the number of copies, then **Print**. The window stays open, and the progress of the labels
+  shows beside the buttons, with its ✕ to stop after the label being printed;
+- **Save**, which keeps the blend — see [Saved blends](after-the-roast.md#saved-blends). A label
+  can be printed without saving the blend, and a blend saved without printing.
 
 The label gives each roast a row: its coffee's name and its share, then its country and its
 notes — with three roasts, its notes alone. The notes come from the cup, as for the roast label.
@@ -141,26 +145,27 @@ prints nothing: the app says so, and asks for a new roll.
 The blend label is there too. In **BeanCave › Roasts**, touch the blend icon — two beans side by
 side, beside the search: it lights up, and each roast you then touch takes a number, 1 to 3, in
 its colour. Touch a numbered roast again to take it out. From two roasts on, the panel beside the
-list shows the same bar as on the computer, with a handle to drag between each two roasts and
-three quick splits under it, then the label as it will print and **Print**, with the name of the
-printer under it. A roast whose coffee is no longer in BeanCave goes on the label under the
-roast's own title, as on the computer. The apps print one label at a time, with no count of
-copies. Touch the blend icon again to leave the blend: the list and the roast shown before come
-back. A label already printing comes out in full, even if you leave the blend or the Roasts tab
-meanwhile.
+list shows the blend's name, the same bar as on the computer, with a handle to drag between each
+two roasts and three quick splits under it, then the label as it will print, **Save**, and
+**Print** with the name of the printer under it. A roast whose coffee is no longer in BeanCave
+goes on the label under the roast's own title, as on the computer. The apps print one label at a
+time, with no count of copies. **Save** keeps the blend and shows it among your
+[saved blends](after-the-roast.md#saved-blends). Touch the blend icon again to leave the blend:
+the list and the roast shown before come back. A label already printing comes out in full, even if
+you leave the blend or the Roasts tab meanwhile.
 
 <!-- CAPTURE 4.22 [scene:tablet_blend] — BeanCave › Roasts on a tablet, the blend icon lit: two roasts numbered 1 and 2 in
-     their colours, the bar at 60 / 40 with its handle, the label as it will print, Print for a
+     their colours, the blend's name, the bar at 60 / 40 with its handle, the label as it will print, Save, and Print for a
      Niimbot B1. -->
 
-![The blend on a tablet: two roasts numbered in the Roasts list, the bar at 60 / 40, the label as it will print and Print for the Niimbot B1.](assets/labels-and-qr-4.22.png)
+![The blend on a tablet: two roasts numbered in the Roasts list, the blend's name, the bar at 60 / 40, the label as it will print, Save and Print for the Niimbot B1.](assets/labels-and-qr-4.22.png)
 
 On a phone, the list narrows while you pick, to leave the bar and the label room beside it.
 
 <!-- CAPTURE 4.23 [scene:phone_blend] — the same on a phone, in landscape: the list narrowed to three numbered roasts,
-     the bar with two handles at 50 / 25 / 25, the label and Print. -->
+     the blend's name, the bar with two handles at 50 / 25 / 25, the label, Save and Print. -->
 
-![The blend on a phone: the list narrowed to three numbered roasts, the bar with two handles at 50 / 25 / 25, the label and Print.](assets/labels-and-qr-4.23.png)
+![The blend on a phone: the list narrowed to three numbered roasts, its name, the bar with two handles at 50 / 25 / 25, the label, Save and Print.](assets/labels-and-qr-4.23.png)
 
 ### While a label is printing
 

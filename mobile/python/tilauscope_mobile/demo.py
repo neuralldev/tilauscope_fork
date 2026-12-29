@@ -24,9 +24,9 @@ from tilaucore.alog_index import _UUID_RE, _literal, _slice_value
 from tilaucore.bean_edit import NUMBERS, REQUIRED_TO_CREATE, ZONES
 from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
 from datetime import date
-from tilaucore.beans import GreenBean, RoastTasting
+from tilaucore.beans import BlendRoast, GreenBean, RoastTasting
 from tilaucore.currency import CURRENCIES
-from tilaucore import coffee_map, tasting_log
+from tilaucore import blends, coffee_map, tasting_log
 from tilaucore.flavour_wheel import FLAVOR_WHEEL_DATA
 from tilaucore.roast_colour import get_agtron_color, roast_agtron, whole_from_ground
 from tilaucore.roast_memory import last_roast
@@ -38,7 +38,7 @@ from tilaucore.roast_analysis import roast_weight_loss_band
 from tilaucore.units import weight_loss_pct
 from tilaucore import label_30mm
 
-from . import alog, catalogue, coffee_share, config as configuration, cracks, i18n, machine, mqtt, planning, roaster_check, storage
+from . import alog, blending, catalogue, coffee_share, config as configuration, cracks, i18n, machine, mqtt, planning, roaster_check, storage
 from .i18n import LEVEL_WORDS, level_name, translate
 from .automation import AutoMarks
 from .follow import LEVER_OF, FollowedRoast, live as follow_live
@@ -851,8 +851,10 @@ class Demo:
         verdict = request.get("verdict") or ""
         if verdict and verdict not in tasting_log.VERDICT_WORDS:
             raise ValueError("Unknown verdict")
-        tasting = RoastTasting(bean_uuid=detail["bean_uuid"], iso_date=date.today().isoformat(), verdict=verdict,
-                               defects=defects, notes=str(request.get("notes") or "").strip())
+        # What the tablet does not ask (the notes found in the cup, the coffee's intention) stays as the computer wrote it.
+        known = tasting_log.load(self.cave.directory).entries.get(detail["roast_uuid"]) or RoastTasting()
+        tasting = replace(known, bean_uuid=detail["bean_uuid"], iso_date=date.today().isoformat(), verdict=verdict,
+                          defects=defects, notes=str(request.get("notes") or "").strip())
         if not tasting_log.record(str(self.cave.directory), detail["roast_uuid"], tasting):
             raise ValueError("The tasting could not be saved")
         if request.get("reference") is not None and detail["bean_uuid"]:
@@ -1245,25 +1247,40 @@ class Demo:
 
     def blend_label(self, data: str) -> str:
         """The desktop's blend label (tilaucore.label_30mm.blend_layout) of 2 or 3 listed roasts mixed after
-        roasting: {roasts: [{origin, name}], shares: [%], seq, print}. seq and print come back as sent, so the
-        page tells a preview from a print and drops a preview already overtaken.
+        roasting: {roasts: [{origin, name}], shares: [%], seq, print}, or of a saved blend as it was made once:
+        {blend, made, seq, print}. seq and print come back as sent, so the page tells a preview from a print and
+        drops a preview already overtaken.
 
         A roast whose coffee is not in the BeanCave goes on it under its own title, as on the desktop.
         ValueError when the shares are not whole percents of 1 to 99 adding up to 100.
         """
         request = json.loads(data)
-        roasts, shares = request["roasts"], request["shares"]
-        if len(shares) != len(roasts) or sum(shares) != 100 or any(type(s) is not int or not 1 <= s <= 99 for s in shares):
-            raise ValueError("A blend's shares are whole percents of 1 to 99 that add up to 100")
-        tastings = tasting_log.load(self.cave.directory).entries
-        parts = []
-        for roast, share in zip(roasts, shares, strict=True):
-            profile = self._roast_over(json.dumps({"origin": roast["origin"], "name": roast["name"]}), "")
-            bean = self._bean_of(profile) or GreenBean(
-                name=str(profile.get("title") or "").strip() or Path(roast["name"]).stem)
-            tasting = tastings.get(str(profile.get("roastUUID") or ""))
-            parts.append((bean, profile, share, list(tasting.tasted_notes or []) if tasting else []))
-        return json.dumps({"layout": label_30mm.blend_layout(parts), "seq": request.get("seq"), "print": bool(request.get("print"))})
+        if request.get("blend"):
+            parts = blending.made_of(blending.find(self.cave.blends(), request["blend"]), request["made"]).roasts
+        else:
+            blends.check_shares(request["shares"], len(request["roasts"]))
+            parts = [self._blend_roast(roast, share) for roast, share in zip(request["roasts"], request["shares"], strict=True)]
+        return json.dumps({"layout": blends.label(parts), "seq": request.get("seq"), "print": bool(request.get("print"))})
+
+    def _blend_roast(self, roast: dict, share: int) -> BlendRoast:
+        """A listed roast ({origin, name}) as a blend keeps it; under its own title when its coffee is not in the BeanCave."""
+        profile = self._roast_over(json.dumps({"origin": roast["origin"], "name": roast["name"]}), "")
+        bean = self._bean_of(profile) or GreenBean(name=str(profile.get("title") or "").strip() or Path(roast["name"]).stem)
+        tasting = tasting_log.load(self.cave.directory).entries.get(str(profile.get("roastUUID") or ""))
+        return blends.roast_of(bean, profile, share, list(tasting.tasted_notes or []) if tasting else [])
+
+    def blends(self, data: str = "") -> str:
+        """The saved blends, and what the page does with them (blending). They are kept in the BeanCave whoever
+        keeps the coffees, as the tastings are."""
+        request = json.loads(data) if data else {}
+        if request.get("op", "list") == "list":
+            return json.dumps(blending.view(self.cave.blends()))
+        if request["op"] == "propose":
+            beans = {b.uuid: b for b in self.cave.beans()} if self.cave.state()["present"] else {}
+            roasts = blending.candidates(self.roasts.records() if self.roasts else [], beans)
+            return json.dumps(blending.propose(blending.find(self.cave.blends(), request["blend"]), roasts))
+        at = self.cave.change_blends(blending.change(request, self._blend_roast))
+        return json.dumps(blending.view(self.cave.blends(), at))
 
     @staticmethod
     def label_samples() -> list:

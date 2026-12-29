@@ -24,13 +24,13 @@ from __future__ import annotations
 
 from PyQt6.QtWidgets import QDialog
 
-from tilauscope.cave import (AmbientMixin, AnalysisMixin, BeanTabBuildMixin, BeanTabMixin, LifecycleMixin,
+from tilauscope.cave import (AmbientMixin, AnalysisMixin, BeanTabBuildMixin, BeanTabMixin, BlendsMixin, LifecycleMixin,
                              PrintingMixin, ViewerMixin, ViewerMultiMixin,
                              ViewerPlotMixin)
 
 
 class BeancaveDlg(LifecycleMixin, ViewerMixin, ViewerMultiMixin, ViewerPlotMixin,
-                  AnalysisMixin, BeanTabMixin, BeanTabBuildMixin, AmbientMixin, PrintingMixin,
+                  AnalysisMixin, BeanTabMixin, BeanTabBuildMixin, BlendsMixin, AmbientMixin, PrintingMixin,
                   QDialog): # 2025-12-23 changed from ArtisanResizeablDialog to QDialog to handle modality
     """The bean library, the roast viewer and the storage dashboard, in one dialog.
 

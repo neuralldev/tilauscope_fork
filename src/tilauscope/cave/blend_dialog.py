@@ -10,8 +10,8 @@
 # Public License along with this program. If not, see
 # <https://www.gnu.org/licenses/>.
 
-"""The blend label's dialog: how much of each roast went into the blend, the label
-as it will print, the copies.
+"""The blend's dialog: its name, how much of each roast goes into it, the label as it
+will print, the copies. Save keeps the blend; Print prints and leaves the dialog open.
 
 The shares are one bar split by handles, one segment per roast in its comparison
 colour: dragging a handle moves the share between its two neighbours, so the
@@ -25,9 +25,10 @@ from collections.abc import Callable, Sequence
 from PyQt6.QtCore import QRect, QRectF, QSize, Qt, pyqtSignal
 from PyQt6.QtGui import (QColor, QFont, QFontMetrics, QKeyEvent, QMouseEvent, QPainter, QPainterPath, QPaintEvent, QPen,
                          QPixmap)
-from PyQt6.QtWidgets import QApplication, QDialog, QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QApplication, QDialog, QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton, QVBoxLayout, QWidget
 
-from tilauscope.tilauscope_types import THEME
+from tilaucore.blends import NAME_MAX
+from tilauscope.tilauscope_types import THEME, TilauProgressPill
 
 MIN_SHARE = 1
 MAX_COPIES = 50
@@ -56,22 +57,26 @@ def move_handle(shares: Sequence[int], handle: int, position: int) -> list[int]:
 
 
 class BlendSplitBar(QWidget):
-    """The bar of shares. Drag a handle, or pick one with Tab and move it with the arrows."""
+    """The bar of shares. Drag a handle, or pick one with Tab and move it with the arrows.
+    `fixed`: a saved blend's shares, shown and never moved."""
 
     changed = pyqtSignal(list)
 
     _HANDLE_W = 6
 
-    def __init__(self, names: Sequence[str], colours: Sequence[str], parent: QWidget | None = None) -> None:
+    def __init__(self, names: Sequence[str], colours: Sequence[str], parent: QWidget | None = None,
+                 *, fixed: bool = False) -> None:
         super().__init__(parent)
         self._names = list(names)
         self._colours = [QColor(c) for c in colours]
         self._shares = even_shares(len(names))
         self._drag: int | None = None
         self._focus_handle = 0
+        self._fixed = fixed
         self.setMinimumSize(QSize(420, 76))
-        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.setCursor(Qt.CursorShape.SizeHorCursor)
+        if not fixed:
+            self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            self.setCursor(Qt.CursorShape.SizeHorCursor)
         self.setAccessibleName(QApplication.translate("tilauscope_beancave", "Share of each roast in the blend"))
 
     def shares(self) -> list[int]:
@@ -81,6 +86,10 @@ class BlendSplitBar(QWidget):
         self._shares = list(shares)
         self.update()
         self.changed.emit(self.shares())
+
+    def set_names(self, names: Sequence[str]) -> None:
+        self._names = list(names)
+        self.update()
 
     # ── geometry ─────────────────────────────────────────────────────────────
 
@@ -131,7 +140,7 @@ class BlendSplitBar(QWidget):
                     p.drawText(rect, Qt.AlignmentFlag.AlignCenter, text)
                 x = right
             # the handles: white grips between the segments, the focused one outlined
-            for handle in range(len(self._shares) - 1):
+            for handle in range(0 if self._fixed else len(self._shares) - 1):
                 hx = self._handle_x(handle)
                 grip = QRect(hx - self._HANDLE_W // 2, 8, self._HANDLE_W, h - 16)
                 p.setBrush(QColor(THEME['TEXT']))
@@ -151,7 +160,7 @@ class BlendSplitBar(QWidget):
 
     def mousePressEvent(self, event: QMouseEvent | None) -> None:  # noqa: N802
         try:
-            if event is not None and len(self._shares) > 1:
+            if event is not None and len(self._shares) > 1 and not self._fixed:
                 x = int(event.position().x())
                 self._drag = self._focus_handle = self._nearest_handle(x)
                 self._move_to(self._drag, x)
@@ -200,6 +209,18 @@ class BlendSplitBar(QWidget):
         return super().focusNextPrevChild(forward)
 
 
+NAME_QSS = (f"QLineEdit {{ background: {THEME['SURFACE']}; color: {THEME['TEXT']}; border: 1px solid {THEME['BORDER']};"
+            f" border-radius: 10px; padding: 9px 12px; font-size: 16px; font-weight: 600; }}"
+            f"QLineEdit:focus {{ border-color: {THEME['ACCENT']}; }}")
+SAVE_QSS = (f"QPushButton {{ border: 1px solid {THEME['SUCCESS']}; background: rgba(166,227,161,0.12);"
+            f" color: {THEME['SUCCESS']}; font-size: 14px; font-weight: 700; padding: 0 22px; border-radius: 19px; }}"
+            f"QPushButton:hover {{ background: rgba(166,227,161,0.22); }}"
+            f"QPushButton:disabled {{ border-color: {THEME['SURFACE1']}; background: transparent; color: {THEME['OVERLAY0']}; }}")
+QUIET_QSS = (f"QPushButton {{ border: 0; background: transparent; color: {THEME['SUBTEXT']};"
+             f" font-size: 14px; font-weight: 600; padding: 10px 16px; }}"
+             f"QPushButton:hover {{ color: {THEME['TEXT']}; }}")
+
+
 def _pill_qss(selected: bool) -> str:
     border = THEME['MAUVE'] if selected else THEME['SURFACE2']
     background = THEME['SURFACE'] if selected else 'transparent'
@@ -209,14 +230,24 @@ def _pill_qss(selected: bool) -> str:
 
 
 class BlendLabelDialog(QDialog):
-    """Shares, live label, copies, Print. `render(shares)` gives the label image (PIL)."""
+    """Shares, live label, copies, Print, Save. `render(shares)` gives the label image (PIL).
+
+    `name`: the name proposed for a new blend, typed over at will; None for a blend that has
+    one, shown as `title`. `extra` goes under the shares (the roasts to make it again with).
+    `on_print(shares, copies)` prints; `on_save(name, shares)` closes the dialog when True.
+    """
 
     def __init__(self, parent: QWidget | None, names: Sequence[str], colours: Sequence[str],
-                 render: Callable[[list[int]], object]) -> None:
+                 render: Callable[[list[int]], object], *, name: str | None = None, title: str = '',
+                 extra: QWidget | None = None, on_print: Callable[[list[int], int], object] | None = None,
+                 on_save: Callable[[str, list[int]], bool] | None = None) -> None:
         super().__init__(parent)
         self._render = render
         self._copies = 1
-        self.setWindowTitle(QApplication.translate("tilauscope_beancave", "Blend label"))
+        self._on_print, self._on_save = on_print, on_save
+        self._complete, self._printer = True, False
+        heading = title or QApplication.translate("tilauscope_beancave", "Your blend")
+        self.setWindowTitle(heading)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setWindowFlags(Qt.WindowType.Dialog | Qt.WindowType.FramelessWindowHint)
 
@@ -231,14 +262,23 @@ class BlendLabelDialog(QDialog):
         root.setContentsMargins(26, 22, 26, 22)
         root.setSpacing(20)
 
-        title = QLabel(QApplication.translate("tilauscope_beancave", "Your blend"))
-        title.setStyleSheet(f"color: {THEME['TEXT']}; font-size: 20px; font-weight: 800;")
-        root.addWidget(title)
+        head = QLabel(heading)
+        head.setTextFormat(Qt.TextFormat.PlainText)
+        head.setStyleSheet(f"color: {THEME['TEXT']}; font-size: 20px; font-weight: 800;")
+        root.addWidget(head)
 
         body = QHBoxLayout()
         body.setSpacing(26)
         left = QVBoxLayout()
         left.setSpacing(14)
+        self.name_edit = QLineEdit(name or '')
+        self.name_edit.setMaxLength(NAME_MAX)
+        self.name_edit.setPlaceholderText(QApplication.translate("tilauscope_beancave", "Name your blend"))
+        self.name_edit.setAccessibleName(QApplication.translate("tilauscope_beancave", "Name of the blend"))
+        self.name_edit.setStyleSheet(NAME_QSS)
+        if name is None:   # never setVisible(True) here: without a parent yet, it would open as a window
+            self.name_edit.hide()
+        left.addWidget(self.name_edit)
         self.bar = BlendSplitBar(names, colours)
         left.addWidget(self.bar)
         presets_row = QHBoxLayout()
@@ -252,6 +292,8 @@ class BlendLabelDialog(QDialog):
             self._preset_buttons.append((button, preset))
         presets_row.addStretch(1)
         left.addLayout(presets_row)
+        if extra is not None:
+            left.addWidget(extra)
         left.addStretch(1)
         body.addLayout(left, 1)
 
@@ -259,7 +301,7 @@ class BlendLabelDialog(QDialog):
         self.preview.setFixedSize(360, 225)
         self.preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.preview.setStyleSheet(f"background: {THEME['SURFACE']}; border-radius: 10px;")
-        body.addWidget(self.preview)
+        body.addWidget(self.preview, 0, Qt.AlignmentFlag.AlignTop)
         root.addLayout(body)
 
         footer = QHBoxLayout()
@@ -287,25 +329,35 @@ class BlendLabelDialog(QDialog):
         less.clicked.connect(lambda: self._set_copies(self._copies - 1))
         more.clicked.connect(lambda: self._set_copies(self._copies + 1))
         footer.addWidget(stepper)
-        footer.addStretch(1)
-        cancel = QPushButton(QApplication.translate("Button", "Cancel"))
-        cancel.setStyleSheet(f"QPushButton {{ border: 0; background: transparent; color: {THEME['SUBTEXT']};"
-                             f" font-size: 14px; font-weight: 600; padding: 10px 16px; }}"
-                             f"QPushButton:hover {{ color: {THEME['TEXT']}; }}")
-        print_btn = QPushButton("🖨  " + QApplication.translate("tilauscope_beancave", "Print"))
-        print_btn.setDefault(True)
+        self.print_btn = QPushButton("🖨  " + QApplication.translate("tilauscope_beancave", "Print"))
         # Qt drops border-radius altogether when it exceeds half the height: the
         # height is fixed so the 19 px radius always rounds the ends.
-        print_btn.setFixedHeight(38)
-        print_btn.setStyleSheet(f"QPushButton {{ border: 0; background: {THEME['YELLOW']}; color: {THEME['CRUST']};"
-                                f" font-size: 14px; font-weight: 700; padding: 0 22px; border-radius: 19px; }}"
-                                f"QPushButton:hover {{ background: {THEME['TEXT']}; }}")
-        for button in (cancel, print_btn):
+        self.print_btn.setFixedHeight(38)
+        self.print_btn.setStyleSheet(
+            f"QPushButton {{ border: 0; background: {THEME['YELLOW']}; color: {THEME['CRUST']};"
+            f" font-size: 14px; font-weight: 700; padding: 0 22px; border-radius: 19px; }}"
+            f"QPushButton:hover {{ background: {THEME['TEXT']}; }}"
+            f"QPushButton:disabled {{ background: {THEME['SURFACE1']}; color: {THEME['OVERLAY1']}; }}")
+        cancel = QPushButton(QApplication.translate("Button", "Cancel"))
+        cancel.setStyleSheet(QUIET_QSS)
+        self.save_btn = QPushButton("✓  " + QApplication.translate("Message", "Save"))
+        self.save_btn.setFixedHeight(38)
+        self.save_btn.setStyleSheet(SAVE_QSS)
+        self.save_btn.setDefault(True)
+        footer.addWidget(self.print_btn)
+        footer.addStretch(1)
+        footer.addWidget(cancel)
+        footer.addWidget(self.save_btn)
+        for button in (self.print_btn, cancel, self.save_btn):
             button.setCursor(Qt.CursorShape.PointingHandCursor)
-            footer.addWidget(button)
+        for button in (self.print_btn, cancel, less, more):
+            button.setAutoDefault(False)   # Enter saves, whatever was clicked last
         cancel.clicked.connect(self.reject)
-        print_btn.clicked.connect(self.accept)
+        self._cancel_btn = cancel
+        self.print_btn.clicked.connect(self._print)
+        self.save_btn.clicked.connect(self._save)
         root.addLayout(footer)
+        self._refresh_buttons()
 
         self.bar.changed.connect(self._refresh)
         self._set_copies(1)
@@ -326,17 +378,35 @@ class BlendLabelDialog(QDialog):
         except Exception:  # pylint: disable=broad-except
             self.preview.clear()
 
+    def set_printer_ready(self, ready: bool) -> None:
+        """Print is offered while a label printer answers."""
+        self._printer = ready
+        self._refresh_buttons()
+
+    def host_print_pill(self, pill: TilauProgressPill) -> None:
+        """The run's progress and its ✕, in the free space of the button row."""
+        pill.move_to(self, self.width() - self._cancel_btn.x() + 12, 28)
+
+    def set_roasts(self, names: Sequence[str], complete: bool) -> None:
+        """Other roasts for the same shares; not `complete` while one is still to be chosen."""
+        self._complete = complete
+        self.bar.set_names(names)
+        self._refresh_buttons()
+        self._refresh(self.bar.shares())
+
+    def _refresh_buttons(self) -> None:
+        self.save_btn.setEnabled(self._complete)
+        self.print_btn.setEnabled(self._complete and self._printer)
+        self.print_btn.setToolTip('' if self._printer else
+                                  QApplication.translate("tilauscope_beancave", "Printer not ready"))
+
+    def _print(self) -> None:
+        if self._on_print is not None:
+            self._on_print(*self.result_choice())
+
+    def _save(self) -> None:
+        if self._on_save is None or self._on_save(self.name_edit.text(), self.bar.shares()):
+            self.accept()
+
     def result_choice(self) -> tuple[list[int], int]:
         return self.bar.shares(), self._copies
-
-
-def ask_blend(parent: QWidget | None, names: Sequence[str], colours: Sequence[str],
-              render: Callable[[list[int]], object]) -> tuple[list[int], int] | None:
-    """(shares in %, copies), or None when the operator cancels."""
-    dialog = BlendLabelDialog(parent, names, colours, render)
-    try:
-        if dialog.exec() != QDialog.DialogCode.Accepted:
-            return None
-        return dialog.result_choice()
-    finally:
-        dialog.deleteLater()

@@ -311,7 +311,7 @@ class PrintingMixin:
             self.niimbot_overlay.update_status(text, color)
             self._niimbot_connected = True
             self.print_label_action.setEnabled(self._one_roast_selected())
-            self._update_blend_label_action()
+            self._update_blend_actions()
             _logd.debug("everything is ok")
             return
         self._niimbot_connected = False
@@ -392,7 +392,7 @@ class PrintingMixin:
             THEME["CRITICAL"]
         )
         self.print_label_action.setEnabled(False)
-        self._update_blend_label_action()
+        self._update_blend_actions()
     # À ajouter dans la classe BeancaveDlg
     # À ajouter dans la classe BeancaveDlg
     # ── Polling heartbeat Niimbot (5 s) ──────────────────────────────────────
@@ -448,7 +448,7 @@ class PrintingMixin:
             THEME["WARNING"]
         )
         self.print_label_action.setEnabled(False)
-        self._update_blend_label_action()
+        self._update_blend_actions()
 
     def _niimbot_ready_status(self) -> tuple[str, str]:
         """Texte + couleur du bandeau quand l'imprimante est prête à imprimer.
@@ -494,7 +494,7 @@ class PrintingMixin:
             self.niimbot_overlay.update_status(status_txt, THEME["WARNING"])
             self._niimbot_connected = False   # every print button reads this flag
             self.print_label_action.setEnabled(False)
-            self._update_blend_label_action()
+            self._update_blend_actions()
             self._niimbot_cover_was_open = True
             return
         if self._niimbot_cover_was_open:
@@ -522,7 +522,7 @@ class PrintingMixin:
             self.niimbot_overlay.update_status(text, color)
             self._niimbot_connected = True
             self.print_label_action.setEnabled(self._one_roast_selected())
-            self._update_blend_label_action()
+            self._update_blend_actions()
         else:
             self._niimbot_connected = False
             self.niimbot_overlay.update_status(
@@ -535,13 +535,7 @@ class PrintingMixin:
         from tilauscope.tilauscope_types import replace_accents  # noqa: F401
         if self.cave is None or not hasattr(self.cave, "green_beans"):
             return
-        # A run can last minutes; replacing its thread would destroy it mid-print.
-        running = getattr(self, "niimbot_thread", None)
-        try:
-            busy = running is not None and running.isRunning()
-        except RuntimeError:  # C++ object already deleted by its finished → deleteLater
-            busy = False
-        if busy:
+        if self._label_print_busy():
             self._show_message(self,
                 QApplication.translate("HelpDlg", "Print"),
                 QApplication.translate("tilauscope_beancave", "A print is already in progress"),
@@ -608,6 +602,14 @@ class PrintingMixin:
                 QMessageBox.Icon.Critical)
             _logd.error(f"Label printing error: {e}")
 
+    def _label_print_busy(self) -> bool:
+        """A run can last minutes; replacing its thread would destroy it mid-print."""
+        running = getattr(self, "niimbot_thread", None)
+        try:
+            return running is not None and running.isRunning()
+        except RuntimeError:  # C++ object already deleted by its finished → deleteLater
+            return False
+
     def _start_label_print(self, img, copies: int) -> None:
         """Send the label image to the Niimbot on its worker thread, with the progress pill."""
         # Progression dans la pastille flottante (host A) : la barre
@@ -619,6 +621,9 @@ class PrintingMixin:
         self._print_pill = print_progress_pill(
             self.container, copies, self.niimbot_worker.cancel)
         self._print_pill.set_margin(28, 28)   # clear of the size grip
+        blend_dialog = getattr(self, "_blend_dialog", None)
+        if blend_dialog is not None:   # modal: the ✕ must be in the window that takes clicks
+            blend_dialog.host_print_pill(self._print_pill)
         self.niimbot_worker.copy_progress.connect(self._on_roast_copy_progress)
         self.niimbot_worker.moveToThread(self.niimbot_thread)
 
@@ -633,86 +638,6 @@ class PrintingMixin:
         self.niimbot_worker.print_unconfirmed.connect(self.niimbot_thread.quit)
         self.niimbot_thread.finished.connect(self.niimbot_thread.deleteLater)
         self.niimbot_thread.start()
-
-    # ── Blend of 2–3 roasts mixed after roasting ─────────────────────────────
-
-    def _blend_selection_ok(self) -> bool:
-        """2 or 3 roasts selected: what the blend label takes."""
-        from tilaucore.label_30mm import BLEND_MAX, BLEND_MIN  # noqa: PLC0415
-        return BLEND_MIN <= len(self.selected_roast_fnames()) <= BLEND_MAX
-
-    def _update_blend_label_action(self) -> None:
-        action = getattr(self, "print_blend_label_action", None)
-        if action is not None:
-            action.setEnabled(self._blend_selection_ok() and getattr(self, "_niimbot_connected", False))
-
-    def _bean_of_roast(self, data: dict, fname: str):
-        """The green bean a roast was made from, else a bean named after the roast."""
-        from tilaucore.beans import GreenBean  # noqa: PLC0415
-        bean_field = (data or {}).get("beans", "") or ""
-        match = self.uuid_pattern.search(bean_field)
-        if match and self.cave and getattr(self.cave, "green_beans", None):
-            bean = getattr(self, "uuidmap", {}).get(match.group(1))
-            if bean is not None:
-                return bean
-        name = str((data or {}).get("title") or "").strip() or Path(fname).stem
-        return GreenBean(name=name)
-
-    @pyqtSlot()
-    def generate_and_print_blend_label(self) -> None:
-        """One label for 2 or 3 roasts mixed after roasting: their coffees and shares."""
-        from tilaucore import label_30mm, tasting_log  # noqa: PLC0415
-        from tilauscope.cave.blend_dialog import ask_blend  # noqa: PLC0415
-        from tilauscope.label_printer import paint_30mm  # noqa: PLC0415
-        title = QApplication.translate("tilauscope_beancave", "Blend label")
-        running = getattr(self, "niimbot_thread", None)
-        try:
-            busy = running is not None and running.isRunning()
-        except RuntimeError:  # C++ object already deleted by its finished → deleteLater
-            busy = False
-        if busy:
-            self._show_message(self, title,
-                QApplication.translate("tilauscope_beancave", "A print is already in progress"),
-                QMessageBox.Icon.Warning)
-            return
-        fnames = self.selected_roast_fnames()
-        if not self._blend_selection_ok():
-            self._show_message(self, title,
-                QApplication.translate("tilauscope_beancave", "Select 2 or 3 roasts for a blend label."),
-                QMessageBox.Icon.Warning)
-            return
-        try:
-            if self.np is None:
-                raise ValueError(QApplication.translate("tilauscope_beancave", "Printer: Disconnected"))
-            self._check_roll_read()
-            if self.np.paper_height != 30:
-                raise ValueError(QApplication.translate("tilauscope_beancave",
-                    "The blend label needs 50 × 30 mm labels") + f" ({self.np.paper_width}x{self.np.paper_height})")
-            tastings = tasting_log.load(getattr(self, 'beancave_directory', None)).entries
-            roasts = []
-            for fname in fnames:
-                data = self.get_alog_data(Path(self.alog_directory) / fname)
-                if data is None:
-                    raise ValueError(QApplication.translate("tilauscope_beancave", "Could not read") + f" {fname}")
-                tasting = tastings.get(str(data.get('roastUUID') or ''))
-                roasts.append((self._bean_of_roast(data, fname), data,
-                               list(tasting.tasted_notes or []) if tasting else []))
-
-            def render(shares: list[int]):
-                parts = [(bean, data, share, notes) for (bean, data, notes), share in zip(roasts, shares, strict=True)]
-                return paint_30mm(label_30mm.blend_layout(parts, lambda text: QApplication.translate(*text)))
-
-            colours = [self._comparison_colour(i) for i in range(len(roasts))]
-            choice = ask_blend(self, [bean.name or "" for bean, _data, _notes in roasts], colours, render)
-            if choice is not None:
-                shares, copies = choice
-                self._start_label_print(render(shares), copies)
-        except ValueError as e:
-            self._show_message(self, title, str(e), QMessageBox.Icon.Warning)
-        except Exception as e:  # noqa: BLE001
-            self._show_message(self, title,
-                QApplication.translate("Error Message", "Error") + f" : {e}", QMessageBox.Icon.Critical)
-            _logd.error(f"Blend label printing error: {e}")
 
     def _check_roll_read(self) -> None:
         """ValueError, in the operator's words, unless the roll in the connected printer has labels

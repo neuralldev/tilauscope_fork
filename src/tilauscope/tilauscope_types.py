@@ -843,9 +843,9 @@ class TilauProgress(QWidget):
         if state == self.DONE:
             self.set_value(1.0)
             token = self._hold_token
-            QTimer.singleShot(
-                self._HOLD_MS,
-                lambda: self.dismissed.emit() if token == self._hold_token else None)
+            # the window it is in may close before then
+            call_later(self, self._HOLD_MS,
+                       lambda: self.dismissed.emit() if token == self._hold_token else None)
         elif state == self.WAITING:
             self._from = self._to = self._shown = 0.0
         self._sync_timer()
@@ -1164,6 +1164,16 @@ class TilauProgressPill(QWidget):
         """Lift the pill clear of the local furniture (a size grip, a button row)."""
         self._margin_r, self._margin_b = int(right), int(bottom)
         self.place()
+
+    def move_to(self, parent: QWidget, right: int, bottom: int) -> None:
+        """Carry on in another window: the one shown before closes, or a modal covers it."""
+        old = self.parentWidget()
+        if old is not None:
+            old.removeEventFilter(self)
+        self.setParent(parent)
+        parent.installEventFilter(self)
+        self.set_margin(right, bottom)
+        self.show()
 
     def place(self) -> None:
         self.adjustSize()

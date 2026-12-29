@@ -13,6 +13,7 @@ The cave moves as one set with the files that depend on it (tastings, brews),
 from the desktop's BeanCave folder and back: never one without the others.
 """
 
+from collections.abc import Callable
 from datetime import date
 import json
 import os
@@ -21,12 +22,12 @@ import tempfile
 import time
 import uuid
 
-from tilaucore import bean_edit, bean_measures, coffee_map, tasting_log
+from tilaucore import bean_edit, bean_measures, blends, coffee_map, tasting_log
 from tilaucore.data_files import BEANCAVE_LISTS_JSON
 
 from tilaucore.bean_qualifiers import SCREEN_SIZE_OPTIONS, SCREEN_SIZE_RANGES, family_pace, physical_qualifier
 from tilaucore.bean_text import beans_text, roast_title
-from tilaucore.beans import BeanCaveContainer, BrewLog, GreenBean, TastingLog, from_dict, from_json, to_json
+from tilaucore.beans import BeanCaveContainer, Blend, BrewLog, GreenBean, TastingLog, from_dict, from_json, to_dict, to_json
 from tilaucore.storage_advisor import CONDITIONING_OPEN, CONDITIONING_SEALED
 
 from .i18n import translate
@@ -167,15 +168,15 @@ class Cave:
         parse(texts[FILE])
         # one replacement: the cave, its note and its files together; a file the folder lacks belonged
         # to the cave being replaced
-        self._write_all({**{name: texts[name] for name in COMPANIONS if name in texts}, FILE: texts[FILE],
+        self._write_all({**{name: texts[name] for name in COMPANIONS if name in texts}, FILE: self._with_blends(texts[FILE]),
                          NOTE: json.dumps({"source": source, "since": time.time()})},
                         remove=tuple(name for name in COMPANIONS if name not in texts))
         return self.state()
 
     def replace(self, text: str, source: str) -> dict:
-        """The tablet's cave becomes this file, unchanged."""
+        """The tablet's cave becomes this file, unchanged but for the blends it lacks."""
         parse(text)
-        self._write(FILE, text)
+        self._write(FILE, self._with_blends(text))
         self._write(NOTE, json.dumps({"source": source, "since": time.time()}))
         return self.state()
 
@@ -201,6 +202,33 @@ class Cave:
             bean_edit.apply(bean, zone, values, countries)
         self._save(container)
         return bean.uuid
+
+    def blends(self) -> list[Blend]:
+        """The blends kept in the cave; none without a cave, or with one that cannot be read."""
+        try:
+            return from_dict(BeanCaveContainer, json.loads(self.path.read_text(encoding="utf-8").lstrip("\ufeff"))).blends
+        except (OSError, ValueError):
+            return []
+
+    def change_blends(self, change: Callable[[list[Blend]], str]) -> str:
+        """`change` made on the cave's blends, then saved; returns what it returned."""
+        if not self.path.exists():
+            self.replace(EMPTY, "")
+        container = from_dict(BeanCaveContainer, json.loads(self.path.read_text(encoding="utf-8").lstrip("\ufeff")))
+        result = change(container.blends)
+        self._save(container)
+        return result
+
+    def _with_blends(self, text: str) -> str:
+        """A cave's text about to replace this one, with the blends of this one it lacks (tilaucore.blends.merge);
+        unchanged when it lacks none."""
+        here = self.blends()
+        if not here:
+            return text
+        data = json.loads(text.lstrip("\ufeff"))
+        coming = from_dict(BeanCaveContainer, data).blends
+        merged = blends.merge(coming, here)
+        return text if merged == coming else json.dumps({**data, "blends": [to_dict(b) for b in merged]})
 
     def add_bean(self, bean: GreenBean) -> bool:
         """A coffee of a package, when the cave does not hold it (same uuid, case ignored); nothing is replaced."""

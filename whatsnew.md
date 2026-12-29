@@ -5,6 +5,10 @@
 * **Check the roaster.** Before the first roast, find out whether everything really works. In about three minutes, TilauScope tests the link, the bean and drum temperatures, the air and the drum, then, if you agree, warms the empty roaster for one minute. It tells you what to fix, and compares with your last good check. Find it in **TilauScope › Devices...**, or in the first-time setup once your roaster is found.
 * **The same check on the tablet.** The Android and iPad apps draw your roaster and light up each part as it is tested, asking one question at a time. Touch a part afterwards to see its figures beside last time's. It opens in the first setup, and with **Test** on the roaster in **Settings › Devices**.
 
+## ☕ After the roast
+
+* **Your blends, kept.** Mixed two or three roasts into one bag? Select them in the **Roasts** tab of BeanCave, set the shares, give the blend a name and save it. **Blends**, above the list, shows how each one tasted and every time you made it. **Make it again** finds your present roasts of the same coffees, close in colour. The label prints from there too. The Android, iPad and iPhone apps do the same.
+
 # TilauScope 5.0
 
 A major release: TilauScope now stands on Artisan 5.0, with its new dashboard and refreshed look, and welcomes two more roasters — the Skywalker V1 and the Cubean. Everything TilauScope adds — the roast plan, the guided roast, AUTO, BeanCave — carries over unchanged.

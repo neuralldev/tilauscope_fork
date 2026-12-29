@@ -239,8 +239,8 @@ comparison is framed on its roasts — and **View** offers three ways to compare
   the *shape* of a phase can be compared independent of how long it happened to run. No rate of
   rise is drawn in this view: stretching time would make the rate a figure about nothing.
 
-With two or three roasts selected, a **Blend label** icon also prints one label for the roasts
-mixed after roasting — see [The blend label](labels-and-qr.md#the-blend-label).
+With two or three roasts selected, the **Blend these roasts** icon also mixes them into a blend, to
+print its label or to keep it — see [Saved blends](#saved-blends).
 
 A comparison is drawn the way the roasting window draws a roast: the same frame, the same phase
 grounds, the same milestone labels parked above the curves. The first roast selected holds the
@@ -582,6 +582,46 @@ roast list beside it with the ★ before that roast's batch number. -->
 ![The tasting form with Almost chosen, Flat, papery ticked and the Next time card.](assets/after-the-roast-8.16.png)
 
 ---
+
+## Saved blends
+
+A blend here is two or three of your roasts mixed after roasting. Select them together in the
+**Roasts** tab, open the **Blend these roasts** icon, set the shares and press **Save**. The label
+and its window are described in [The blend label](labels-and-qr.md#the-blend-label).
+
+Above the list, **Roasts** and **Blends** choose what the tab shows. On **Blends**, each blend
+shows its shares as a small bar, its coffees, the day it was last made and the verdict of its last
+tasting. The search looks for a blend by its name or by one of its coffees.
+
+<!-- CAPTURE 8.20 [scene:cave_blends] — the Roasts tab on Blends: two saved blends in the list, Morning espresso
+     shown with its bar at 60 / 40, its tasting, its two roasts with their colour, its label, Made 2 times. -->
+
+![The Blends side of the Roasts tab: the saved blends on the left; the blend shown on the right with its split, how it tasted, its roasts, its label and each time it was made.](assets/after-the-roast-8.20.png)
+
+A blend keeps its recipe — the coffees, the colour of their roasts and the shares — and every time
+you made it, with the roasts used that day. Select one of those times to read it back.
+
+- **Make it again** proposes the recipe with your present roasts: for each coffee, the latest roast
+  whose colour is within 5 points of the recipe's. When none is, it takes the latest roast of that
+  coffee with no measured colour, marked **no colour**. Select a roast to choose another one, change
+  the shares if needed, then save. The new shares become the recipe's, and the earlier mixes stay as
+  they were. When a coffee has no roast left, choose another roast in its place.
+- **Taste…** asks whether you would make the blend again, what you tasted and any note. The tasting
+  belongs to that one mix, and never changes the roast plan of its coffees.
+- **Print label** prints one label of the mix shown, even when its roasts are no longer in the list.
+- The pen renames the blend. The bin deletes it with its tastings; the roasts stay.
+
+Blends are kept in the bean library, so they follow it in a backup or a move to another computer.
+
+In the Android, iPad and iPhone apps, the same two choices sit above the list in **BeanCave ›
+Roasts**. Swipe a blend in the list to delete it. When you bring the computer's BeanCave into an
+app, the blends of the two are put together: neither side's are lost. A blend deleted on one side
+only can therefore come back.
+
+<!-- CAPTURE 8.21 [scene:tablet_blend_saved] — BeanCave › Roasts › Blends on a tablet: one blend in the list, its bar at
+     60 / 40, its tasting, its roasts, its label, Made once. -->
+
+![A saved blend on a tablet: its split, how it tasted, its roasts, its label and the day it was made.](assets/after-the-roast-8.21.png)
 
 ## Sharing a roast
 

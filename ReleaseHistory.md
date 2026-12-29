@@ -1,4 +1,10 @@
 ## [5.1] 2026-12-21
+build 9
+* ⚡ [feat(beancave)] : on the computer, two or three roasts mixed after roasting can be kept as a blend, with its name, its shares, how it tasted and each time it was made; Blends, above the list of the Roasts tab, shows them, and Make it again proposes your present roasts of the same coffees, close in colour
+* ⚡ [feat(tablet)] : in the Android, iPad and iPhone apps, BeanCave's Roasts tab keeps the same blends; bringing the computer's BeanCave into the app puts the blends of both together
+* ⚡ [feat(labels)] : on the computer, the blend window stays open after Print, with the progress of the labels and its ✕ beside the buttons
+* 🐛 [fix(tablet)] : in the Android, iPad and iPhone apps, changing the tasting of a roast tasted on the computer no longer erases the flavours found in the cup and the answer about the coffee's intention
+* ⚡ [feat(i18n)] : the saved blends, on the computer and in the apps, are translated into French, German, Spanish, Italian, Japanese, Korean, Dutch, Portuguese, Brazilian Portuguese and Chinese (simplified and traditional)
 build 8
 * 🐛 [fix(preheat)] : on the computer, PID ON preheats to the charge temperature of the roast's plan, no longer to an SV left over from an earlier roast; an SV you move by hand during the roast is kept
 * 🐛 [fix(auto)] : on the computer, when AUTO opens the air during Maillard, its message names Maillard, no longer development

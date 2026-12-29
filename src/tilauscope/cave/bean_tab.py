@@ -1284,6 +1284,7 @@ class BeanTabMixin:
                 _logd.debug("bean cave is empty, run first bean assistant")
             self.cave = None
             self.green_beans = []
+        self._refresh_blends()   # shown beside the roasts, from the library just read
 
     def _hold_library_lock(self) -> None:
         """One writer at a time on a library (cave.library_lock): the other program only reads it."""
