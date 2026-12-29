@@ -386,6 +386,46 @@ whenever it is being edited.
 
 ---
 
+## Moisture & density meter
+
+**What it adds.** A direct green bean reading — moisture, density and bean temperature — feeding
+the same fields you would otherwise type or measure with the scale, before a roast and on a
+coffee's record.
+
+**Supported meters.** The DiFluid CoffMeter M1.
+
+**The key.** The M1 protects its Bluetooth link, and DiFluid does not publish how to read it, so
+TilauScope needs the meter's own device key. Open the DiFluid app, copy the key it shows (32
+characters), and paste it in the **Key** field of the **Green beans** group of
+[Configuration → SENSORS](configuration.md#-sensors--every-device-by-role). **Verify** connects
+to the meter, asks for a measurement on it, and shows the reading to confirm the key. The key stays on this computer and is sent
+nowhere. Without it, the meter is detected but not read, and the green bean's density is
+measured with the scale as before.
+
+**In the tablet and phone apps.** The meter and its key are set in **Settings → Devices**, and the
+key stays on that device. Once the key is complete and the meter is on and nearby, **Test**
+connects to it and waits for a measurement started on the meter. *Connected* alone does not prove
+the key: with a wrong one, the meter connects but its measurements cannot be read. If nothing has
+come after 90 seconds, **No reading** appears; **Check the key** goes back to **Devices**, where
+the key can be corrected. The app keeps listening meanwhile, and a measurement that arrives later
+is shown as usual.
+
+**Pairing.** Bluetooth, found and confirmed the same way as any other paired device. The list
+shows every supported moisture meter found nearby, without naming its brand.
+
+**What changes on screen.** Once the meter is paired and its key is set, a **MOISTURE & DENSITY**
+card appears beside the green bean's density and moisture fields: on its own in **Roast Setup**,
+and from a **🌾 Measure** button in BeanCave's bean editor and the new-sack assistant. Fill the
+meter's cup with green beans and measure on the meter itself, as usual: the card fills with the
+three values, and a tap on it writes them into the fields. A value outside a field's range is
+left out and said so, and values already there are replaced after one confirmation.
+
+**Known limits.** Only green beans are read. The meter can also measure roasted beans, parchment
+and dried cherries, but TilauScope reads them as green and does not use those modes. The
+measurement is started on the meter, not from TilauScope.
+
+---
+
 ## Colour meter
 
 **What it adds.** A direct roast-colour reading, feeding the same colour fields as a typed or

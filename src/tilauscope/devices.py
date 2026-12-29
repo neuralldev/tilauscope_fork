@@ -49,7 +49,7 @@ def _niimbot_id(text: str) -> str | None:
     return candidate if _BLE_ID_PATTERN.match(candidate) else None
 _logd: Final[logging.Logger] = logging.getLogger("tilau")
 
-from PyQt6.QtCore    import Qt, pyqtSlot, QSettings, QSize, QStandardPaths
+from PyQt6.QtCore    import Qt, pyqtSlot, QSettings, QSize, QStandardPaths, QTimer
 from PyQt6.QtWidgets import (
     QApplication, QWidget, QCheckBox, QVBoxLayout, QHBoxLayout,
     QLabel, QLineEdit, QFormLayout, QPushButton, QSpinBox, QTabWidget,
@@ -373,7 +373,7 @@ class TilauscopeConfigDlg(QDialog):
         self._build_ui()
 
         # release the BLE scanner on any close path (Esc/reject too)
-        self.finished.connect(lambda _=0: self._unhook_scanner())
+        self.finished.connect(lambda _=0: (self._unhook_scanner(), self._stop_moisture_probe()))
 
         # Wide enough for every tab title (translations included): card
         # margins 2×28 + border 2×2 + slack.
@@ -982,6 +982,26 @@ class TilauscopeConfigDlg(QDialog):
         mmg.addWidget(_field_label(QApplication.translate("tilauscope_devices", "Device:")), 0, 0)
         mmg.addWidget(self.moistureMeterComboBox, 0, 1)
         mmg.addWidget(mm_cell, 0, 2)
+
+        # The M1 encrypts its link and DiFluid publishes no SDK, so its owner pastes the key here
+        # (read from the DiFluid app). It stays on this computer; it is never sent anywhere.
+        from tilauscope import moisturemeters as _mm
+        mmg.addWidget(_field_label(QApplication.translate("tilauscope_devices", "Key:")), 1, 0)
+        self.moistureKeyEdit = QLineEdit(_mm.key_hex())
+        self.moistureKeyEdit.setPlaceholderText(
+            QApplication.translate("tilauscope_devices", "32 hex characters from the DiFluid app"))
+        mmg.addWidget(self.moistureKeyEdit, 1, 1)
+        self.moistureVerifyBtn = QPushButton(QApplication.translate("tilauscope_devices", "Verify"))
+        self.moistureVerifyBtn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.moistureVerifyBtn.clicked.connect(self._verify_moisture_key)
+        mmg.addWidget(self.moistureVerifyBtn, 1, 2)
+        self._moisture_key_status = QLabel()
+        self._moisture_key_status.setWordWrap(True)
+        self._moisture_key_status.setStyleSheet(f"color:{THEME['SUBTEXT']}; font-size:11px; background:transparent;")
+        mmg.addWidget(self._moisture_key_status, 2, 1, 1, 2)
+        self._mm_probe = None          # live key-verification driver, torn down on close
+        self._mm_probe_timer = None
+
         layout.addWidget(mm_group)
 
         # ── Water — AquaGauge ─────────────────────────────────────────────
@@ -2105,6 +2125,89 @@ class TilauscopeConfigDlg(QDialog):
             g.cleared = False
         self._update_status(g)
 
+    # ── moisture meter key — verify against the live M1 ────────────────────
+    def _set_moisture_key_status(self, text: str, colour: str) -> None:
+        self._moisture_key_status.setStyleSheet(f"color:{colour}; font-size:11px; background:transparent;")
+        self._moisture_key_status.setText(text)
+
+    def _stop_moisture_probe(self) -> None:
+        if getattr(self, "_mm_probe", None) is None and getattr(self, "_mm_probe_timer", None) is None:
+            return
+        if self._mm_probe_timer is not None:
+            self._mm_probe_timer.stop()
+            self._mm_probe_timer = None
+        if self._mm_probe is not None:
+            try:
+                self._mm_probe.stop()
+            except Exception:  # pylint: disable=broad-except
+                pass
+            self._mm_probe = None
+        self.moistureVerifyBtn.setEnabled(True)
+
+    @pyqtSlot()
+    def _verify_moisture_key(self) -> None:
+        """Test the pasted key: wake the detected M1 and decode one reading with it."""
+        from tilauscope import moisturemeters
+        text = self.moistureKeyEdit.text()
+        if not moisturemeters.key_format_ok(text):
+            self._set_moisture_key_status(
+                QApplication.translate("tilauscope_devices", "32 hex characters expected."), THEME['WARNING'])
+            return
+        _m = re.search(r'\(([^)]+)\)', self.moistureMeterComboBox.currentText())
+        address = _m.group(1) if _m and _BLE_ID_PATTERN.match(_m.group(1)) else None
+        if address is None:
+            self._set_moisture_key_status(
+                QApplication.translate("tilauscope_devices", "Select the meter above first."), THEME['WARNING'])
+            return
+        self._stop_moisture_probe()
+        self.moistureVerifyBtn.setEnabled(False)
+        self._set_moisture_key_status(
+            QApplication.translate("tilauscope_devices", "Testing — switch the meter on and keep it close…"),
+            THEME['SUBTEXT'])
+        try:
+            from tilauscope.moisturemeters.difluid_m1 import DifluidM1
+            self._mm_probe = DifluidM1(address, key=bytes.fromhex("".join(text.split())))
+            self._mm_probe.connected_signal.connect(self._on_moisture_key_connected)
+            self._mm_probe.reading_signal.connect(self._on_moisture_key_reading)
+            self._mm_probe.start()
+            self._mm_probe_timer = QTimer(self)
+            self._mm_probe_timer.setSingleShot(True)
+            self._mm_probe_timer.timeout.connect(self._on_moisture_key_timeout)
+            # the search waits its turn: this tab's scan (3 s) and each paired device that is switched off
+            # (10 s a try) hold the Bluetooth lock before it, then it needs up to 16 s of its own
+            self._mm_probe_timer.start(45000)
+        except Exception as exc:  # pylint: disable=broad-except
+            _log.exception("moisture key verify failed to start: %s", exc)
+            self._set_moisture_key_status(
+                QApplication.translate("tilauscope_devices", "Could not start the test."), THEME['WARNING'])
+            self._stop_moisture_probe()
+
+    @pyqtSlot()
+    def _on_moisture_key_connected(self) -> None:
+        # the meter sends a reading only once its own button is pressed: ask for it, and leave time to measure
+        self._set_moisture_key_status(
+            QApplication.translate("tilauscope_common", "Fill the cup and press the button"), THEME['SUBTEXT'])
+        # once: a meter that keeps dropping the link and coming back must not push the end of the test away
+        if self._mm_probe_timer is not None and self._mm_probe_timer.interval() < 90000:
+            self._mm_probe_timer.start(90000)
+
+    @pyqtSlot(object)
+    def _on_moisture_key_reading(self, reading) -> None:  # noqa: ANN001
+        self._set_moisture_key_status(
+            QApplication.translate("tilauscope_devices", "Key OK — read {0} %, {1} g/L, {2} °C").format(
+                f"{reading.moisture_pct:.1f}" if reading.moisture_pct is not None else "–",
+                f"{reading.density_gl:.0f}" if reading.density_gl is not None else "–",
+                f"{reading.temperature_c:.1f}" if reading.temperature_c is not None else "–"),
+            THEME['SUCCESS'])
+        self._stop_moisture_probe()
+
+    @pyqtSlot()
+    def _on_moisture_key_timeout(self) -> None:
+        self._set_moisture_key_status(
+            QApplication.translate("tilauscope_devices",
+                "No reading. Check the key, and that the meter is on and nearby."), THEME['WARNING'])
+        self._stop_moisture_probe()
+
     # ── other hardware detected nearby (identify only, no linking) ─────────
 
     def _build_other_section(self, layout: QVBoxLayout) -> None:
@@ -3132,6 +3235,10 @@ class TilauscopeConfigDlg(QDialog):
                     moisturemeters.store(_mm_key, _bid)
                     _log.info("moisturemeters: moisture meter set to %s address=%s", _mm_key, _bid)
         aw.tilauMoistureMeterAddress = moisturemeters.configured_address()  # type: ignore[attr-defined]
+        # the M1 key the owner pasted (empty clears it); kept local, never sent anywhere. Only when edited:
+        # the field also opens empty when the keychain could not be read, and must not erase the key then.
+        if self.moistureKeyEdit.isModified():
+            moisturemeters.store_key(self.moistureKeyEdit.text())
 
         # ── Sensors — AquaGauge ───────────────────────────────────────────
         _ag_txt = self.lebrewRoastSeeAGComboBox.currentText()

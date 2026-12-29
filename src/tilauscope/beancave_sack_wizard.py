@@ -1177,7 +1177,7 @@ class NewSackWizard(QDialog):
         f.addRow(QApplication.translate("tilauscope_common", "Process:"), self.process_combo)
         f.addRow(QApplication.translate("tilauscope_common", "Species:"), self.species_combo)
         f.addRow(QApplication.translate("tilauscope_common", "Varieties:"), self.varieties_combo)
-        if moisturemeters.is_configured():
+        if moisturemeters.can_read():
             # the meter fills density and humidity; without one the fields are typed
             measure_btn = self._ghost_btn("🌾 " + QApplication.translate("tilauscope_common", "Measure"))
             measure_btn.setToolTip(QApplication.translate(

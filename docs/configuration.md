@@ -124,12 +124,22 @@ nothing in progress to watch.
 | **Color & Airflow** | Difluid AirWave (BLE) | Which extractor to use, how fast it may change speed, the fan output, duct limit and mode for each phase, and whether it should emulate an Omniflux colour channel. |
 | **Roaster Link** | Skywalker V2 (TC4-BLE) | Which roaster link to use. |
 | **Color Meter** | Roast colour (Bluetooth) | Which colour meter the roast result form reads, among the [supported colour meters](hardware.md#colour-meter) found nearby. |
+| **Green beans** | Moisture & density (Bluetooth) | Which [moisture & density meter](hardware.md#moisture-density-meter) fills the green bean's moisture, density and temperature before a roast. Below it, a **Key** field (see note). |
 | **Water Quality** | Lebrew AquaGauge (BLE) | Which water probe to use. |
 | **Scale** | Scale (Bluetooth) | Which scale every weight capture reads, among the [supported scales](hardware.md#bluetooth-scale) found nearby. A new choice connects to it when you save. |
 | **Label Printer** | Niimbot (BLE), named after the last printer connected | Which printer to use: a Niimbot B21S, B21 or B1. |
 
 Devices detected nearby but not recognised are listed separately, for identification only — see
 [Getting started](getting-started.md#first-time-setup).
+
+!!! info "Hardware — the moisture & density meter's key"
+    The DiFluid CoffMeter M1 protects its Bluetooth link, and DiFluid does not publish the way to
+    read it, so TilauScope cannot read the meter on its own. If you own an M1, open the meter's own
+    app, copy the device key it shows (32 characters), and paste it in the **Key** field below the
+    meter. **Verify** then connects to the meter and asks you to fill its cup and press its button:
+    the reading it shows confirms the key is right.
+    The key stays on this computer and is never sent anywhere. Without it, the green bean's density
+    is measured with the scale, as before.
 
 !!! info "Hardware — AirWave PID parameters"
     A collapsible **AirWave PID parameters** section under the AirWave group exposes its full gain
@@ -140,7 +150,7 @@ Devices detected nearby but not recognised are listed separately, for identifica
     if airflow needs tuning to a specific room or drum.
 
 
-<!-- CAPTURE 4.5 [scene:config_sensors] — Configuration → SENSORS, Roaster Link group reading "Skywalker V2 (TC4-BLE)" with a
+<!-- CAPTURE 4.5 [scene:config_sensors] — the scene also configures a moisture & density meter with a key, so the Green beans group is present further down the tab. Configuration → SENSORS, Roaster Link group reading "Skywalker V2 (TC4-BLE)" with a
 Skywalker V2 assigned, and at least one other device detected and connected below it. -->
 
 ![the SENSORS tab with at least two devices detected and connected](assets/configuration-4.5.png)

@@ -178,8 +178,7 @@ window.onSnapshot = function (method, d) {
     if (p && p.enabled) send("ambient_connect", p.address);
     devices.probe = p && p.enabled ? p : null;
     // a moisture & density meter takes the place of the scale's density measurement
-    var mm = d.reply.config.devices.moisture;
-    devices.moisture = mm && mm.enabled ? mm : null;
+    devices.moisture = DeviceCards.readableMeter(d.reply.config.devices.moisture);
     $("measure").textContent = (devices.moisture ? "🌾 " : "⚖ ") + tr("Measure");
     // Measure tapped before the configuration was known: switch to the right card now
     if (measuring && devices.moisture) wakeMeter();
@@ -443,7 +442,7 @@ $("moisture").oninput = function () { render(); };
 // meter reports the release (mmReleased), the "connected" it still shows is stale: the page woke it.
 function wakeMeter() {
   mmWoke = mmReleased || !meter || meter.state !== "connected";
-  send("moisture_connect", devices.moisture.address);
+  send("moisture_connect", JSON.stringify({ address: devices.moisture.address, key: devices.moisture.key }));
 }
 function showMeasureCard() {
   $("mmcard").classList.toggle("hidden", !(measuring && devices.moisture));

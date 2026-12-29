@@ -38,6 +38,9 @@ Accounts are named so they are recognisable in Keychain Access:
 ``mqtt:<username>@<host>:<port>``
     One password per broker login.
 
+``moisture:difluid_m1``
+    The link key the owner of a CoffMeter M1 pasted.
+
 Nothing here raises. A keychain that refuses — no backend, a user declining the
 prompt — must not stop a roast, so the value is held for the session only and
 the caller is told through :func:`last_error`. It is never written back to disk.
@@ -70,6 +73,11 @@ def ai_account(client_id: str) -> str:
 def mqtt_account(username: str, host: str, port: int | str) -> str:
     """Keychain account holding the password of one broker login."""
     return f'mqtt:{username}@{host}:{port}'
+
+
+def moisture_account() -> str:
+    """Keychain account holding the moisture meter's link key."""
+    return 'moisture:difluid_m1'
 
 
 def last_error() -> str:

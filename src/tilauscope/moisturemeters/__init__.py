@@ -35,6 +35,9 @@ _logd: Final[logging.Logger] = logging.getLogger("tilau")
 
 MODEL_SETTINGS_KEY: Final[str] = "tilauscope/moisture_meter_model"
 ADDRESS_SETTINGS_KEY: Final[str] = "tilauscope/moisture_meter_address"
+# The CoffMeter M1 encrypts its link; DiFluid publishes no SDK, so the key is not in TilauScope.
+# The owner of an M1 reads it from the DiFluid app and pastes it here (32 hex chars). It is held in the
+# keychain (tilau_secrets), never in the settings: those travel with an exported .aset and a backup.
 
 # Name the M1 shows in DiFluid's CoffeeOS app (user manual); its Bluetooth
 # advertisement is not documented yet, the candidate log catches another name.
@@ -67,7 +70,7 @@ def _m1(address: str) -> "MoistureMeter":
 
 
 MOISTURE_METER_MODELS: Final[tuple[MoistureMeterModel, ...]] = (
-    MoistureMeterModel("difluid_m1", (M1_NAME_PREFIX,), None, _m1),
+    MoistureMeterModel("difluid_m1", (M1_NAME_PREFIX,), None, _m1, reads=True),
 )
 
 
@@ -133,10 +136,43 @@ def is_configured() -> bool:
     return model_by_key(configured_model_key()) is not None and configured_address() is not None
 
 
-def configured_meter_reads() -> bool:
-    """The configured meter's driver decodes results, so it alone can stand in for the scale's density."""
+def key_format_ok(hex_text: str | None) -> bool:
+    """A paste is a usable key only as 32 hex characters (AES-128), spaces ignored."""
+    cleaned = "".join((hex_text or "").split())
+    if len(cleaned) != 32:
+        return False
+    try:
+        bytes.fromhex(cleaned)
+    except ValueError:
+        return False
+    return True
+
+
+def configured_key() -> bytes | None:
+    """The 16-byte key for the configured meter, or None when none was pasted or it is malformed."""
+    hex_text = key_hex()
+    return bytes.fromhex("".join(hex_text.split())) if key_format_ok(hex_text) else None
+
+
+def key_hex() -> str:
+    """The stored key text as the user pasted it (for the settings field)."""
+    from tilauscope.tilau_secrets import get_secret, moisture_account
+    return get_secret(moisture_account())
+
+
+def store_key(hex_text: str | None) -> None:
+    from tilauscope.tilau_secrets import moisture_account, set_secret
+    cleaned = "".join((hex_text or "").split())
+    if cleaned != key_hex():
+        set_secret(moisture_account(), cleaned)   # an empty key is deleted
+
+
+def can_read() -> bool:
+    """The configured meter can decode a measurement: detected, saved, and its key is set.
+    The capture screens offer it in place of the scale only then; otherwise the scale stands in."""
     m = model_by_key(configured_model_key())
-    return m is not None and m.reads
+    return (m is not None and m.reads and configured_address() is not None
+            and configured_key() is not None)
 
 
 def create_moisture_meter(key: str | None, address: str) -> "MoistureMeter | None":

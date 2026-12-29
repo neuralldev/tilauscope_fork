@@ -208,443 +208,6 @@
 </context><context>
     <name>Button</name>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
-        <location filename="../tilauscope/window/build.py" line="1083" />
-        <location filename="../tilauscope/config_controls_tab.py" line="241" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
-        <source>COOL END</source>
-        <translation>쿨엔드</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/dialogs.py" line="980" />
-        <location filename="../artisanlib/dialogs.py" line="912" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="23" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="23" />
-        <source>No</source>
-        <translation>아니요</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/ports.py" line="346" />
-        <location filename="../artisanlib/ports.py" line="173" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="26" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3313" />
-        <location filename="../tilauscope/displayscope.py" line="1189" />
-        <location filename="../tilauscope/webclient.py" line="994" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="26" />
-        <source>Stop</source>
-        <translation>중지</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1779" />
-        <location filename="../artisanlib/devices.py" line="1694" />
-        <location filename="../artisanlib/roast_properties.py" line="1275" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="39" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="39" />
-        <source>Tare</source>
-        <translation>살갈퀴</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/wheels.py" line="220" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="40" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="40" />
-        <source>Open</source>
-        <translation>열기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/cup_profile.py" line="122" />
-        <location filename="../artisanlib/devices.py" line="314" />
-        <location filename="../artisanlib/alarms.py" line="102" />
-        <location filename="../artisanlib/dialogs.py" line="1232" />
-        <location filename="../artisanlib/statistics.py" line="297" />
-        <location filename="../artisanlib/roast_properties.py" line="794" />
-        <location filename="../artisanlib/events.py" line="732" />
-        <location filename="../artisanlib/comparator.py" line="1006" />
-        <location filename="../artisanlib/wheels.py" line="162" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="53" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="634" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="450" />
-        <location filename="../tilauscope/alarms.py" line="1702" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="53" />
-        <source>Add</source>
-        <translation>추가</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="138" />
-        <location filename="../artisanlib/dialogs.py" line="826" />
-        <location filename="../artisanlib/dialogs.py" line="753" />
-        <location filename="../artisanlib/events.py" line="808" />
-        <location filename="../artisanlib/pid_dialogs.py" line="2918" />
-        <location filename="../artisanlib/pid_dialogs.py" line="974" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="54" />
-        <location filename="../tilauscope/alarms.py" line="1410" />
-        <location filename="../tilauscope/tilauscope_types.py" line="563" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="54" />
-        <source>Save</source>
-        <translation>저장</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/dashboard.py" line="356" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="76" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="76" />
-        <source>Create</source>
-        <translation>만들기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/dialogs.py" line="1248" />
-        <location filename="../artisanlib/dialogs.py" line="981" />
-        <location filename="../artisanlib/dialogs.py" line="916" />
-        <location filename="../artisanlib/dialogs.py" line="827" />
-        <location filename="../artisanlib/dialogs.py" line="761" />
-        <location filename="../artisanlib/dialogs.py" line="656" />
-        <location filename="../artisanlib/dialogs.py" line="617" />
-        <location filename="../artisanlib/dialogs.py" line="123" />
-        <location filename="../artisanlib/comm.py" line="245" />
-        <location filename="../artisanlib/pid_dialogs.py" line="3190" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="77" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="939" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="875" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="858" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="692" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="224" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="139" />
-        <location filename="../tilauscope/graph/milestone_edit.py" line="462" />
-        <location filename="../tilauscope/cave/printing.py" line="746" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1125" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="402" />
-        <location filename="../tilauscope/cave/blend_dialog.py" line="341" />
-        <location filename="../tilauscope/cave/blends.py" line="353" />
-        <location filename="../tilauscope/cave/widgets.py" line="926" />
-        <location filename="../tilauscope/cave/tasting_dialog.py" line="238" />
-        <location filename="../tilauscope/cave/ambient.py" line="167" />
-        <location filename="../tilauscope/cave/blends_view.py" line="590" />
-        <location filename="../tilauscope/cave/viewer.py" line="1837" />
-        <location filename="../tilauscope/backup_dialog.py" line="372" />
-        <location filename="../tilauscope/backup_dialog.py" line="82" />
-        <location filename="../tilauscope/moisture_window.py" line="258" />
-        <location filename="../tilauscope/devices.py" line="513" />
-        <location filename="../tilauscope/alarms.py" line="2014" />
-        <location filename="../tilauscope/tilau_updater.py" line="636" />
-        <location filename="../tilauscope/sack_manager.py" line="623" />
-        <location filename="../tilauscope/sack_manager.py" line="473" />
-        <location filename="../tilauscope/sack_manager.py" line="292" />
-        <location filename="../tilauscope/pid_autotune.py" line="2785" />
-        <location filename="../tilauscope/pid_autotune.py" line="2662" />
-        <location filename="../tilauscope/displayscope.py" line="1188" />
-        <location filename="../tilauscope/alog_repair.py" line="1081" />
-        <location filename="../tilauscope/alog_repair.py" line="739" />
-        <location filename="../tilauscope/tilauscope_types.py" line="1150" />
-        <location filename="../tilauscope/tilauscope_types.py" line="560" />
-        <location filename="../tilauscope/roast_properties.py" line="6130" />
-        <location filename="../tilauscope/roast_properties.py" line="5020" />
-        <location filename="../tilauscope/roast_properties.py" line="3013" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="266" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="1858" />
-        <location filename="../tilauscope/webclient.py" line="996" />
-        <location filename="../tilauscope/coffee_share_dialog.py" line="276" />
-        <location filename="../tilauscope/coffee_share_dialog.py" line="99" />
-        <location filename="../tilauscope/onboarding.py" line="797" />
-        <location filename="../tilauscope/custom_buttons.py" line="1076" />
-        <location filename="../tilauscope/custom_buttons.py" line="399" />
-        <location filename="../tilauscope/ai_support.py" line="579" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="1231" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="429" />
-        <location filename="../tilauscope/library_tab.py" line="1218" />
-        <location filename="../tilauscope/library_tab.py" line="452" />
-        <location filename="../plus/blend.py" line="165" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="77" />
-        <source>Cancel</source>
-        <translation>취소</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/dialogs.py" line="1570" />
-        <location filename="../artisanlib/dialogs.py" line="1247" />
-        <location filename="../artisanlib/dialogs.py" line="655" />
-        <location filename="../artisanlib/dialogs.py" line="606" />
-        <location filename="../artisanlib/dialogs.py" line="195" />
-        <location filename="../artisanlib/dialogs.py" line="122" />
-        <location filename="../artisanlib/comm.py" line="244" />
-        <location filename="../artisanlib/pid_dialogs.py" line="2938" />
-        <location filename="../artisanlib/pid_dialogs.py" line="2038" />
-        <location filename="../artisanlib/pid_dialogs.py" line="997" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="80" />
-        <location filename="../plus/schedule.py" line="2390" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="80" />
-        <source>OK</source>
-        <translation>OK</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/cup_profile.py" line="129" />
-        <location filename="../artisanlib/devices.py" line="341" />
-        <location filename="../artisanlib/alarms.py" line="117" />
-        <location filename="../artisanlib/dialogs.py" line="1237" />
-        <location filename="../artisanlib/statistics.py" line="305" />
-        <location filename="../artisanlib/roast_properties.py" line="800" />
-        <location filename="../artisanlib/events.py" line="740" />
-        <location filename="../artisanlib/comparator.py" line="1012" />
-        <location filename="../artisanlib/wheels.py" line="169" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="95" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="458" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1124" />
-        <location filename="../tilauscope/cave/blends.py" line="353" />
-        <location filename="../tilauscope/devices.py" line="2293" />
-        <location filename="../tilauscope/alarms.py" line="1709" />
-        <location filename="../tilauscope/alarms.py" line="1536" />
-        <location filename="../tilauscope/custom_buttons.py" line="1077" />
-        <location filename="../tilauscope/custom_buttons.py" line="433" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="95" />
-        <source>Delete</source>
-        <translation>삭제</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/transposer.py" line="147" />
-        <location filename="../artisanlib/designer.py" line="289" />
-        <location filename="../artisanlib/roast_properties.py" line="6113" />
-        <location filename="../artisanlib/events.py" line="4164" />
-        <location filename="../artisanlib/events.py" line="1324" />
-        <location filename="../tilauscope/graph/milestone_edit.py" line="466" />
-        <location filename="../tilauscope/cave/viewer.py" line="2024" />
-        <location filename="../tilauscope/custom_buttons.py" line="407" />
-        <location filename="../plus/blend.py" line="147" />
-        <source>Apply</source>
-        <translation type="unfinished">적용</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2012" />
-        <source>CREATE SCHEDULE</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/dashboard.py" line="321" />
-        <location filename="../plus/schedule.py" line="2481" />
-        <source>LOGIN TO UNLOCK</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/visualalarm.py" line="161" />
-        <source>Generate explanation (AI)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/visualalarm.py" line="189" />
-        <source>Auto-center timeline</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="109" />
-        <location filename="../artisanlib/statistics.py" line="313" />
-        <location filename="../artisanlib/events.py" line="748" />
-        <location filename="../tilauscope/custom_buttons.py" line="479" />
-        <source>Insert</source>
-        <translation>끼워 넣기</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/alarms.py" line="1524" />
-        <location filename="../tilauscope/pairing_dialog.py" line="336" />
-        <source>Rename</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/designer.py" line="286" />
-        <location filename="../artisanlib/wheels.py" line="229" />
-        <location filename="../artisanlib/wheels.py" line="84" />
-        <location filename="../tilauscope/widgets/card_dialog.py" line="115" />
-        <location filename="../tilauscope/backup_dialog.py" line="480" />
-        <location filename="../tilauscope/backup_dialog.py" line="437" />
-        <location filename="../tilauscope/alarms.py" line="1754" />
-        <location filename="../tilauscope/alarms.py" line="1477" />
-        <location filename="../tilauscope/about_dialog.py" line="190" />
-        <location filename="../tilauscope/alog_repair.py" line="996" />
-        <location filename="../tilauscope/tilau_privacy_ui.py" line="342" />
-        <location filename="../tilauscope/roast_properties.py" line="6888" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="1998" />
-        <location filename="../tilauscope/qr_scan.py" line="324" />
-        <source>Close</source>
-        <translation type="unfinished">닫기</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5009" />
-        <location filename="../artisanlib/main.py" line="3143" />
-        <location filename="../tilauscope/window/build.py" line="1076" />
-        <location filename="../tilauscope/config_controls_tab.py" line="234" />
-        <location filename="../tilauscope/roast_plan_model.py" line="808" />
-        <location filename="../tilauscope/roast_properties.py" line="2247" />
-        <source>CHARGE</source>
-        <translation>투입</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5011" />
-        <location filename="../tilauscope/window/build.py" line="1077" />
-        <location filename="../tilauscope/config_controls_tab.py" line="235" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1639" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1420" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1141" />
-        <location filename="../tilauscope/roast_plan_model.py" line="808" />
-        <location filename="../tilauscope/roast_plan_model.py" line="681" />
-        <location filename="../tilauscope/roast_properties.py" line="2249" />
-        <source>DRY END</source>
-        <translation>드라잉구간끝</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5012" />
-        <location filename="../tilauscope/window/build.py" line="1078" />
-        <location filename="../tilauscope/config_controls_tab.py" line="236" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1640" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1420" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1276" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1142" />
-        <location filename="../tilauscope/roast_plan_model.py" line="808" />
-        <location filename="../tilauscope/roast_plan_model.py" line="682" />
-        <location filename="../tilauscope/roast_properties.py" line="2251" />
-        <source>FC START</source>
-        <translation>1차크랙 시작</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5014" />
-        <location filename="../artisanlib/main.py" line="3165" />
-        <location filename="../tilauscope/window/build.py" line="1082" />
-        <location filename="../tilauscope/config_controls_tab.py" line="240" />
-        <location filename="../tilauscope/roast_plan_model.py" line="808" />
-        <location filename="../tilauscope/roast_properties.py" line="2253" />
-        <source>DROP</source>
-        <translation>배출</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/colors.py" line="104" />
-        <location filename="../artisanlib/colors.py" line="94" />
-        <location filename="../artisanlib/colors.py" line="83" />
-        <location filename="../artisanlib/colors.py" line="73" />
-        <location filename="../tilauscope/roast_asssistant.py" line="1995" />
-        <location filename="../tilauscope/roast_properties.py" line="3732" />
-        <source>BT</source>
-        <translation type="unfinished">BT</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/colors.py" line="99" />
-        <location filename="../artisanlib/colors.py" line="89" />
-        <location filename="../artisanlib/colors.py" line="78" />
-        <location filename="../artisanlib/colors.py" line="68" />
-        <location filename="../tilauscope/roast_asssistant.py" line="1996" />
-        <location filename="../tilauscope/roast_properties.py" line="3738" />
-        <source>ET</source>
-        <translation type="unfinished">ET</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/build.py" line="573" />
-        <location filename="../tilauscope/displayscope.py" line="802" />
-        <source>MONITOR</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/displayscope.py" line="806" />
-        <source>STOP</source>
-        <translation type="unfinished">멈추다</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="14664" />
-        <location filename="../artisanlib/canvas.py" line="11656" />
-        <location filename="../artisanlib/canvas.py" line="7936" />
-        <location filename="../artisanlib/main.py" line="3094" />
-        <location filename="../tilauscope/window/build.py" line="585" />
-        <location filename="../tilauscope/config_controls_tab.py" line="307" />
-        <location filename="../tilauscope/displayscope.py" line="807" />
-        <source>START</source>
-        <translation>시작</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/alarms.py" line="2015" />
-        <source>Overwrite</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/window/build.py" line="1079" />
-        <location filename="../tilauscope/config_controls_tab.py" line="237" />
-        <source>FC END</source>
-        <translation type="unfinished">1차크랙 끝</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/build.py" line="1080" />
-        <location filename="../tilauscope/config_controls_tab.py" line="238" />
-        <source>SC START</source>
-        <translation type="unfinished">2차크랙 시작</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/build.py" line="1081" />
-        <location filename="../tilauscope/config_controls_tab.py" line="239" />
-        <source>SC END</source>
-        <translation type="unfinished">2차크랙 끝</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="3106" />
-        <location filename="../tilauscope/window/build.py" line="597" />
-        <location filename="../tilauscope/config_controls_tab.py" line="265" />
-        <source>RESET</source>
-        <translation>초기화</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="13840" />
-        <location filename="../artisanlib/canvas.py" line="7930" />
-        <location filename="../artisanlib/main.py" line="3082" />
-        <location filename="../tilauscope/config_controls_tab.py" line="267" />
-        <source>ON</source>
-        <translation>준비</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="14553" />
-        <location filename="../artisanlib/canvas.py" line="13619" />
-        <location filename="../tilauscope/config_controls_tab.py" line="269" />
-        <source>OFF</source>
-        <translation>끄기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="180" />
-        <location filename="../artisanlib/devices.py" line="159" />
-        <location filename="../tilauscope/cave/printing.py" line="1149" />
-        <location filename="../tilauscope/cave/printing.py" line="1042" />
-        <source>Select</source>
-        <translation type="unfinished">선택</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/colors.py" line="162" />
-        <location filename="../artisanlib/canvas.py" line="11815" />
-        <location filename="../tilauscope/window/build.py" line="841" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="130" />
-        <source>Drying Phase</source>
-        <translation type="unfinished">드라잉 구간</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/colors.py" line="177" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="131" />
-        <source>Cooling Phase</source>
-        <translation type="unfinished">쿨링구간</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/build.py" line="609" />
-        <source>BEAN CAVE</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/colors.py" line="172" />
-        <location filename="../artisanlib/canvas.py" line="11800" />
-        <location filename="../tilauscope/window/build.py" line="843" />
-        <source>Finishing Phase</source>
-        <translation type="unfinished">끝내기 구간</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/widgets/dialogs.py" line="170" />
-        <source>Cancel Roasting</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/widgets/dialogs.py" line="172" />
-        <source>Deactivate all and Roast</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/widgets/dialogs.py" line="174" />
-        <source>Continue as is</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../artisanlib/colors.py" line="594" />
         <location filename="../artisanlib/designer.py" line="297" />
         <location filename="../artisanlib/phases.py" line="138" />
@@ -658,6 +221,24 @@
         <translation>기본값으로 복원</translation>
     </message>
     <message>
+        <location filename="../tilauscope/widgets/card_dialog.py" line="115" />
+        <location filename="../tilauscope/backup_dialog.py" line="480" />
+        <location filename="../tilauscope/backup_dialog.py" line="437" />
+        <location filename="../tilauscope/alarms.py" line="1754" />
+        <location filename="../tilauscope/alarms.py" line="1477" />
+        <location filename="../tilauscope/about_dialog.py" line="190" />
+        <location filename="../tilauscope/alog_repair.py" line="996" />
+        <location filename="../tilauscope/tilau_privacy_ui.py" line="342" />
+        <location filename="../tilauscope/roast_properties.py" line="6888" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="1998" />
+        <location filename="../tilauscope/qr_scan.py" line="324" />
+        <location filename="../artisanlib/designer.py" line="286" />
+        <location filename="../artisanlib/wheels.py" line="229" />
+        <location filename="../artisanlib/wheels.py" line="84" />
+        <source>Close</source>
+        <translation type="unfinished">닫기</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/wheels.py" line="141" />
         <source>Line Color</source>
         <translation type="unfinished">라인 색상</translation>
@@ -666,6 +247,47 @@
         <location filename="../artisanlib/wheels.py" line="147" />
         <source>Text Color</source>
         <translation type="unfinished">글자 색상</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="53" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="53" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="634" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="450" />
+        <location filename="../tilauscope/alarms.py" line="1702" />
+        <location filename="../artisanlib/cup_profile.py" line="122" />
+        <location filename="../artisanlib/devices.py" line="314" />
+        <location filename="../artisanlib/alarms.py" line="102" />
+        <location filename="../artisanlib/dialogs.py" line="1232" />
+        <location filename="../artisanlib/statistics.py" line="297" />
+        <location filename="../artisanlib/roast_properties.py" line="794" />
+        <location filename="../artisanlib/events.py" line="732" />
+        <location filename="../artisanlib/comparator.py" line="1006" />
+        <location filename="../artisanlib/wheels.py" line="162" />
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="95" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="95" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="458" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1124" />
+        <location filename="../tilauscope/cave/blends.py" line="353" />
+        <location filename="../tilauscope/devices.py" line="2396" />
+        <location filename="../tilauscope/alarms.py" line="1709" />
+        <location filename="../tilauscope/alarms.py" line="1536" />
+        <location filename="../tilauscope/custom_buttons.py" line="1077" />
+        <location filename="../tilauscope/custom_buttons.py" line="433" />
+        <location filename="../artisanlib/cup_profile.py" line="129" />
+        <location filename="../artisanlib/devices.py" line="341" />
+        <location filename="../artisanlib/alarms.py" line="117" />
+        <location filename="../artisanlib/dialogs.py" line="1237" />
+        <location filename="../artisanlib/statistics.py" line="305" />
+        <location filename="../artisanlib/roast_properties.py" line="800" />
+        <location filename="../artisanlib/events.py" line="740" />
+        <location filename="../artisanlib/comparator.py" line="1012" />
+        <location filename="../artisanlib/wheels.py" line="169" />
+        <source>Delete</source>
+        <translation>삭제</translation>
     </message>
     <message>
         <location filename="../artisanlib/wheels.py" line="198" />
@@ -677,6 +299,13 @@
         <location filename="../artisanlib/wheels.py" line="206" />
         <source>Save Image</source>
         <translation type="unfinished">이미지 저장</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="40" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="40" />
+        <location filename="../artisanlib/wheels.py" line="220" />
+        <source>Open</source>
+        <translation>열기</translation>
     </message>
     <message>
         <location filename="../artisanlib/dashboard.py" line="319" />
@@ -712,6 +341,37 @@
         <location filename="../artisanlib/pid_dialogs.py" line="967" />
         <source>Load</source>
         <translation type="unfinished">불러오기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="54" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="54" />
+        <location filename="../tilauscope/alarms.py" line="1410" />
+        <location filename="../tilauscope/tilauscope_types.py" line="563" />
+        <location filename="../artisanlib/alarms.py" line="138" />
+        <location filename="../artisanlib/dialogs.py" line="826" />
+        <location filename="../artisanlib/dialogs.py" line="753" />
+        <location filename="../artisanlib/events.py" line="808" />
+        <location filename="../artisanlib/pid_dialogs.py" line="2918" />
+        <location filename="../artisanlib/pid_dialogs.py" line="974" />
+        <source>Save</source>
+        <translation>저장</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="80" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="80" />
+        <location filename="../plus/schedule.py" line="2390" />
+        <location filename="../artisanlib/dialogs.py" line="1570" />
+        <location filename="../artisanlib/dialogs.py" line="1247" />
+        <location filename="../artisanlib/dialogs.py" line="655" />
+        <location filename="../artisanlib/dialogs.py" line="606" />
+        <location filename="../artisanlib/dialogs.py" line="195" />
+        <location filename="../artisanlib/dialogs.py" line="122" />
+        <location filename="../artisanlib/comm.py" line="244" />
+        <location filename="../artisanlib/pid_dialogs.py" line="2938" />
+        <location filename="../artisanlib/pid_dialogs.py" line="2038" />
+        <location filename="../artisanlib/pid_dialogs.py" line="997" />
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="999" />
@@ -926,6 +586,72 @@
         <translation type="unfinished">PID들 쓰기</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="77" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="77" />
+        <location filename="../plus/blend.py" line="165" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="939" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="875" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="858" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="692" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="224" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="139" />
+        <location filename="../tilauscope/graph/milestone_edit.py" line="462" />
+        <location filename="../tilauscope/cave/printing.py" line="746" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1125" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="402" />
+        <location filename="../tilauscope/cave/blend_dialog.py" line="341" />
+        <location filename="../tilauscope/cave/blends.py" line="353" />
+        <location filename="../tilauscope/cave/widgets.py" line="926" />
+        <location filename="../tilauscope/cave/tasting_dialog.py" line="238" />
+        <location filename="../tilauscope/cave/ambient.py" line="167" />
+        <location filename="../tilauscope/cave/blends_view.py" line="590" />
+        <location filename="../tilauscope/cave/viewer.py" line="1837" />
+        <location filename="../tilauscope/backup_dialog.py" line="372" />
+        <location filename="../tilauscope/backup_dialog.py" line="82" />
+        <location filename="../tilauscope/moisture_window.py" line="258" />
+        <location filename="../tilauscope/devices.py" line="513" />
+        <location filename="../tilauscope/alarms.py" line="2014" />
+        <location filename="../tilauscope/tilau_updater.py" line="636" />
+        <location filename="../tilauscope/sack_manager.py" line="623" />
+        <location filename="../tilauscope/sack_manager.py" line="473" />
+        <location filename="../tilauscope/sack_manager.py" line="292" />
+        <location filename="../tilauscope/pid_autotune.py" line="2785" />
+        <location filename="../tilauscope/pid_autotune.py" line="2662" />
+        <location filename="../tilauscope/displayscope.py" line="1188" />
+        <location filename="../tilauscope/alog_repair.py" line="1081" />
+        <location filename="../tilauscope/alog_repair.py" line="739" />
+        <location filename="../tilauscope/tilauscope_types.py" line="1150" />
+        <location filename="../tilauscope/tilauscope_types.py" line="560" />
+        <location filename="../tilauscope/roast_properties.py" line="6130" />
+        <location filename="../tilauscope/roast_properties.py" line="5020" />
+        <location filename="../tilauscope/roast_properties.py" line="3013" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="266" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="1858" />
+        <location filename="../tilauscope/webclient.py" line="996" />
+        <location filename="../tilauscope/coffee_share_dialog.py" line="276" />
+        <location filename="../tilauscope/coffee_share_dialog.py" line="99" />
+        <location filename="../tilauscope/onboarding.py" line="797" />
+        <location filename="../tilauscope/custom_buttons.py" line="1076" />
+        <location filename="../tilauscope/custom_buttons.py" line="399" />
+        <location filename="../tilauscope/ai_support.py" line="579" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="1231" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="429" />
+        <location filename="../tilauscope/library_tab.py" line="1218" />
+        <location filename="../tilauscope/library_tab.py" line="452" />
+        <location filename="../artisanlib/dialogs.py" line="1248" />
+        <location filename="../artisanlib/dialogs.py" line="981" />
+        <location filename="../artisanlib/dialogs.py" line="916" />
+        <location filename="../artisanlib/dialogs.py" line="827" />
+        <location filename="../artisanlib/dialogs.py" line="761" />
+        <location filename="../artisanlib/dialogs.py" line="656" />
+        <location filename="../artisanlib/dialogs.py" line="617" />
+        <location filename="../artisanlib/dialogs.py" line="123" />
+        <location filename="../artisanlib/comm.py" line="245" />
+        <location filename="../artisanlib/pid_dialogs.py" line="3190" />
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3272" />
         <source>Set ET PID to MM:SS time units</source>
         <translation type="unfinished">ET PID 시간 MM:SS표시하기</translation>
@@ -971,6 +697,14 @@
         <translation type="unfinished">테이블 복사</translation>
     </message>
     <message>
+        <location filename="../tilauscope/custom_buttons.py" line="479" />
+        <location filename="../artisanlib/alarms.py" line="109" />
+        <location filename="../artisanlib/statistics.py" line="313" />
+        <location filename="../artisanlib/events.py" line="748" />
+        <source>Insert</source>
+        <translation>끼워 넣기</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/events.py" line="780" />
         <source>Store Palette</source>
         <translation type="unfinished" />
@@ -981,6 +715,19 @@
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../plus/blend.py" line="147" />
+        <location filename="../tilauscope/graph/milestone_edit.py" line="466" />
+        <location filename="../tilauscope/cave/viewer.py" line="2024" />
+        <location filename="../tilauscope/custom_buttons.py" line="407" />
+        <location filename="../artisanlib/transposer.py" line="147" />
+        <location filename="../artisanlib/designer.py" line="289" />
+        <location filename="../artisanlib/roast_properties.py" line="6113" />
+        <location filename="../artisanlib/events.py" line="4164" />
+        <location filename="../artisanlib/events.py" line="1324" />
+        <source>Apply</source>
+        <translation type="unfinished">적용</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/ports.py" line="384" />
         <location filename="../artisanlib/ports.py" line="334" />
         <location filename="../artisanlib/ports.py" line="294" />
@@ -989,6 +736,17 @@
         <location filename="../artisanlib/ports.py" line="115" />
         <source>Start</source>
         <translation type="unfinished">시</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="26" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="26" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3313" />
+        <location filename="../tilauscope/displayscope.py" line="1189" />
+        <location filename="../tilauscope/webclient.py" line="994" />
+        <location filename="../artisanlib/ports.py" line="346" />
+        <location filename="../artisanlib/ports.py" line="173" />
+        <source>Stop</source>
+        <translation>중지</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="1763" />
@@ -1044,6 +802,15 @@
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="39" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="39" />
+        <location filename="../artisanlib/devices.py" line="1779" />
+        <location filename="../artisanlib/devices.py" line="1694" />
+        <location filename="../artisanlib/roast_properties.py" line="1275" />
+        <source>Tare</source>
+        <translation>살갈퀴</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="1818" />
         <location filename="../artisanlib/roast_properties.py" line="1312" />
         <source>defects</source>
@@ -1072,6 +839,19 @@
         <location filename="../artisanlib/dashboard.py" line="318" />
         <source>Compare</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2481" />
+        <location filename="../artisanlib/dashboard.py" line="321" />
+        <source>LOGIN TO UNLOCK</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="76" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="76" />
+        <location filename="../artisanlib/dashboard.py" line="356" />
+        <source>Create</source>
+        <translation>만들기</translation>
     </message>
     <message>
         <location filename="../artisanlib/dashboard.py" line="368" />
@@ -1181,6 +961,14 @@ Extra Device</source>
         <translation type="unfinished">예</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="23" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="23" />
+        <location filename="../artisanlib/dialogs.py" line="980" />
+        <location filename="../artisanlib/dialogs.py" line="912" />
+        <source>No</source>
+        <translation>아니요</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/alarms.py" line="90" />
         <source>All On</source>
         <translation type="unfinished">모두 켜기</translation>
@@ -1207,9 +995,45 @@ Extra Device</source>
         <translation type="unfinished">텍스트</translation>
     </message>
     <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="267" />
+        <location filename="../artisanlib/canvas.py" line="13840" />
+        <location filename="../artisanlib/canvas.py" line="7930" />
+        <location filename="../artisanlib/main.py" line="3082" />
+        <source>ON</source>
+        <translation>준비</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="585" />
+        <location filename="../tilauscope/config_controls_tab.py" line="307" />
+        <location filename="../tilauscope/displayscope.py" line="807" />
+        <location filename="../artisanlib/canvas.py" line="14664" />
+        <location filename="../artisanlib/canvas.py" line="11656" />
+        <location filename="../artisanlib/canvas.py" line="7936" />
+        <location filename="../artisanlib/main.py" line="3094" />
+        <source>START</source>
+        <translation>시작</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="597" />
+        <location filename="../tilauscope/config_controls_tab.py" line="265" />
+        <location filename="../artisanlib/main.py" line="3106" />
+        <source>RESET</source>
+        <translation>초기화</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="3116" />
         <source>CONTROL</source>
         <translation>제어</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5009" />
+        <location filename="../tilauscope/window/build.py" line="1076" />
+        <location filename="../tilauscope/config_controls_tab.py" line="234" />
+        <location filename="../tilauscope/roast_plan_model.py" line="808" />
+        <location filename="../tilauscope/roast_properties.py" line="2247" />
+        <location filename="../artisanlib/main.py" line="3143" />
+        <source>CHARGE</source>
+        <translation>투입</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="3148" />
@@ -1234,6 +1058,16 @@ START</source>
         <source>SC
 END</source>
         <translation>2차크랙 끝</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5014" />
+        <location filename="../tilauscope/window/build.py" line="1082" />
+        <location filename="../tilauscope/config_controls_tab.py" line="240" />
+        <location filename="../tilauscope/roast_plan_model.py" line="808" />
+        <location filename="../tilauscope/roast_properties.py" line="2253" />
+        <location filename="../artisanlib/main.py" line="3165" />
+        <source>DROP</source>
+        <translation>배출</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="3170" />
@@ -1283,16 +1117,66 @@ END</source>
         <translation>쿨링 종료</translation>
     </message>
     <message>
+        <location filename="../tilauscope/cave/printing.py" line="1149" />
+        <location filename="../tilauscope/cave/printing.py" line="1042" />
+        <location filename="../artisanlib/devices.py" line="180" />
+        <location filename="../artisanlib/devices.py" line="159" />
+        <source>Select</source>
+        <translation type="unfinished">선택</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/devices.py" line="1524" />
         <location filename="../artisanlib/devices.py" line="347" />
         <source>Update profile</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../tilauscope/window/build.py" line="843" />
+        <location filename="../artisanlib/colors.py" line="172" />
+        <location filename="../artisanlib/canvas.py" line="11800" />
+        <source>Finishing Phase</source>
+        <translation type="unfinished">끝내기 구간</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/colors.py" line="167" />
         <location filename="../artisanlib/canvas.py" line="11808" />
         <source>Maillard Phase</source>
         <translation type="unfinished">마이야드 구간</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="841" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="130" />
+        <location filename="../artisanlib/colors.py" line="162" />
+        <location filename="../artisanlib/canvas.py" line="11815" />
+        <source>Drying Phase</source>
+        <translation type="unfinished">드라잉 구간</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="269" />
+        <location filename="../artisanlib/canvas.py" line="14553" />
+        <location filename="../artisanlib/canvas.py" line="13619" />
+        <source>OFF</source>
+        <translation>끄기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="1996" />
+        <location filename="../tilauscope/roast_properties.py" line="3738" />
+        <location filename="../artisanlib/colors.py" line="99" />
+        <location filename="../artisanlib/colors.py" line="89" />
+        <location filename="../artisanlib/colors.py" line="78" />
+        <location filename="../artisanlib/colors.py" line="68" />
+        <source>ET</source>
+        <translation type="unfinished">ET</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="1995" />
+        <location filename="../tilauscope/roast_properties.py" line="3732" />
+        <location filename="../artisanlib/colors.py" line="104" />
+        <location filename="../artisanlib/colors.py" line="94" />
+        <location filename="../artisanlib/colors.py" line="83" />
+        <location filename="../artisanlib/colors.py" line="73" />
+        <source>BT</source>
+        <translation type="unfinished">BT</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="110" />
@@ -1323,6 +1207,12 @@ END</source>
         <location filename="../artisanlib/colors.py" line="157" />
         <source>X Label</source>
         <translation type="unfinished">X축 라벨</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="131" />
+        <location filename="../artisanlib/colors.py" line="177" />
+        <source>Cooling Phase</source>
+        <translation type="unfinished">쿨링구간</translation>
     </message>
     <message>
         <location filename="../artisanlib/colors.py" line="182" />
@@ -1439,6 +1329,116 @@ END</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../tilauscope/visualalarm.py" line="161" />
+        <source>Generate explanation (AI)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/visualalarm.py" line="189" />
+        <source>Auto-center timeline</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="1524" />
+        <location filename="../tilauscope/pairing_dialog.py" line="336" />
+        <source>Rename</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5011" />
+        <location filename="../tilauscope/window/build.py" line="1077" />
+        <location filename="../tilauscope/config_controls_tab.py" line="235" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1639" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1420" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1141" />
+        <location filename="../tilauscope/roast_plan_model.py" line="808" />
+        <location filename="../tilauscope/roast_plan_model.py" line="681" />
+        <location filename="../tilauscope/roast_properties.py" line="2249" />
+        <source>DRY END</source>
+        <translation>드라잉구간끝</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="5012" />
+        <location filename="../tilauscope/window/build.py" line="1078" />
+        <location filename="../tilauscope/config_controls_tab.py" line="236" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1640" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1420" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1276" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1142" />
+        <location filename="../tilauscope/roast_plan_model.py" line="808" />
+        <location filename="../tilauscope/roast_plan_model.py" line="682" />
+        <location filename="../tilauscope/roast_properties.py" line="2251" />
+        <source>FC START</source>
+        <translation>1차크랙 시작</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="573" />
+        <location filename="../tilauscope/displayscope.py" line="802" />
+        <source>MONITOR</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/displayscope.py" line="806" />
+        <source>STOP</source>
+        <translation type="unfinished">멈추다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="2015" />
+        <source>Overwrite</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="1079" />
+        <location filename="../tilauscope/config_controls_tab.py" line="237" />
+        <source>FC END</source>
+        <translation type="unfinished">1차크랙 끝</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="1080" />
+        <location filename="../tilauscope/config_controls_tab.py" line="238" />
+        <source>SC START</source>
+        <translation type="unfinished">2차크랙 시작</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="1081" />
+        <location filename="../tilauscope/config_controls_tab.py" line="239" />
+        <source>SC END</source>
+        <translation type="unfinished">2차크랙 끝</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
+        <location filename="../tilauscope/window/build.py" line="1083" />
+        <location filename="../tilauscope/config_controls_tab.py" line="241" />
+        <source>COOL END</source>
+        <translation>쿨엔드</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="609" />
+        <source>BEAN CAVE</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/widgets/dialogs.py" line="170" />
+        <source>Cancel Roasting</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/widgets/dialogs.py" line="172" />
+        <source>Deactivate all and Roast</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/widgets/dialogs.py" line="174" />
+        <source>Continue as is</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2012" />
+        <source>CREATE SCHEDULE</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
         <source>Save Img</source>
         <translation type="vanished">이미지 저장</translation>
     </message>
@@ -1497,64 +1497,6 @@ END</source>
 </context><context>
     <name>CheckBox</name>
     <message>
-        <location filename="../artisanlib/statistics.py" line="73" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="69" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="249" />
-        <location filename="../tilauscope/beancave_social_card.py" line="186" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="72" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="597" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="69" />
-        <source>Characteristics</source>
-        <translation>특성</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/curves.py" line="1308" />
-        <location filename="../artisanlib/background.py" line="285" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="96" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="96" />
-        <source>Beep</source>
-        <translation>비프음</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/curves.py" line="1121" />
-        <location filename="../artisanlib/curves.py" line="1026" />
-        <location filename="../artisanlib/curves.py" line="1020" />
-        <location filename="../artisanlib/curves.py" line="1010" />
-        <location filename="../artisanlib/curves.py" line="992" />
-        <location filename="../artisanlib/background.py" line="72" />
-        <location filename="../plus/schedule.py" line="1605" />
-        <source>Show</source>
-        <translation type="unfinished">보이기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/axis.py" line="280" />
-        <location filename="../artisanlib/axis.py" line="189" />
-        <location filename="../tilauscope/window/milestones.py" line="56" />
-        <location filename="../tilauscope/window/milestones.py" line="54" />
-        <location filename="../tilauscope/cave/viewer.py" line="492" />
-        <source>Auto</source>
-        <translation type="unfinished">자동</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/background.py" line="280" />
-        <location filename="../tilauscope/window/lifecycle.py" line="963" />
-        <location filename="../tilauscope/window/build.py" line="255" />
-        <source>Playback Aid</source>
-        <translation type="unfinished">이벤트재생도구</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/background.py" line="290" />
-        <location filename="../tilauscope/window/lifecycle.py" line="965" />
-        <source>Playback Events</source>
-        <translation type="unfinished">이벤트불러오기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/background.py" line="295" />
-        <location filename="../tilauscope/window/lifecycle.py" line="967" />
-        <source>Playback DROP</source>
-        <translation>재생 DROP</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/axis.py" line="180" />
         <source>Expand</source>
         <translation>넓히다</translation>
@@ -1563,6 +1505,15 @@ END</source>
         <location filename="../artisanlib/axis.py" line="184" />
         <source>Lock</source>
         <translation type="unfinished">잠금</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/milestones.py" line="56" />
+        <location filename="../tilauscope/window/milestones.py" line="54" />
+        <location filename="../tilauscope/cave/viewer.py" line="492" />
+        <location filename="../artisanlib/axis.py" line="280" />
+        <location filename="../artisanlib/axis.py" line="189" />
+        <source>Auto</source>
+        <translation type="unfinished">자동</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="59" />
@@ -1744,10 +1695,48 @@ END</source>
         <translation>DROP에 OFF</translation>
     </message>
     <message>
+        <location filename="../plus/schedule.py" line="1605" />
+        <location filename="../artisanlib/curves.py" line="1121" />
+        <location filename="../artisanlib/curves.py" line="1026" />
+        <location filename="../artisanlib/curves.py" line="1020" />
+        <location filename="../artisanlib/curves.py" line="1010" />
+        <location filename="../artisanlib/curves.py" line="992" />
+        <location filename="../artisanlib/background.py" line="72" />
+        <source>Show</source>
+        <translation type="unfinished">보이기</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/curves.py" line="424" />
         <location filename="../artisanlib/background.py" line="81" />
         <source>Show Full</source>
         <translation>전체보기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/lifecycle.py" line="963" />
+        <location filename="../tilauscope/window/build.py" line="255" />
+        <location filename="../artisanlib/background.py" line="280" />
+        <source>Playback Aid</source>
+        <translation type="unfinished">이벤트재생도구</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="96" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="96" />
+        <location filename="../artisanlib/curves.py" line="1308" />
+        <location filename="../artisanlib/background.py" line="285" />
+        <source>Beep</source>
+        <translation>비프음</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/lifecycle.py" line="965" />
+        <location filename="../artisanlib/background.py" line="290" />
+        <source>Playback Events</source>
+        <translation type="unfinished">이벤트불러오기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/lifecycle.py" line="967" />
+        <location filename="../artisanlib/background.py" line="295" />
+        <source>Playback DROP</source>
+        <translation>재생 DROP</translation>
     </message>
     <message>
         <location filename="../artisanlib/background.py" line="311" />
@@ -1960,6 +1949,17 @@ END</source>
         <translation type="unfinished">바</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="69" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="69" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="249" />
+        <location filename="../tilauscope/beancave_social_card.py" line="186" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="72" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="597" />
+        <location filename="../artisanlib/statistics.py" line="73" />
+        <source>Characteristics</source>
+        <translation>특성</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/statistics.py" line="79" />
         <source>/min</source>
         <translation type="unfinished">/min</translation>
@@ -2061,474 +2061,6 @@ END</source>
     </message>
 </context><context>
     <name>ComboBox</name>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="1491" />
-        <location filename="../artisanlib/canvas.py" line="1484" />
-        <location filename="../artisanlib/canvas.py" line="1240" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="21" />
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="100" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="147" />
-        <location filename="../tilauscope/graph/curve.py" line="2691" />
-        <location filename="../tilauscope/graph/curve.py" line="453" />
-        <location filename="../tilauscope/cave/standalone.py" line="159" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="396" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="21" />
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="100" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="147" />
-        <source>Air</source>
-        <translation>공기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="1499" />
-        <location filename="../artisanlib/canvas.py" line="1492" />
-        <location filename="../artisanlib/canvas.py" line="1485" />
-        <location filename="../artisanlib/canvas.py" line="1241" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="20" />
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="101" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="147" />
-        <location filename="../tilauscope/cave/standalone.py" line="160" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="397" />
-        <location filename="../tilauscope/hibean.py" line="650" />
-        <location filename="../tilauscope/hibean.py" line="649" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="20" />
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="101" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="147" />
-        <source>Drum</source>
-        <translation>드럼</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="1493" />
-        <location filename="../artisanlib/canvas.py" line="1486" />
-        <location filename="../artisanlib/canvas.py" line="1242" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="148" />
-        <location filename="../tilauscope/cave/standalone.py" line="161" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="398" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="148" />
-        <source>Damper</source>
-        <translation>댐퍼</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="1494" />
-        <location filename="../artisanlib/canvas.py" line="1487" />
-        <location filename="../artisanlib/canvas.py" line="1243" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="36" />
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="100" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="148" />
-        <location filename="../tilauscope/cave/standalone.py" line="162" />
-        <location filename="../tilauscope/roast_asssistant.py" line="1950" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="399" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="36" />
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="100" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="148" />
-        <source>Burner</source>
-        <translation>버너</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/axis.py" line="231" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="60" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="60" />
-        <source>1 day</source>
-        <translation>1일</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/wheels.py" line="623" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="61" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="61" />
-        <source>Flat</source>
-        <translation>플랫</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="1498" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="98" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1042" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="98" />
-        <source>Fan</source>
-        <translation>팬</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="972" />
-        <location filename="../artisanlib/alarms.py" line="941" />
-        <location filename="../artisanlib/alarms.py" line="937" />
-        <location filename="../artisanlib/events.py" line="2998" />
-        <location filename="../tilauscope/visualalarm.py" line="51" />
-        <source>ON</source>
-        <translation type="unfinished">켜기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1035" />
-        <location filename="../artisanlib/alarms.py" line="973" />
-        <location filename="../artisanlib/pid_dialogs.py" line="890" />
-        <location filename="../tilauscope/window/sidebar.py" line="302" />
-        <location filename="../tilauscope/visualalarm.py" line="501" />
-        <location filename="../tilauscope/visualalarm.py" line="51" />
-        <source>START</source>
-        <translation type="unfinished">시작</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="975" />
-        <location filename="../tilauscope/graph/curve.py" line="2266" />
-        <location filename="../tilauscope/roast_review_panel.py" line="386" />
-        <location filename="../tilauscope/visualalarm.py" line="52" />
-        <source>TP</source>
-        <translation type="unfinished">TP</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="19165" />
-        <location filename="../artisanlib/alarms.py" line="1042" />
-        <location filename="../artisanlib/alarms.py" line="982" />
-        <location filename="../artisanlib/curves.py" line="2255" />
-        <location filename="../artisanlib/roast_properties.py" line="4682" />
-        <location filename="../artisanlib/roast_properties.py" line="726" />
-        <location filename="../artisanlib/background.py" line="1118" />
-        <location filename="../artisanlib/events.py" line="1543" />
-        <location filename="../artisanlib/pid_dialogs.py" line="897" />
-        <location filename="../tilauscope/window/sidebar.py" line="309" />
-        <location filename="../tilauscope/alarms.py" line="618" />
-        <location filename="../tilauscope/alarms.py" line="87" />
-        <location filename="../tilauscope/visualalarm.py" line="508" />
-        <location filename="../tilauscope/visualalarm.py" line="56" />
-        <source>COOL END</source>
-        <translation type="unfinished">쿨링 종료</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1028" />
-        <location filename="../artisanlib/pid_dialogs.py" line="883" />
-        <location filename="../tilauscope/window/sidebar.py" line="295" />
-        <location filename="../tilauscope/alarms.py" line="604" />
-        <location filename="../tilauscope/visualalarm.py" line="494" />
-        <source>Pop Up</source>
-        <translation type="unfinished">팝업</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1029" />
-        <location filename="../artisanlib/events.py" line="1420" />
-        <location filename="../artisanlib/events.py" line="858" />
-        <location filename="../artisanlib/events.py" line="141" />
-        <location filename="../artisanlib/pid_dialogs.py" line="884" />
-        <location filename="../tilauscope/window/sidebar.py" line="296" />
-        <location filename="../tilauscope/config_controls_tab.py" line="51" />
-        <location filename="../tilauscope/alarms.py" line="605" />
-        <location filename="../tilauscope/visualalarm.py" line="495" />
-        <source>Call Program</source>
-        <translation type="unfinished">프로그램 호출</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1030" />
-        <location filename="../artisanlib/events.py" line="311" />
-        <location filename="../artisanlib/pid_dialogs.py" line="885" />
-        <location filename="../tilauscope/window/sidebar.py" line="297" />
-        <location filename="../tilauscope/alarms.py" line="606" />
-        <location filename="../tilauscope/visualalarm.py" line="496" />
-        <source>Event Button</source>
-        <translation type="unfinished">이벤트 버튼</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1034" />
-        <location filename="../artisanlib/alarms.py" line="1033" />
-        <location filename="../artisanlib/alarms.py" line="1032" />
-        <location filename="../artisanlib/alarms.py" line="1031" />
-        <location filename="../artisanlib/pid_dialogs.py" line="889" />
-        <location filename="../artisanlib/pid_dialogs.py" line="888" />
-        <location filename="../artisanlib/pid_dialogs.py" line="887" />
-        <location filename="../artisanlib/pid_dialogs.py" line="886" />
-        <location filename="../tilauscope/window/sidebar.py" line="301" />
-        <location filename="../tilauscope/window/sidebar.py" line="300" />
-        <location filename="../tilauscope/window/sidebar.py" line="299" />
-        <location filename="../tilauscope/window/sidebar.py" line="298" />
-        <location filename="../tilauscope/visualalarm.py" line="500" />
-        <location filename="../tilauscope/visualalarm.py" line="499" />
-        <location filename="../tilauscope/visualalarm.py" line="498" />
-        <location filename="../tilauscope/visualalarm.py" line="497" />
-        <source>Slider</source>
-        <translation type="unfinished">슬라이</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1043" />
-        <location filename="../artisanlib/events.py" line="2997" />
-        <location filename="../artisanlib/pid_dialogs.py" line="898" />
-        <location filename="../tilauscope/window/sidebar.py" line="310" />
-        <location filename="../tilauscope/visualalarm.py" line="509" />
-        <source>OFF</source>
-        <translation type="unfinished">끄기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1045" />
-        <location filename="../artisanlib/pid_dialogs.py" line="900" />
-        <location filename="../tilauscope/window/sidebar.py" line="312" />
-        <location filename="../tilauscope/alarms.py" line="621" />
-        <location filename="../tilauscope/visualalarm.py" line="511" />
-        <source>RampSoak ON</source>
-        <translation type="unfinished">RampSoak 켜기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1046" />
-        <location filename="../artisanlib/pid_dialogs.py" line="901" />
-        <location filename="../tilauscope/window/sidebar.py" line="313" />
-        <location filename="../tilauscope/alarms.py" line="622" />
-        <location filename="../tilauscope/visualalarm.py" line="512" />
-        <source>RampSoak OFF</source>
-        <translation type="unfinished">RampSoak 끄기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1047" />
-        <location filename="../artisanlib/pid_dialogs.py" line="902" />
-        <location filename="../tilauscope/window/sidebar.py" line="314" />
-        <location filename="../tilauscope/alarms.py" line="623" />
-        <location filename="../tilauscope/visualalarm.py" line="513" />
-        <source>PID ON</source>
-        <translation type="unfinished">PID 켜기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1048" />
-        <location filename="../artisanlib/pid_dialogs.py" line="903" />
-        <location filename="../tilauscope/window/sidebar.py" line="315" />
-        <location filename="../tilauscope/alarms.py" line="624" />
-        <location filename="../tilauscope/visualalarm.py" line="514" />
-        <source>PID OFF</source>
-        <translation type="unfinished">PID 끄기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1049" />
-        <location filename="../artisanlib/pid_dialogs.py" line="904" />
-        <location filename="../tilauscope/window/sidebar.py" line="316" />
-        <location filename="../tilauscope/visualalarm.py" line="515" />
-        <source>SV</source>
-        <translation type="unfinished">SV</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="13065" />
-        <location filename="../artisanlib/alarms.py" line="1050" />
-        <location filename="../artisanlib/pid_dialogs.py" line="905" />
-        <location filename="../tilauscope/window/sidebar.py" line="317" />
-        <location filename="../tilauscope/alarms.py" line="626" />
-        <location filename="../tilauscope/visualalarm.py" line="516" />
-        <source>Playback ON</source>
-        <translation>재생 ON</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="13067" />
-        <location filename="../artisanlib/alarms.py" line="1051" />
-        <location filename="../artisanlib/pid_dialogs.py" line="906" />
-        <location filename="../tilauscope/window/sidebar.py" line="318" />
-        <location filename="../tilauscope/alarms.py" line="627" />
-        <location filename="../tilauscope/visualalarm.py" line="517" />
-        <source>Playback OFF</source>
-        <translation>재생 끄기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1052" />
-        <location filename="../artisanlib/pid_dialogs.py" line="907" />
-        <location filename="../tilauscope/window/sidebar.py" line="319" />
-        <location filename="../tilauscope/alarms.py" line="628" />
-        <location filename="../tilauscope/visualalarm.py" line="518" />
-        <source>Set Canvas Color</source>
-        <translation>캔버스 색상 설정</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1053" />
-        <location filename="../artisanlib/pid_dialogs.py" line="908" />
-        <location filename="../tilauscope/window/sidebar.py" line="320" />
-        <location filename="../tilauscope/alarms.py" line="629" />
-        <location filename="../tilauscope/visualalarm.py" line="519" />
-        <source>Reset Canvas Color</source>
-        <translation>캔버스 색상 재설정</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="1501" />
-        <location filename="../tilauscope/hibean.py" line="652" />
-        <source>Heater</source>
-        <translation type="unfinished">버너</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="983" />
-        <location filename="../tilauscope/alarms.py" line="88" />
-        <source>If Alarm</source>
-        <translation type="unfinished">경보가 울리면</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/config_controls_tab.py" line="49" />
-        <source>None</source>
-        <translation type="unfinished">없음</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1419" />
-        <location filename="../artisanlib/events.py" line="855" />
-        <location filename="../artisanlib/events.py" line="140" />
-        <location filename="../tilauscope/config_controls_tab.py" line="50" />
-        <source>Serial Command</source>
-        <translation type="unfinished">시리얼 명령어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1421" />
-        <location filename="../artisanlib/events.py" line="856" />
-        <location filename="../artisanlib/events.py" line="143" />
-        <location filename="../tilauscope/config_controls_tab.py" line="52" />
-        <source>Modbus Command</source>
-        <translation type="unfinished">MODBUS 명령어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1422" />
-        <location filename="../artisanlib/events.py" line="857" />
-        <location filename="../artisanlib/events.py" line="144" />
-        <location filename="../tilauscope/config_controls_tab.py" line="53" />
-        <source>DTA Command</source>
-        <translation type="unfinished">DTA 명령어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1423" />
-        <location filename="../artisanlib/events.py" line="865" />
-        <location filename="../artisanlib/events.py" line="145" />
-        <location filename="../tilauscope/config_controls_tab.py" line="54" />
-        <source>IO Command</source>
-        <translation type="unfinished">IO 명령어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1424" />
-        <location filename="../artisanlib/events.py" line="859" />
-        <location filename="../artisanlib/events.py" line="146" />
-        <location filename="../tilauscope/config_controls_tab.py" line="55" />
-        <source>Hottop Heater</source>
-        <translation type="unfinished">Hottop 히터</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1425" />
-        <location filename="../artisanlib/events.py" line="860" />
-        <location filename="../artisanlib/events.py" line="147" />
-        <location filename="../tilauscope/config_controls_tab.py" line="56" />
-        <source>Hottop Fan</source>
-        <translation type="unfinished">Hottop 팬</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1426" />
-        <location filename="../artisanlib/events.py" line="861" />
-        <location filename="../artisanlib/events.py" line="148" />
-        <location filename="../tilauscope/config_controls_tab.py" line="57" />
-        <source>Hottop Command</source>
-        <translation type="unfinished">Hottop 명령어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1427" />
-        <location filename="../artisanlib/events.py" line="149" />
-        <location filename="../tilauscope/config_controls_tab.py" line="58" />
-        <source>p-i-d</source>
-        <translation type="unfinished">p-i-d</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1428" />
-        <location filename="../artisanlib/events.py" line="862" />
-        <location filename="../artisanlib/events.py" line="150" />
-        <location filename="../tilauscope/config_controls_tab.py" line="59" />
-        <source>Fuji Command</source>
-        <translation>후지 사령부</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1429" />
-        <location filename="../artisanlib/events.py" line="863" />
-        <location filename="../artisanlib/events.py" line="151" />
-        <location filename="../tilauscope/config_controls_tab.py" line="60" />
-        <source>PWM Command</source>
-        <translation>PWM 명령</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1430" />
-        <location filename="../artisanlib/events.py" line="864" />
-        <location filename="../artisanlib/events.py" line="152" />
-        <location filename="../tilauscope/config_controls_tab.py" line="61" />
-        <source>VOUT Command</source>
-        <translation>VOUT 명령</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1431" />
-        <location filename="../artisanlib/events.py" line="866" />
-        <location filename="../artisanlib/events.py" line="153" />
-        <location filename="../tilauscope/config_controls_tab.py" line="62" />
-        <source>S7 Command</source>
-        <translation>S7 명령</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1432" />
-        <location filename="../artisanlib/events.py" line="867" />
-        <location filename="../artisanlib/events.py" line="154" />
-        <location filename="../tilauscope/config_controls_tab.py" line="63" />
-        <source>Aillio R1 Heater</source>
-        <translation>Aillio R1 히터</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1433" />
-        <location filename="../artisanlib/events.py" line="868" />
-        <location filename="../artisanlib/events.py" line="155" />
-        <location filename="../tilauscope/config_controls_tab.py" line="64" />
-        <source>Aillio R1 Fan</source>
-        <translation>Aillio R1 팬</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1434" />
-        <location filename="../artisanlib/events.py" line="869" />
-        <location filename="../artisanlib/events.py" line="156" />
-        <location filename="../tilauscope/config_controls_tab.py" line="65" />
-        <source>Aillio R1 Drum</source>
-        <translation>Aillio R1 드럼</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1435" />
-        <location filename="../artisanlib/events.py" line="157" />
-        <location filename="../tilauscope/config_controls_tab.py" line="66" />
-        <source>Aillio R1 Command</source>
-        <translation>Aillio R1 명령</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1436" />
-        <location filename="../artisanlib/events.py" line="870" />
-        <location filename="../artisanlib/events.py" line="158" />
-        <location filename="../tilauscope/config_controls_tab.py" line="67" />
-        <source>Artisan Command</source>
-        <translation>아티산 사령부</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1437" />
-        <location filename="../artisanlib/events.py" line="871" />
-        <location filename="../artisanlib/events.py" line="159" />
-        <location filename="../tilauscope/config_controls_tab.py" line="68" />
-        <source>RC Command</source>
-        <translation>RC 명령</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1438" />
-        <location filename="../artisanlib/events.py" line="142" />
-        <location filename="../tilauscope/config_controls_tab.py" line="69" />
-        <source>Multiple Event</source>
-        <translation type="unfinished">복수 이벤트</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1439" />
-        <location filename="../artisanlib/events.py" line="872" />
-        <location filename="../artisanlib/events.py" line="160" />
-        <location filename="../tilauscope/config_controls_tab.py" line="70" />
-        <source>WebSocket Command</source>
-        <translation>WebSocket 명령</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1441" />
-        <location filename="../artisanlib/events.py" line="875" />
-        <location filename="../artisanlib/events.py" line="163" />
-        <location filename="../tilauscope/config_controls_tab.py" line="71" />
-        <source>Difluid Airwave Command</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1442" />
-        <location filename="../artisanlib/events.py" line="876" />
-        <location filename="../artisanlib/events.py" line="164" />
-        <location filename="../tilauscope/config_controls_tab.py" line="72" />
-        <source>TilauScope Ambient Command</source>
-        <translation type="unfinished" />
-    </message>
     <message>
         <location filename="../artisanlib/axis.py" line="146" />
         <source>upper right</source>
@@ -2638,6 +2170,13 @@ END</source>
         <translation>1 시간</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="60" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="60" />
+        <location filename="../artisanlib/axis.py" line="231" />
+        <source>1 day</source>
+        <translation>1일</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/axis.py" line="297" />
         <source>solid</source>
         <translation type="unfinished">직선</translation>
@@ -2658,6 +2197,13 @@ END</source>
         <translation type="unfinished">점선</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="61" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="61" />
+        <location filename="../artisanlib/wheels.py" line="623" />
+        <source>Flat</source>
+        <translation>플랫</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/wheels.py" line="624" />
         <source>Perpendicular</source>
         <translation type="unfinished">직각</translation>
@@ -2668,10 +2214,354 @@ END</source>
         <translation type="unfinished">방사형</translation>
     </message>
     <message>
+        <location filename="../tilauscope/window/sidebar.py" line="295" />
+        <location filename="../tilauscope/alarms.py" line="604" />
+        <location filename="../tilauscope/visualalarm.py" line="494" />
+        <location filename="../artisanlib/alarms.py" line="1028" />
+        <location filename="../artisanlib/pid_dialogs.py" line="883" />
+        <source>Pop Up</source>
+        <translation type="unfinished">팝업</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="296" />
+        <location filename="../tilauscope/config_controls_tab.py" line="51" />
+        <location filename="../tilauscope/alarms.py" line="605" />
+        <location filename="../tilauscope/visualalarm.py" line="495" />
+        <location filename="../artisanlib/alarms.py" line="1029" />
+        <location filename="../artisanlib/events.py" line="1420" />
+        <location filename="../artisanlib/events.py" line="858" />
+        <location filename="../artisanlib/events.py" line="141" />
+        <location filename="../artisanlib/pid_dialogs.py" line="884" />
+        <source>Call Program</source>
+        <translation type="unfinished">프로그램 호출</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="297" />
+        <location filename="../tilauscope/alarms.py" line="606" />
+        <location filename="../tilauscope/visualalarm.py" line="496" />
+        <location filename="../artisanlib/alarms.py" line="1030" />
+        <location filename="../artisanlib/events.py" line="311" />
+        <location filename="../artisanlib/pid_dialogs.py" line="885" />
+        <source>Event Button</source>
+        <translation type="unfinished">이벤트 버튼</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="301" />
+        <location filename="../tilauscope/window/sidebar.py" line="300" />
+        <location filename="../tilauscope/window/sidebar.py" line="299" />
+        <location filename="../tilauscope/window/sidebar.py" line="298" />
+        <location filename="../tilauscope/visualalarm.py" line="500" />
+        <location filename="../tilauscope/visualalarm.py" line="499" />
+        <location filename="../tilauscope/visualalarm.py" line="498" />
+        <location filename="../tilauscope/visualalarm.py" line="497" />
+        <location filename="../artisanlib/alarms.py" line="1034" />
+        <location filename="../artisanlib/alarms.py" line="1033" />
+        <location filename="../artisanlib/alarms.py" line="1032" />
+        <location filename="../artisanlib/alarms.py" line="1031" />
+        <location filename="../artisanlib/pid_dialogs.py" line="889" />
+        <location filename="../artisanlib/pid_dialogs.py" line="888" />
+        <location filename="../artisanlib/pid_dialogs.py" line="887" />
+        <location filename="../artisanlib/pid_dialogs.py" line="886" />
+        <source>Slider</source>
+        <translation type="unfinished">슬라이</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="302" />
+        <location filename="../tilauscope/visualalarm.py" line="501" />
+        <location filename="../tilauscope/visualalarm.py" line="51" />
+        <location filename="../artisanlib/alarms.py" line="1035" />
+        <location filename="../artisanlib/alarms.py" line="973" />
+        <location filename="../artisanlib/pid_dialogs.py" line="890" />
+        <source>START</source>
+        <translation type="unfinished">시작</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="309" />
+        <location filename="../tilauscope/alarms.py" line="618" />
+        <location filename="../tilauscope/alarms.py" line="87" />
+        <location filename="../tilauscope/visualalarm.py" line="508" />
+        <location filename="../tilauscope/visualalarm.py" line="56" />
+        <location filename="../artisanlib/canvas.py" line="19165" />
+        <location filename="../artisanlib/alarms.py" line="1042" />
+        <location filename="../artisanlib/alarms.py" line="982" />
+        <location filename="../artisanlib/curves.py" line="2255" />
+        <location filename="../artisanlib/roast_properties.py" line="4682" />
+        <location filename="../artisanlib/roast_properties.py" line="726" />
+        <location filename="../artisanlib/background.py" line="1118" />
+        <location filename="../artisanlib/events.py" line="1543" />
+        <location filename="../artisanlib/pid_dialogs.py" line="897" />
+        <source>COOL END</source>
+        <translation type="unfinished">쿨링 종료</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="310" />
+        <location filename="../tilauscope/visualalarm.py" line="509" />
+        <location filename="../artisanlib/alarms.py" line="1043" />
+        <location filename="../artisanlib/events.py" line="2997" />
+        <location filename="../artisanlib/pid_dialogs.py" line="898" />
+        <source>OFF</source>
+        <translation type="unfinished">끄기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="312" />
+        <location filename="../tilauscope/alarms.py" line="621" />
+        <location filename="../tilauscope/visualalarm.py" line="511" />
+        <location filename="../artisanlib/alarms.py" line="1045" />
+        <location filename="../artisanlib/pid_dialogs.py" line="900" />
+        <source>RampSoak ON</source>
+        <translation type="unfinished">RampSoak 켜기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="313" />
+        <location filename="../tilauscope/alarms.py" line="622" />
+        <location filename="../tilauscope/visualalarm.py" line="512" />
+        <location filename="../artisanlib/alarms.py" line="1046" />
+        <location filename="../artisanlib/pid_dialogs.py" line="901" />
+        <source>RampSoak OFF</source>
+        <translation type="unfinished">RampSoak 끄기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="314" />
+        <location filename="../tilauscope/alarms.py" line="623" />
+        <location filename="../tilauscope/visualalarm.py" line="513" />
+        <location filename="../artisanlib/alarms.py" line="1047" />
+        <location filename="../artisanlib/pid_dialogs.py" line="902" />
+        <source>PID ON</source>
+        <translation type="unfinished">PID 켜기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="315" />
+        <location filename="../tilauscope/alarms.py" line="624" />
+        <location filename="../tilauscope/visualalarm.py" line="514" />
+        <location filename="../artisanlib/alarms.py" line="1048" />
+        <location filename="../artisanlib/pid_dialogs.py" line="903" />
+        <source>PID OFF</source>
+        <translation type="unfinished">PID 끄기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="316" />
+        <location filename="../tilauscope/visualalarm.py" line="515" />
+        <location filename="../artisanlib/alarms.py" line="1049" />
+        <location filename="../artisanlib/pid_dialogs.py" line="904" />
+        <source>SV</source>
+        <translation type="unfinished">SV</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="317" />
+        <location filename="../tilauscope/alarms.py" line="626" />
+        <location filename="../tilauscope/visualalarm.py" line="516" />
+        <location filename="../artisanlib/main.py" line="13065" />
+        <location filename="../artisanlib/alarms.py" line="1050" />
+        <location filename="../artisanlib/pid_dialogs.py" line="905" />
+        <source>Playback ON</source>
+        <translation>재생 ON</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="318" />
+        <location filename="../tilauscope/alarms.py" line="627" />
+        <location filename="../tilauscope/visualalarm.py" line="517" />
+        <location filename="../artisanlib/main.py" line="13067" />
+        <location filename="../artisanlib/alarms.py" line="1051" />
+        <location filename="../artisanlib/pid_dialogs.py" line="906" />
+        <source>Playback OFF</source>
+        <translation>재생 끄기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="319" />
+        <location filename="../tilauscope/alarms.py" line="628" />
+        <location filename="../tilauscope/visualalarm.py" line="518" />
+        <location filename="../artisanlib/alarms.py" line="1052" />
+        <location filename="../artisanlib/pid_dialogs.py" line="907" />
+        <source>Set Canvas Color</source>
+        <translation>캔버스 색상 설정</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="320" />
+        <location filename="../tilauscope/alarms.py" line="629" />
+        <location filename="../tilauscope/visualalarm.py" line="519" />
+        <location filename="../artisanlib/alarms.py" line="1053" />
+        <location filename="../artisanlib/pid_dialogs.py" line="908" />
+        <source>Reset Canvas Color</source>
+        <translation>캔버스 색상 재설정</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="50" />
+        <location filename="../artisanlib/events.py" line="1419" />
+        <location filename="../artisanlib/events.py" line="855" />
+        <location filename="../artisanlib/events.py" line="140" />
+        <source>Serial Command</source>
+        <translation type="unfinished">시리얼 명령어</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="69" />
+        <location filename="../artisanlib/events.py" line="1438" />
+        <location filename="../artisanlib/events.py" line="142" />
+        <source>Multiple Event</source>
+        <translation type="unfinished">복수 이벤트</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="52" />
+        <location filename="../artisanlib/events.py" line="1421" />
+        <location filename="../artisanlib/events.py" line="856" />
+        <location filename="../artisanlib/events.py" line="143" />
+        <source>Modbus Command</source>
+        <translation type="unfinished">MODBUS 명령어</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="53" />
+        <location filename="../artisanlib/events.py" line="1422" />
+        <location filename="../artisanlib/events.py" line="857" />
+        <location filename="../artisanlib/events.py" line="144" />
+        <source>DTA Command</source>
+        <translation type="unfinished">DTA 명령어</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="54" />
+        <location filename="../artisanlib/events.py" line="1423" />
+        <location filename="../artisanlib/events.py" line="865" />
+        <location filename="../artisanlib/events.py" line="145" />
+        <source>IO Command</source>
+        <translation type="unfinished">IO 명령어</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="55" />
+        <location filename="../artisanlib/events.py" line="1424" />
+        <location filename="../artisanlib/events.py" line="859" />
+        <location filename="../artisanlib/events.py" line="146" />
+        <source>Hottop Heater</source>
+        <translation type="unfinished">Hottop 히터</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="56" />
+        <location filename="../artisanlib/events.py" line="1425" />
+        <location filename="../artisanlib/events.py" line="860" />
+        <location filename="../artisanlib/events.py" line="147" />
+        <source>Hottop Fan</source>
+        <translation type="unfinished">Hottop 팬</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="57" />
+        <location filename="../artisanlib/events.py" line="1426" />
+        <location filename="../artisanlib/events.py" line="861" />
+        <location filename="../artisanlib/events.py" line="148" />
+        <source>Hottop Command</source>
+        <translation type="unfinished">Hottop 명령어</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="58" />
+        <location filename="../artisanlib/events.py" line="1427" />
+        <location filename="../artisanlib/events.py" line="149" />
+        <source>p-i-d</source>
+        <translation type="unfinished">p-i-d</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="59" />
+        <location filename="../artisanlib/events.py" line="1428" />
+        <location filename="../artisanlib/events.py" line="862" />
+        <location filename="../artisanlib/events.py" line="150" />
+        <source>Fuji Command</source>
+        <translation>후지 사령부</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="60" />
+        <location filename="../artisanlib/events.py" line="1429" />
+        <location filename="../artisanlib/events.py" line="863" />
+        <location filename="../artisanlib/events.py" line="151" />
+        <source>PWM Command</source>
+        <translation>PWM 명령</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="61" />
+        <location filename="../artisanlib/events.py" line="1430" />
+        <location filename="../artisanlib/events.py" line="864" />
+        <location filename="../artisanlib/events.py" line="152" />
+        <source>VOUT Command</source>
+        <translation>VOUT 명령</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="62" />
+        <location filename="../artisanlib/events.py" line="1431" />
+        <location filename="../artisanlib/events.py" line="866" />
+        <location filename="../artisanlib/events.py" line="153" />
+        <source>S7 Command</source>
+        <translation>S7 명령</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="63" />
+        <location filename="../artisanlib/events.py" line="1432" />
+        <location filename="../artisanlib/events.py" line="867" />
+        <location filename="../artisanlib/events.py" line="154" />
+        <source>Aillio R1 Heater</source>
+        <translation>Aillio R1 히터</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="64" />
+        <location filename="../artisanlib/events.py" line="1433" />
+        <location filename="../artisanlib/events.py" line="868" />
+        <location filename="../artisanlib/events.py" line="155" />
+        <source>Aillio R1 Fan</source>
+        <translation>Aillio R1 팬</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="65" />
+        <location filename="../artisanlib/events.py" line="1434" />
+        <location filename="../artisanlib/events.py" line="869" />
+        <location filename="../artisanlib/events.py" line="156" />
+        <source>Aillio R1 Drum</source>
+        <translation>Aillio R1 드럼</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="66" />
+        <location filename="../artisanlib/events.py" line="1435" />
+        <location filename="../artisanlib/events.py" line="157" />
+        <source>Aillio R1 Command</source>
+        <translation>Aillio R1 명령</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="67" />
+        <location filename="../artisanlib/events.py" line="1436" />
+        <location filename="../artisanlib/events.py" line="870" />
+        <location filename="../artisanlib/events.py" line="158" />
+        <source>Artisan Command</source>
+        <translation>아티산 사령부</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="68" />
+        <location filename="../artisanlib/events.py" line="1437" />
+        <location filename="../artisanlib/events.py" line="871" />
+        <location filename="../artisanlib/events.py" line="159" />
+        <source>RC Command</source>
+        <translation>RC 명령</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="70" />
+        <location filename="../artisanlib/events.py" line="1439" />
+        <location filename="../artisanlib/events.py" line="872" />
+        <location filename="../artisanlib/events.py" line="160" />
+        <source>WebSocket Command</source>
+        <translation>WebSocket 명령</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/events.py" line="873" />
         <location filename="../artisanlib/events.py" line="161" />
         <source>Stepper Command</source>
         <translation>스테퍼 명령</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="71" />
+        <location filename="../artisanlib/events.py" line="1441" />
+        <location filename="../artisanlib/events.py" line="875" />
+        <location filename="../artisanlib/events.py" line="163" />
+        <source>Difluid Airwave Command</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="72" />
+        <location filename="../artisanlib/events.py" line="1442" />
+        <location filename="../artisanlib/events.py" line="876" />
+        <location filename="../artisanlib/events.py" line="164" />
+        <source>TilauScope Ambient Command</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="351" />
@@ -2734,6 +2624,15 @@ END</source>
         <location filename="../artisanlib/events.py" line="1249" />
         <source>BT</source>
         <translation type="unfinished">BT</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/visualalarm.py" line="51" />
+        <location filename="../artisanlib/alarms.py" line="972" />
+        <location filename="../artisanlib/alarms.py" line="941" />
+        <location filename="../artisanlib/alarms.py" line="937" />
+        <location filename="../artisanlib/events.py" line="2998" />
+        <source>ON</source>
+        <translation type="unfinished">켜기</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="607" />
@@ -2873,9 +2772,91 @@ END</source>
         <translation>무게 녹색</translation>
     </message>
     <message>
+        <location filename="../tilauscope/graph/curve.py" line="2266" />
+        <location filename="../tilauscope/roast_review_panel.py" line="386" />
+        <location filename="../tilauscope/visualalarm.py" line="52" />
+        <location filename="../artisanlib/alarms.py" line="975" />
+        <source>TP</source>
+        <translation type="unfinished">TP</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="88" />
+        <location filename="../artisanlib/alarms.py" line="983" />
+        <source>If Alarm</source>
+        <translation type="unfinished">경보가 울리면</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/transposer.py" line="179" />
         <source>discrete</source>
         <translation>이산</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="100" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="147" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="21" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="100" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="147" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="21" />
+        <location filename="../tilauscope/graph/curve.py" line="2691" />
+        <location filename="../tilauscope/graph/curve.py" line="453" />
+        <location filename="../tilauscope/cave/standalone.py" line="159" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="396" />
+        <location filename="../artisanlib/canvas.py" line="1491" />
+        <location filename="../artisanlib/canvas.py" line="1484" />
+        <location filename="../artisanlib/canvas.py" line="1240" />
+        <source>Air</source>
+        <translation>공기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="101" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="147" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="20" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="101" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="147" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="20" />
+        <location filename="../tilauscope/cave/standalone.py" line="160" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="397" />
+        <location filename="../tilauscope/hibean.py" line="650" />
+        <location filename="../tilauscope/hibean.py" line="649" />
+        <location filename="../artisanlib/canvas.py" line="1499" />
+        <location filename="../artisanlib/canvas.py" line="1492" />
+        <location filename="../artisanlib/canvas.py" line="1485" />
+        <location filename="../artisanlib/canvas.py" line="1241" />
+        <source>Drum</source>
+        <translation>드럼</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="148" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="148" />
+        <location filename="../tilauscope/cave/standalone.py" line="161" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="398" />
+        <location filename="../artisanlib/canvas.py" line="1493" />
+        <location filename="../artisanlib/canvas.py" line="1486" />
+        <location filename="../artisanlib/canvas.py" line="1242" />
+        <source>Damper</source>
+        <translation>댐퍼</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="100" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="148" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="36" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="100" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="28" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="148" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="36" />
+        <location filename="../tilauscope/cave/standalone.py" line="162" />
+        <location filename="../tilauscope/roast_asssistant.py" line="1950" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="399" />
+        <location filename="../artisanlib/canvas.py" line="1494" />
+        <location filename="../artisanlib/canvas.py" line="1487" />
+        <location filename="../artisanlib/canvas.py" line="1243" />
+        <source>Burner</source>
+        <translation>버너</translation>
     </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="1270" />
@@ -2893,17 +2874,57 @@ END</source>
         <translation>전기</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="98" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="98" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1042" />
+        <location filename="../artisanlib/canvas.py" line="1498" />
+        <source>Fan</source>
+        <translation>팬</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/canvas.py" line="1500" />
         <source>Cooling</source>
         <translation type="unfinished">쿨링단계</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/hibean.py" line="652" />
+        <location filename="../artisanlib/canvas.py" line="1501" />
+        <source>Heater</source>
+        <translation type="unfinished">버너</translation>
     </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="2151" />
         <source>Elec</source>
         <translation>전자</translation>
     </message>
+    <message>
+        <location filename="../tilauscope/config_controls_tab.py" line="49" />
+        <source>None</source>
+        <translation type="unfinished">없음</translation>
+    </message>
 </context><context>
     <name>Combobox</name>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="630" />
+        <location filename="../artisanlib/alarms.py" line="1055" />
+        <location filename="../artisanlib/pid_dialogs.py" line="910" />
+        <source>Difluid Airwave command</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="631" />
+        <location filename="../artisanlib/alarms.py" line="1056" />
+        <location filename="../artisanlib/pid_dialogs.py" line="911" />
+        <source>TilauScope Ambient command</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="632" />
+        <location filename="../artisanlib/alarms.py" line="1057" />
+        <location filename="../artisanlib/pid_dialogs.py" line="912" />
+        <source>TilauScope command</source>
+        <translation type="unfinished" />
+    </message>
     <message>
         <location filename="../tilauscope/window/sidebar.py" line="321" />
         <location filename="../tilauscope/visualalarm.py" line="520" />
@@ -2922,67 +2943,8 @@ END</source>
         <source>TilauScope kernel</source>
         <translation type="unfinished" />
     </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1055" />
-        <location filename="../artisanlib/pid_dialogs.py" line="910" />
-        <location filename="../tilauscope/alarms.py" line="630" />
-        <source>Difluid Airwave command</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1056" />
-        <location filename="../artisanlib/pid_dialogs.py" line="911" />
-        <location filename="../tilauscope/alarms.py" line="631" />
-        <source>TilauScope Ambient command</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="1057" />
-        <location filename="../artisanlib/pid_dialogs.py" line="912" />
-        <location filename="../tilauscope/alarms.py" line="632" />
-        <source>TilauScope command</source>
-        <translation type="unfinished" />
-    </message>
 </context><context>
     <name>Contextual Menu</name>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="19772" />
-        <location filename="../artisanlib/canvas.py" line="18964" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="25" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="25" />
-        <source>Exit</source>
-        <translation>종료</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="1579" />
-        <source>All batches prepared</source>
-        <translation>모든 배치가 준비됨</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="1582" />
-        <source>One more batch prepared</source>
-        <translation>한 번 더 배치 준비 완료</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="1586" />
-        <source>One less batch prepared</source>
-        <translation>준비된 배치가 하나 줄었습니다.</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="1589" />
-        <source>No batch prepared</source>
-        <translation>배치가 준비되지 않았습니다.</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="1601" />
-        <source>Register roast</source>
-        <translation>로스트 등록</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="1609" />
-        <source>Hide</source>
-        <translation>숨다</translation>
-    </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="18934" />
         <source>Add point</source>
@@ -3014,6 +2976,14 @@ END</source>
         <translation>설정...</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="25" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="25" />
+        <location filename="../artisanlib/canvas.py" line="19772" />
+        <location filename="../artisanlib/canvas.py" line="18964" />
+        <source>Exit</source>
+        <translation>종료</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/canvas.py" line="19756" />
         <source>Add to cupping notes</source>
         <translation type="unfinished" />
@@ -3027,6 +2997,36 @@ END</source>
         <location filename="../artisanlib/canvas.py" line="19766" />
         <source>Edit</source>
         <translation>편집</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="1579" />
+        <source>All batches prepared</source>
+        <translation>모든 배치가 준비됨</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="1582" />
+        <source>One more batch prepared</source>
+        <translation>한 번 더 배치 준비 완료</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="1586" />
+        <source>One less batch prepared</source>
+        <translation>준비된 배치가 하나 줄었습니다.</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="1589" />
+        <source>No batch prepared</source>
+        <translation>배치가 준비되지 않았습니다.</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="1601" />
+        <source>Register roast</source>
+        <translation>로스트 등록</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="1609" />
+        <source>Hide</source>
+        <translation>숨다</translation>
     </message>
     <message>
         <source>Reset Designer</source>
@@ -4398,39 +4398,6 @@ END</source>
 </context><context>
     <name>Error Message</name>
     <message>
-        <location filename="../artisanlib/main.py" line="22362" />
-        <location filename="../artisanlib/main.py" line="22351" />
-        <location filename="../artisanlib/main.py" line="20692" />
-        <location filename="../tilauscope/cave/printing.py" line="1183" />
-        <location filename="../tilauscope/cave/printing.py" line="1031" />
-        <location filename="../tilauscope/cave/printing.py" line="1025" />
-        <location filename="../tilauscope/cave/printing.py" line="987" />
-        <location filename="../tilauscope/cave/printing.py" line="601" />
-        <location filename="../tilauscope/cave/printing.py" line="135" />
-        <location filename="../tilauscope/cave/printing.py" line="99" />
-        <location filename="../tilauscope/cave/printing.py" line="88" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1365" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1281" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1272" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="698" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="592" />
-        <location filename="../tilauscope/cave/blends.py" line="56" />
-        <location filename="../tilauscope/cave/lifecycle.py" line="1710" />
-        <location filename="../tilauscope/cave/viewer.py" line="2516" />
-        <location filename="../tilauscope/cave/viewer.py" line="2503" />
-        <location filename="../tilauscope/cave/viewer.py" line="2451" />
-        <location filename="../tilauscope/cave/viewer.py" line="2360" />
-        <location filename="../tilauscope/cave/viewer.py" line="860" />
-        <location filename="../tilauscope/cave/viewer.py" line="841" />
-        <location filename="../tilauscope/cave/viewer.py" line="807" />
-        <location filename="../tilauscope/cave/viewer.py" line="772" />
-        <location filename="../tilauscope/alog_repair.py" line="1310" />
-        <location filename="../tilauscope/roast_properties.py" line="2437" />
-        <location filename="../tilauscope/webclient.py" line="1019" />
-        <source>Error</source>
-        <translation>오류</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/main.py" line="28316" />
         <location filename="../artisanlib/main.py" line="28279" />
         <location filename="../artisanlib/main.py" line="28136" />
@@ -5004,6 +4971,39 @@ END</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../tilauscope/cave/printing.py" line="1183" />
+        <location filename="../tilauscope/cave/printing.py" line="1031" />
+        <location filename="../tilauscope/cave/printing.py" line="1025" />
+        <location filename="../tilauscope/cave/printing.py" line="987" />
+        <location filename="../tilauscope/cave/printing.py" line="601" />
+        <location filename="../tilauscope/cave/printing.py" line="135" />
+        <location filename="../tilauscope/cave/printing.py" line="99" />
+        <location filename="../tilauscope/cave/printing.py" line="88" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1365" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1281" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1272" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="698" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="592" />
+        <location filename="../tilauscope/cave/blends.py" line="56" />
+        <location filename="../tilauscope/cave/lifecycle.py" line="1710" />
+        <location filename="../tilauscope/cave/viewer.py" line="2516" />
+        <location filename="../tilauscope/cave/viewer.py" line="2503" />
+        <location filename="../tilauscope/cave/viewer.py" line="2451" />
+        <location filename="../tilauscope/cave/viewer.py" line="2360" />
+        <location filename="../tilauscope/cave/viewer.py" line="860" />
+        <location filename="../tilauscope/cave/viewer.py" line="841" />
+        <location filename="../tilauscope/cave/viewer.py" line="807" />
+        <location filename="../tilauscope/cave/viewer.py" line="772" />
+        <location filename="../tilauscope/alog_repair.py" line="1310" />
+        <location filename="../tilauscope/roast_properties.py" line="2437" />
+        <location filename="../tilauscope/webclient.py" line="1019" />
+        <location filename="../artisanlib/main.py" line="22362" />
+        <location filename="../artisanlib/main.py" line="22351" />
+        <location filename="../artisanlib/main.py" line="20692" />
+        <source>Error</source>
+        <translation>오류</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="20735" />
         <source>Exception: WebLCDs not supported by this build</source>
         <translation>예외: 이 빌드에서는 WebLCD를 지원하지 않습니다.</translation>
@@ -5099,20 +5099,6 @@ END</source>
     </message>
 </context><context>
     <name>Form Caption</name>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="74" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="50" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="50" />
-        <source>Alarms</source>
-        <translation>알람</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/dashboard.py" line="977" />
-        <location filename="../artisanlib/roast_properties.py" line="1861" />
-        <location filename="../plus/blend.py" line="140" />
-        <source>Custom Blend</source>
-        <translation>커스텀 블렌드</translation>
-    </message>
     <message>
         <location filename="../artisanlib/axis.py" line="74" />
         <source>Axes</source>
@@ -5277,6 +5263,13 @@ END</source>
         <translation type="unfinished">로스팅 속성</translation>
     </message>
     <message>
+        <location filename="../plus/blend.py" line="140" />
+        <location filename="../artisanlib/dashboard.py" line="977" />
+        <location filename="../artisanlib/roast_properties.py" line="1861" />
+        <source>Custom Blend</source>
+        <translation>커스텀 블렌드</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="4404" />
         <source>Energy Help</source>
         <translation>에너지 도움</translation>
@@ -5355,6 +5348,13 @@ END</source>
         <translation>컨테이너</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="50" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="50" />
+        <location filename="../artisanlib/alarms.py" line="74" />
+        <source>Alarms</source>
+        <translation>알람</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/alarms.py" line="1351" />
         <source>Alarms Help</source>
         <translation>경보 도움말</translation>
@@ -5405,30 +5405,6 @@ END</source>
     </message>
 </context><context>
     <name>GroupBox</name>
-    <message>
-        <location filename="../artisanlib/ports.py" line="1776" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="18" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="18" />
-        <source>Connection</source>
-        <translation>연결</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="16656" />
-        <location filename="../artisanlib/canvas.py" line="16590" />
-        <location filename="../artisanlib/roast_properties.py" line="3019" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="43" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="43" />
-        <source>Energy</source>
-        <translation>에너지</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1081" />
-        <location filename="../artisanlib/devices.py" line="1039" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="89" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="89" />
-        <source>Network</source>
-        <translation>네트워크</translation>
-    </message>
     <message>
         <location filename="../artisanlib/axis.py" line="446" />
         <source>Time Axis</source>
@@ -5586,9 +5562,25 @@ END</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="18" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="18" />
+        <location filename="../artisanlib/ports.py" line="1776" />
+        <source>Connection</source>
+        <translation>연결</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/background.py" line="553" />
         <source>Playback</source>
         <translation>재생</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="43" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="43" />
+        <location filename="../artisanlib/canvas.py" line="16656" />
+        <location filename="../artisanlib/canvas.py" line="16590" />
+        <location filename="../artisanlib/roast_properties.py" line="3019" />
+        <source>Energy</source>
+        <translation>에너지</translation>
     </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="16657" />
@@ -5779,6 +5771,14 @@ END</source>
         <translation type="unfinished">LCD들</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="89" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="89" />
+        <location filename="../artisanlib/devices.py" line="1081" />
+        <location filename="../artisanlib/devices.py" line="1039" />
+        <source>Network</source>
+        <translation>네트워크</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/devices.py" line="1112" />
         <source>Async</source>
         <translation type="unfinished">비동기통신</translation>
@@ -5872,43 +5872,6 @@ END</source>
 </context><context>
     <name>HTML Report Template</name>
     <message>
-        <location filename="../artisanlib/main.py" line="24497" />
-        <location filename="../artisanlib/main.py" line="23332" />
-        <location filename="../artisanlib/main.py" line="23130" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="78" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="171" />
-        <location filename="../tilauscope/label_printer.py" line="709" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="78" />
-        <source>Loss</source>
-        <translation>감소량</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="23585" />
-        <location filename="../tilauscope/onboarding.py" line="1299" />
-        <location filename="../tilauscope/onboarding.py" line="534" />
-        <source>Capacity</source>
-        <translation>용량</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="23655" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1539" />
-        <source>Ambient Humidity</source>
-        <translation>주변 습도</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="23621" />
-        <location filename="../tilauscope/cave/analysis.py" line="516" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1586" />
-        <source>Total Time</source>
-        <translation>총 시간</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="23594" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3268" />
-        <source>Bean Temp</source>
-        <translation>콩 온도</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/canvas.py" line="11777" />
         <location filename="../artisanlib/main.py" line="23691" />
         <location filename="../artisanlib/statistics.py" line="227" />
@@ -5983,6 +5946,17 @@ END</source>
         <location filename="../artisanlib/main.py" line="23129" />
         <source>Out</source>
         <translation>배출</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="78" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="78" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="171" />
+        <location filename="../tilauscope/label_printer.py" line="709" />
+        <location filename="../artisanlib/main.py" line="24497" />
+        <location filename="../artisanlib/main.py" line="23332" />
+        <location filename="../artisanlib/main.py" line="23130" />
+        <source>Loss</source>
+        <translation>감소량</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="23383" />
@@ -6092,6 +6066,13 @@ END</source>
         <translation type="unfinished">로스팅기</translation>
     </message>
     <message>
+        <location filename="../tilauscope/onboarding.py" line="1299" />
+        <location filename="../tilauscope/onboarding.py" line="534" />
+        <location filename="../artisanlib/main.py" line="23585" />
+        <source>Capacity</source>
+        <translation>용량</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="23586" />
         <source>Operator</source>
         <translation>운영자</translation>
@@ -6125,6 +6106,12 @@ END</source>
         <location filename="../artisanlib/main.py" line="23593" />
         <source>Screen Max</source>
         <translation>화면 최대</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="3268" />
+        <location filename="../artisanlib/main.py" line="23594" />
+        <source>Bean Temp</source>
+        <translation>콩 온도</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="23595" />
@@ -6230,6 +6217,13 @@ END</source>
         <location filename="../artisanlib/main.py" line="23620" />
         <source>COOL BT</source>
         <translation>쿨BT</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/analysis.py" line="516" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1586" />
+        <location filename="../artisanlib/main.py" line="23621" />
+        <source>Total Time</source>
+        <translation>총 시간</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="23622" />
@@ -6380,6 +6374,12 @@ END</source>
         <location filename="../artisanlib/main.py" line="23654" />
         <source>Organic Loss</source>
         <translation>유기적 손실</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_plan_model.py" line="1539" />
+        <location filename="../artisanlib/main.py" line="23655" />
+        <source>Ambient Humidity</source>
+        <translation>주변 습도</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="23656" />
@@ -6784,46 +6784,6 @@ END</source>
 </context><context>
     <name>HelpDlg</name>
     <message>
-        <location filename="../help/energy_help.py" line="87" />
-        <location filename="../help/energy_help.py" line="61" />
-        <location filename="../help/energy_help.py" line="50" />
-        <location filename="../help/alarms_help.py" line="39" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="86" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="86" />
-        <source>Field</source>
-        <translation>필드</translation>
-    </message>
-    <message>
-        <location filename="../help/keyboardshortcuts_help.py" line="126" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="99" />
-        <location filename="../tilauscope/cave/printing.py" line="572" />
-        <location filename="../tilauscope/cave/printing.py" line="540" />
-        <location filename="../tilauscope/cave/widgets.py" line="528" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2366" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2329" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="99" />
-        <source>Print</source>
-        <translation>인쇄</translation>
-    </message>
-    <message>
-        <location filename="../help/alarms_help.py" line="88" />
-        <location filename="../tilauscope/roast_review_panel.py" line="344" />
-        <source>DRY</source>
-        <translation>마른</translation>
-    </message>
-    <message>
-        <location filename="../help/alarms_help.py" line="94" />
-        <location filename="../tilauscope/graph/curve.py" line="383" />
-        <source>COOL END</source>
-        <translation>쿨엔드</translation>
-    </message>
-    <message>
-        <location filename="../help/symbolic_help.py" line="140" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="210" />
-        <source>AMBIENT</source>
-        <translation>주변</translation>
-    </message>
-    <message>
         <location filename="../help/alarms_help.py" line="32" />
         <source>ALARMS</source>
         <translation>알람</translation>
@@ -6834,6 +6794,16 @@ END</source>
 Alarms are scanned in order from the top of the table to the bottom.</source>
         <translation>각 알람은 한 번만 트리거됩니다.
 알람은 테이블 상단에서 하단으로 순서대로 스캔됩니다.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="86" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="86" />
+        <location filename="../help/energy_help.py" line="87" />
+        <location filename="../help/energy_help.py" line="61" />
+        <location filename="../help/energy_help.py" line="50" />
+        <location filename="../help/alarms_help.py" line="39" />
+        <source>Field</source>
+        <translation>필드</translation>
     </message>
     <message>
         <location filename="../help/symbolic_help.py" line="206" />
@@ -7261,6 +7231,12 @@ Alarms are scanned in order from the top of the table to the bottom.</source>
         <translation>트리거 시작</translation>
     </message>
     <message>
+        <location filename="../tilauscope/roast_review_panel.py" line="344" />
+        <location filename="../help/alarms_help.py" line="88" />
+        <source>DRY</source>
+        <translation>마른</translation>
+    </message>
+    <message>
         <location filename="../help/alarms_help.py" line="88" />
         <source>trigger the DRY event</source>
         <translation>DRY 이벤트 트리거</translation>
@@ -7314,6 +7290,12 @@ Alarms are scanned in order from the top of the table to the bottom.</source>
         <location filename="../help/alarms_help.py" line="93" />
         <source>trigger the DROP event</source>
         <translation>DROP 이벤트 트리거</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/curve.py" line="383" />
+        <location filename="../help/alarms_help.py" line="94" />
+        <source>COOL END</source>
+        <translation>쿨엔드</translation>
     </message>
     <message>
         <location filename="../help/alarms_help.py" line="94" />
@@ -8351,6 +8333,18 @@ Shift+Alt 누르기 [Win]</translation>
         <location filename="../help/keyboardshortcuts_help.py" line="124" />
         <source>Open</source>
         <translation type="unfinished">열기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="99" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="99" />
+        <location filename="../tilauscope/cave/printing.py" line="572" />
+        <location filename="../tilauscope/cave/printing.py" line="540" />
+        <location filename="../tilauscope/cave/widgets.py" line="528" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2366" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2329" />
+        <location filename="../help/keyboardshortcuts_help.py" line="126" />
+        <source>Print</source>
+        <translation>인쇄</translation>
     </message>
     <message>
         <location filename="../help/keyboardshortcuts_help.py" line="129" />
@@ -11832,6 +11826,12 @@ The prediction value is the calculated time in seconds to reach the DRY or FCs t
 예측 값은 DRY 또는 FC 온도에 도달하기 위해 계산된 시간(초)입니다.</translation>
     </message>
     <message>
+        <location filename="../tilauscope/device_setup/dialog.py" line="210" />
+        <location filename="../help/symbolic_help.py" line="140" />
+        <source>AMBIENT</source>
+        <translation>주변</translation>
+    </message>
+    <message>
         <location filename="../help/symbolic_help.py" line="144" />
         <source>ambient temperature (default 0)</source>
         <translation>주변 온도(기본값 0)</translation>
@@ -12011,1261 +12011,6 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
 </context><context>
     <name>Label</name>
     <message>
-        <location filename="../artisanlib/canvas.py" line="19144" />
-        <location filename="../artisanlib/canvas.py" line="14862" />
-        <location filename="../artisanlib/canvas.py" line="14789" />
-        <location filename="../artisanlib/canvas.py" line="11976" />
-        <location filename="../artisanlib/canvas.py" line="11655" />
-        <location filename="../artisanlib/canvas.py" line="8392" />
-        <location filename="../artisanlib/canvas.py" line="8387" />
-        <location filename="../artisanlib/canvas.py" line="4101" />
-        <location filename="../artisanlib/canvas.py" line="1010" />
-        <location filename="../artisanlib/transposer.py" line="1254" />
-        <location filename="../artisanlib/devices.py" line="1226" />
-        <location filename="../artisanlib/alarms.py" line="1044" />
-        <location filename="../artisanlib/alarms.py" line="974" />
-        <location filename="../artisanlib/statistics.py" line="103" />
-        <location filename="../artisanlib/curves.py" line="2247" />
-        <location filename="../artisanlib/designer.py" line="706" />
-        <location filename="../artisanlib/designer.py" line="413" />
-        <location filename="../artisanlib/designer.py" line="52" />
-        <location filename="../artisanlib/roast_properties.py" line="4661" />
-        <location filename="../artisanlib/roast_properties.py" line="618" />
-        <location filename="../artisanlib/background.py" line="1097" />
-        <location filename="../artisanlib/background.py" line="115" />
-        <location filename="../artisanlib/ports.py" line="1460" />
-        <location filename="../artisanlib/events.py" line="1445" />
-        <location filename="../artisanlib/events.py" line="622" />
-        <location filename="../artisanlib/events.py" line="610" />
-        <location filename="../artisanlib/events.py" line="606" />
-        <location filename="../artisanlib/events.py" line="603" />
-        <location filename="../artisanlib/events.py" line="600" />
-        <location filename="../artisanlib/pid_dialogs.py" line="899" />
-        <location filename="../artisanlib/comparator.py" line="1037" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="56" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="112" />
-        <location filename="../tilauscope/window/sidebar.py" line="311" />
-        <location filename="../tilauscope/graph/curve.py" line="370" />
-        <location filename="../tilauscope/alarms.py" line="620" />
-        <location filename="../tilauscope/alarms.py" line="79" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1274" />
-        <location filename="../tilauscope/roast_review_panel.py" line="385" />
-        <location filename="../tilauscope/visualalarm.py" line="510" />
-        <location filename="../tilauscope/visualalarm.py" line="52" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="56" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="112" />
-        <source>CHARGE</source>
-        <translation>투입</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="19147" />
-        <location filename="../artisanlib/canvas.py" line="4102" />
-        <location filename="../artisanlib/transposer.py" line="1255" />
-        <location filename="../artisanlib/transposer.py" line="1180" />
-        <location filename="../artisanlib/alarms.py" line="1036" />
-        <location filename="../artisanlib/alarms.py" line="976" />
-        <location filename="../artisanlib/statistics.py" line="105" />
-        <location filename="../artisanlib/curves.py" line="2249" />
-        <location filename="../artisanlib/curves.py" line="1080" />
-        <location filename="../artisanlib/curves.py" line="1045" />
-        <location filename="../artisanlib/designer.py" line="707" />
-        <location filename="../artisanlib/designer.py" line="414" />
-        <location filename="../artisanlib/designer.py" line="55" />
-        <location filename="../artisanlib/roast_properties.py" line="4664" />
-        <location filename="../artisanlib/roast_properties.py" line="629" />
-        <location filename="../artisanlib/background.py" line="1100" />
-        <location filename="../artisanlib/events.py" line="1459" />
-        <location filename="../artisanlib/pid_dialogs.py" line="891" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="48" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="114" />
-        <location filename="../tilauscope/window/sidebar.py" line="303" />
-        <location filename="../tilauscope/graph/curve.py" line="372" />
-        <location filename="../tilauscope/roast_asssistant.py" line="5033" />
-        <location filename="../tilauscope/alarms.py" line="612" />
-        <location filename="../tilauscope/alarms.py" line="81" />
-        <location filename="../tilauscope/roast_review_panel.py" line="387" />
-        <location filename="../tilauscope/visualalarm.py" line="502" />
-        <location filename="../tilauscope/visualalarm.py" line="53" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="48" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="114" />
-        <source>DRY END</source>
-        <translation>드라잉구간끝</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="19150" />
-        <location filename="../artisanlib/canvas.py" line="4103" />
-        <location filename="../artisanlib/transposer.py" line="1256" />
-        <location filename="../artisanlib/transposer.py" line="1181" />
-        <location filename="../artisanlib/alarms.py" line="1037" />
-        <location filename="../artisanlib/alarms.py" line="977" />
-        <location filename="../artisanlib/statistics.py" line="106" />
-        <location filename="../artisanlib/curves.py" line="2250" />
-        <location filename="../artisanlib/designer.py" line="708" />
-        <location filename="../artisanlib/designer.py" line="415" />
-        <location filename="../artisanlib/designer.py" line="57" />
-        <location filename="../artisanlib/roast_properties.py" line="4667" />
-        <location filename="../artisanlib/roast_properties.py" line="645" />
-        <location filename="../artisanlib/background.py" line="1103" />
-        <location filename="../artisanlib/events.py" line="1473" />
-        <location filename="../artisanlib/pid_dialogs.py" line="892" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="116" />
-        <location filename="../tilauscope/window/sidebar.py" line="304" />
-        <location filename="../tilauscope/alarms.py" line="613" />
-        <location filename="../tilauscope/alarms.py" line="82" />
-        <location filename="../tilauscope/visualalarm.py" line="503" />
-        <location filename="../tilauscope/visualalarm.py" line="53" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="116" />
-        <source>FC START</source>
-        <translation>1차크랙 시작</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="19162" />
-        <location filename="../artisanlib/canvas.py" line="11656" />
-        <location filename="../artisanlib/canvas.py" line="4107" />
-        <location filename="../artisanlib/canvas.py" line="1016" />
-        <location filename="../artisanlib/transposer.py" line="1258" />
-        <location filename="../artisanlib/transposer.py" line="1183" />
-        <location filename="../artisanlib/devices.py" line="1232" />
-        <location filename="../artisanlib/alarms.py" line="1041" />
-        <location filename="../artisanlib/alarms.py" line="981" />
-        <location filename="../artisanlib/curves.py" line="2254" />
-        <location filename="../artisanlib/designer.py" line="712" />
-        <location filename="../artisanlib/designer.py" line="419" />
-        <location filename="../artisanlib/designer.py" line="65" />
-        <location filename="../artisanlib/roast_properties.py" line="4679" />
-        <location filename="../artisanlib/roast_properties.py" line="710" />
-        <location filename="../artisanlib/background.py" line="1115" />
-        <location filename="../artisanlib/background.py" line="121" />
-        <location filename="../artisanlib/ports.py" line="1462" />
-        <location filename="../artisanlib/events.py" line="1529" />
-        <location filename="../artisanlib/events.py" line="660" />
-        <location filename="../artisanlib/events.py" line="632" />
-        <location filename="../artisanlib/events.py" line="629" />
-        <location filename="../artisanlib/pid_dialogs.py" line="896" />
-        <location filename="../artisanlib/comparator.py" line="1044" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="47" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="118" />
-        <location filename="../tilauscope/window/sidebar.py" line="308" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="100" />
-        <location filename="../tilauscope/graph/curve.py" line="382" />
-        <location filename="../tilauscope/roast_asssistant.py" line="5042" />
-        <location filename="../tilauscope/alarms.py" line="617" />
-        <location filename="../tilauscope/alarms.py" line="86" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1275" />
-        <location filename="../tilauscope/roast_review_panel.py" line="389" />
-        <location filename="../tilauscope/visualalarm.py" line="507" />
-        <location filename="../tilauscope/visualalarm.py" line="55" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="47" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="118" />
-        <source>DROP</source>
-        <translation>배출</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/transposer.py" line="1072" />
-        <location filename="../artisanlib/statistics.py" line="234" />
-        <location filename="../artisanlib/phases.py" line="59" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="29" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
-        <location filename="../tilauscope/graph/curve.py" line="2698" />
-        <location filename="../tilauscope/cave/viewer_multi.py" line="409" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3524" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3438" />
-        <location filename="../tilauscope/alarms.py" line="134" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="273" />
-        <location filename="../tilauscope/webclient.py" line="1032" />
-        <location filename="../tilauscope/roast_insights.py" line="287" />
-        <location filename="../tilauscope/energy_panel.py" line="487" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="29" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
-        <source>Drying</source>
-        <translation>건조구간</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1455" />
-        <location filename="../artisanlib/transposer.py" line="1073" />
-        <location filename="../artisanlib/statistics.py" line="233" />
-        <location filename="../artisanlib/phases.py" line="60" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="30" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="66" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
-        <location filename="../tilauscope/graph/curve.py" line="2700" />
-        <location filename="../tilauscope/cave/viewer_multi.py" line="410" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3525" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3440" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3373" />
-        <location filename="../tilauscope/alarms.py" line="135" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1279" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1078" />
-        <location filename="../tilauscope/roast_plan_model.py" line="976" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="273" />
-        <location filename="../tilauscope/webclient.py" line="1033" />
-        <location filename="../tilauscope/roast_insights.py" line="288" />
-        <location filename="../tilauscope/energy_panel.py" line="488" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="30" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="66" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
-        <source>Maillard</source>
-        <translation>마이야반응</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1456" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="31" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="31" />
-        <location filename="../tilauscope/graph/curve.py" line="2702" />
-        <location filename="../tilauscope/cave/viewer_multi.py" line="411" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3526" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3442" />
-        <location filename="../tilauscope/alarms.py" line="136" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1280" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1079" />
-        <location filename="../tilauscope/roast_plan_model.py" line="981" />
-        <location filename="../tilauscope/roast_plan_model.py" line="444" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="274" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="151" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="169" />
-        <location filename="../tilauscope/webclient.py" line="1034" />
-        <location filename="../tilauscope/energy_panel.py" line="489" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="31" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="31" />
-        <source>Development</source>
-        <translation>디벨롭먼트</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="6006" />
-        <location filename="../artisanlib/roast_properties.py" line="3106" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="32" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="138" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="101" />
-        <location filename="../tilauscope/webclient.py" line="1035" />
-        <location filename="../tilauscope/energy_panel.py" line="392" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="32" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="138" />
-        <source>Cooling</source>
-        <translation>냉각</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="7617" />
-        <location filename="../artisanlib/curves.py" line="1127" />
-        <location filename="../artisanlib/ports.py" line="1046" />
-        <location filename="../artisanlib/ports.py" line="271" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
-        <source>Start</source>
-        <translation>시작</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="5010" />
-        <location filename="../artisanlib/main.py" line="8456" />
-        <location filename="../artisanlib/main.py" line="8450" />
-        <location filename="../artisanlib/main.py" line="8283" />
-        <location filename="../artisanlib/main.py" line="8251" />
-        <location filename="../artisanlib/main.py" line="3687" />
-        <location filename="../artisanlib/statistics.py" line="104" />
-        <location filename="../artisanlib/events.py" line="660" />
-        <location filename="../artisanlib/events.py" line="651" />
-        <location filename="../artisanlib/comparator.py" line="1038" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="49" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
-        <location filename="../tilauscope/alarms.py" line="80" />
-        <location filename="../tilauscope/roast_plan_model.py" line="808" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="354" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="216" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="49" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
-        <source>TP</source>
-        <translation>TP</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27874" />
-        <location filename="../artisanlib/main.py" line="27873" />
-        <location filename="../artisanlib/main.py" line="27869" />
-        <location filename="../artisanlib/events.py" line="1619" />
-        <location filename="../artisanlib/events.py" line="622" />
-        <location filename="../artisanlib/events.py" line="610" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
-        <location filename="../tilauscope/alarms.py" line="611" />
-        <location filename="../tilauscope/alarms.py" line="78" />
-        <location filename="../tilauscope/button_labels.py" line="97" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
-        <source>START</source>
-        <translation>시작</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="19153" />
-        <location filename="../artisanlib/canvas.py" line="4104" />
-        <location filename="../artisanlib/alarms.py" line="1038" />
-        <location filename="../artisanlib/alarms.py" line="978" />
-        <location filename="../artisanlib/curves.py" line="2251" />
-        <location filename="../artisanlib/designer.py" line="709" />
-        <location filename="../artisanlib/designer.py" line="416" />
-        <location filename="../artisanlib/designer.py" line="59" />
-        <location filename="../artisanlib/roast_properties.py" line="4670" />
-        <location filename="../artisanlib/roast_properties.py" line="662" />
-        <location filename="../artisanlib/background.py" line="1106" />
-        <location filename="../artisanlib/events.py" line="1487" />
-        <location filename="../artisanlib/pid_dialogs.py" line="893" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
-        <location filename="../tilauscope/window/sidebar.py" line="305" />
-        <location filename="../tilauscope/graph/curve.py" line="376" />
-        <location filename="../tilauscope/alarms.py" line="614" />
-        <location filename="../tilauscope/alarms.py" line="83" />
-        <location filename="../tilauscope/visualalarm.py" line="504" />
-        <location filename="../tilauscope/visualalarm.py" line="54" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
-        <source>FC END</source>
-        <translation>1차크랙 끝</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="19156" />
-        <location filename="../artisanlib/canvas.py" line="4105" />
-        <location filename="../artisanlib/transposer.py" line="1257" />
-        <location filename="../artisanlib/transposer.py" line="1182" />
-        <location filename="../artisanlib/alarms.py" line="1039" />
-        <location filename="../artisanlib/alarms.py" line="979" />
-        <location filename="../artisanlib/curves.py" line="2252" />
-        <location filename="../artisanlib/designer.py" line="710" />
-        <location filename="../artisanlib/designer.py" line="417" />
-        <location filename="../artisanlib/designer.py" line="61" />
-        <location filename="../artisanlib/roast_properties.py" line="4673" />
-        <location filename="../artisanlib/roast_properties.py" line="678" />
-        <location filename="../artisanlib/background.py" line="1109" />
-        <location filename="../artisanlib/events.py" line="1501" />
-        <location filename="../artisanlib/pid_dialogs.py" line="894" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
-        <location filename="../tilauscope/window/sidebar.py" line="306" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="97" />
-        <location filename="../tilauscope/alarms.py" line="615" />
-        <location filename="../tilauscope/alarms.py" line="84" />
-        <location filename="../tilauscope/visualalarm.py" line="505" />
-        <location filename="../tilauscope/visualalarm.py" line="54" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
-        <source>SC START</source>
-        <translation>2차크랙 시작</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="19159" />
-        <location filename="../artisanlib/canvas.py" line="4106" />
-        <location filename="../artisanlib/alarms.py" line="1040" />
-        <location filename="../artisanlib/alarms.py" line="980" />
-        <location filename="../artisanlib/curves.py" line="2253" />
-        <location filename="../artisanlib/designer.py" line="711" />
-        <location filename="../artisanlib/designer.py" line="418" />
-        <location filename="../artisanlib/designer.py" line="63" />
-        <location filename="../artisanlib/roast_properties.py" line="4676" />
-        <location filename="../artisanlib/roast_properties.py" line="694" />
-        <location filename="../artisanlib/background.py" line="1112" />
-        <location filename="../artisanlib/events.py" line="1515" />
-        <location filename="../artisanlib/pid_dialogs.py" line="895" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
-        <location filename="../tilauscope/window/sidebar.py" line="307" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="98" />
-        <location filename="../tilauscope/graph/curve.py" line="380" />
-        <location filename="../tilauscope/alarms.py" line="616" />
-        <location filename="../tilauscope/alarms.py" line="85" />
-        <location filename="../tilauscope/visualalarm.py" line="506" />
-        <location filename="../tilauscope/visualalarm.py" line="55" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
-        <source>SC END</source>
-        <translation>2차크랙 끝</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27850" />
-        <location filename="../artisanlib/main.py" line="27849" />
-        <location filename="../artisanlib/main.py" line="27847" />
-        <location filename="../artisanlib/ports.py" line="1224" />
-        <location filename="../artisanlib/ports.py" line="731" />
-        <location filename="../artisanlib/events.py" line="1580" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
-        <location filename="../tilauscope/alarms.py" line="619" />
-        <location filename="../tilauscope/button_labels.py" line="94" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
-        <source>OFF</source>
-        <translation>끔</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="3319" />
-        <location filename="../artisanlib/large_lcds.py" line="621" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
-        <source>PID SV</source>
-        <translation>PID SV</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="4340" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="17" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="17" />
-        <source>Machine</source>
-        <translation>기계</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="210" />
-        <location filename="../artisanlib/dashboard.py" line="322" />
-        <location filename="../artisanlib/roast_properties.py" line="1129" />
-        <location filename="../artisanlib/roast_properties.py" line="883" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="19" />
-        <location filename="../plus/blend.py" line="401" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="19" />
-        <source>Beans</source>
-        <translation>원두</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="208" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="22" />
-        <location filename="../tilauscope/devices.py" line="2943" />
-        <location filename="../tilauscope/devices.py" line="687" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1533" />
-        <location filename="../tilauscope/onboarding.py" line="1278" />
-        <location filename="../tilauscope/energy_panel.py" line="309" />
-        <location filename="../tilauscope/energy_panel.py" line="292" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="22" />
-        <source>Roaster</source>
-        <translation>로스터</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="3760" />
-        <location filename="../artisanlib/roast_properties.py" line="3731" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="28" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="106" />
-        <location filename="../tilauscope/webclient.py" line="1031" />
-        <location filename="../tilauscope/energy_panel.py" line="388" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="28" />
-        <source>Preheat</source>
-        <translation>예열</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="112" />
-        <location filename="../artisanlib/roast_properties.py" line="1111" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="37" />
-        <location filename="../tilauscope/roast_properties.py" line="6008" />
-        <location filename="../tilauscope/roast_properties.py" line="5152" />
-        <location filename="../tilauscope/roast_properties.py" line="4903" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="37" />
-        <source>Ground</source>
-        <translation>분쇄</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="11759" />
-        <location filename="../artisanlib/canvas.py" line="11708" />
-        <location filename="../artisanlib/canvas.py" line="11703" />
-        <location filename="../artisanlib/devices.py" line="2111" />
-        <location filename="../artisanlib/roast_properties.py" line="892" />
-        <location filename="../artisanlib/roast_properties.py" line="228" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="38" />
-        <location filename="../plus/schedule.py" line="4277" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="38" />
-        <source>Green</source>
-        <translation>생두</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="7612" />
-        <location filename="../artisanlib/main.py" line="7608" />
-        <location filename="../artisanlib/main.py" line="7604" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="41" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="41" />
-        <source>Off</source>
-        <translation>끄다</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="7610" />
-        <location filename="../artisanlib/main.py" line="7606" />
-        <location filename="../artisanlib/main.py" line="7602" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="42" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="42" />
-        <source>On</source>
-        <translation>~에</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="11759" />
-        <location filename="../artisanlib/roast_properties.py" line="894" />
-        <location filename="../artisanlib/roast_properties.py" line="244" />
-        <location filename="../artisanlib/roast_properties.py" line="164" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="44" />
-        <location filename="../plus/schedule.py" line="2096" />
-        <location filename="../plus/blend.py" line="210" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="44" />
-        <source>Weight</source>
-        <translation>무게</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="1011" />
-        <location filename="../artisanlib/devices.py" line="1227" />
-        <location filename="../artisanlib/main.py" line="8457" />
-        <location filename="../artisanlib/main.py" line="8343" />
-        <location filename="../artisanlib/main.py" line="8341" />
-        <location filename="../artisanlib/main.py" line="8329" />
-        <location filename="../artisanlib/main.py" line="8308" />
-        <location filename="../artisanlib/main.py" line="3705" />
-        <location filename="../artisanlib/background.py" line="116" />
-        <location filename="../artisanlib/ports.py" line="1532" />
-        <location filename="../artisanlib/comparator.py" line="1039" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="45" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="99" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="45" />
-        <source>DRY</source>
-        <translation>DRY</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="16539" />
-        <location filename="../artisanlib/canvas.py" line="16530" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="46" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="96" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1585" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="46" />
-        <source>FC</source>
-        <translation>1차크랙</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="16662" />
-        <location filename="../artisanlib/roast_properties.py" line="3769" />
-        <location filename="../artisanlib/roast_properties.py" line="3764" />
-        <location filename="../artisanlib/roast_properties.py" line="3740" />
-        <location filename="../artisanlib/roast_properties.py" line="3735" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="55" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="55" />
-        <source>Roast</source>
-        <translation>로스팅</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="11708" />
-        <location filename="../artisanlib/roast_properties.py" line="1142" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="57" />
-        <location filename="../tilauscope/roast_properties.py" line="3637" />
-        <location filename="../tilauscope/roast_properties.py" line="2691" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="545" />
-        <location filename="../tilauscope/roast_insights.py" line="144" />
-        <location filename="../tilauscope/label_printer.py" line="920" />
-        <location filename="../plus/schedule.py" line="2164" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="57" />
-        <source>Moisture</source>
-        <translation>수분</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/artisan.py" line="58" />
-        <location filename="../tilauscope/window/sidebar.py" line="113" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="58" />
-        <source>None</source>
-        <translation>없음</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="3344" />
-        <location filename="../artisanlib/roast_properties.py" line="857" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="63" />
-        <location filename="../tilauscope/roast_properties.py" line="5828" />
-        <location filename="../tilauscope/roast_properties.py" line="2900" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="63" />
-        <source>Batch</source>
-        <translation>배치</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1342" />
-        <location filename="../artisanlib/designer.py" line="80" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="66" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="93" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="347" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="66" />
-        <source>Time</source>
-        <translation>시간</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="6376" />
-        <location filename="../artisanlib/main.py" line="6370" />
-        <location filename="../artisanlib/main.py" line="6367" />
-        <location filename="../artisanlib/roast_properties.py" line="3074" />
-        <location filename="../artisanlib/ports.py" line="1527" />
-        <location filename="../artisanlib/events.py" line="1155" />
-        <location filename="../artisanlib/events.py" line="825" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="67" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="350" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="67" />
-        <source>Event</source>
-        <translation>이벤트</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="1429" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="70" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="347" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="433" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="70" />
-        <source>Stock</source>
-        <translation>스톡</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="766" />
-        <location filename="../artisanlib/devices.py" line="760" />
-        <location filename="../artisanlib/devices.py" line="435" />
-        <location filename="../artisanlib/devices.py" line="200" />
-        <location filename="../artisanlib/roast_properties.py" line="3092" />
-        <location filename="../artisanlib/roast_properties.py" line="3091" />
-        <location filename="../artisanlib/roast_properties.py" line="3072" />
-        <location filename="../artisanlib/ports.py" line="1146" />
-        <location filename="../artisanlib/ports.py" line="1047" />
-        <location filename="../artisanlib/ports.py" line="613" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="71" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="71" />
-        <source>Type</source>
-        <translation>유형</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="11703" />
-        <location filename="../artisanlib/roast_properties.py" line="1008" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="72" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1536" />
-        <location filename="../tilauscope/beancave_social_card.py" line="81" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="618" />
-        <location filename="../tilauscope/roast_insights.py" line="115" />
-        <location filename="../plus/schedule.py" line="2142" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="72" />
-        <source>Density</source>
-        <translation>밀도</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1179" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="73" />
-        <location filename="../tilauscope/roast_asssistant.py" line="4488" />
-        <location filename="../tilauscope/beancave_social_card.py" line="84" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="620" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="73" />
-        <source>Humidity</source>
-        <translation>습기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/dashboard.py" line="323" />
-        <location filename="../artisanlib/roast_properties.py" line="1433" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="74" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="74" />
-        <source>Blend</source>
-        <translation>혼합</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="128" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="79" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1637" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1418" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="79" />
-        <source>Control</source>
-        <translation>제어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1180" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="81" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="81" />
-        <source>Pressure</source>
-        <translation>압력</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1308" />
-        <location filename="../artisanlib/devices.py" line="1301" />
-        <location filename="../artisanlib/devices.py" line="1288" />
-        <location filename="../artisanlib/devices.py" line="1261" />
-        <location filename="../artisanlib/devices.py" line="1210" />
-        <location filename="../artisanlib/devices.py" line="990" />
-        <location filename="../artisanlib/ports.py" line="1625" />
-        <location filename="../artisanlib/ports.py" line="1308" />
-        <location filename="../artisanlib/ports.py" line="999" />
-        <location filename="../artisanlib/ports.py" line="625" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="82" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="82" />
-        <source>Host</source>
-        <translation>호스트</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="2452" />
-        <location filename="../artisanlib/devices.py" line="2285" />
-        <location filename="../artisanlib/devices.py" line="1907" />
-        <location filename="../artisanlib/devices.py" line="1851" />
-        <location filename="../artisanlib/devices.py" line="1294" />
-        <location filename="../artisanlib/devices.py" line="1268" />
-        <location filename="../artisanlib/devices.py" line="1217" />
-        <location filename="../artisanlib/devices.py" line="1004" />
-        <location filename="../artisanlib/curves.py" line="1393" />
-        <location filename="../artisanlib/ports.py" line="1633" />
-        <location filename="../artisanlib/ports.py" line="1314" />
-        <location filename="../artisanlib/ports.py" line="1005" />
-        <location filename="../artisanlib/ports.py" line="631" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="83" />
-        <location filename="../tilauscope/onboarding.py" line="1280" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="83" />
-        <source>Port</source>
-        <translation>포트</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="996" />
-        <location filename="../artisanlib/ports.py" line="1666" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="84" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="84" />
-        <source>Password</source>
-        <translation>비밀번호</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/ports.py" line="1762" />
-        <location filename="../artisanlib/ports.py" line="1700" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="85" />
-        <location filename="../tilauscope/devices.py" line="2255" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="85" />
-        <source>Topic</source>
-        <translation>토픽</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="132" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="91" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="94" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="3672" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="91" />
-        <source>Target</source>
-        <translation>목표</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/ports.py" line="1570" />
-        <location filename="../artisanlib/ports.py" line="1072" />
-        <location filename="../artisanlib/pid_dialogs.py" line="311" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="92" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="92" />
-        <source>Input</source>
-        <translation>입력</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1178" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="93" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="93" />
-        <source>Temperature</source>
-        <translation>온도</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/ports.py" line="1429" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="94" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="94" />
-        <source>Message</source>
-        <translation>메시지</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="833" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="97" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="97" />
-        <source>Power</source>
-        <translation>전원</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="834" />
-        <location filename="../artisanlib/ports.py" line="1704" />
-        <location filename="../artisanlib/ports.py" line="1561" />
-        <location filename="../artisanlib/ports.py" line="1048" />
-        <location filename="../artisanlib/ports.py" line="540" />
-        <location filename="../artisanlib/pid_dialogs.py" line="490" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="100" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="84" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="100" />
-        <source>Mode</source>
-        <translation>모드</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="239" />
-        <location filename="../artisanlib/roast_properties.py" line="1817" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="3691" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="3670" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2340" />
-        <location filename="../plus/schedule.py" line="2120" />
-        <source>Yield</source>
-        <translation>배출량</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="25021" />
-        <location filename="../artisanlib/roast_properties.py" line="1816" />
-        <location filename="../tilauscope/cave/analysis.py" line="598" />
-        <location filename="../plus/schedule.py" line="2131" />
-        <source>Defects</source>
-        <translation type="unfinished">디펙트</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="1102" />
-        <location filename="../artisanlib/events.py" line="485" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="87" />
-        <location filename="../plus/schedule.py" line="2153" />
-        <source>Color</source>
-        <translation type="unfinished">색상</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="221" />
-        <location filename="../artisanlib/roast_properties.py" line="1221" />
-        <location filename="../plus/schedule.py" line="2175" />
-        <location filename="../plus/schedule.py" line="2174" />
-        <source>Roasting Notes</source>
-        <translation type="unfinished">로스팅 노트들</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2180" />
-        <source>Score</source>
-        <translation>점수</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="222" />
-        <location filename="../plus/schedule.py" line="2181" />
-        <source>Cupping Score</source>
-        <translation>커핑 점수</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="223" />
-        <location filename="../artisanlib/roast_properties.py" line="1228" />
-        <location filename="../plus/schedule.py" line="2188" />
-        <location filename="../plus/schedule.py" line="2187" />
-        <source>Cupping Notes</source>
-        <translation type="unfinished">커핑 노트들</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="2122" />
-        <location filename="../artisanlib/roast_properties.py" line="893" />
-        <location filename="../artisanlib/roast_properties.py" line="308" />
-        <location filename="../plus/schedule.py" line="4279" />
-        <location filename="../plus/schedule.py" line="2277" />
-        <source>Roasted</source>
-        <translation type="unfinished">원두</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27850" />
-        <location filename="../artisanlib/main.py" line="27849" />
-        <location filename="../artisanlib/main.py" line="27848" />
-        <location filename="../artisanlib/ports.py" line="1228" />
-        <location filename="../artisanlib/ports.py" line="735" />
-        <location filename="../artisanlib/events.py" line="1557" />
-        <location filename="../artisanlib/comparator.py" line="1600" />
-        <location filename="../tilauscope/alarms.py" line="77" />
-        <location filename="../tilauscope/button_labels.py" line="94" />
-        <source>ON</source>
-        <translation type="unfinished">켜짐</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27865" />
-        <location filename="../artisanlib/main.py" line="27852" />
-        <location filename="../artisanlib/main.py" line="27851" />
-        <location filename="../tilauscope/button_labels.py" line="95" />
-        <source>AUTO</source>
-        <translation>자동</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27865" />
-        <location filename="../artisanlib/main.py" line="27864" />
-        <location filename="../artisanlib/main.py" line="27852" />
-        <location filename="../tilauscope/roast_asssistant.py" line="4339" />
-        <location filename="../tilauscope/button_labels.py" line="95" />
-        <source>MANUAL</source>
-        <translation>수동</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27867" />
-        <location filename="../artisanlib/main.py" line="27855" />
-        <location filename="../artisanlib/main.py" line="27854" />
-        <location filename="../tilauscope/pid_autotune.py" line="3113" />
-        <location filename="../tilauscope/pid_autotune.py" line="2032" />
-        <location filename="../tilauscope/button_labels.py" line="96" />
-        <source>CLOSE</source>
-        <translation>닫다</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27867" />
-        <location filename="../artisanlib/main.py" line="27866" />
-        <location filename="../artisanlib/main.py" line="27855" />
-        <location filename="../tilauscope/button_labels.py" line="96" />
-        <source>OPEN</source>
-        <translation>열려 있는</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27874" />
-        <location filename="../artisanlib/main.py" line="27869" />
-        <location filename="../artisanlib/main.py" line="27868" />
-        <location filename="../tilauscope/button_labels.py" line="97" />
-        <source>STOP</source>
-        <translation>멈추다</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27853" />
-        <location filename="../tilauscope/button_labels.py" line="105" />
-        <source>FLAP</source>
-        <translation>플랩</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27856" />
-        <location filename="../tilauscope/button_labels.py" line="108" />
-        <source>CONTROL</source>
-        <translation type="unfinished">제어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27857" />
-        <location filename="../tilauscope/button_labels.py" line="109" />
-        <source>DISCHARGE</source>
-        <translation>해고하다</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27859" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="111" />
-        <location filename="../tilauscope/button_labels.py" line="111" />
-        <source>HEATING</source>
-        <translation>난방</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27860" />
-        <location filename="../tilauscope/button_labels.py" line="112" />
-        <source>STIRRER</source>
-        <translation>활동가</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27861" />
-        <location filename="../tilauscope/button_labels.py" line="113" />
-        <source>FILL</source>
-        <translation>채우다</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27863" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3507" />
-        <location filename="../tilauscope/button_labels.py" line="115" />
-        <source>COOLING</source>
-        <translation>냉각</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27872" />
-        <location filename="../tilauscope/button_labels.py" line="124" />
-        <source>RELEASE</source>
-        <translation>풀어 주다</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/visualalarm.py" line="124" />
-        <source>Visual Alarm Timeline</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="844" />
-        <location filename="../artisanlib/events.py" line="827" />
-        <location filename="../tilauscope/window/sidebar.py" line="205" />
-        <location filename="../tilauscope/window/sidebar.py" line="202" />
-        <location filename="../tilauscope/visualalarm.py" line="772" />
-        <location filename="../tilauscope/visualalarm.py" line="769" />
-        <source>Action</source>
-        <translation type="unfinished">기능설정</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="6108" />
-        <location filename="../artisanlib/roast_properties.py" line="4342" />
-        <location filename="../tilauscope/onboarding.py" line="535" />
-        <source>Heating</source>
-        <translation>열원</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/ports.py" line="1384" />
-        <location filename="../tilauscope/webclient.py" line="1007" />
-        <source>Reconnect</source>
-        <translation>다시 연결</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="850" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="95" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="3464" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2346" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="1554" />
-        <source>Temp</source>
-        <translation type="unfinished">Temp</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="242" />
-        <location filename="../artisanlib/roast_properties.py" line="162" />
-        <location filename="../tilauscope/roast_properties.py" line="2946" />
-        <source>g</source>
-        <translation type="unfinished">g</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="182" />
-        <location filename="../tilauscope/roast_properties.py" line="6918" />
-        <source>Show</source>
-        <translation type="unfinished">보이기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="937" />
-        <location filename="../artisanlib/designer.py" line="78" />
-        <location filename="../artisanlib/events.py" line="489" />
-        <location filename="../tilauscope/roast_properties.py" line="7000" />
-        <source>Marker</source>
-        <translation type="unfinished">마커표시</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/batches.py" line="58" />
-        <location filename="../tilauscope/sack_manager.py" line="828" />
-        <source>Prefix</source>
-        <translation type="unfinished">접두어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/designer.py" line="806" />
-        <location filename="../tilauscope/roast_plan_model.py" line="428" />
-        <source>time</source>
-        <translation type="unfinished">시간</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="16535" />
-        <location filename="../artisanlib/canvas.py" line="16524" />
-        <location filename="../artisanlib/main.py" line="28542" />
-        <location filename="../tilauscope/window/parts.py" line="914" />
-        <location filename="../tilauscope/roast_plan_model.py" line="922" />
-        <location filename="../tilauscope/roast_plan_model.py" line="898" />
-        <source>RoR</source>
-        <translation>RoR</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/comparator.py" line="1352" />
-        <location filename="../artisanlib/comparator.py" line="1234" />
-        <location filename="../tilauscope/roast_plan_model.py" line="900" />
-        <source>/min</source>
-        <translation>/분</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="18785" />
-        <location filename="../artisanlib/canvas.py" line="18775" />
-        <location filename="../artisanlib/canvas.py" line="8943" />
-        <location filename="../artisanlib/canvas.py" line="8887" />
-        <location filename="../artisanlib/main.py" line="19881" />
-        <location filename="../artisanlib/main.py" line="6318" />
-        <location filename="../artisanlib/main.py" line="6312" />
-        <location filename="../artisanlib/main.py" line="6288" />
-        <location filename="../artisanlib/main.py" line="6264" />
-        <location filename="../artisanlib/main.py" line="6258" />
-        <location filename="../artisanlib/main.py" line="3560" />
-        <location filename="../artisanlib/main.py" line="3314" />
-        <location filename="../artisanlib/main.py" line="3304" />
-        <location filename="../artisanlib/curves.py" line="2366" />
-        <location filename="../artisanlib/curves.py" line="1693" />
-        <location filename="../artisanlib/curves.py" line="1447" />
-        <location filename="../artisanlib/curves.py" line="572" />
-        <location filename="../artisanlib/curves.py" line="535" />
-        <location filename="../artisanlib/curves.py" line="472" />
-        <location filename="../artisanlib/curves.py" line="450" />
-        <location filename="../artisanlib/curves.py" line="358" />
-        <location filename="../artisanlib/designer.py" line="266" />
-        <location filename="../artisanlib/designer.py" line="82" />
-        <location filename="../artisanlib/events.py" line="324" />
-        <location filename="../artisanlib/events.py" line="324" />
-        <location filename="../artisanlib/events.py" line="321" />
-        <location filename="../artisanlib/events.py" line="319" />
-        <location filename="../artisanlib/comm.py" line="228" />
-        <location filename="../artisanlib/comparator.py" line="862" />
-        <location filename="../tilauscope/window/sidebar.py" line="117" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="86" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1233" />
-        <location filename="../tilauscope/roast_plan_model.py" line="904" />
-        <source>BT</source>
-        <translation>BT</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="209" />
-        <location filename="../artisanlib/roast_properties.py" line="4343" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1424" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1036" />
-        <source>Drum Speed</source>
-        <translation>드럼 속도</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_plan.py" line="1454" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1278" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1077" />
-        <source>Dry</source>
-        <translation>건조</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="6373" />
-        <location filename="../artisanlib/pid_dialogs.py" line="505" />
-        <location filename="../artisanlib/pid_dialogs.py" line="364" />
-        <location filename="../tilauscope/alarms.py" line="610" />
-        <location filename="../tilauscope/alarms.py" line="609" />
-        <location filename="../tilauscope/alarms.py" line="608" />
-        <location filename="../tilauscope/alarms.py" line="607" />
-        <source>Slider</source>
-        <translation>슬라이더</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="8682" />
-        <location filename="../artisanlib/main.py" line="4003" />
-        <location filename="../artisanlib/ports.py" line="1137" />
-        <location filename="../artisanlib/ports.py" line="645" />
-        <location filename="../artisanlib/events.py" line="847" />
-        <location filename="../artisanlib/pid_dialogs.py" line="4891" />
-        <location filename="../artisanlib/pid_dialogs.py" line="471" />
-        <location filename="../artisanlib/pid_dialogs.py" line="191" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="80" />
-        <location filename="../tilauscope/alarms.py" line="625" />
-        <source>SV</source>
-        <translation type="unfinished">SV</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/graph/annotation_text.py" line="105" />
-        <location filename="../tilauscope/alarms.py" line="1200" />
-        <source>from</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/roast_asssistant.py" line="4490" />
-        <location filename="../tilauscope/alarms.py" line="1275" />
-        <source>target</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/ports.py" line="1328" />
-        <location filename="../tilauscope/devices.py" line="2254" />
-        <source>ID</source>
-        <translation>신분증</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/ports.py" line="1425" />
-        <location filename="../artisanlib/events.py" line="829" />
-        <location filename="../tilauscope/devices.py" line="2256" />
-        <source>Command</source>
-        <translation type="unfinished">명령어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/ports.py" line="539" />
-        <location filename="../tilauscope/devices.py" line="2258" />
-        <source>Divider</source>
-        <translation type="unfinished">Divider</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="3090" />
-        <location filename="../artisanlib/roast_properties.py" line="3089" />
-        <location filename="../artisanlib/roast_properties.py" line="3070" />
-        <location filename="../artisanlib/roast_properties.py" line="128" />
-        <location filename="../artisanlib/events.py" line="852" />
-        <location filename="../tilauscope/devices.py" line="2259" />
-        <source>Unit</source>
-        <translation type="unfinished">단위</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="101" />
-        <location filename="../tilauscope/cave/viewer.py" line="2020" />
-        <source>From</source>
-        <translation type="unfinished">부터</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="7620" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="353" />
-        <source>Swing</source>
-        <translation>그네</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="28540" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="387" />
-        <source>RMSE BT</source>
-        <translation>RMSEBT</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="28541" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="387" />
-        <source>MSE BT</source>
-        <translation>MSEBT</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/curves.py" line="1128" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="806" />
-        <source>End</source>
-        <translation type="unfinished">마침</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="492" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="82" />
-        <source>Manual</source>
-        <translation type="unfinished">설명서</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/sidebar.py" line="111" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="83" />
-        <source>Delta</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="18782" />
-        <location filename="../artisanlib/canvas.py" line="18771" />
-        <location filename="../artisanlib/canvas.py" line="8916" />
-        <location filename="../artisanlib/canvas.py" line="8865" />
-        <location filename="../artisanlib/main.py" line="19874" />
-        <location filename="../artisanlib/main.py" line="6315" />
-        <location filename="../artisanlib/main.py" line="6309" />
-        <location filename="../artisanlib/main.py" line="6285" />
-        <location filename="../artisanlib/main.py" line="6267" />
-        <location filename="../artisanlib/main.py" line="6261" />
-        <location filename="../artisanlib/main.py" line="3559" />
-        <location filename="../artisanlib/main.py" line="3309" />
-        <location filename="../artisanlib/main.py" line="3299" />
-        <location filename="../artisanlib/curves.py" line="2361" />
-        <location filename="../artisanlib/curves.py" line="1702" />
-        <location filename="../artisanlib/curves.py" line="1443" />
-        <location filename="../artisanlib/curves.py" line="571" />
-        <location filename="../artisanlib/curves.py" line="529" />
-        <location filename="../artisanlib/curves.py" line="471" />
-        <location filename="../artisanlib/curves.py" line="450" />
-        <location filename="../artisanlib/curves.py" line="353" />
-        <location filename="../artisanlib/designer.py" line="265" />
-        <location filename="../artisanlib/designer.py" line="84" />
-        <location filename="../artisanlib/events.py" line="660" />
-        <location filename="../artisanlib/events.py" line="324" />
-        <location filename="../artisanlib/comparator.py" line="878" />
-        <location filename="../tilauscope/window/sidebar.py" line="116" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="85" />
-        <source>ET</source>
-        <translation>ET</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/graph/annotation_text.py" line="89" />
-        <source>Segment</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="185" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="91" />
-        <source>Scheduling</source>
-        <translation>스케줄링</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="188" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="92" />
-        <source>PV</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/graph/annotation_text.py" line="102" />
-        <source>Development Phase</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/window/build.py" line="842" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="103" />
-        <source>Maillard Phase</source>
-        <translation type="unfinished">마이야드 구간</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="1251" />
-        <location filename="../tilauscope/device_setup/artisan_mirror.py" line="262" />
-        <source>Bluetooth</source>
-        <translation>블루투스</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/sidebar.py" line="123" />
-        <source>Extra</source>
-        <translation type="unfinished">기타</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/sidebar.py" line="147" />
-        <source>Alarm</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../artisanlib/events.py" line="4108" />
         <location filename="../artisanlib/events.py" line="1161" />
         <location filename="../artisanlib/events.py" line="838" />
@@ -13358,6 +12103,75 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished"> dg</translation>
     </message>
     <message>
+        <location filename="../tilauscope/window/sidebar.py" line="117" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="86" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1233" />
+        <location filename="../tilauscope/roast_plan_model.py" line="904" />
+        <location filename="../artisanlib/canvas.py" line="18785" />
+        <location filename="../artisanlib/canvas.py" line="18775" />
+        <location filename="../artisanlib/canvas.py" line="8943" />
+        <location filename="../artisanlib/canvas.py" line="8887" />
+        <location filename="../artisanlib/main.py" line="19881" />
+        <location filename="../artisanlib/main.py" line="6318" />
+        <location filename="../artisanlib/main.py" line="6312" />
+        <location filename="../artisanlib/main.py" line="6288" />
+        <location filename="../artisanlib/main.py" line="6264" />
+        <location filename="../artisanlib/main.py" line="6258" />
+        <location filename="../artisanlib/main.py" line="3560" />
+        <location filename="../artisanlib/main.py" line="3314" />
+        <location filename="../artisanlib/main.py" line="3304" />
+        <location filename="../artisanlib/curves.py" line="2366" />
+        <location filename="../artisanlib/curves.py" line="1693" />
+        <location filename="../artisanlib/curves.py" line="1447" />
+        <location filename="../artisanlib/curves.py" line="572" />
+        <location filename="../artisanlib/curves.py" line="535" />
+        <location filename="../artisanlib/curves.py" line="472" />
+        <location filename="../artisanlib/curves.py" line="450" />
+        <location filename="../artisanlib/curves.py" line="358" />
+        <location filename="../artisanlib/designer.py" line="266" />
+        <location filename="../artisanlib/designer.py" line="82" />
+        <location filename="../artisanlib/events.py" line="324" />
+        <location filename="../artisanlib/events.py" line="324" />
+        <location filename="../artisanlib/events.py" line="321" />
+        <location filename="../artisanlib/events.py" line="319" />
+        <location filename="../artisanlib/comm.py" line="228" />
+        <location filename="../artisanlib/comparator.py" line="862" />
+        <source>BT</source>
+        <translation>BT</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="116" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="85" />
+        <location filename="../artisanlib/canvas.py" line="18782" />
+        <location filename="../artisanlib/canvas.py" line="18771" />
+        <location filename="../artisanlib/canvas.py" line="8916" />
+        <location filename="../artisanlib/canvas.py" line="8865" />
+        <location filename="../artisanlib/main.py" line="19874" />
+        <location filename="../artisanlib/main.py" line="6315" />
+        <location filename="../artisanlib/main.py" line="6309" />
+        <location filename="../artisanlib/main.py" line="6285" />
+        <location filename="../artisanlib/main.py" line="6267" />
+        <location filename="../artisanlib/main.py" line="6261" />
+        <location filename="../artisanlib/main.py" line="3559" />
+        <location filename="../artisanlib/main.py" line="3309" />
+        <location filename="../artisanlib/main.py" line="3299" />
+        <location filename="../artisanlib/curves.py" line="2361" />
+        <location filename="../artisanlib/curves.py" line="1702" />
+        <location filename="../artisanlib/curves.py" line="1443" />
+        <location filename="../artisanlib/curves.py" line="571" />
+        <location filename="../artisanlib/curves.py" line="529" />
+        <location filename="../artisanlib/curves.py" line="471" />
+        <location filename="../artisanlib/curves.py" line="450" />
+        <location filename="../artisanlib/curves.py" line="353" />
+        <location filename="../artisanlib/designer.py" line="265" />
+        <location filename="../artisanlib/designer.py" line="84" />
+        <location filename="../artisanlib/events.py" line="660" />
+        <location filename="../artisanlib/events.py" line="324" />
+        <location filename="../artisanlib/comparator.py" line="878" />
+        <source>ET</source>
+        <translation>ET</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/comparator.py" line="910" />
         <location filename="../artisanlib/comparator.py" line="893" />
         <source>Events</source>
@@ -13367,6 +12181,95 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/comparator.py" line="1035" />
         <source>Align</source>
         <translation type="unfinished">정렬</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="112" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="56" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="112" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="56" />
+        <location filename="../tilauscope/window/sidebar.py" line="311" />
+        <location filename="../tilauscope/graph/curve.py" line="370" />
+        <location filename="../tilauscope/alarms.py" line="620" />
+        <location filename="../tilauscope/alarms.py" line="79" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1274" />
+        <location filename="../tilauscope/roast_review_panel.py" line="385" />
+        <location filename="../tilauscope/visualalarm.py" line="510" />
+        <location filename="../tilauscope/visualalarm.py" line="52" />
+        <location filename="../artisanlib/canvas.py" line="19144" />
+        <location filename="../artisanlib/canvas.py" line="14862" />
+        <location filename="../artisanlib/canvas.py" line="14789" />
+        <location filename="../artisanlib/canvas.py" line="11976" />
+        <location filename="../artisanlib/canvas.py" line="11655" />
+        <location filename="../artisanlib/canvas.py" line="8392" />
+        <location filename="../artisanlib/canvas.py" line="8387" />
+        <location filename="../artisanlib/canvas.py" line="4101" />
+        <location filename="../artisanlib/canvas.py" line="1010" />
+        <location filename="../artisanlib/transposer.py" line="1254" />
+        <location filename="../artisanlib/devices.py" line="1226" />
+        <location filename="../artisanlib/alarms.py" line="1044" />
+        <location filename="../artisanlib/alarms.py" line="974" />
+        <location filename="../artisanlib/statistics.py" line="103" />
+        <location filename="../artisanlib/curves.py" line="2247" />
+        <location filename="../artisanlib/designer.py" line="706" />
+        <location filename="../artisanlib/designer.py" line="413" />
+        <location filename="../artisanlib/designer.py" line="52" />
+        <location filename="../artisanlib/roast_properties.py" line="4661" />
+        <location filename="../artisanlib/roast_properties.py" line="618" />
+        <location filename="../artisanlib/background.py" line="1097" />
+        <location filename="../artisanlib/background.py" line="115" />
+        <location filename="../artisanlib/ports.py" line="1460" />
+        <location filename="../artisanlib/events.py" line="1445" />
+        <location filename="../artisanlib/events.py" line="622" />
+        <location filename="../artisanlib/events.py" line="610" />
+        <location filename="../artisanlib/events.py" line="606" />
+        <location filename="../artisanlib/events.py" line="603" />
+        <location filename="../artisanlib/events.py" line="600" />
+        <location filename="../artisanlib/pid_dialogs.py" line="899" />
+        <location filename="../artisanlib/comparator.py" line="1037" />
+        <source>CHARGE</source>
+        <translation>투입</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="49" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
+        <location filename="../tilaucore/roast_plan.py" line="5010" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="49" />
+        <location filename="../tilauscope/alarms.py" line="80" />
+        <location filename="../tilauscope/roast_plan_model.py" line="808" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="354" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="216" />
+        <location filename="../artisanlib/main.py" line="8456" />
+        <location filename="../artisanlib/main.py" line="8450" />
+        <location filename="../artisanlib/main.py" line="8283" />
+        <location filename="../artisanlib/main.py" line="8251" />
+        <location filename="../artisanlib/main.py" line="3687" />
+        <location filename="../artisanlib/statistics.py" line="104" />
+        <location filename="../artisanlib/events.py" line="660" />
+        <location filename="../artisanlib/events.py" line="651" />
+        <location filename="../artisanlib/comparator.py" line="1038" />
+        <source>TP</source>
+        <translation>TP</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="45" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="45" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="99" />
+        <location filename="../artisanlib/canvas.py" line="1011" />
+        <location filename="../artisanlib/devices.py" line="1227" />
+        <location filename="../artisanlib/main.py" line="8457" />
+        <location filename="../artisanlib/main.py" line="8343" />
+        <location filename="../artisanlib/main.py" line="8341" />
+        <location filename="../artisanlib/main.py" line="8329" />
+        <location filename="../artisanlib/main.py" line="8308" />
+        <location filename="../artisanlib/main.py" line="3705" />
+        <location filename="../artisanlib/background.py" line="116" />
+        <location filename="../artisanlib/ports.py" line="1532" />
+        <location filename="../artisanlib/comparator.py" line="1039" />
+        <source>DRY</source>
+        <translation>DRY</translation>
     </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="1012" />
@@ -13414,6 +12317,70 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished">2차 끝</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="118" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="47" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="118" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="47" />
+        <location filename="../tilauscope/window/sidebar.py" line="308" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="100" />
+        <location filename="../tilauscope/graph/curve.py" line="382" />
+        <location filename="../tilauscope/roast_asssistant.py" line="5042" />
+        <location filename="../tilauscope/alarms.py" line="617" />
+        <location filename="../tilauscope/alarms.py" line="86" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1275" />
+        <location filename="../tilauscope/roast_review_panel.py" line="389" />
+        <location filename="../tilauscope/visualalarm.py" line="507" />
+        <location filename="../tilauscope/visualalarm.py" line="55" />
+        <location filename="../artisanlib/canvas.py" line="19162" />
+        <location filename="../artisanlib/canvas.py" line="11656" />
+        <location filename="../artisanlib/canvas.py" line="4107" />
+        <location filename="../artisanlib/canvas.py" line="1016" />
+        <location filename="../artisanlib/transposer.py" line="1258" />
+        <location filename="../artisanlib/transposer.py" line="1183" />
+        <location filename="../artisanlib/devices.py" line="1232" />
+        <location filename="../artisanlib/alarms.py" line="1041" />
+        <location filename="../artisanlib/alarms.py" line="981" />
+        <location filename="../artisanlib/curves.py" line="2254" />
+        <location filename="../artisanlib/designer.py" line="712" />
+        <location filename="../artisanlib/designer.py" line="419" />
+        <location filename="../artisanlib/designer.py" line="65" />
+        <location filename="../artisanlib/roast_properties.py" line="4679" />
+        <location filename="../artisanlib/roast_properties.py" line="710" />
+        <location filename="../artisanlib/background.py" line="1115" />
+        <location filename="../artisanlib/background.py" line="121" />
+        <location filename="../artisanlib/ports.py" line="1462" />
+        <location filename="../artisanlib/events.py" line="1529" />
+        <location filename="../artisanlib/events.py" line="660" />
+        <location filename="../artisanlib/events.py" line="632" />
+        <location filename="../artisanlib/events.py" line="629" />
+        <location filename="../artisanlib/pid_dialogs.py" line="896" />
+        <location filename="../artisanlib/comparator.py" line="1044" />
+        <source>DROP</source>
+        <translation>배출</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_plan_model.py" line="900" />
+        <location filename="../artisanlib/comparator.py" line="1352" />
+        <location filename="../artisanlib/comparator.py" line="1234" />
+        <source>/min</source>
+        <translation>/분</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="77" />
+        <location filename="../tilauscope/button_labels.py" line="94" />
+        <location filename="../artisanlib/main.py" line="27850" />
+        <location filename="../artisanlib/main.py" line="27849" />
+        <location filename="../artisanlib/main.py" line="27848" />
+        <location filename="../artisanlib/ports.py" line="1228" />
+        <location filename="../artisanlib/ports.py" line="735" />
+        <location filename="../artisanlib/events.py" line="1557" />
+        <location filename="../artisanlib/comparator.py" line="1600" />
+        <source>ON</source>
+        <translation type="unfinished">켜짐</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="24495" />
         <location filename="../artisanlib/main.py" line="23126" />
         <location filename="../artisanlib/main.py" line="6300" />
@@ -13423,6 +12390,32 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/comparator.py" line="1601" />
         <source>Title</source>
         <translation>제목</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="91" />
+        <location filename="../artisanlib/pid_dialogs.py" line="185" />
+        <source>Scheduling</source>
+        <translation>스케줄링</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="92" />
+        <location filename="../artisanlib/pid_dialogs.py" line="188" />
+        <source>PV</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="80" />
+        <location filename="../tilauscope/alarms.py" line="625" />
+        <location filename="../artisanlib/main.py" line="8682" />
+        <location filename="../artisanlib/main.py" line="4003" />
+        <location filename="../artisanlib/ports.py" line="1137" />
+        <location filename="../artisanlib/ports.py" line="645" />
+        <location filename="../artisanlib/events.py" line="847" />
+        <location filename="../artisanlib/pid_dialogs.py" line="4891" />
+        <location filename="../artisanlib/pid_dialogs.py" line="471" />
+        <location filename="../artisanlib/pid_dialogs.py" line="191" />
+        <source>SV</source>
+        <translation type="unfinished">SV</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="257" />
@@ -13435,6 +12428,15 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>동조</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="92" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="92" />
+        <location filename="../artisanlib/ports.py" line="1570" />
+        <location filename="../artisanlib/ports.py" line="1072" />
+        <location filename="../artisanlib/pid_dialogs.py" line="311" />
+        <source>Input</source>
+        <translation>입력</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/pid_dialogs.py" line="348" />
         <source>Positive</source>
         <translation type="unfinished">순작동</translation>
@@ -13443,6 +12445,17 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/pid_dialogs.py" line="356" />
         <source>Negative</source>
         <translation type="unfinished">역작동</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="610" />
+        <location filename="../tilauscope/alarms.py" line="609" />
+        <location filename="../tilauscope/alarms.py" line="608" />
+        <location filename="../tilauscope/alarms.py" line="607" />
+        <location filename="../artisanlib/main.py" line="6373" />
+        <location filename="../artisanlib/pid_dialogs.py" line="505" />
+        <location filename="../artisanlib/pid_dialogs.py" line="364" />
+        <source>Slider</source>
+        <translation>슬라이더</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="365" />
@@ -13461,6 +12474,25 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/pid_dialogs.py" line="481" />
         <source>Lookahead</source>
         <translation type="unfinished">예측</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="100" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="100" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="84" />
+        <location filename="../artisanlib/devices.py" line="834" />
+        <location filename="../artisanlib/ports.py" line="1704" />
+        <location filename="../artisanlib/ports.py" line="1561" />
+        <location filename="../artisanlib/ports.py" line="1048" />
+        <location filename="../artisanlib/ports.py" line="540" />
+        <location filename="../artisanlib/pid_dialogs.py" line="490" />
+        <source>Mode</source>
+        <translation>모드</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="82" />
+        <location filename="../artisanlib/pid_dialogs.py" line="492" />
+        <source>Manual</source>
+        <translation type="unfinished">설명서</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="493" />
@@ -13558,6 +12590,149 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/pid_dialogs.py" line="852" />
         <source>Label</source>
         <translation>상표</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="114" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="48" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="114" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="48" />
+        <location filename="../tilauscope/window/sidebar.py" line="303" />
+        <location filename="../tilauscope/graph/curve.py" line="372" />
+        <location filename="../tilauscope/roast_asssistant.py" line="5033" />
+        <location filename="../tilauscope/alarms.py" line="612" />
+        <location filename="../tilauscope/alarms.py" line="81" />
+        <location filename="../tilauscope/roast_review_panel.py" line="387" />
+        <location filename="../tilauscope/visualalarm.py" line="502" />
+        <location filename="../tilauscope/visualalarm.py" line="53" />
+        <location filename="../artisanlib/canvas.py" line="19147" />
+        <location filename="../artisanlib/canvas.py" line="4102" />
+        <location filename="../artisanlib/transposer.py" line="1255" />
+        <location filename="../artisanlib/transposer.py" line="1180" />
+        <location filename="../artisanlib/alarms.py" line="1036" />
+        <location filename="../artisanlib/alarms.py" line="976" />
+        <location filename="../artisanlib/statistics.py" line="105" />
+        <location filename="../artisanlib/curves.py" line="2249" />
+        <location filename="../artisanlib/curves.py" line="1080" />
+        <location filename="../artisanlib/curves.py" line="1045" />
+        <location filename="../artisanlib/designer.py" line="707" />
+        <location filename="../artisanlib/designer.py" line="414" />
+        <location filename="../artisanlib/designer.py" line="55" />
+        <location filename="../artisanlib/roast_properties.py" line="4664" />
+        <location filename="../artisanlib/roast_properties.py" line="629" />
+        <location filename="../artisanlib/background.py" line="1100" />
+        <location filename="../artisanlib/events.py" line="1459" />
+        <location filename="../artisanlib/pid_dialogs.py" line="891" />
+        <source>DRY END</source>
+        <translation>드라잉구간끝</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="116" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="74" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="116" />
+        <location filename="../tilauscope/window/sidebar.py" line="304" />
+        <location filename="../tilauscope/alarms.py" line="613" />
+        <location filename="../tilauscope/alarms.py" line="82" />
+        <location filename="../tilauscope/visualalarm.py" line="503" />
+        <location filename="../tilauscope/visualalarm.py" line="53" />
+        <location filename="../artisanlib/canvas.py" line="19150" />
+        <location filename="../artisanlib/canvas.py" line="4103" />
+        <location filename="../artisanlib/transposer.py" line="1256" />
+        <location filename="../artisanlib/transposer.py" line="1181" />
+        <location filename="../artisanlib/alarms.py" line="1037" />
+        <location filename="../artisanlib/alarms.py" line="977" />
+        <location filename="../artisanlib/statistics.py" line="106" />
+        <location filename="../artisanlib/curves.py" line="2250" />
+        <location filename="../artisanlib/designer.py" line="708" />
+        <location filename="../artisanlib/designer.py" line="415" />
+        <location filename="../artisanlib/designer.py" line="57" />
+        <location filename="../artisanlib/roast_properties.py" line="4667" />
+        <location filename="../artisanlib/roast_properties.py" line="645" />
+        <location filename="../artisanlib/background.py" line="1103" />
+        <location filename="../artisanlib/events.py" line="1473" />
+        <location filename="../artisanlib/pid_dialogs.py" line="892" />
+        <source>FC START</source>
+        <translation>1차크랙 시작</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
+        <location filename="../tilauscope/window/sidebar.py" line="305" />
+        <location filename="../tilauscope/graph/curve.py" line="376" />
+        <location filename="../tilauscope/alarms.py" line="614" />
+        <location filename="../tilauscope/alarms.py" line="83" />
+        <location filename="../tilauscope/visualalarm.py" line="504" />
+        <location filename="../tilauscope/visualalarm.py" line="54" />
+        <location filename="../artisanlib/canvas.py" line="19153" />
+        <location filename="../artisanlib/canvas.py" line="4104" />
+        <location filename="../artisanlib/alarms.py" line="1038" />
+        <location filename="../artisanlib/alarms.py" line="978" />
+        <location filename="../artisanlib/curves.py" line="2251" />
+        <location filename="../artisanlib/designer.py" line="709" />
+        <location filename="../artisanlib/designer.py" line="416" />
+        <location filename="../artisanlib/designer.py" line="59" />
+        <location filename="../artisanlib/roast_properties.py" line="4670" />
+        <location filename="../artisanlib/roast_properties.py" line="662" />
+        <location filename="../artisanlib/background.py" line="1106" />
+        <location filename="../artisanlib/events.py" line="1487" />
+        <location filename="../artisanlib/pid_dialogs.py" line="893" />
+        <source>FC END</source>
+        <translation>1차크랙 끝</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="75" />
+        <location filename="../tilauscope/window/sidebar.py" line="306" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="97" />
+        <location filename="../tilauscope/alarms.py" line="615" />
+        <location filename="../tilauscope/alarms.py" line="84" />
+        <location filename="../tilauscope/visualalarm.py" line="505" />
+        <location filename="../tilauscope/visualalarm.py" line="54" />
+        <location filename="../artisanlib/canvas.py" line="19156" />
+        <location filename="../artisanlib/canvas.py" line="4105" />
+        <location filename="../artisanlib/transposer.py" line="1257" />
+        <location filename="../artisanlib/transposer.py" line="1182" />
+        <location filename="../artisanlib/alarms.py" line="1039" />
+        <location filename="../artisanlib/alarms.py" line="979" />
+        <location filename="../artisanlib/curves.py" line="2252" />
+        <location filename="../artisanlib/designer.py" line="710" />
+        <location filename="../artisanlib/designer.py" line="417" />
+        <location filename="../artisanlib/designer.py" line="61" />
+        <location filename="../artisanlib/roast_properties.py" line="4673" />
+        <location filename="../artisanlib/roast_properties.py" line="678" />
+        <location filename="../artisanlib/background.py" line="1109" />
+        <location filename="../artisanlib/events.py" line="1501" />
+        <location filename="../artisanlib/pid_dialogs.py" line="894" />
+        <source>SC START</source>
+        <translation>2차크랙 시작</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="76" />
+        <location filename="../tilauscope/window/sidebar.py" line="307" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="98" />
+        <location filename="../tilauscope/graph/curve.py" line="380" />
+        <location filename="../tilauscope/alarms.py" line="616" />
+        <location filename="../tilauscope/alarms.py" line="85" />
+        <location filename="../tilauscope/visualalarm.py" line="506" />
+        <location filename="../tilauscope/visualalarm.py" line="55" />
+        <location filename="../artisanlib/canvas.py" line="19159" />
+        <location filename="../artisanlib/canvas.py" line="4106" />
+        <location filename="../artisanlib/alarms.py" line="1040" />
+        <location filename="../artisanlib/alarms.py" line="980" />
+        <location filename="../artisanlib/curves.py" line="2253" />
+        <location filename="../artisanlib/designer.py" line="711" />
+        <location filename="../artisanlib/designer.py" line="418" />
+        <location filename="../artisanlib/designer.py" line="63" />
+        <location filename="../artisanlib/roast_properties.py" line="4676" />
+        <location filename="../artisanlib/roast_properties.py" line="694" />
+        <location filename="../artisanlib/background.py" line="1112" />
+        <location filename="../artisanlib/events.py" line="1515" />
+        <location filename="../artisanlib/pid_dialogs.py" line="895" />
+        <source>SC END</source>
+        <translation>2차크랙 끝</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2007" />
@@ -13724,6 +12899,12 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>녹음 중 :</translation>
     </message>
     <message>
+        <location filename="../tilauscope/roast_properties.py" line="6918" />
+        <location filename="../artisanlib/events.py" line="182" />
+        <source>Show</source>
+        <translation type="unfinished">보이기</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/events.py" line="186" />
         <source>Annotation</source>
         <translation>주석</translation>
@@ -13750,9 +12931,25 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished">표식들</translation>
     </message>
     <message>
+        <location filename="../plus/schedule.py" line="2153" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="87" />
+        <location filename="../artisanlib/roast_properties.py" line="1102" />
+        <location filename="../artisanlib/events.py" line="485" />
+        <source>Color</source>
+        <translation type="unfinished">색상</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/events.py" line="487" />
         <source>Text Color</source>
         <translation type="unfinished">글자 색상</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_properties.py" line="7000" />
+        <location filename="../artisanlib/main.py" line="937" />
+        <location filename="../artisanlib/designer.py" line="78" />
+        <location filename="../artisanlib/events.py" line="489" />
+        <source>Marker</source>
+        <translation type="unfinished">마커표시</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="491" />
@@ -13770,6 +12967,21 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/events.py" line="495" />
         <source>Size</source>
         <translation type="unfinished">크기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
+        <location filename="../tilauscope/alarms.py" line="611" />
+        <location filename="../tilauscope/alarms.py" line="78" />
+        <location filename="../tilauscope/button_labels.py" line="97" />
+        <location filename="../artisanlib/main.py" line="27874" />
+        <location filename="../artisanlib/main.py" line="27873" />
+        <location filename="../artisanlib/main.py" line="27869" />
+        <location filename="../artisanlib/events.py" line="1619" />
+        <location filename="../artisanlib/events.py" line="622" />
+        <location filename="../artisanlib/events.py" line="610" />
+        <source>START</source>
+        <translation>시작</translation>
     </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="16534" />
@@ -13799,6 +13011,37 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>흐름:</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="67" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="67" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="350" />
+        <location filename="../artisanlib/main.py" line="6376" />
+        <location filename="../artisanlib/main.py" line="6370" />
+        <location filename="../artisanlib/main.py" line="6367" />
+        <location filename="../artisanlib/roast_properties.py" line="3074" />
+        <location filename="../artisanlib/ports.py" line="1527" />
+        <location filename="../artisanlib/events.py" line="1155" />
+        <location filename="../artisanlib/events.py" line="825" />
+        <source>Event</source>
+        <translation>이벤트</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="205" />
+        <location filename="../tilauscope/window/sidebar.py" line="202" />
+        <location filename="../tilauscope/visualalarm.py" line="772" />
+        <location filename="../tilauscope/visualalarm.py" line="769" />
+        <location filename="../artisanlib/events.py" line="844" />
+        <location filename="../artisanlib/events.py" line="827" />
+        <source>Action</source>
+        <translation type="unfinished">기능설정</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2359" />
+        <location filename="../artisanlib/ports.py" line="1425" />
+        <location filename="../artisanlib/events.py" line="829" />
+        <source>Command</source>
+        <translation type="unfinished">명령어</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/events.py" line="4112" />
         <location filename="../artisanlib/events.py" line="832" />
         <source>Offset</source>
@@ -13817,6 +13060,25 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>베르누이</translation>
     </message>
     <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="95" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="3464" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2346" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="1554" />
+        <location filename="../artisanlib/events.py" line="850" />
+        <source>Temp</source>
+        <translation type="unfinished">Temp</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2362" />
+        <location filename="../artisanlib/roast_properties.py" line="3090" />
+        <location filename="../artisanlib/roast_properties.py" line="3089" />
+        <location filename="../artisanlib/roast_properties.py" line="3070" />
+        <location filename="../artisanlib/roast_properties.py" line="128" />
+        <location filename="../artisanlib/events.py" line="852" />
+        <source>Unit</source>
+        <translation type="unfinished">단위</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="3094" />
         <location filename="../artisanlib/roast_properties.py" line="3093" />
         <location filename="../artisanlib/events.py" line="1157" />
@@ -13827,6 +13089,20 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/events.py" line="1331" />
         <source>Cluster</source>
         <translation type="unfinished">그룹화</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="77" />
+        <location filename="../tilauscope/alarms.py" line="619" />
+        <location filename="../tilauscope/button_labels.py" line="94" />
+        <location filename="../artisanlib/main.py" line="27850" />
+        <location filename="../artisanlib/main.py" line="27849" />
+        <location filename="../artisanlib/main.py" line="27847" />
+        <location filename="../artisanlib/ports.py" line="1224" />
+        <location filename="../artisanlib/ports.py" line="731" />
+        <location filename="../artisanlib/events.py" line="1580" />
+        <source>OFF</source>
+        <translation>끔</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="1607" />
@@ -13887,6 +13163,18 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>DB #</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="55" />
+        <location filename="../artisanlib/main.py" line="7617" />
+        <location filename="../artisanlib/curves.py" line="1127" />
+        <location filename="../artisanlib/ports.py" line="1046" />
+        <location filename="../artisanlib/ports.py" line="271" />
+        <source>Start</source>
+        <translation>시작</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/ports.py" line="491" />
         <location filename="../artisanlib/ports.py" line="438" />
         <source>Comm Port</source>
@@ -13940,9 +13228,67 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished">기능</translation>
     </message>
     <message>
+        <location filename="../tilauscope/devices.py" line="2361" />
+        <location filename="../artisanlib/ports.py" line="539" />
+        <source>Divider</source>
+        <translation type="unfinished">Divider</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/ports.py" line="607" />
         <source>little-endian</source>
         <translation type="unfinished">최소 끝 형식</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="71" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="71" />
+        <location filename="../artisanlib/devices.py" line="766" />
+        <location filename="../artisanlib/devices.py" line="760" />
+        <location filename="../artisanlib/devices.py" line="435" />
+        <location filename="../artisanlib/devices.py" line="200" />
+        <location filename="../artisanlib/roast_properties.py" line="3092" />
+        <location filename="../artisanlib/roast_properties.py" line="3091" />
+        <location filename="../artisanlib/roast_properties.py" line="3072" />
+        <location filename="../artisanlib/ports.py" line="1146" />
+        <location filename="../artisanlib/ports.py" line="1047" />
+        <location filename="../artisanlib/ports.py" line="613" />
+        <source>Type</source>
+        <translation>유형</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="82" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="82" />
+        <location filename="../artisanlib/devices.py" line="1308" />
+        <location filename="../artisanlib/devices.py" line="1301" />
+        <location filename="../artisanlib/devices.py" line="1288" />
+        <location filename="../artisanlib/devices.py" line="1261" />
+        <location filename="../artisanlib/devices.py" line="1210" />
+        <location filename="../artisanlib/devices.py" line="990" />
+        <location filename="../artisanlib/ports.py" line="1625" />
+        <location filename="../artisanlib/ports.py" line="1308" />
+        <location filename="../artisanlib/ports.py" line="999" />
+        <location filename="../artisanlib/ports.py" line="625" />
+        <source>Host</source>
+        <translation>호스트</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="83" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="83" />
+        <location filename="../tilauscope/onboarding.py" line="1280" />
+        <location filename="../artisanlib/devices.py" line="2452" />
+        <location filename="../artisanlib/devices.py" line="2285" />
+        <location filename="../artisanlib/devices.py" line="1907" />
+        <location filename="../artisanlib/devices.py" line="1851" />
+        <location filename="../artisanlib/devices.py" line="1294" />
+        <location filename="../artisanlib/devices.py" line="1268" />
+        <location filename="../artisanlib/devices.py" line="1217" />
+        <location filename="../artisanlib/devices.py" line="1004" />
+        <location filename="../artisanlib/curves.py" line="1393" />
+        <location filename="../artisanlib/ports.py" line="1633" />
+        <location filename="../artisanlib/ports.py" line="1314" />
+        <location filename="../artisanlib/ports.py" line="1005" />
+        <location filename="../artisanlib/ports.py" line="631" />
+        <source>Port</source>
+        <translation>포트</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1155" />
@@ -13983,9 +13329,21 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>통로</translation>
     </message>
     <message>
+        <location filename="../tilauscope/devices.py" line="2357" />
+        <location filename="../artisanlib/ports.py" line="1328" />
+        <source>ID</source>
+        <translation>신분증</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/ports.py" line="1381" />
         <source>Connect</source>
         <translation>잇다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/webclient.py" line="1007" />
+        <location filename="../artisanlib/ports.py" line="1384" />
+        <source>Reconnect</source>
+        <translation>다시 연결</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1559" />
@@ -14007,6 +13365,13 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/ports.py" line="1427" />
         <source>Data</source>
         <translation>데이터</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="94" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="94" />
+        <location filename="../artisanlib/ports.py" line="1429" />
+        <source>Message</source>
+        <translation>메시지</translation>
     </message>
     <message>
         <location filename="../artisanlib/ports.py" line="1442" />
@@ -14036,9 +13401,26 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="84" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="84" />
+        <location filename="../artisanlib/devices.py" line="996" />
+        <location filename="../artisanlib/ports.py" line="1666" />
+        <source>Password</source>
+        <translation>비밀번호</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/ports.py" line="1684" />
         <source>Keepalive</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="85" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="85" />
+        <location filename="../tilauscope/devices.py" line="2358" />
+        <location filename="../artisanlib/ports.py" line="1762" />
+        <location filename="../artisanlib/ports.py" line="1700" />
+        <source>Topic</source>
+        <translation>토픽</translation>
     </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="1017" />
@@ -14111,6 +13493,25 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished">단위중량</translation>
     </message>
     <message>
+        <location filename="../tilauscope/roast_properties.py" line="2946" />
+        <location filename="../artisanlib/roast_properties.py" line="242" />
+        <location filename="../artisanlib/roast_properties.py" line="162" />
+        <source>g</source>
+        <translation type="unfinished">g</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="44" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="44" />
+        <location filename="../plus/schedule.py" line="2096" />
+        <location filename="../plus/blend.py" line="210" />
+        <location filename="../artisanlib/canvas.py" line="11759" />
+        <location filename="../artisanlib/roast_properties.py" line="894" />
+        <location filename="../artisanlib/roast_properties.py" line="244" />
+        <location filename="../artisanlib/roast_properties.py" line="164" />
+        <source>Weight</source>
+        <translation>무게</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="969" />
         <location filename="../artisanlib/roast_properties.py" line="261" />
         <location filename="../artisanlib/roast_properties.py" line="181" />
@@ -14118,9 +13519,65 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished">부피</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="38" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="38" />
+        <location filename="../plus/schedule.py" line="4277" />
+        <location filename="../artisanlib/canvas.py" line="11759" />
+        <location filename="../artisanlib/canvas.py" line="11708" />
+        <location filename="../artisanlib/canvas.py" line="11703" />
+        <location filename="../artisanlib/devices.py" line="2111" />
+        <location filename="../artisanlib/roast_properties.py" line="892" />
+        <location filename="../artisanlib/roast_properties.py" line="228" />
+        <source>Green</source>
+        <translation>생두</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="4279" />
+        <location filename="../plus/schedule.py" line="2277" />
+        <location filename="../artisanlib/devices.py" line="2122" />
+        <location filename="../artisanlib/roast_properties.py" line="893" />
+        <location filename="../artisanlib/roast_properties.py" line="308" />
+        <source>Roasted</source>
+        <translation type="unfinished">원두</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="852" />
         <source>Date</source>
         <translation type="unfinished">날짜</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="63" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="63" />
+        <location filename="../tilauscope/roast_properties.py" line="5828" />
+        <location filename="../tilauscope/roast_properties.py" line="2900" />
+        <location filename="../artisanlib/roast_properties.py" line="3344" />
+        <location filename="../artisanlib/roast_properties.py" line="857" />
+        <source>Batch</source>
+        <translation>배치</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="19" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="19" />
+        <location filename="../plus/blend.py" line="401" />
+        <location filename="../artisanlib/statistics.py" line="210" />
+        <location filename="../artisanlib/dashboard.py" line="322" />
+        <location filename="../artisanlib/roast_properties.py" line="1129" />
+        <location filename="../artisanlib/roast_properties.py" line="883" />
+        <source>Beans</source>
+        <translation>원두</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="72" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="72" />
+        <location filename="../plus/schedule.py" line="2142" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1536" />
+        <location filename="../tilauscope/beancave_social_card.py" line="81" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="618" />
+        <location filename="../tilauscope/roast_insights.py" line="115" />
+        <location filename="../artisanlib/canvas.py" line="11703" />
+        <location filename="../artisanlib/roast_properties.py" line="1008" />
+        <source>Density</source>
+        <translation>밀도</translation>
     </message>
     <message>
         <location filename="../artisanlib/roast_properties.py" line="1082" />
@@ -14131,6 +13588,31 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <location filename="../artisanlib/roast_properties.py" line="1103" />
         <source>Whole</source>
         <translation>홀빈</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="37" />
+        <location filename="../tilaucore/roast_summary.py" line="112" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="37" />
+        <location filename="../tilauscope/roast_properties.py" line="6008" />
+        <location filename="../tilauscope/roast_properties.py" line="5152" />
+        <location filename="../tilauscope/roast_properties.py" line="4903" />
+        <location filename="../artisanlib/roast_properties.py" line="1111" />
+        <source>Ground</source>
+        <translation>분쇄</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="57" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="57" />
+        <location filename="../plus/schedule.py" line="2164" />
+        <location filename="../tilauscope/roast_properties.py" line="3637" />
+        <location filename="../tilauscope/roast_properties.py" line="2691" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="545" />
+        <location filename="../tilauscope/roast_insights.py" line="144" />
+        <location filename="../tilauscope/label_printer.py" line="920" />
+        <location filename="../artisanlib/canvas.py" line="11708" />
+        <location filename="../artisanlib/roast_properties.py" line="1142" />
+        <source>Moisture</source>
+        <translation>수분</translation>
     </message>
     <message>
         <location filename="../artisanlib/roast_properties.py" line="1172" />
@@ -14144,10 +13626,61 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished">로스팅공간 상태</translation>
     </message>
     <message>
+        <location filename="../plus/schedule.py" line="2175" />
+        <location filename="../plus/schedule.py" line="2174" />
+        <location filename="../artisanlib/statistics.py" line="221" />
+        <location filename="../artisanlib/roast_properties.py" line="1221" />
+        <source>Roasting Notes</source>
+        <translation type="unfinished">로스팅 노트들</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2188" />
+        <location filename="../plus/schedule.py" line="2187" />
+        <location filename="../artisanlib/statistics.py" line="223" />
+        <location filename="../artisanlib/roast_properties.py" line="1228" />
+        <source>Cupping Notes</source>
+        <translation type="unfinished">커핑 노트들</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="70" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="70" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="347" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="433" />
+        <location filename="../artisanlib/roast_properties.py" line="1429" />
+        <source>Stock</source>
+        <translation>스톡</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/dashboard.py" line="324" />
         <location filename="../artisanlib/roast_properties.py" line="1431" />
         <source>Space</source>
         <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="74" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="74" />
+        <location filename="../artisanlib/dashboard.py" line="323" />
+        <location filename="../artisanlib/roast_properties.py" line="1433" />
+        <source>Blend</source>
+        <translation>혼합</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2131" />
+        <location filename="../tilauscope/cave/analysis.py" line="598" />
+        <location filename="../artisanlib/main.py" line="25021" />
+        <location filename="../artisanlib/roast_properties.py" line="1816" />
+        <source>Defects</source>
+        <translation type="unfinished">디펙트</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2120" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="3691" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="3670" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2340" />
+        <location filename="../artisanlib/statistics.py" line="239" />
+        <location filename="../artisanlib/roast_properties.py" line="1817" />
+        <source>Yield</source>
+        <translation>배출량</translation>
     </message>
     <message>
         <location filename="../artisanlib/roast_properties.py" line="2053" />
@@ -14216,6 +13749,19 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>배치 사이</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="138" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="32" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="138" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="32" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="101" />
+        <location filename="../tilauscope/webclient.py" line="1035" />
+        <location filename="../tilauscope/energy_panel.py" line="392" />
+        <location filename="../artisanlib/roast_properties.py" line="6006" />
+        <location filename="../artisanlib/roast_properties.py" line="3106" />
+        <source>Cooling</source>
+        <translation>냉각</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="3107" />
         <source>Between Batches after Pre-Heating</source>
         <translation>예열 후 배치 간</translation>
@@ -14237,10 +13783,32 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>측정 된 에너지 또는 출력 %</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="28" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="28" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="106" />
+        <location filename="../tilauscope/webclient.py" line="1031" />
+        <location filename="../tilauscope/energy_panel.py" line="388" />
+        <location filename="../artisanlib/roast_properties.py" line="3760" />
+        <location filename="../artisanlib/roast_properties.py" line="3731" />
+        <source>Preheat</source>
+        <translation>예열</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="3762" />
         <location filename="../artisanlib/roast_properties.py" line="3733" />
         <source>BBP</source>
         <translation type="unfinished">비비피(BBP)</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="55" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="55" />
+        <location filename="../artisanlib/canvas.py" line="16662" />
+        <location filename="../artisanlib/roast_properties.py" line="3769" />
+        <location filename="../artisanlib/roast_properties.py" line="3764" />
+        <location filename="../artisanlib/roast_properties.py" line="3740" />
+        <location filename="../artisanlib/roast_properties.py" line="3735" />
+        <source>Roast</source>
+        <translation>로스팅</translation>
     </message>
     <message>
         <location filename="../artisanlib/roast_properties.py" line="3778" />
@@ -14264,6 +13832,13 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation type="unfinished">로스터</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="17" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="17" />
+        <location filename="../artisanlib/roast_properties.py" line="4340" />
+        <source>Machine</source>
+        <translation>기계</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/devices.py" line="1751" />
         <location filename="../artisanlib/devices.py" line="1666" />
         <location filename="../artisanlib/roast_properties.py" line="4341" />
@@ -14271,9 +13846,75 @@ Using math formulas in the plotter also allows to use the symbolic variables P a
         <translation>모델</translation>
     </message>
     <message>
+        <location filename="../tilauscope/onboarding.py" line="535" />
+        <location filename="../artisanlib/main.py" line="6108" />
+        <location filename="../artisanlib/roast_properties.py" line="4342" />
+        <source>Heating</source>
+        <translation>열원</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_plan_model.py" line="1424" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1036" />
+        <location filename="../artisanlib/statistics.py" line="209" />
+        <location filename="../artisanlib/roast_properties.py" line="4343" />
+        <source>Drum Speed</source>
+        <translation>드럼 속도</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="5403" />
         <source>organic material</source>
         <translation>유기 재료</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="29" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="29" />
+        <location filename="../tilauscope/graph/curve.py" line="2698" />
+        <location filename="../tilauscope/cave/viewer_multi.py" line="409" />
+        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3524" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3438" />
+        <location filename="../tilauscope/alarms.py" line="134" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="273" />
+        <location filename="../tilauscope/webclient.py" line="1032" />
+        <location filename="../tilauscope/roast_insights.py" line="287" />
+        <location filename="../tilauscope/energy_panel.py" line="487" />
+        <location filename="../artisanlib/transposer.py" line="1072" />
+        <location filename="../artisanlib/statistics.py" line="234" />
+        <location filename="../artisanlib/phases.py" line="59" />
+        <source>Drying</source>
+        <translation>건조구간</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="66" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="30" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="66" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="30" />
+        <location filename="../tilaucore/roast_plan.py" line="1455" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="30" />
+        <location filename="../tilauscope/graph/curve.py" line="2700" />
+        <location filename="../tilauscope/cave/viewer_multi.py" line="410" />
+        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3525" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3440" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3373" />
+        <location filename="../tilauscope/alarms.py" line="135" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1279" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1078" />
+        <location filename="../tilauscope/roast_plan_model.py" line="976" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="273" />
+        <location filename="../tilauscope/webclient.py" line="1033" />
+        <location filename="../tilauscope/roast_insights.py" line="288" />
+        <location filename="../tilauscope/energy_panel.py" line="488" />
+        <location filename="../artisanlib/transposer.py" line="1073" />
+        <location filename="../artisanlib/statistics.py" line="233" />
+        <location filename="../artisanlib/phases.py" line="60" />
+        <source>Maillard</source>
+        <translation>마이야반응</translation>
     </message>
     <message>
         <location filename="../artisanlib/transposer.py" line="1074" />
@@ -14363,6 +14004,16 @@ LCD 모두</translation>
         <translation type="unfinished">오류발생 합 {0}</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="66" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="66" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="93" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="347" />
+        <location filename="../artisanlib/main.py" line="1342" />
+        <location filename="../artisanlib/designer.py" line="80" />
+        <source>Time</source>
+        <translation>시간</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/designer.py" line="264" />
         <source>Curviness</source>
         <translation type="unfinished">굽은정도지정</translation>
@@ -14371,6 +14022,12 @@ LCD 모두</translation>
         <location filename="../artisanlib/designer.py" line="800" />
         <source>temp</source>
         <translation type="unfinished">온도</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_plan_model.py" line="428" />
+        <location filename="../artisanlib/designer.py" line="806" />
+        <source>time</source>
+        <translation type="unfinished">시간</translation>
     </message>
     <message>
         <location filename="../artisanlib/calculator.py" line="47" />
@@ -14586,6 +14243,12 @@ LCD 모두</translation>
         <translation>도</translation>
     </message>
     <message>
+        <location filename="../tilauscope/cave/analysis_view.py" line="806" />
+        <location filename="../artisanlib/curves.py" line="1128" />
+        <source>End</source>
+        <translation type="unfinished">마침</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/curves.py" line="1312" />
         <source>Scale Factor</source>
         <translation type="unfinished" />
@@ -14603,9 +14266,43 @@ LCD 모두</translation>
         <translation>이벤트</translation>
     </message>
     <message>
+        <location filename="../tilauscope/cave/viewer.py" line="2020" />
+        <location filename="../artisanlib/statistics.py" line="101" />
+        <source>From</source>
+        <translation type="unfinished">부터</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/statistics.py" line="115" />
         <source>Base</source>
         <translation type="unfinished">기초온도</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="91" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="91" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="94" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="3672" />
+        <location filename="../artisanlib/statistics.py" line="132" />
+        <source>Target</source>
+        <translation>목표</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="22" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="22" />
+        <location filename="../tilauscope/devices.py" line="3046" />
+        <location filename="../tilauscope/devices.py" line="687" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1533" />
+        <location filename="../tilauscope/onboarding.py" line="1278" />
+        <location filename="../tilauscope/energy_panel.py" line="309" />
+        <location filename="../tilauscope/energy_panel.py" line="292" />
+        <location filename="../artisanlib/statistics.py" line="208" />
+        <source>Roaster</source>
+        <translation>로스터</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2181" />
+        <location filename="../artisanlib/statistics.py" line="222" />
+        <source>Cupping Score</source>
+        <translation>커핑 점수</translation>
     </message>
     <message>
         <location filename="../artisanlib/statistics.py" line="236" />
@@ -14684,6 +14381,14 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/alarms.py" line="558" />
         <source>Enter description</source>
         <translation type="unfinished">설명을 입력하시오</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
+        <location filename="../artisanlib/main.py" line="3319" />
+        <location filename="../artisanlib/large_lcds.py" line="621" />
+        <source>PID SV</source>
+        <translation>PID SV</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="3323" />
@@ -14917,9 +14622,33 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>배경</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="42" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="42" />
+        <location filename="../artisanlib/main.py" line="7610" />
+        <location filename="../artisanlib/main.py" line="7606" />
+        <location filename="../artisanlib/main.py" line="7602" />
+        <source>On</source>
+        <translation>~에</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="41" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="41" />
+        <location filename="../artisanlib/main.py" line="7612" />
+        <location filename="../artisanlib/main.py" line="7608" />
+        <location filename="../artisanlib/main.py" line="7604" />
+        <source>Off</source>
+        <translation>끄다</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="7619" />
         <source>Max Delta</source>
         <translation>최대 델타</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/analysis_view.py" line="353" />
+        <location filename="../artisanlib/main.py" line="7620" />
+        <source>Swing</source>
+        <translation>그네</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="7621" />
@@ -15046,10 +14775,125 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../tilauscope/button_labels.py" line="95" />
+        <location filename="../artisanlib/main.py" line="27865" />
+        <location filename="../artisanlib/main.py" line="27852" />
+        <location filename="../artisanlib/main.py" line="27851" />
+        <source>AUTO</source>
+        <translation>자동</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="4339" />
+        <location filename="../tilauscope/button_labels.py" line="95" />
+        <location filename="../artisanlib/main.py" line="27865" />
+        <location filename="../artisanlib/main.py" line="27864" />
+        <location filename="../artisanlib/main.py" line="27852" />
+        <source>MANUAL</source>
+        <translation>수동</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/button_labels.py" line="105" />
+        <location filename="../artisanlib/main.py" line="27853" />
+        <source>FLAP</source>
+        <translation>플랩</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/pid_autotune.py" line="3113" />
+        <location filename="../tilauscope/pid_autotune.py" line="2032" />
+        <location filename="../tilauscope/button_labels.py" line="96" />
+        <location filename="../artisanlib/main.py" line="27867" />
+        <location filename="../artisanlib/main.py" line="27855" />
+        <location filename="../artisanlib/main.py" line="27854" />
+        <source>CLOSE</source>
+        <translation>닫다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/button_labels.py" line="96" />
+        <location filename="../artisanlib/main.py" line="27867" />
+        <location filename="../artisanlib/main.py" line="27866" />
+        <location filename="../artisanlib/main.py" line="27855" />
+        <source>OPEN</source>
+        <translation>열려 있는</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/button_labels.py" line="108" />
+        <location filename="../artisanlib/main.py" line="27856" />
+        <source>CONTROL</source>
+        <translation type="unfinished">제어</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/button_labels.py" line="109" />
+        <location filename="../artisanlib/main.py" line="27857" />
+        <source>DISCHARGE</source>
+        <translation>해고하다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="111" />
+        <location filename="../tilauscope/button_labels.py" line="111" />
+        <location filename="../artisanlib/main.py" line="27859" />
+        <source>HEATING</source>
+        <translation>난방</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/button_labels.py" line="112" />
+        <location filename="../artisanlib/main.py" line="27860" />
+        <source>STIRRER</source>
+        <translation>활동가</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/button_labels.py" line="113" />
+        <location filename="../artisanlib/main.py" line="27861" />
+        <source>FILL</source>
+        <translation>채우다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="3507" />
+        <location filename="../tilauscope/button_labels.py" line="115" />
+        <location filename="../artisanlib/main.py" line="27863" />
+        <source>COOLING</source>
+        <translation>냉각</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/button_labels.py" line="97" />
+        <location filename="../artisanlib/main.py" line="27874" />
+        <location filename="../artisanlib/main.py" line="27869" />
+        <location filename="../artisanlib/main.py" line="27868" />
+        <source>STOP</source>
+        <translation>멈추다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/button_labels.py" line="124" />
+        <location filename="../artisanlib/main.py" line="27872" />
+        <source>RELEASE</source>
+        <translation>풀어 주다</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="28539" />
         <source>Fit</source>
         <comment>Curve Fit Type</comment>
         <translation>맞다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/analysis_view.py" line="387" />
+        <location filename="../artisanlib/main.py" line="28540" />
+        <source>RMSE BT</source>
+        <translation>RMSEBT</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/analysis_view.py" line="387" />
+        <location filename="../artisanlib/main.py" line="28541" />
+        <source>MSE BT</source>
+        <translation>MSEBT</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/parts.py" line="914" />
+        <location filename="../tilauscope/roast_plan_model.py" line="922" />
+        <location filename="../tilauscope/roast_plan_model.py" line="898" />
+        <location filename="../artisanlib/canvas.py" line="16535" />
+        <location filename="../artisanlib/canvas.py" line="16524" />
+        <location filename="../artisanlib/main.py" line="28542" />
+        <source>RoR</source>
+        <translation>RoR</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="28542" />
@@ -15067,9 +14911,24 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../tilauscope/sack_manager.py" line="828" />
+        <location filename="../artisanlib/batches.py" line="58" />
+        <source>Prefix</source>
+        <translation type="unfinished">접두어</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/batches.py" line="61" />
         <source>Counter</source>
         <translation type="unfinished">배치 계수기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="79" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="79" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1637" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1418" />
+        <location filename="../artisanlib/devices.py" line="128" />
+        <source>Control</source>
+        <translation>제어</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="188" />
@@ -15154,6 +15013,13 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation type="unfinished">연결된 선</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="97" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="97" />
+        <location filename="../artisanlib/devices.py" line="833" />
+        <source>Power</source>
+        <translation>전원</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/devices.py" line="975" />
         <source>Range</source>
         <translation>범위</translation>
@@ -15179,6 +15045,30 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>마슬</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="93" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="93" />
+        <location filename="../artisanlib/devices.py" line="1178" />
+        <source>Temperature</source>
+        <translation>온도</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="73" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="73" />
+        <location filename="../tilauscope/roast_asssistant.py" line="4488" />
+        <location filename="../tilauscope/beancave_social_card.py" line="84" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="620" />
+        <location filename="../artisanlib/devices.py" line="1179" />
+        <source>Humidity</source>
+        <translation>습기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="81" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="81" />
+        <location filename="../artisanlib/devices.py" line="1180" />
+        <source>Pressure</source>
+        <translation>압력</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/devices.py" line="1181" />
         <source>Elevation</source>
         <translation>높이</translation>
@@ -15193,6 +15083,12 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/devices.py" line="1247" />
         <source>WiFi</source>
         <translation>와이파이</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/device_setup/artisan_mirror.py" line="262" />
+        <location filename="../artisanlib/devices.py" line="1251" />
+        <source>Bluetooth</source>
+        <translation>블루투스</translation>
     </message>
     <message>
         <location filename="../artisanlib/devices.py" line="1315" />
@@ -15472,6 +15368,16 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="46" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="46" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="96" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1585" />
+        <location filename="../artisanlib/canvas.py" line="16539" />
+        <location filename="../artisanlib/canvas.py" line="16530" />
+        <source>FC</source>
+        <translation>1차크랙</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/canvas.py" line="18721" />
         <source>Designer</source>
         <translation>디자이너</translation>
@@ -15505,6 +15411,100 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/cup_profile.py" line="153" />
         <source>Aspect Ratio</source>
         <translation type="unfinished">화면비율</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="31" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="31" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="31" />
+        <location filename="../tilaucore/roast_plan.py" line="1456" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="31" />
+        <location filename="../tilauscope/graph/curve.py" line="2702" />
+        <location filename="../tilauscope/cave/viewer_multi.py" line="411" />
+        <location filename="../tilauscope/cave/analysis_view.py" line="726" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3526" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3442" />
+        <location filename="../tilauscope/alarms.py" line="136" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1280" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1079" />
+        <location filename="../tilauscope/roast_plan_model.py" line="981" />
+        <location filename="../tilauscope/roast_plan_model.py" line="444" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="274" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="151" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="169" />
+        <location filename="../tilauscope/webclient.py" line="1034" />
+        <location filename="../tilauscope/energy_panel.py" line="489" />
+        <source>Development</source>
+        <translation>디벨롭먼트</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/visualalarm.py" line="124" />
+        <source>Visual Alarm Timeline</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_plan.py" line="1454" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1278" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1077" />
+        <source>Dry</source>
+        <translation>건조</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="105" />
+        <location filename="../tilauscope/alarms.py" line="1200" />
+        <source>from</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="4490" />
+        <location filename="../tilauscope/alarms.py" line="1275" />
+        <source>target</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="111" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="83" />
+        <source>Delta</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="89" />
+        <source>Segment</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="102" />
+        <source>Development Phase</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/window/build.py" line="842" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="103" />
+        <source>Maillard Phase</source>
+        <translation type="unfinished">마이야드 구간</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="58" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="58" />
+        <location filename="../tilauscope/window/sidebar.py" line="113" />
+        <source>None</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="123" />
+        <source>Extra</source>
+        <translation type="unfinished">기타</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/sidebar.py" line="147" />
+        <source>Alarm</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2180" />
+        <source>Score</source>
+        <translation>점수</translation>
     </message>
     <message>
         <location filename="../tilaucore/roast_plan.py" line="5013" />
@@ -15626,149 +15626,6 @@ Fewer nodes: simpler curve but may lose detail</source>
 </context><context>
     <name>Menu</name>
     <message>
-        <location filename="../artisanlib/main.py" line="2695" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="24" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="24" />
-        <source>Language</source>
-        <translation>언어</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2259" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="64" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="64" />
-        <source>Import</source>
-        <translation>가져오기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2838" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="88" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="88" />
-        <source>Controls</source>
-        <translation>통제 수단</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/artisan.py" line="90" />
-        <location filename="../tilauscope/menu_extension.py" line="91" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="90" />
-        <source>BeanCave</source>
-        <translation>BeanCave</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2868" />
-        <location filename="../plus/schedule.py" line="2530" />
-        <source>Schedule</source>
-        <translation>계획</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_app.py" line="140" />
-        <location filename="../tilauscope/menu_extension.py" line="97" />
-        <source>Roast Profile Maintenance...</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/menu_extension.py" line="101" />
-        <source>Custom button management...</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2634" />
-        <location filename="../tilauscope/menu_extension.py" line="105" />
-        <source>TilauScope Config...</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/menu_extension.py" line="109" />
-        <source>Devices...</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/menu_extension.py" line="114" />
-        <source>Redo First-Time Setup...</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/menu_extension.py" line="118" />
-        <source>TilauScope Debug</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/menu_extension.py" line="123" />
-        <source>Understand and adjust PID...</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/menu_extension.py" line="130" />
-        <source>Export Logs...</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/menu_extension.py" line="134" />
-        <source>Back up TilauScope...</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/menu_extension.py" line="136" />
-        <source>Restore TilauScope...</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="4294" />
-        <location filename="../tilauscope/cave/viewer.py" line="1772" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1295" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="165" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="75" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="150" />
-        <source>Edit</source>
-        <translation type="unfinished">편집</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2591" />
-        <location filename="../tilauscope/tilau_privacy_ui.py" line="330" />
-        <source>Copy</source>
-        <translation>복사하기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2938" />
-        <location filename="../tilauscope/tilau_updater.py" line="869" />
-        <location filename="../tilauscope/tilau_updater.py" line="852" />
-        <location filename="../tilauscope/beancave_app.py" line="136" />
-        <source>Check for Updates</source>
-        <translation>업데이트 확인</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2594" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="476" />
-        <source>Paste</source>
-        <translation>붙이기</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="4520" />
-        <location filename="../artisanlib/main.py" line="2751" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="183" />
-        <location filename="../tilauscope/displayscope.py" line="521" />
-        <source>Expert</source>
-        <translation>전문가</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="4370" />
-        <location filename="../tilauscope/cave/viewer.py" line="520" />
-        <source>View</source>
-        <translation type="unfinished">윈도우</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="4522" />
-        <location filename="../artisanlib/main.py" line="2745" />
-        <location filename="../tilauscope/graph/smoothing.py" line="102" />
-        <source>Standard</source>
-        <translation type="unfinished">기준</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="2684" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="762" />
-        <source>Temperature</source>
-        <translation>온도표시 설정</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/main.py" line="4313" />
         <location filename="../artisanlib/pid_dialogs.py" line="807" />
         <source>Config</source>
@@ -15844,6 +15701,13 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/main.py" line="2249" />
         <source>Open Recent</source>
         <translation>최근 열기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="64" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="64" />
+        <location filename="../artisanlib/main.py" line="2259" />
+        <source>Import</source>
+        <translation>가져오기</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="2346" />
@@ -15984,6 +15848,18 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>잘라내기</translation>
     </message>
     <message>
+        <location filename="../tilauscope/tilau_privacy_ui.py" line="330" />
+        <location filename="../artisanlib/main.py" line="2591" />
+        <source>Copy</source>
+        <translation>복사하기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="476" />
+        <location filename="../artisanlib/main.py" line="2594" />
+        <source>Paste</source>
+        <translation>붙이기</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="2599" />
         <source>Properties...</source>
         <translation>속성...</translation>
@@ -16022,6 +15898,12 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/main.py" line="2629" />
         <source>Device...</source>
         <translation>온도센서 설정...</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/menu_extension.py" line="105" />
+        <location filename="../artisanlib/main.py" line="2634" />
+        <source>TilauScope Config...</source>
+        <translation type="unfinished" />
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="2637" />
@@ -16084,6 +15966,12 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>배치...</translation>
     </message>
     <message>
+        <location filename="../tilauscope/device_setup/dialog.py" line="762" />
+        <location filename="../artisanlib/main.py" line="2684" />
+        <source>Temperature</source>
+        <translation>온도표시 설정</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="2688" />
         <source>Fahrenheit Mode</source>
         <translation>화씨 표시모드</translation>
@@ -16092,6 +15980,13 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/main.py" line="2691" />
         <source>Celsius Mode</source>
         <translation>섭씨 표시모드</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="24" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="24" />
+        <location filename="../artisanlib/main.py" line="2695" />
+        <source>Language</source>
+        <translation>언어</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="4524" />
@@ -16104,6 +15999,21 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/main.py" line="2739" />
         <source>Production</source>
         <translation>생산</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/smoothing.py" line="102" />
+        <location filename="../artisanlib/main.py" line="4522" />
+        <location filename="../artisanlib/main.py" line="2745" />
+        <source>Standard</source>
+        <translation type="unfinished">기준</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/analysis_view.py" line="183" />
+        <location filename="../tilauscope/displayscope.py" line="521" />
+        <location filename="../artisanlib/main.py" line="4520" />
+        <location filename="../artisanlib/main.py" line="2751" />
+        <source>Expert</source>
+        <translation>전문가</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="2760" />
@@ -16168,6 +16078,13 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>계산기</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="88" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="88" />
+        <location filename="../artisanlib/main.py" line="2838" />
+        <source>Controls</source>
+        <translation>통제 수단</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="2844" />
         <source>Readings</source>
         <translation>판독</translation>
@@ -16188,6 +16105,12 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation>슬라이더로 조절하기</translation>
     </message>
     <message>
+        <location filename="../plus/schedule.py" line="2530" />
+        <location filename="../artisanlib/main.py" line="2868" />
+        <source>Schedule</source>
+        <translation>계획</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="2906" />
         <source>Full Screen</source>
         <translation>전체 화면</translation>
@@ -16206,6 +16129,14 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/main.py" line="2935" />
         <source>Keyboard Shortcuts</source>
         <translation>단축키</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/tilau_updater.py" line="869" />
+        <location filename="../tilauscope/tilau_updater.py" line="852" />
+        <location filename="../tilauscope/beancave_app.py" line="136" />
+        <location filename="../artisanlib/main.py" line="2938" />
+        <source>Check for Updates</source>
+        <translation>업데이트 확인</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="2942" />
@@ -16253,9 +16184,25 @@ Fewer nodes: simpler curve but may lose detail</source>
         <translation type="unfinished">파일</translation>
     </message>
     <message>
+        <location filename="../tilauscope/cave/viewer.py" line="1772" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1295" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="165" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="75" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="150" />
+        <location filename="../artisanlib/main.py" line="4294" />
+        <source>Edit</source>
+        <translation type="unfinished">편집</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="4351" />
         <source>Tools</source>
         <translation type="unfinished">도구</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/viewer.py" line="520" />
+        <location filename="../artisanlib/main.py" line="4370" />
+        <source>View</source>
+        <translation type="unfinished">윈도우</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="4405" />
@@ -16276,6 +16223,59 @@ Fewer nodes: simpler curve but may lose detail</source>
         <location filename="../artisanlib/main.py" line="25807" />
         <location filename="../artisanlib/main.py" line="25806" />
         <source>Machine Name</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="90" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="90" />
+        <location filename="../tilauscope/menu_extension.py" line="91" />
+        <source>BeanCave</source>
+        <translation>BeanCave</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_app.py" line="140" />
+        <location filename="../tilauscope/menu_extension.py" line="97" />
+        <source>Roast Profile Maintenance...</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/menu_extension.py" line="101" />
+        <source>Custom button management...</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/menu_extension.py" line="109" />
+        <source>Devices...</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/menu_extension.py" line="114" />
+        <source>Redo First-Time Setup...</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/menu_extension.py" line="118" />
+        <source>TilauScope Debug</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/menu_extension.py" line="123" />
+        <source>Understand and adjust PID...</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/menu_extension.py" line="130" />
+        <source>Export Logs...</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/menu_extension.py" line="134" />
+        <source>Back up TilauScope...</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/menu_extension.py" line="136" />
+        <source>Restore TilauScope...</source>
         <translation type="unfinished" />
     </message>
     <message>
@@ -16324,209 +16324,6 @@ Fewer nodes: simpler curve but may lose detail</source>
     </message>
 </context><context>
     <name>Message</name>
-    <message>
-        <location filename="../artisanlib/main.py" line="5856" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="65" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="65" />
-        <source>Ambient</source>
-        <translation>주변</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="1563" />
-        <source>Register the currently loaded roast profile in the selected entry.
-This will overwrite some roast properties.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="1564" />
-        <source>Register Roast</source>
-        <translation>등록 로스트</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2587" />
-        <source>Scheduler started</source>
-        <translation>스케줄러가 시작되었습니다.</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2957" />
-        <source>Roasts will not adjust the schedule while the schedule window is closed</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2958" />
-        <source>Close Scheduler</source>
-        <translation>스케줄러 닫기</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="3016" />
-        <source>Scheduler stopped</source>
-        <translation>스케줄러가 중지되었습니다.</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="3748" />
-        <location filename="../plus/schedule.py" line="3327" />
-        <source>Updating completed roast properties failed</source>
-        <translation>완료된 로스팅 속성 업데이트에 실패했습니다.</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="3920" />
-        <location filename="../plus/schedule.py" line="3446" />
-        <source>1 batch</source>
-        <translation>1개 배치</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="3935" />
-        <location filename="../plus/schedule.py" line="3926" />
-        <location filename="../plus/schedule.py" line="3454" />
-        <location filename="../plus/schedule.py" line="3448" />
-        <source>{} batches</source>
-        <translation>{} 배치</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="3814" />
-        <source>Fetching completed roast properties failed</source>
-        <translation>완료된 로스트 속성을 가져오는 데 실패했습니다.</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="14345" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="938" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="226" />
-        <location filename="../tilauscope/graph/curve.py" line="724" />
-        <location filename="../tilauscope/cave/blend_dialog.py" line="343" />
-        <location filename="../tilauscope/cave/tasting_dialog.py" line="240" />
-        <location filename="../tilauscope/cave/blends_view.py" line="594" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="270" />
-        <location filename="../tilauscope/webclient.py" line="982" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="1235" />
-        <source>Save</source>
-        <translation type="unfinished">저장</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="14663" />
-        <location filename="../tilauscope/artisan_message_ticker.py" line="110" />
-        <source>Scope recording stopped</source>
-        <translation>스코프 기록이 중지됨</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/tilaupid.py" line="431" />
-        <source>Preheat stopped because its controller encountered an error.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/tilaupid.py" line="434" />
-        <source>Preheat stopped: no valid temperature reading was received.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/tilaupid.py" line="437" />
-        <source>Preheat stopped: the temperature reading is invalid.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="6107" />
-        <location filename="../artisanlib/main.py" line="6084" />
-        <location filename="../artisanlib/main.py" line="6038" />
-        <location filename="../artisanlib/main.py" line="6014" />
-        <location filename="../artisanlib/main.py" line="5990" />
-        <location filename="../artisanlib/main.py" line="5965" />
-        <location filename="../artisanlib/main.py" line="5940" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="1505" />
-        <source>Machine</source>
-        <translation>로스터기</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/tilauscope_types.py" line="564" />
-        <source>Profile unsaved</source>
-        <translation>프로필이 저장되지 않았습니다.</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/tilauscope_types.py" line="565" />
-        <source>Save profile?</source>
-        <translation>프로필 저장?</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_control.py" line="1608" />
-        <location filename="../tilauscope/graph/curve.py" line="652" />
-        <source>PID OFF</source>
-        <translation>PID 꺼짐</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="4832" />
-        <location filename="../artisanlib/devices.py" line="4804" />
-        <location filename="../artisanlib/devices.py" line="4779" />
-        <location filename="../artisanlib/devices.py" line="4762" />
-        <location filename="../artisanlib/devices.py" line="4688" />
-        <location filename="../artisanlib/devices.py" line="4681" />
-        <location filename="../artisanlib/devices.py" line="4675" />
-        <location filename="../artisanlib/devices.py" line="4663" />
-        <location filename="../artisanlib/devices.py" line="4657" />
-        <location filename="../artisanlib/devices.py" line="4648" />
-        <location filename="../artisanlib/devices.py" line="4634" />
-        <location filename="../artisanlib/devices.py" line="4595" />
-        <location filename="../artisanlib/devices.py" line="4587" />
-        <location filename="../artisanlib/devices.py" line="4579" />
-        <location filename="../artisanlib/devices.py" line="4562" />
-        <location filename="../artisanlib/devices.py" line="4542" />
-        <location filename="../artisanlib/devices.py" line="4527" />
-        <location filename="../artisanlib/devices.py" line="4521" />
-        <location filename="../artisanlib/devices.py" line="4509" />
-        <location filename="../artisanlib/devices.py" line="4503" />
-        <location filename="../artisanlib/devices.py" line="4497" />
-        <location filename="../artisanlib/devices.py" line="4491" />
-        <location filename="../artisanlib/devices.py" line="4485" />
-        <location filename="../artisanlib/devices.py" line="4479" />
-        <location filename="../artisanlib/devices.py" line="4457" />
-        <location filename="../artisanlib/devices.py" line="4451" />
-        <location filename="../artisanlib/devices.py" line="4445" />
-        <location filename="../artisanlib/devices.py" line="4439" />
-        <location filename="../artisanlib/devices.py" line="4433" />
-        <location filename="../artisanlib/devices.py" line="4427" />
-        <location filename="../artisanlib/devices.py" line="4392" />
-        <location filename="../artisanlib/devices.py" line="4383" />
-        <location filename="../artisanlib/devices.py" line="4379" />
-        <location filename="../artisanlib/devices.py" line="4375" />
-        <location filename="../artisanlib/devices.py" line="4344" />
-        <location filename="../artisanlib/devices.py" line="4338" />
-        <location filename="../artisanlib/devices.py" line="4332" />
-        <location filename="../artisanlib/devices.py" line="4326" />
-        <location filename="../artisanlib/devices.py" line="4320" />
-        <location filename="../artisanlib/devices.py" line="4314" />
-        <location filename="../artisanlib/devices.py" line="4308" />
-        <location filename="../artisanlib/devices.py" line="4296" />
-        <location filename="../artisanlib/devices.py" line="4281" />
-        <location filename="../artisanlib/devices.py" line="4256" />
-        <location filename="../artisanlib/devices.py" line="4252" />
-        <location filename="../artisanlib/devices.py" line="4239" />
-        <location filename="../artisanlib/devices.py" line="4235" />
-        <location filename="../artisanlib/devices.py" line="4210" />
-        <location filename="../artisanlib/devices.py" line="4206" />
-        <location filename="../artisanlib/devices.py" line="4202" />
-        <location filename="../artisanlib/devices.py" line="4192" />
-        <location filename="../artisanlib/devices.py" line="4145" />
-        <location filename="../artisanlib/devices.py" line="4133" />
-        <location filename="../artisanlib/devices.py" line="4124" />
-        <location filename="../artisanlib/devices.py" line="4121" />
-        <location filename="../artisanlib/devices.py" line="4118" />
-        <location filename="../artisanlib/devices.py" line="4103" />
-        <location filename="../artisanlib/devices.py" line="4087" />
-        <location filename="../artisanlib/devices.py" line="4078" />
-        <location filename="../artisanlib/devices.py" line="3994" />
-        <location filename="../tilauscope/device_setup/artisan_mirror.py" line="268" />
-        <location filename="../tilauscope/device_setup/artisan_mirror.py" line="238" />
-        <source>Device set to {0}</source>
-        <translation>기기가 {0}(으)로 설정됨</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="14074" />
-        <location filename="../tilauscope/window/lifecycle.py" line="916" />
-        <source>Profile {0} saved in: {1}</source>
-        <translation>저장된 프로필 {0}: {1}</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/widgets/dialogs.py" line="124" />
-        <source>WARNING REPLAY AUTOMATISM ARE ACTIVE</source>
-        <translation type="unfinished" />
-    </message>
     <message>
         <location filename="../artisanlib/axis.py" line="917" />
         <source>xlimit = ({2},{3}) ylimit = ({0},{1}) zlimit = ({4},{5})</source>
@@ -17352,6 +17149,12 @@ ATTENTION: Recorded data will get cleared without confirmation</source>
         <translation>PID가 켜짐</translation>
     </message>
     <message>
+        <location filename="../tilauscope/graph/curve.py" line="652" />
+        <location filename="../artisanlib/pid_control.py" line="1608" />
+        <source>PID OFF</source>
+        <translation>PID 꺼짐</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/pid_control.py" line="1642" />
         <source>PID turned off</source>
         <translation>PID가 꺼짐</translation>
@@ -17584,6 +17387,13 @@ ATTENTION: Recorded data will get cleared without confirmation</source>
         <translation>設定を調整する</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="65" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="65" />
+        <location filename="../artisanlib/main.py" line="5856" />
+        <source>Ambient</source>
+        <translation>주변</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="5857" />
         <source>Elevation (MASL)</source>
         <translation>고도(MASL)</translation>
@@ -17603,6 +17413,18 @@ ATTENTION: Recorded data will get cleared without confirmation</source>
         <location filename="../artisanlib/main.py" line="5881" />
         <source>Bluetootooth access denied</source>
         <translation>블루투스 액세스 거부됨</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="1505" />
+        <location filename="../artisanlib/main.py" line="6107" />
+        <location filename="../artisanlib/main.py" line="6084" />
+        <location filename="../artisanlib/main.py" line="6038" />
+        <location filename="../artisanlib/main.py" line="6014" />
+        <location filename="../artisanlib/main.py" line="5990" />
+        <location filename="../artisanlib/main.py" line="5965" />
+        <location filename="../artisanlib/main.py" line="5940" />
+        <source>Machine</source>
+        <translation>로스터기</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="6039" />
@@ -17947,6 +17769,12 @@ Artisan has to be restarted!</source>
         <translation>키보드 이동이 꺼짐</translation>
     </message>
     <message>
+        <location filename="../tilauscope/window/lifecycle.py" line="916" />
+        <location filename="../artisanlib/main.py" line="14074" />
+        <source>Profile {0} saved in: {1}</source>
+        <translation>저장된 프로필 {0}: {1}</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="14082" />
         <source>Autosave path does not exist. Autosave failed.</source>
         <translation>자동 저장 경로가 존재하지 않습니다. 자동 저장에 실패했습니다.</translation>
@@ -17971,6 +17799,20 @@ Artisan has to be restarted!</source>
         <location filename="../artisanlib/main.py" line="14326" />
         <source>URL</source>
         <translation>웹 주소</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/device_setup/dialog.py" line="938" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="226" />
+        <location filename="../tilauscope/graph/curve.py" line="724" />
+        <location filename="../tilauscope/cave/blend_dialog.py" line="343" />
+        <location filename="../tilauscope/cave/tasting_dialog.py" line="240" />
+        <location filename="../tilauscope/cave/blends_view.py" line="594" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="270" />
+        <location filename="../tilauscope/webclient.py" line="982" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="1235" />
+        <location filename="../artisanlib/main.py" line="14345" />
+        <source>Save</source>
+        <translation type="unfinished">저장</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="14362" />
@@ -18557,6 +18399,72 @@ Config&gt;Curves&gt;Analyze 탭에서 수정하십시오.</translation>
         <translation>Omega HH806AU에 해당하는 {0}(으)로 설정된 기기입니다. 이제 직렬 포트를 선택하십시오.</translation>
     </message>
     <message>
+        <location filename="../tilauscope/device_setup/artisan_mirror.py" line="268" />
+        <location filename="../tilauscope/device_setup/artisan_mirror.py" line="238" />
+        <location filename="../artisanlib/devices.py" line="4832" />
+        <location filename="../artisanlib/devices.py" line="4804" />
+        <location filename="../artisanlib/devices.py" line="4779" />
+        <location filename="../artisanlib/devices.py" line="4762" />
+        <location filename="../artisanlib/devices.py" line="4688" />
+        <location filename="../artisanlib/devices.py" line="4681" />
+        <location filename="../artisanlib/devices.py" line="4675" />
+        <location filename="../artisanlib/devices.py" line="4663" />
+        <location filename="../artisanlib/devices.py" line="4657" />
+        <location filename="../artisanlib/devices.py" line="4648" />
+        <location filename="../artisanlib/devices.py" line="4634" />
+        <location filename="../artisanlib/devices.py" line="4595" />
+        <location filename="../artisanlib/devices.py" line="4587" />
+        <location filename="../artisanlib/devices.py" line="4579" />
+        <location filename="../artisanlib/devices.py" line="4562" />
+        <location filename="../artisanlib/devices.py" line="4542" />
+        <location filename="../artisanlib/devices.py" line="4527" />
+        <location filename="../artisanlib/devices.py" line="4521" />
+        <location filename="../artisanlib/devices.py" line="4509" />
+        <location filename="../artisanlib/devices.py" line="4503" />
+        <location filename="../artisanlib/devices.py" line="4497" />
+        <location filename="../artisanlib/devices.py" line="4491" />
+        <location filename="../artisanlib/devices.py" line="4485" />
+        <location filename="../artisanlib/devices.py" line="4479" />
+        <location filename="../artisanlib/devices.py" line="4457" />
+        <location filename="../artisanlib/devices.py" line="4451" />
+        <location filename="../artisanlib/devices.py" line="4445" />
+        <location filename="../artisanlib/devices.py" line="4439" />
+        <location filename="../artisanlib/devices.py" line="4433" />
+        <location filename="../artisanlib/devices.py" line="4427" />
+        <location filename="../artisanlib/devices.py" line="4392" />
+        <location filename="../artisanlib/devices.py" line="4383" />
+        <location filename="../artisanlib/devices.py" line="4379" />
+        <location filename="../artisanlib/devices.py" line="4375" />
+        <location filename="../artisanlib/devices.py" line="4344" />
+        <location filename="../artisanlib/devices.py" line="4338" />
+        <location filename="../artisanlib/devices.py" line="4332" />
+        <location filename="../artisanlib/devices.py" line="4326" />
+        <location filename="../artisanlib/devices.py" line="4320" />
+        <location filename="../artisanlib/devices.py" line="4314" />
+        <location filename="../artisanlib/devices.py" line="4308" />
+        <location filename="../artisanlib/devices.py" line="4296" />
+        <location filename="../artisanlib/devices.py" line="4281" />
+        <location filename="../artisanlib/devices.py" line="4256" />
+        <location filename="../artisanlib/devices.py" line="4252" />
+        <location filename="../artisanlib/devices.py" line="4239" />
+        <location filename="../artisanlib/devices.py" line="4235" />
+        <location filename="../artisanlib/devices.py" line="4210" />
+        <location filename="../artisanlib/devices.py" line="4206" />
+        <location filename="../artisanlib/devices.py" line="4202" />
+        <location filename="../artisanlib/devices.py" line="4192" />
+        <location filename="../artisanlib/devices.py" line="4145" />
+        <location filename="../artisanlib/devices.py" line="4133" />
+        <location filename="../artisanlib/devices.py" line="4124" />
+        <location filename="../artisanlib/devices.py" line="4121" />
+        <location filename="../artisanlib/devices.py" line="4118" />
+        <location filename="../artisanlib/devices.py" line="4103" />
+        <location filename="../artisanlib/devices.py" line="4087" />
+        <location filename="../artisanlib/devices.py" line="4078" />
+        <location filename="../artisanlib/devices.py" line="3994" />
+        <source>Device set to {0}</source>
+        <translation>기기가 {0}(으)로 설정됨</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/devices.py" line="3999" />
         <source>Device set to {0}{1}</source>
         <translation>기기가 {0}{1}(으)로 설정됨</translation>
@@ -18782,6 +18690,12 @@ Config&gt;Curves&gt;Analyze 탭에서 수정하십시오.</translation>
         <location filename="../artisanlib/canvas.py" line="14547" />
         <source>Scope recording...</source>
         <translation>스코프 기록...</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/artisan_message_ticker.py" line="110" />
+        <location filename="../artisanlib/canvas.py" line="14663" />
+        <source>Scope recording stopped</source>
+        <translation>스코프 기록이 중지됨</translation>
     </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="14707" />
@@ -19013,6 +18927,92 @@ Profile missing [CHARGE] or [DROP]</source>
         <translation>백그라운드 프로필을 찾을 수 없음</translation>
     </message>
     <message>
+        <location filename="../tilauscope/tilaupid.py" line="431" />
+        <source>Preheat stopped because its controller encountered an error.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/tilaupid.py" line="434" />
+        <source>Preheat stopped: no valid temperature reading was received.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/tilaupid.py" line="437" />
+        <source>Preheat stopped: the temperature reading is invalid.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/tilauscope_types.py" line="564" />
+        <source>Profile unsaved</source>
+        <translation>프로필이 저장되지 않았습니다.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/tilauscope_types.py" line="565" />
+        <source>Save profile?</source>
+        <translation>프로필 저장?</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/widgets/dialogs.py" line="124" />
+        <source>WARNING REPLAY AUTOMATISM ARE ACTIVE</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="1563" />
+        <source>Register the currently loaded roast profile in the selected entry.
+This will overwrite some roast properties.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="1564" />
+        <source>Register Roast</source>
+        <translation>등록 로스트</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2587" />
+        <source>Scheduler started</source>
+        <translation>스케줄러가 시작되었습니다.</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2957" />
+        <source>Roasts will not adjust the schedule while the schedule window is closed</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2958" />
+        <source>Close Scheduler</source>
+        <translation>스케줄러 닫기</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="3016" />
+        <source>Scheduler stopped</source>
+        <translation>스케줄러가 중지되었습니다.</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="3748" />
+        <location filename="../plus/schedule.py" line="3327" />
+        <source>Updating completed roast properties failed</source>
+        <translation>완료된 로스팅 속성 업데이트에 실패했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="3920" />
+        <location filename="../plus/schedule.py" line="3446" />
+        <source>1 batch</source>
+        <translation>1개 배치</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="3935" />
+        <location filename="../plus/schedule.py" line="3926" />
+        <location filename="../plus/schedule.py" line="3454" />
+        <location filename="../plus/schedule.py" line="3448" />
+        <source>{} batches</source>
+        <translation>{} 배치</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="3814" />
+        <source>Fetching completed roast properties failed</source>
+        <translation>완료된 로스트 속성을 가져오는 데 실패했습니다.</translation>
+    </message>
+    <message>
         <source>Register the currently loaded roast profile&lt;br&gt;in the selected entry.&lt;br&gt;This will overwrite some roast properties.</source>
         <translation type="vanished">현재 로드된 로스트 프로필을 선택한 항목에 등록합니다. 이렇게 하면 일부 로스트 속성이 덮어쓰여집니다.</translation>
     </message>
@@ -19143,13 +19143,82 @@ To keep it free and current please support us with your donation and subscribe t
 </context><context>
     <name>Plus</name>
     <message>
+        <location filename="../artisanlib/mqttport.py" line="216" />
+        <source>Keyring Error: Ensure that gnome-keyring is installed.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/login.py" line="94" />
+        <location filename="../plus/schedule.py" line="2484" />
+        <location filename="../artisanlib/main.py" line="5371" />
+        <location filename="../artisanlib/dashboard.py" line="336" />
+        <source>Sign in to your artisan account</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../artisanlib/dashboard.py" line="337" />
+        <source>Links to selected beans, blend and space on the platform</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="1245" />
+        <source>debug logging ON</source>
+        <translation>디버그 로깅 에</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="1246" />
+        <source>debug logging OFF</source>
+        <translation>디버그 로깅 끄다</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="1260" />
+        <source>1 day left</source>
+        <translation>1 일 남음</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="1262" />
+        <source>{} days left</source>
+        <translation>{} 일 남음</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="1264" />
+        <source>Paid until</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="1292" />
+        <source>Please visit our {0}shop{1} to extend your subscription</source>
+        <translation>구독을 연장하려면 {0} shop {1}을 방문하세요</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="1309" />
+        <source>Do you want to extend your subscription?</source>
+        <translation>구독을 연장하시겠습니까?</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="1310" />
+        <source>Your subscription ends on</source>
+        <translation>구독 종료 날짜</translation>
+    </message>
+    <message>
+        <location filename="../artisanlib/main.py" line="1310" />
+        <source>Your subscription ended on</source>
+        <translation>구독이 종료된 날짜</translation>
+    </message>
+    <message>
         <location filename="../../mobile/i18n_pages/artisan.py" line="59" />
-        <location filename="../tilauscope/cave/roast_list.py" line="169" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="59" />
         <location filename="../plus/schedule.py" line="1984" />
         <location filename="../plus/schedule.py" line="1433" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="59" />
+        <location filename="../tilauscope/cave/roast_list.py" line="169" />
         <source>Today</source>
         <translation>오늘</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="1358" />
+        <location filename="../tilauscope/cave/roast_list.py" line="171" />
+        <source>Yesterday</source>
+        <translation>어제</translation>
     </message>
     <message>
         <location filename="../plus/queue.py" line="148" />
@@ -19250,12 +19319,6 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>배럴</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/roast_list.py" line="171" />
-        <location filename="../plus/schedule.py" line="1358" />
-        <source>Yesterday</source>
-        <translation>어제</translation>
-    </message>
-    <message>
         <location filename="../plus/schedule.py" line="1435" />
         <source>Tomorrow</source>
         <translation>내일</translation>
@@ -19322,14 +19385,6 @@ To keep it free and current please support us with your donation and subscribe t
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../artisanlib/main.py" line="5371" />
-        <location filename="../artisanlib/dashboard.py" line="336" />
-        <location filename="../plus/login.py" line="94" />
-        <location filename="../plus/schedule.py" line="2484" />
-        <source>Sign in to your artisan account</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
         <location filename="../plus/schedule.py" line="3506" />
         <source>List only items scheduled for the current user {}</source>
         <translation>현재 사용자에게 예약된 항목만 나열합니다. {}</translation>
@@ -19373,61 +19428,6 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../plus/login.py" line="137" />
         <source>Email</source>
         <translation>이메일</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/mqttport.py" line="216" />
-        <source>Keyring Error: Ensure that gnome-keyring is installed.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/dashboard.py" line="337" />
-        <source>Links to selected beans, blend and space on the platform</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1245" />
-        <source>debug logging ON</source>
-        <translation>디버그 로깅 에</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1246" />
-        <source>debug logging OFF</source>
-        <translation>디버그 로깅 끄다</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1260" />
-        <source>1 day left</source>
-        <translation>1 일 남음</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1262" />
-        <source>{} days left</source>
-        <translation>{} 일 남음</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1264" />
-        <source>Paid until</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1292" />
-        <source>Please visit our {0}shop{1} to extend your subscription</source>
-        <translation>구독을 연장하려면 {0} shop {1}을 방문하세요</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1309" />
-        <source>Do you want to extend your subscription?</source>
-        <translation>구독을 연장하시겠습니까?</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1310" />
-        <source>Your subscription ends on</source>
-        <translation>구독 종료 날짜</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="1310" />
-        <source>Your subscription ended on</source>
-        <translation>구독이 종료된 날짜</translation>
     </message>
     <message>
         <source>Roast successfully uploaded to {}</source>
@@ -19495,9 +19495,9 @@ To keep it free and current please support us with your donation and subscribe t
 </context><context>
     <name>Radio Button</name>
     <message>
-        <location filename="../artisanlib/devices.py" line="133" />
         <location filename="../tilauscope/device_setup/dialog.py" line="269" />
         <location filename="../tilauscope/device_setup/dialog.py" line="252" />
+        <location filename="../artisanlib/devices.py" line="133" />
         <source>Meter</source>
         <translation type="unfinished">센서</translation>
     </message>
@@ -19577,17 +19577,20 @@ To keep it free and current please support us with your donation and subscribe t
 </context><context>
     <name>Scope Title</name>
     <message>
+        <location filename="../plus/schedule.py" line="3125" />
         <location filename="../artisanlib/dashboard.py" line="1395" />
         <location filename="../artisanlib/dashboard.py" line="1307" />
         <location filename="../artisanlib/dashboard.py" line="802" />
         <location filename="../artisanlib/dashboard.py" line="789" />
         <location filename="../artisanlib/hibean.py" line="75" />
         <location filename="../artisanlib/roastpath.py" line="58" />
-        <location filename="../plus/schedule.py" line="3125" />
         <source>Roaster Scope</source>
         <translation type="unfinished">로스팅-그래프</translation>
     </message>
     <message>
+        <location filename="../tilauscope/window/lifecycle.py" line="1101" />
+        <location filename="../tilauscope/graph/common.py" line="222" />
+        <location filename="../tilauscope/graph/curve.py" line="1611" />
         <location filename="../artisanlib/canvas.py" line="8776" />
         <location filename="../artisanlib/canvas.py" line="7964" />
         <location filename="../artisanlib/canvas.py" line="1048" />
@@ -19599,29 +19602,11 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/roast_properties.py" line="2273" />
         <location filename="../artisanlib/roast_properties.py" line="2260" />
         <location filename="../artisanlib/orbiter.py" line="660" />
-        <location filename="../tilauscope/window/lifecycle.py" line="1101" />
-        <location filename="../tilauscope/graph/common.py" line="222" />
-        <location filename="../tilauscope/graph/curve.py" line="1611" />
         <source>TilauScope</source>
         <translation type="unfinished" />
     </message>
 </context><context>
     <name>StatusBar</name>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="2858" />
-        <location filename="../artisanlib/pid_dialogs.py" line="2016" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="27" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="27" />
-        <source>Ready</source>
-        <translation>준비가 된</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_control.py" line="1528" />
-        <location filename="../artisanlib/pid_dialogs.py" line="2422" />
-        <location filename="../tilauscope/graph/curve.py" line="651" />
-        <source>PID ON</source>
-        <translation type="unfinished">PID 켜짐</translation>
-    </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="1859" />
         <source>Decimal position successfully set to 1</source>
@@ -19641,6 +19626,14 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/pid_dialogs.py" line="1919" />
         <source>Problem setting thermocouple type</source>
         <translation>문제 설정 열전대 유형</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="27" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="27" />
+        <location filename="../artisanlib/pid_dialogs.py" line="2858" />
+        <location filename="../artisanlib/pid_dialogs.py" line="2016" />
+        <source>Ready</source>
+        <translation>준비가 된</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="4685" />
@@ -19670,6 +19663,13 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/pid_dialogs.py" line="2420" />
         <source>PID OFF</source>
         <translation type="unfinished">PID 끄기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/curve.py" line="651" />
+        <location filename="../artisanlib/pid_control.py" line="1528" />
+        <location filename="../artisanlib/pid_dialogs.py" line="2422" />
+        <source>PID ON</source>
+        <translation type="unfinished">PID 켜짐</translation>
     </message>
     <message>
         <location filename="../artisanlib/pid_dialogs.py" line="2450" />
@@ -19974,106 +19974,11 @@ To keep it free and current please support us with your donation and subscribe t
 </context><context>
     <name>Tab</name>
     <message>
-        <location filename="../artisanlib/roast_properties.py" line="1750" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="44" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="92" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="159" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="44" />
-        <source>Energy</source>
-        <translation>에너지</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="1753" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="51" />
-        <location filename="../tilauscope/alarms.py" line="133" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="51" />
-        <source>Setup</source>
-        <translation>설정</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="3015" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="62" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="62" />
-        <source>Details</source>
-        <translation>세부</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="4908" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="87" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="87" />
-        <source>General</source>
-        <translation>일반</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2423" />
-        <source>To-Do</source>
-        <translation>할 것</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2424" />
-        <source>Completed</source>
-        <translation>완전한</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1963" />
-        <location filename="../tilauscope/custom_buttons.py" line="1154" />
-        <source>Buttons</source>
-        <translation type="unfinished">버튼들</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1969" />
-        <location filename="../tilauscope/onboarding.py" line="1289" />
-        <location filename="../tilauscope/onboarding.py" line="1287" />
-        <source>Sliders</source>
-        <translation type="unfinished">슬라이더들</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/events.py" line="1990" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="1514" />
-        <source>Style</source>
-        <translation type="unfinished">그래프 스타일</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="1743" />
-        <location filename="../artisanlib/background.py" line="595" />
-        <location filename="../tilauscope/roast_properties.py" line="6927" />
-        <source>Events</source>
-        <translation type="unfinished">이벤트</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/devices.py" line="2158" />
-        <location filename="../tilauscope/devices.py" line="818" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="160" />
-        <source>Ambient</source>
-        <translation>주변</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="3435" />
-        <location filename="../artisanlib/pid_dialogs.py" line="2274" />
-        <location filename="../tilauscope/window/build.py" line="883" />
-        <location filename="../tilauscope/roast_asssistant.py" line="1999" />
-        <source>SV</source>
-        <translation type="unfinished">SV</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/roast_properties.py" line="1739" />
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="642" />
-        <location filename="../tilauscope/roast_asssistant.py" line="3451" />
-        <source>Notes</source>
-        <translation type="unfinished">특이사항들</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/statistics.py" line="603" />
-        <location filename="../tilauscope/cave/viewer.py" line="426" />
-        <source>Statistics</source>
-        <translation type="unfinished">통계</translation>
-    </message>
-    <message>
+        <location filename="../tilauscope/window/build.py" line="252" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="81" />
         <location filename="../artisanlib/pid_dialogs.py" line="3438" />
         <location filename="../artisanlib/pid_dialogs.py" line="2285" />
         <location filename="../artisanlib/pid_dialogs.py" line="1029" />
-        <location filename="../tilauscope/window/build.py" line="252" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="81" />
         <source>PID</source>
         <translation type="unfinished">PID</translation>
     </message>
@@ -20090,6 +19995,14 @@ To keep it free and current please support us with your donation and subscribe t
         <translation type="unfinished">RS</translation>
     </message>
     <message>
+        <location filename="../tilauscope/window/build.py" line="883" />
+        <location filename="../tilauscope/roast_asssistant.py" line="1999" />
+        <location filename="../artisanlib/pid_dialogs.py" line="3435" />
+        <location filename="../artisanlib/pid_dialogs.py" line="2274" />
+        <source>SV</source>
+        <translation type="unfinished">SV</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/pid_dialogs.py" line="3441" />
         <location filename="../artisanlib/pid_dialogs.py" line="2288" />
         <source>Set RS</source>
@@ -20103,10 +20016,30 @@ To keep it free and current please support us with your donation and subscribe t
         <translation type="unfinished">기타</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="87" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="87" />
+        <location filename="../artisanlib/pid_dialogs.py" line="4908" />
+        <source>General</source>
+        <translation>일반</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/background.py" line="591" />
         <location filename="../artisanlib/events.py" line="1956" />
         <source>Config</source>
         <translation type="unfinished">설정</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/custom_buttons.py" line="1154" />
+        <location filename="../artisanlib/events.py" line="1963" />
+        <source>Buttons</source>
+        <translation type="unfinished">버튼들</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/onboarding.py" line="1289" />
+        <location filename="../tilauscope/onboarding.py" line="1287" />
+        <location filename="../artisanlib/events.py" line="1969" />
+        <source>Sliders</source>
+        <translation type="unfinished">슬라이더들</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="1975" />
@@ -20117,6 +20050,12 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/events.py" line="1982" />
         <source>Palettes</source>
         <translation type="unfinished">버튼/슬라이더색상구성표</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="1514" />
+        <location filename="../artisanlib/events.py" line="1990" />
+        <source>Style</source>
+        <translation type="unfinished">그래프 스타일</translation>
     </message>
     <message>
         <location filename="../artisanlib/events.py" line="1994" />
@@ -20130,6 +20069,13 @@ To keep it free and current please support us with your donation and subscribe t
         <translation type="unfinished">ET/BT</translation>
     </message>
     <message>
+        <location filename="../tilauscope/roast_properties.py" line="6927" />
+        <location filename="../artisanlib/roast_properties.py" line="1743" />
+        <location filename="../artisanlib/background.py" line="595" />
+        <source>Events</source>
+        <translation type="unfinished">이벤트</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="1747" />
         <location filename="../artisanlib/background.py" line="599" />
         <source>Data</source>
@@ -20139,6 +20085,37 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/roast_properties.py" line="1736" />
         <source>Roast</source>
         <translation type="unfinished">로스팅 설정</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="642" />
+        <location filename="../tilauscope/roast_asssistant.py" line="3451" />
+        <location filename="../artisanlib/roast_properties.py" line="1739" />
+        <source>Notes</source>
+        <translation type="unfinished">특이사항들</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="44" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="44" />
+        <location filename="../tilauscope/cave/viewer_detail.py" line="92" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="159" />
+        <location filename="../artisanlib/roast_properties.py" line="1750" />
+        <source>Energy</source>
+        <translation>에너지</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="51" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="51" />
+        <location filename="../tilauscope/alarms.py" line="133" />
+        <location filename="../artisanlib/roast_properties.py" line="1753" />
+        <source>Setup</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="62" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="62" />
+        <location filename="../artisanlib/roast_properties.py" line="3015" />
+        <source>Details</source>
+        <translation>세부</translation>
     </message>
     <message>
         <location filename="../artisanlib/roast_properties.py" line="3016" />
@@ -20187,6 +20164,12 @@ To keep it free and current please support us with your donation and subscribe t
         <translation type="unfinished">사용자인터페이스</translation>
     </message>
     <message>
+        <location filename="../tilauscope/cave/viewer.py" line="426" />
+        <location filename="../artisanlib/statistics.py" line="603" />
+        <source>Statistics</source>
+        <translation type="unfinished">통계</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/alarms.py" line="294" />
         <source>Alarm Table</source>
         <translation>알람 테이블</translation>
@@ -20213,6 +20196,13 @@ To keep it free and current please support us with your donation and subscribe t
         <translation type="unfinished">ET/BT 대입 공식설정</translation>
     </message>
     <message>
+        <location filename="../tilauscope/devices.py" line="818" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="160" />
+        <location filename="../artisanlib/devices.py" line="2158" />
+        <source>Ambient</source>
+        <translation>주변</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/devices.py" line="2161" />
         <source>Networks</source>
         <translation>네트워크</translation>
@@ -20232,64 +20222,18 @@ To keep it free and current please support us with your donation and subscribe t
         <source>LCDs</source>
         <translation type="unfinished">LCDs</translation>
     </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2423" />
+        <source>To-Do</source>
+        <translation>할 것</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2424" />
+        <source>Completed</source>
+        <translation>완전한</translation>
+    </message>
 </context><context>
     <name>Table</name>
-    <message>
-        <location filename="../artisanlib/transposer.py" line="1261" />
-        <location filename="../artisanlib/transposer.py" line="1186" />
-        <location filename="../artisanlib/transposer.py" line="1077" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="75" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="75" />
-        <source>Result</source>
-        <translation>결과</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/transposer.py" line="223" />
-        <location filename="../artisanlib/alarms.py" line="1186" />
-        <location filename="../artisanlib/curves.py" line="143" />
-        <location filename="../artisanlib/roast_properties.py" line="4732" />
-        <location filename="../artisanlib/roast_properties.py" line="4573" />
-        <location filename="../artisanlib/background.py" line="1027" />
-        <location filename="../artisanlib/background.py" line="939" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1232" />
-        <location filename="../tilauscope/roast_plan_model.py" line="907" />
-        <location filename="../tilauscope/roast_properties.py" line="6998" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2348" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="1556" />
-        <source>Time</source>
-        <translation type="unfinished">시간</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/dialogs.py" line="1381" />
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="481" />
-        <location filename="../tilauscope/beancave_catalogue.py" line="484" />
-        <location filename="../tilauscope/beancave_catalogue.py" line="362" />
-        <source>Name</source>
-        <translation type="unfinished">이름</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/transposer.py" line="221" />
-        <location filename="../artisanlib/statistics.py" line="234" />
-        <location filename="../artisanlib/statistics.py" line="233" />
-        <location filename="../artisanlib/statistics.py" line="232" />
-        <location filename="../tilauscope/cave/analysis.py" line="602" />
-        <source>Phases</source>
-        <translation>단계</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="1054" />
-        <location filename="../artisanlib/pid_dialogs.py" line="877" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="88" />
-        <source>Ramp</source>
-        <translation>비탈길</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/pid_dialogs.py" line="1055" />
-        <location filename="../artisanlib/pid_dialogs.py" line="878" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="90" />
-        <source>Soak</source>
-        <translation>침액</translation>
-    </message>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="269" />
         <location filename="../artisanlib/events.py" line="2969" />
@@ -20361,6 +20305,20 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/pid_dialogs.py" line="876" />
         <source>SV</source>
         <translation type="unfinished">SV</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="88" />
+        <location filename="../artisanlib/pid_dialogs.py" line="1054" />
+        <location filename="../artisanlib/pid_dialogs.py" line="877" />
+        <source>Ramp</source>
+        <translation>비탈길</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="90" />
+        <location filename="../artisanlib/pid_dialogs.py" line="1055" />
+        <location filename="../artisanlib/pid_dialogs.py" line="878" />
+        <source>Soak</source>
+        <translation>침액</translation>
     </message>
     <message>
         <location filename="../artisanlib/alarms.py" line="1190" />
@@ -20468,6 +20426,22 @@ To keep it free and current please support us with your donation and subscribe t
         <translation type="unfinished">시간초과</translation>
     </message>
     <message>
+        <location filename="../tilauscope/roast_plan_model.py" line="1232" />
+        <location filename="../tilauscope/roast_plan_model.py" line="907" />
+        <location filename="../tilauscope/roast_properties.py" line="6998" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2348" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="1556" />
+        <location filename="../artisanlib/transposer.py" line="223" />
+        <location filename="../artisanlib/alarms.py" line="1186" />
+        <location filename="../artisanlib/curves.py" line="143" />
+        <location filename="../artisanlib/roast_properties.py" line="4732" />
+        <location filename="../artisanlib/roast_properties.py" line="4573" />
+        <location filename="../artisanlib/background.py" line="1027" />
+        <location filename="../artisanlib/background.py" line="939" />
+        <source>Time</source>
+        <translation type="unfinished">시간</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/roast_properties.py" line="4635" />
         <location filename="../artisanlib/background.py" line="1122" />
         <source>#{0} {1}{2}</source>
@@ -20553,6 +20527,23 @@ To keep it free and current please support us with your donation and subscribe t
         <location filename="../artisanlib/curves.py" line="152" />
         <source>P9</source>
         <translation type="unfinished">P9</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/analysis.py" line="602" />
+        <location filename="../artisanlib/transposer.py" line="221" />
+        <location filename="../artisanlib/statistics.py" line="234" />
+        <location filename="../artisanlib/statistics.py" line="233" />
+        <location filename="../artisanlib/statistics.py" line="232" />
+        <source>Phases</source>
+        <translation>단계</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="481" />
+        <location filename="../tilauscope/beancave_catalogue.py" line="484" />
+        <location filename="../tilauscope/beancave_catalogue.py" line="362" />
+        <location filename="../artisanlib/dialogs.py" line="1381" />
+        <source>Name</source>
+        <translation type="unfinished">이름</translation>
     </message>
     <message>
         <location filename="../artisanlib/dialogs.py" line="1382" />
@@ -20669,6 +20660,15 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>표적</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="75" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="75" />
+        <location filename="../artisanlib/transposer.py" line="1261" />
+        <location filename="../artisanlib/transposer.py" line="1186" />
+        <location filename="../artisanlib/transposer.py" line="1077" />
+        <source>Result</source>
+        <translation>결과</translation>
+    </message>
+    <message>
         <source>Delete Wheel</source>
         <translation type="vanished">플레이버 휠 지우기</translation>
     </message>
@@ -20678,21 +20678,6 @@ To keep it free and current please support us with your donation and subscribe t
     </message>
 </context><context>
     <name>Textbox</name>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="576" />
-        <location filename="../artisanlib/canvas.py" line="544" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="52" />
-        <location filename="../tilauscope/alarms.py" line="137" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="52" />
-        <source>Finish</source>
-        <translation>휘니쉬</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="585" />
-        <location filename="../tilauscope/roast_properties.py" line="5917" />
-        <source>Defects</source>
-        <translation>디펙트들</translation>
-    </message>
     <message>
         <location filename="../artisanlib/canvas.py" line="593" />
         <location filename="../artisanlib/canvas.py" line="583" />
@@ -20836,6 +20821,15 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>복합성</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="52" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="52" />
+        <location filename="../tilauscope/alarms.py" line="137" />
+        <location filename="../artisanlib/canvas.py" line="576" />
+        <location filename="../artisanlib/canvas.py" line="544" />
+        <source>Finish</source>
+        <translation>휘니쉬</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/canvas.py" line="547" />
         <source>Brightness</source>
         <translation>밝은 정도</translation>
@@ -20887,6 +20881,12 @@ To keep it free and current please support us with your donation and subscribe t
         <translation>쓴 정도</translation>
     </message>
     <message>
+        <location filename="../tilauscope/roast_properties.py" line="5917" />
+        <location filename="../artisanlib/canvas.py" line="585" />
+        <source>Defects</source>
+        <translation>디펙트들</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/canvas.py" line="586" />
         <source>Aroma Intensity</source>
         <translation>아로마 강도</translation>
@@ -20899,20 +20899,20 @@ To keep it free and current please support us with your donation and subscribe t
 </context><context>
     <name>Toolbar</name>
     <message>
-        <location filename="../artisanlib/main.py" line="845" />
-        <location filename="../artisanlib/main.py" line="802" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="68" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="346" />
-        <location filename="../tilauscope/onboarding.py" line="390" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="68" />
-        <source>Back</source>
-        <translation>뒤</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/main.py" line="844" />
         <location filename="../artisanlib/main.py" line="801" />
         <source>Home</source>
         <translation>집</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="68" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="68" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="346" />
+        <location filename="../tilauscope/onboarding.py" line="390" />
+        <location filename="../artisanlib/main.py" line="845" />
+        <location filename="../artisanlib/main.py" line="802" />
+        <source>Back</source>
+        <translation>뒤</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="846" />
@@ -20940,127 +20940,6 @@ To keep it free and current please support us with your donation and subscribe t
     </message>
 </context><context>
     <name>Tooltip</name>
-    <message>
-        <location filename="../artisanlib/main.py" line="3144" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="34" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
-        <location filename="../tilauscope/roast_asssistant.py" line="1958" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="353" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="214" />
-        <location filename="../tilauscope/roast_properties.py" line="5664" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="34" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
-        <source>Charge</source>
-        <translation>투입</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="3166" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="35" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
-        <location filename="../tilauscope/cave/analysis_view.py" line="805" />
-        <location filename="../tilauscope/roast_asssistant.py" line="2928" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1586" />
-        <location filename="../tilauscope/roast_plan_model.py" line="441" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="357" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="220" />
-        <location filename="../tilauscope/roast_properties.py" line="5665" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="35" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
-        <source>Drop</source>
-        <translation>배출</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="3095" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="33" />
-        <location filename="../tilauscope/window/lifecycle.py" line="1059" />
-        <location filename="../tilauscope/window/build.py" line="586" />
-        <location filename="../tilauscope/webclient.py" line="977" />
-        <location filename="../../mobile/i18n_pages/artisan.py" line="33" />
-        <source>Start recording</source>
-        <translation>기록 시작</translation>
-    </message>
-    <message>
-        <location filename="../plus/blend.py" line="204" />
-        <source>add a component</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2320" />
-        <source>Update schedule</source>
-        <translation>업데이트 일정</translation>
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2323" />
-        <source>Open scale task display green</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../plus/schedule.py" line="2326" />
-        <source>Open scale task display roasted</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/visualalarm.py" line="209" />
-        <source>Automatically center the timeline in the visualization window.</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/visualalarm.py" line="229" />
-        <source>Zoom out (Ctrl+scroll down / pinch)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../tilauscope/visualalarm.py" line="242" />
-        <source>Zoom in (Ctrl+scroll up / pinch)</source>
-        <translation type="unfinished" />
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="13620" />
-        <location filename="../tilauscope/window/lifecycle.py" line="687" />
-        <location filename="../tilauscope/displayscope.py" line="946" />
-        <source>Stop monitoring</source>
-        <translation>모니터링 중지</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="13838" />
-        <location filename="../artisanlib/main.py" line="3083" />
-        <location filename="../tilauscope/window/build.py" line="574" />
-        <location filename="../tilauscope/displayscope.py" line="970" />
-        <source>Start monitoring</source>
-        <translation>모니터링 시작</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="3107" />
-        <location filename="../tilauscope/window/lifecycle.py" line="840" />
-        <location filename="../tilauscope/window/build.py" line="598" />
-        <source>Reset</source>
-        <translation type="unfinished">초기화</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/canvas.py" line="14554" />
-        <location filename="../tilauscope/window/lifecycle.py" line="1033" />
-        <location filename="../tilauscope/window/lifecycle.py" line="704" />
-        <source>Stop recording</source>
-        <translation>녹음 중지</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27996" />
-        <location filename="../tilauscope/window/parts.py" line="343" />
-        <source>&lt;b&gt;Type &lt;/b&gt;= </source>
-        <translation>&lt;b&gt;유형 &lt;/b&gt;=</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="27998" />
-        <location filename="../tilauscope/window/parts.py" line="345" />
-        <source>&lt;b&gt;Value &lt;/b&gt;= </source>
-        <translation>&lt;b&gt;가치 &lt;/b&gt;=</translation>
-    </message>
-    <message>
-        <location filename="../artisanlib/main.py" line="28000" />
-        <location filename="../tilauscope/window/parts.py" line="347" />
-        <source>&lt;b&gt;Documentation &lt;/b&gt;= </source>
-        <translation>&lt;b&gt;문서 &lt;/b&gt;=</translation>
-    </message>
     <message>
         <location filename="../artisanlib/axis.py" line="88" />
         <source>100% event values in step mode are aligned with the given y-axis value or the lowest phases limit if left empty</source>
@@ -22685,6 +22564,44 @@ Unchecked: Fits a smooth spline to preserve curve shape.</source>
         <translation type="unfinished" />
     </message>
     <message>
+        <location filename="../tilauscope/window/build.py" line="574" />
+        <location filename="../tilauscope/displayscope.py" line="970" />
+        <location filename="../artisanlib/canvas.py" line="13838" />
+        <location filename="../artisanlib/main.py" line="3083" />
+        <source>Start monitoring</source>
+        <translation>모니터링 시작</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/artisan.py" line="33" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="33" />
+        <location filename="../tilauscope/window/lifecycle.py" line="1059" />
+        <location filename="../tilauscope/window/build.py" line="586" />
+        <location filename="../tilauscope/webclient.py" line="977" />
+        <location filename="../artisanlib/main.py" line="3095" />
+        <source>Start recording</source>
+        <translation>기록 시작</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/lifecycle.py" line="840" />
+        <location filename="../tilauscope/window/build.py" line="598" />
+        <location filename="../artisanlib/main.py" line="3107" />
+        <source>Reset</source>
+        <translation type="unfinished">초기화</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="34" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="56" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="34" />
+        <location filename="../tilauscope/roast_asssistant.py" line="1958" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="353" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="214" />
+        <location filename="../tilauscope/roast_properties.py" line="5664" />
+        <location filename="../artisanlib/main.py" line="3144" />
+        <source>Charge</source>
+        <translation>투입</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/main.py" line="3149" />
         <source>First Crack Start</source>
         <translation>첫 균열 시작</translation>
@@ -22703,6 +22620,22 @@ Unchecked: Fits a smooth spline to preserve curve shape.</source>
         <location filename="../artisanlib/main.py" line="3161" />
         <source>Second Crack End</source>
         <translation>두 번째 크랙 엔드</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="35" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
+        <location filename="../../mobile/i18n_pages/artisan.py" line="35" />
+        <location filename="../tilauscope/cave/analysis_view.py" line="805" />
+        <location filename="../tilauscope/roast_asssistant.py" line="2928" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1586" />
+        <location filename="../tilauscope/roast_plan_model.py" line="441" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="357" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="220" />
+        <location filename="../tilauscope/roast_properties.py" line="5665" />
+        <location filename="../artisanlib/main.py" line="3166" />
+        <source>Drop</source>
+        <translation>배출</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="3171" />
@@ -22872,6 +22805,24 @@ Currently in TEMP MODE</source>
         <location filename="../artisanlib/main.py" line="27995" />
         <source>&lt;b&gt;Description &lt;/b&gt;= </source>
         <translation>&lt;b&gt;설명 &lt;/b&gt;=</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/parts.py" line="343" />
+        <location filename="../artisanlib/main.py" line="27996" />
+        <source>&lt;b&gt;Type &lt;/b&gt;= </source>
+        <translation>&lt;b&gt;유형 &lt;/b&gt;=</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/parts.py" line="345" />
+        <location filename="../artisanlib/main.py" line="27998" />
+        <source>&lt;b&gt;Value &lt;/b&gt;= </source>
+        <translation>&lt;b&gt;가치 &lt;/b&gt;=</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/parts.py" line="347" />
+        <location filename="../artisanlib/main.py" line="28000" />
+        <source>&lt;b&gt;Documentation &lt;/b&gt;= </source>
+        <translation>&lt;b&gt;문서 &lt;/b&gt;=</translation>
     </message>
     <message>
         <location filename="../artisanlib/main.py" line="28001" />
@@ -23050,6 +23001,20 @@ enabling the addition of more batches</source>
         <translation>예: 100 + x</translation>
     </message>
     <message>
+        <location filename="../tilauscope/window/lifecycle.py" line="687" />
+        <location filename="../tilauscope/displayscope.py" line="946" />
+        <location filename="../artisanlib/canvas.py" line="13620" />
+        <source>Stop monitoring</source>
+        <translation>모니터링 중지</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/lifecycle.py" line="1033" />
+        <location filename="../tilauscope/window/lifecycle.py" line="704" />
+        <location filename="../artisanlib/canvas.py" line="14554" />
+        <source>Stop recording</source>
+        <translation>녹음 중지</translation>
+    </message>
+    <message>
         <location filename="../artisanlib/colors.py" line="125" />
         <source>Background curve: 0=fully transparent, 10=fully opaque</source>
         <translation>배경 곡선: 0=완전히 투명, 10=완전히 불투명</translation>
@@ -23117,6 +23082,41 @@ enabling the addition of more batches</source>
     <message>
         <location filename="../artisanlib/cup_profile.py" line="156" />
         <source>Graph aspect ratio</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/visualalarm.py" line="209" />
+        <source>Automatically center the timeline in the visualization window.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/visualalarm.py" line="229" />
+        <source>Zoom out (Ctrl+scroll down / pinch)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../tilauscope/visualalarm.py" line="242" />
+        <source>Zoom in (Ctrl+scroll up / pinch)</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/blend.py" line="204" />
+        <source>add a component</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2320" />
+        <source>Update schedule</source>
+        <translation>업데이트 일정</translation>
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2323" />
+        <source>Open scale task display green</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../plus/schedule.py" line="2326" />
+        <source>Open scale task display roasted</source>
         <translation type="unfinished" />
     </message>
     <message>
@@ -23212,29 +23212,6 @@ enabling the addition of more batches</source>
 </context><context>
     <name>tilauscope</name>
     <message>
-        <location filename="../tilauscope/tilauscope_types.py" line="82" />
-        <source>Purchase price per kg of green beans. Leave 0 if unknown.</source>
-        <translation>생두 1kg당 구매 가격입니다. 모르면 0으로 두세요.</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/tilauscope_types.py" line="1391" />
-        <location filename="../tilauscope/tilauscope_types.py" line="1379" />
-        <location filename="../tilauscope/tilauscope_types.py" line="1202" />
-        <location filename="../tilauscope/tilauscope_types.py" line="1077" />
-        <source>{0} of {1}</source>
-        <translation>{0} / {1}</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/tilauscope_types.py" line="1231" />
-        <source>Dismiss</source>
-        <translation>닫기</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/tilauscope_types.py" line="1260" />
-        <source>Stop after the label being printed</source>
-        <translation>라벨 출력 후 중지</translation>
-    </message>
-    <message>
         <location filename="../artisanlib/main.py" line="29344" />
         <source>TilauScope is already running</source>
         <translation>TilauScope이 이미 실행 중입니다</translation>
@@ -23266,6 +23243,29 @@ Remote control is enabled, so you can open the control client in your browser in
         <location filename="../artisanlib/main.py" line="29351" />
         <source>Open the control client</source>
         <translation>제어 클라이언트 열기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/tilauscope_types.py" line="82" />
+        <source>Purchase price per kg of green beans. Leave 0 if unknown.</source>
+        <translation>생두 1kg당 구매 가격입니다. 모르면 0으로 두세요.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/tilauscope_types.py" line="1391" />
+        <location filename="../tilauscope/tilauscope_types.py" line="1379" />
+        <location filename="../tilauscope/tilauscope_types.py" line="1202" />
+        <location filename="../tilauscope/tilauscope_types.py" line="1077" />
+        <source>{0} of {1}</source>
+        <translation>{0} / {1}</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/tilauscope_types.py" line="1231" />
+        <source>Dismiss</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/tilauscope_types.py" line="1260" />
+        <source>Stop after the label being printed</source>
+        <translation>라벨 출력 후 중지</translation>
     </message>
 </context><context>
     <name>tilauscope_ai</name>
@@ -23360,6 +23360,11 @@ Open Settings → TilauScope → Configure AI Provider.</source>
     </message>
 </context><context>
     <name>tilauscope_alarms</name>
+    <message>
+        <location filename="../artisanlib/alarms.py" line="146" />
+        <source>Visual Timeline</source>
+        <translation>시각 타임라인</translation>
+    </message>
     <message>
         <location filename="../tilauscope/visualalarm.py" line="98" />
         <source>Alarm Narrative</source>
@@ -23711,309 +23716,8 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <source>Alarm consistency check</source>
         <translation>알람 일관성 검사</translation>
     </message>
-    <message>
-        <location filename="../artisanlib/alarms.py" line="146" />
-        <source>Visual Timeline</source>
-        <translation>시각 타임라인</translation>
-    </message>
 </context><context>
     <name>tilauscope_beancave</name>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="107" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="45" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="57" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="45" />
-        <source>Not recorded</source>
-        <translation>기록 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="58" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="105" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="58" />
-        <source>Charge → Drop</source>
-        <translation>투입 → 배출</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="61" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="108" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="61" />
-        <source>rebuilt</source>
-        <translation>재구성됨</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="109" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="119" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="119" />
-        <source>Development {0}</source>
-        <translation>디벨롭먼트 {0}</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="17" />
-        <location filename="../tilauscope/beancave_map.py" line="346" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="17" />
-        <source>My coffees on the world map</source>
-        <translation>내 커피를 세계 지도에서 보기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="18" />
-        <location filename="../tilauscope/beancave_map.py" line="452" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="18" />
-        <source>World</source>
-        <translation>세계</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="19" />
-        <location filename="../tilauscope/beancave_map.py" line="165" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="19" />
-        <source>empty</source>
-        <translation>소진</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="20" />
-        <location filename="../tilauscope/beancave_map.py" line="584" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="20" />
-        <source>All my coffees</source>
-        <translation>내 커피 전체</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="21" />
-        <location filename="../tilauscope/beancave_map.py" line="479" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="21" />
-        <source>Where does your first coffee come from?</source>
-        <translation>첫 커피는 어느 나라에서 왔나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="22" />
-        <location filename="../tilauscope/beancave_map.py" line="575" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="22" />
-        <source>country</source>
-        <translation>개국</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="23" />
-        <location filename="../tilauscope/beancave_map.py" line="576" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="23" />
-        <source>countries</source>
-        <translation>개국</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="24" />
-        <location filename="../tilauscope/beancave_map.py" line="578" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="24" />
-        <source>in the cave</source>
-        <translation>보유</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="25" />
-        <location filename="../tilauscope/beancave_catalogue.py" line="214" />
-        <location filename="../tilauscope/beancave_map.py" line="407" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="25" />
-        <source>out of stock</source>
-        <translation>재고 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="26" />
-        <location filename="../tilauscope/beancave_map.py" line="590" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="26" />
-        <source>No coffee from {0} yet</source>
-        <translation>{0}: 아직 커피가 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="27" />
-        <location filename="../tilauscope/cave/blends_view.py" line="314" />
-        <location filename="../tilauscope/cave/viewer.py" line="1787" />
-        <location filename="../tilauscope/cave/viewer.py" line="193" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="530" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="27" />
-        <source>Taste…</source>
-        <translation>맛 기록…</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="28" />
-        <location filename="../tilauscope/cave/blends.py" line="158" />
-        <location filename="../tilauscope/cave/viewer.py" line="591" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="28" />
-        <source>Blends</source>
-        <translation>블렌드</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="29" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="29" />
-        <source>Blend 2 or 3 roasts</source>
-        <translation>로스팅 2~3개 블렌딩</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="30" />
-        <location filename="../tilauscope/cave/blends_view.py" line="365" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="30" />
-        <source>Delete the blend</source>
-        <translation>블렌드 삭제</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="31" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="31" />
-        <source>No blend matches</source>
-        <translation>일치하는 블렌드 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="32" />
-        <location filename="../tilauscope/cave/blends_view.py" line="83" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="32" />
-        <source>no colour</source>
-        <translation>색상 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="33" />
-        <location filename="../tilauscope/cave/blends_view.py" line="330" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="33" />
-        <source>No blend yet</source>
-        <translation>아직 블렌드 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="34" />
-        <location filename="../tilauscope/cave/blends_view.py" line="331" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="34" />
-        <source>Pick 2 or 3 roasts</source>
-        <translation>로스팅 2~3개 선택</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="35" />
-        <location filename="../tilauscope/cave/blends_view.py" line="350" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="35" />
-        <source>Make it again</source>
-        <translation>다시 만들기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="36" />
-        <location filename="../tilauscope/cave/blends_view.py" line="607" />
-        <location filename="../tilauscope/cave/blends_view.py" line="363" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="36" />
-        <source>Rename the blend</source>
-        <translation>블렌드 이름 변경</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="37" />
-        <location filename="../tilauscope/cave/blends_view.py" line="436" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="37" />
-        <source>How did it taste?</source>
-        <translation>맛이 어땠나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="38" />
-        <location filename="../tilauscope/cave/blends_view.py" line="456" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="38" />
-        <source>Made once</source>
-        <translation>1번 만듦</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="39" />
-        <location filename="../tilauscope/cave/blends_view.py" line="457" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="39" />
-        <source>Made {0} times</source>
-        <translation>{0}번 만듦</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="40" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="40" />
-        <source>The roasts could not be read</source>
-        <translation>로스팅을 읽을 수 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="41" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="41" />
-        <source>This blend could not be saved</source>
-        <translation>이 블렌드를 저장할 수 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="42" />
-        <location filename="../tilauscope/cave/blends.py" line="351" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="42" />
-        <source>Delete this blend?</source>
-        <translation>이 블렌드를 삭제할까요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="43" />
-        <location filename="../tilauscope/cave/blends.py" line="352" />
-        <location filename="../tilauscope/cave/blends_view.py" line="366" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="43" />
-        <source>Its tastings go with it. The roasts stay.</source>
-        <translation>테이스팅 기록도 함께 삭제됩니다. 로스팅은 남습니다.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="44" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="44" />
-        <source>This blend could not be deleted</source>
-        <translation>이 블렌드를 삭제할 수 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="45" />
-        <location filename="../tilauscope/cave/blend_dialog.py" line="277" />
-        <location filename="../tilauscope/cave/blends_view.py" line="610" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="45" />
-        <source>Name of the blend</source>
-        <translation>블렌드 이름</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="46" />
-        <location filename="../tilauscope/cave/blends_view.py" line="623" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="46" />
-        <source>Would you make it again?</source>
-        <translation>다시 만드시겠어요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="47" />
-        <location filename="../tilauscope/cave/tasting_dialog.py" line="184" />
-        <location filename="../tilauscope/cave/blends_view.py" line="641" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="47" />
-        <source>What did you taste?</source>
-        <translation>무엇을 맛보셨나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="48" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="48" />
-        <source>Flavour wheel</source>
-        <translation>플레이버 휠</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="49" />
-        <location filename="../tilauscope/cave/blends_view.py" line="653" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="49" />
-        <source>Notes</source>
-        <translation type="unfinished">특이사항들</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="50" />
-        <location filename="../tilauscope/cave/blends_view.py" line="523" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="50" />
-        <source>No roast left. Choose another one.</source>
-        <translation>남은 로스팅이 없습니다. 다른 것을 선택하세요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="51" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="51" />
-        <source>No roast on this device</source>
-        <translation>이 기기에 로스팅 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="52" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="52" />
-        <source>The blends could not be read</source>
-        <translation>블렌드를 읽을 수 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="53" />
-        <location filename="../tilauscope/cave/blends_view.py" line="200" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="53" />
-        <source>Search a blend, a coffee…</source>
-        <translation>블렌드, 커피 검색…</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/beancave.py" line="54" />
-        <location filename="../tilauscope/cave/blend_dialog.py" line="276" />
-        <location filename="../../mobile/i18n_pages/beancave.py" line="54" />
-        <source>Name your blend</source>
-        <translation>블렌드 이름을 지으세요</translation>
-    </message>
     <message>
         <location filename="../tilauscope/roast_coach.py" line="306" />
         <source>(natural/honey)</source>
@@ -24997,6 +24701,16 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>{0}일 숙성됨 — 맛이 어땠나요?</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="27" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="27" />
+        <location filename="../tilauscope/cave/blends_view.py" line="314" />
+        <location filename="../tilauscope/cave/viewer.py" line="1787" />
+        <location filename="../tilauscope/cave/viewer.py" line="193" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="530" />
+        <source>Taste…</source>
+        <translation>맛 기록…</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/beancave_bean_sheet.py" line="556" />
         <source>NEXT PLAN</source>
         <translation>다음 계획</translation>
@@ -25237,9 +24951,38 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>기록을 저장할 수 없습니다. 자세한 내용은 로그를 확인하세요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="19" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="19" />
+        <location filename="../tilauscope/beancave_map.py" line="165" />
+        <source>empty</source>
+        <translation>소진</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/beancave_map.py" line="345" />
         <source>My coffees as a list</source>
         <translation>내 커피를 목록으로 보기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="17" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="17" />
+        <location filename="../tilauscope/beancave_map.py" line="346" />
+        <source>My coffees on the world map</source>
+        <translation>내 커피를 세계 지도에서 보기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="25" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="25" />
+        <location filename="../tilauscope/beancave_catalogue.py" line="214" />
+        <location filename="../tilauscope/beancave_map.py" line="407" />
+        <source>out of stock</source>
+        <translation>재고 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="18" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="18" />
+        <location filename="../tilauscope/beancave_map.py" line="452" />
+        <source>World</source>
+        <translation>세계</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_map.py" line="453" />
@@ -25262,9 +25005,51 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>아시아</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="21" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="21" />
+        <location filename="../tilauscope/beancave_map.py" line="479" />
+        <source>Where does your first coffee come from?</source>
+        <translation>첫 커피는 어느 나라에서 왔나요?</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/beancave_map.py" line="495" />
         <source>All countries</source>
         <translation>모든 국가</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="22" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="22" />
+        <location filename="../tilauscope/beancave_map.py" line="575" />
+        <source>country</source>
+        <translation>개국</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="23" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="23" />
+        <location filename="../tilauscope/beancave_map.py" line="576" />
+        <source>countries</source>
+        <translation>개국</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="24" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="24" />
+        <location filename="../tilauscope/beancave_map.py" line="578" />
+        <source>in the cave</source>
+        <translation>보유</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="20" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="20" />
+        <location filename="../tilauscope/beancave_map.py" line="584" />
+        <source>All my coffees</source>
+        <translation>내 커피 전체</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="26" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="26" />
+        <location filename="../tilauscope/beancave_map.py" line="590" />
+        <source>No coffee from {0} yet</source>
+        <translation>{0}: 아직 커피가 없습니다</translation>
     </message>
     <message>
         <location filename="../tilauscope/beancave_map.py" line="592" />
@@ -25389,6 +25174,14 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>위치를 확인할 수 없습니다.</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="45" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="45" />
+        <location filename="../tilaucore/roast_summary.py" line="107" />
+        <location filename="../tilauscope/cave/viewer_detail.py" line="57" />
+        <source>Not recorded</source>
+        <translation>기록 없음</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/cave/viewer_detail.py" line="65" />
         <source>Spread {0}</source>
         <translation>스프레드 {0}</translation>
@@ -25397,6 +25190,20 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <location filename="../tilauscope/cave/viewer_detail.py" line="80" />
         <source>Roast cost {0} · {1} per roasted kg</source>
         <translation>로스팅 비용 {0} · 로스팅 원두 1kg당 {1}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="58" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="58" />
+        <location filename="../tilauscope/cave/viewer_detail.py" line="105" />
+        <source>Charge → Drop</source>
+        <translation>투입 → 배출</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="61" />
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="61" />
+        <location filename="../tilauscope/cave/viewer_detail.py" line="108" />
+        <source>rebuilt</source>
+        <translation>재구성됨</translation>
     </message>
     <message>
         <location filename="../tilaucore/roast_summary.py" line="104" />
@@ -25766,6 +25573,14 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>시간 범위</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="28" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="28" />
+        <location filename="../tilauscope/cave/blends.py" line="158" />
+        <location filename="../tilauscope/cave/viewer.py" line="591" />
+        <source>Blends</source>
+        <translation>블렌드</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/cave/viewer.py" line="611" />
         <source>Search coffee, process, batch #</source>
         <translation>커피, 가공 방식, 배치 번호 검색</translation>
@@ -26090,9 +25905,37 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>로스팅을 읽을 수 없습니다. 다시 시도하려면 다시 선택하세요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="32" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="32" />
+        <location filename="../tilauscope/cave/blends_view.py" line="83" />
+        <source>no colour</source>
+        <translation>색상 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="53" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="53" />
+        <location filename="../tilauscope/cave/blends_view.py" line="200" />
+        <source>Search a blend, a coffee…</source>
+        <translation>블렌드, 커피 검색…</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/cave/blends_view.py" line="315" />
         <source>The label of this blend, on the label printer</source>
         <translation>이 블렌드의 라벨을 라벨 프린터로 인쇄</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="33" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="33" />
+        <location filename="../tilauscope/cave/blends_view.py" line="330" />
+        <source>No blend yet</source>
+        <translation>아직 블렌드 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="34" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="34" />
+        <location filename="../tilauscope/cave/blends_view.py" line="331" />
+        <source>Pick 2 or 3 roasts</source>
+        <translation>로스팅 2~3개 선택</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/blends_view.py" line="335" />
@@ -26100,9 +25943,24 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>목록에서 로스팅을 함께 선택한 다음 블렌드 아이콘을 누르세요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="35" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="35" />
+        <location filename="../tilauscope/cave/blends_view.py" line="350" />
+        <source>Make it again</source>
+        <translation>다시 만들기</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/cave/blends_view.py" line="362" />
         <source>How this blend is in the cup</source>
         <translation>이 블렌드의 컵에서의 맛</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="36" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="36" />
+        <location filename="../tilauscope/cave/blends_view.py" line="607" />
+        <location filename="../tilauscope/cave/blends_view.py" line="363" />
+        <source>Rename the blend</source>
+        <translation>블렌드 이름 변경</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/blends_view.py" line="364" />
@@ -26110,10 +25968,83 @@ Open Settings → TilauScope → Configure AI Provider.</source>
         <translation>다른 이름 붙이기</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="30" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="30" />
+        <location filename="../tilauscope/cave/blends_view.py" line="365" />
+        <source>Delete the blend</source>
+        <translation>블렌드 삭제</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="43" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="43" />
+        <location filename="../tilauscope/cave/blends.py" line="352" />
+        <location filename="../tilauscope/cave/blends_view.py" line="366" />
+        <source>Its tastings go with it. The roasts stay.</source>
+        <translation>테이스팅 기록도 함께 삭제됩니다. 로스팅은 남습니다.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="37" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="37" />
+        <location filename="../tilauscope/cave/blends_view.py" line="436" />
+        <source>How did it taste?</source>
+        <translation>맛이 어땠나요?</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/cave/blends_view.py" line="514" />
         <location filename="../tilauscope/cave/blends_view.py" line="449" />
         <source>Roasted {0}</source>
         <translation type="unfinished">{0} 로스팅됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="38" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="38" />
+        <location filename="../tilauscope/cave/blends_view.py" line="456" />
+        <source>Made once</source>
+        <translation>1번 만듦</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="39" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="39" />
+        <location filename="../tilauscope/cave/blends_view.py" line="457" />
+        <source>Made {0} times</source>
+        <translation>{0}번 만듦</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="50" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="50" />
+        <location filename="../tilauscope/cave/blends_view.py" line="523" />
+        <source>No roast left. Choose another one.</source>
+        <translation>남은 로스팅이 없습니다. 다른 것을 선택하세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="45" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="45" />
+        <location filename="../tilauscope/cave/blend_dialog.py" line="277" />
+        <location filename="../tilauscope/cave/blends_view.py" line="610" />
+        <source>Name of the blend</source>
+        <translation>블렌드 이름</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="46" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="46" />
+        <location filename="../tilauscope/cave/blends_view.py" line="623" />
+        <source>Would you make it again?</source>
+        <translation>다시 만드시겠어요?</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="47" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="47" />
+        <location filename="../tilauscope/cave/tasting_dialog.py" line="184" />
+        <location filename="../tilauscope/cave/blends_view.py" line="641" />
+        <source>What did you taste?</source>
+        <translation>무엇을 맛보셨나요?</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="49" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="49" />
+        <location filename="../tilauscope/cave/blends_view.py" line="653" />
+        <source>Notes</source>
+        <translation type="unfinished">특이사항들</translation>
     </message>
     <message>
         <location filename="../tilauscope/cave/stats_view.py" line="84" />
@@ -27230,6 +27161,13 @@ BT 피팅과 오차는 원시 측정값을 사용하며, 기준 RoR은 피팅된
         <translation>블렌드 라벨에는 50 × 30 mm 라벨이 필요합니다</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="42" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="42" />
+        <location filename="../tilauscope/cave/blends.py" line="351" />
+        <source>Delete this blend?</source>
+        <translation>이 블렌드를 삭제할까요?</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/cave/bean_tab_build.py" line="99" />
         <source>Name of the green beans, often commercial name.</source>
         <translation>생두의 이름. 흔히 상품명입니다.</translation>
@@ -27828,6 +27766,13 @@ BT 피팅과 오차는 원시 측정값을 사용하며, 기준 RoR은 피팅된
         <translation>내 블렌드</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="54" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="54" />
+        <location filename="../tilauscope/cave/blend_dialog.py" line="276" />
+        <source>Name your blend</source>
+        <translation>블렌드 이름을 지으세요</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/cave/blend_dialog.py" line="318" />
         <source>One copy less</source>
         <translation>1장 줄이기</translation>
@@ -28292,6 +28237,54 @@ If the application just started, indexing may still be running — try again in 
         <translation>생두 카드를 만들 수 없습니다.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="29" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="29" />
+        <source>Blend 2 or 3 roasts</source>
+        <translation>로스팅 2~3개 블렌딩</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="31" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="31" />
+        <source>No blend matches</source>
+        <translation>일치하는 블렌드 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="40" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="40" />
+        <source>The roasts could not be read</source>
+        <translation>로스팅을 읽을 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="41" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="41" />
+        <source>This blend could not be saved</source>
+        <translation>이 블렌드를 저장할 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="44" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="44" />
+        <source>This blend could not be deleted</source>
+        <translation>이 블렌드를 삭제할 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="48" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="48" />
+        <source>Flavour wheel</source>
+        <translation>플레이버 휠</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="51" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="51" />
+        <source>No roast on this device</source>
+        <translation>이 기기에 로스팅 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/beancave.py" line="52" />
+        <location filename="../../mobile/i18n_pages/beancave.py" line="52" />
+        <source>The blends could not be read</source>
+        <translation>블렌드를 읽을 수 없습니다</translation>
+    </message>
+    <message>
         <location filename="../tilaucore/bean_qualifiers.py" line="44" />
         <source>light</source>
         <translation>가벼움</translation>
@@ -28360,6 +28353,13 @@ If the application just started, indexing may still be running — try again in 
         <location filename="../tilaucore/roast_summary.py" line="108" />
         <source>−{0} % from {1} g</source>
         <translation>{1} g 기준 −{0} %</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="119" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="119" />
+        <location filename="../tilaucore/roast_summary.py" line="109" />
+        <source>Development {0}</source>
+        <translation>디벨롭먼트 {0}</translation>
     </message>
     <message>
         <location filename="../tilaucore/roast_summary.py" line="110" />
@@ -30315,162 +30315,1066 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
 </context><context>
     <name>tilauscope_common</name>
     <message>
+        <location filename="../tilauscope/cave/analysis.py" line="669" />
+        <location filename="../tilauscope/roast_debrief.py" line="305" />
+        <location filename="../tilauscope/roast_coach.py" line="491" />
+        <source>on target</source>
+        <translation>목표 일치</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
         <location filename="../../mobile/i18n_pages/common.py" line="42" />
         <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
+        <location filename="../../mobile/i18n_pages/common.py" line="42" />
         <location filename="../tilauscope/graph/annotation_text.py" line="116" />
         <location filename="../tilauscope/energy_panel.py" line="103" />
-        <location filename="../../mobile/i18n_pages/common.py" line="42" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
         <source>Estimated</source>
         <translation>추정</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="29" />
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="101" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
-        <location filename="../../mobile/i18n_pages/common.py" line="29" />
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="101" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
-        <source>Extractor</source>
-        <translation type="unfinished">배기팬</translation>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="129" />
+        <location filename="../tilauscope/roast_debrief.py" line="368" />
+        <source>not measured</source>
+        <translation>측정 안 됨</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="128" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="128" />
-        <source>Burner {0} %</source>
-        <translation type="unfinished">화력 {0} %</translation>
+        <location filename="../tilauscope/window/sidebar.py" line="188" />
+        <location filename="../tilauscope/window/sidebar.py" line="179" />
+        <location filename="../tilauscope/visualalarm.py" line="672" />
+        <location filename="../tilauscope/visualalarm.py" line="56" />
+        <source>IF ALARM</source>
+        <translation>알람 시</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="80" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="214" />
-        <location filename="../../mobile/i18n_pages/common.py" line="80" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="214" />
-        <source>Now</source>
-        <translation type="unfinished">지금</translation>
+        <location filename="../tilauscope/window/sidebar.py" line="182" />
+        <location filename="../tilauscope/visualalarm.py" line="679" />
+        <source>IF NOT ALARM</source>
+        <translation>알람이 아닐 때</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="218" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="218" />
-        <source>Next: {0} at {1}°</source>
-        <translation type="unfinished">다음: {1}°에서 {0}</translation>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1398" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1090" />
+        <location filename="../tilauscope/beancave_social_card.py" line="128" />
+        <location filename="../tilauscope/label_printer.py" line="834" />
+        <location filename="../tilauscope/label_printer.py" line="601" />
+        <source>Blend</source>
+        <translation type="unfinished">혼합</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="225" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="225" />
-        <source>First crack in about {0}</source>
-        <translation type="unfinished">약 {0} 후 1차크랙</translation>
+        <location filename="../../mobile/i18n_pages/common.py" line="160" />
+        <location filename="../tilaucore/bean_text.py" line="21" />
+        <location filename="../../mobile/i18n_pages/common.py" line="160" />
+        <location filename="../tilauscope/roast_insights.py" line="209" />
+        <location filename="../tilauscope/label_printer.py" line="917" />
+        <location filename="../tilauscope/label_printer.py" line="678" />
+        <source>Process</source>
+        <translation>가공</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="240" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="229" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="240" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="229" />
-        <source>In about {0}</source>
-        <translation type="unfinished">약 {0} 후</translation>
+        <location filename="../tilaucore/bean_text.py" line="22" />
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="526" />
+        <location filename="../tilauscope/label_printer.py" line="918" />
+        <location filename="../tilauscope/label_printer.py" line="679" />
+        <source>Variety</source>
+        <translation>품종</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="233" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="233" />
-        <source>Drop at {0}°</source>
-        <translation type="unfinished">{0}°에서 배출</translation>
+        <location filename="../../mobile/i18n_pages/common.py" line="157" />
+        <location filename="../../mobile/i18n_pages/common.py" line="157" />
+        <location filename="../tilauscope/beancave_social_card.py" line="78" />
+        <location filename="../tilauscope/roast_properties.py" line="1420" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="700" />
+        <location filename="../tilauscope/label_printer.py" line="919" />
+        <location filename="../tilauscope/label_printer.py" line="680" />
+        <source>Altitude</source>
+        <translation>고도</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="133" />
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="133" />
-        <source>Extremely Dark</source>
-        <translation type="unfinished">익스트림 다크</translation>
+        <location filename="../../mobile/i18n_pages/common.py" line="188" />
+        <location filename="../../mobile/i18n_pages/common.py" line="188" />
+        <location filename="../tilauscope/beancave_social_card.py" line="65" />
+        <location filename="../tilauscope/roast_properties.py" line="3082" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="367" />
+        <location filename="../tilauscope/label_printer.py" line="896" />
+        <location filename="../tilauscope/label_printer.py" line="682" />
+        <source>Crop</source>
+        <translation>수확 시기</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="134" />
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="134" />
-        <source>Very Dark</source>
-        <translation type="unfinished">베리 다크</translation>
+        <location filename="../../mobile/i18n_pages/common.py" line="169" />
+        <location filename="../../mobile/i18n_pages/common.py" line="169" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1089" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="366" />
+        <location filename="../tilauscope/label_printer.py" line="838" />
+        <source>Single origin</source>
+        <translation>싱글 오리진</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="135" />
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="135" />
-        <source>Dark</source>
-        <translation type="unfinished">다크</translation>
+        <location filename="../../mobile/i18n_pages/common.py" line="156" />
+        <location filename="../../mobile/i18n_pages/common.py" line="156" />
+        <location filename="../tilauscope/beancave_social_card.py" line="90" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="701" />
+        <location filename="../tilauscope/label_printer.py" line="889" />
+        <source>Supplier</source>
+        <translation>공급업체</translation>
     </message>
     <message>
+        <location filename="../tilauscope/roast_review_panel.py" line="263" />
+        <location filename="../tilauscope/coach_dialog.py" line="126" />
+        <source>ROAST</source>
+        <translation>로스팅</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="22" />
+        <location filename="../../mobile/i18n_pages/common.py" line="22" />
+        <location filename="../tilauscope/graph/annotation_text.py" line="148" />
+        <location filename="../tilauscope/roast_review_panel.py" line="346" />
+        <source>DEV</source>
+        <translation>DEV</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="47" />
+        <location filename="../../mobile/i18n_pages/common.py" line="47" />
+        <location filename="../tilauscope/graph/curve.py" line="374" />
+        <location filename="../tilauscope/roast_asssistant.py" line="5034" />
+        <location filename="../tilauscope/roast_review_panel.py" line="388" />
+        <source>FIRST CRACK</source>
+        <translation>1차크랙</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="5038" />
+        <location filename="../tilauscope/roast_asssistant.py" line="2989" />
+        <location filename="../tilauscope/roast_review_panel.py" line="426" />
+        <source>DEVELOPMENT</source>
+        <translation>디벨롭먼트</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/alog_repair.py" line="953" />
+        <location filename="../tilauscope/roast_review_panel.py" line="429" />
+        <source>WEIGHT LOSS</source>
+        <translation>중량 손실률</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/window/lifecycle.py" line="624" />
+        <location filename="../tilauscope/roast_review_panel.py" line="589" />
+        <source>Next batch</source>
+        <translation>다음 배치</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="46" />
+        <location filename="../tilauscope/roast_insights.py" line="307" />
+        <location filename="../tilauscope/roast_insights.py" line="130" />
+        <source>dense</source>
+        <translation>밀도 높음</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="47" />
+        <location filename="../tilauscope/roast_insights.py" line="331" />
+        <location filename="../tilauscope/roast_insights.py" line="135" />
+        <source>standard</source>
+        <translation>표준</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="53" />
+        <location filename="../tilauscope/roast_insights.py" line="158" />
+        <source>normal</source>
+        <translation>보통</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="163" />
+        <location filename="../../mobile/i18n_pages/common.py" line="163" />
+        <location filename="../tilauscope/beancave_social_card.py" line="117" />
+        <location filename="../tilauscope/roast_insights.py" line="167" />
+        <source>Water activity</source>
+        <translation>수분 활성도</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/viewer.py" line="258" />
+        <location filename="../tilauscope/ai_float_panel.py" line="331" />
+        <source>Clear</source>
+        <translation type="unfinished">분명한</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="25" />
+        <location filename="../../mobile/i18n_pages/common.py" line="25" />
+        <location filename="../tilauscope/alarms.py" line="1186" />
+        <location filename="../tilauscope/tilau_exceptions.py" line="240" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="439" />
+        <source>Done</source>
+        <translation>완료</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="68" />
+        <location filename="../../mobile/i18n_pages/common.py" line="68" />
+        <location filename="../tilauscope/cave/analysis.py" line="377" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="90" />
+        <source>Optimal</source>
+        <translation>최적</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_catalogue.py" line="241" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="94" />
+        <source>aw not measured</source>
+        <translation>aw 측정 안 됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="147" />
+        <location filename="../../mobile/i18n_pages/common.py" line="147" />
+        <location filename="../tilauscope/graph/curve.py" line="2684" />
+        <location filename="../tilauscope/graph/curve.py" line="450" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="348" />
+        <location filename="../tilauscope/roast_properties.py" line="2851" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="433" />
+        <source>Bean</source>
+        <translation>원두</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="687" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="736" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="433" />
+        <source>Sacks</source>
+        <translation>포대</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_storage_tab.py" line="544" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="434" />
+        <source>aw</source>
+        <translation>aw</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/sack_manager.py" line="475" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="573" />
+        <source>Assign</source>
+        <translation>배정</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/sack_manager.py" line="610" />
+        <location filename="../tilauscope/sack_manager.py" line="418" />
+        <location filename="../tilauscope/sack_manager.py" line="221" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="883" />
+        <location filename="../tilauscope/beancave_storage_tab.py" line="791" />
+        <source>(unnamed)</source>
+        <translation>(이름 없음)</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="518" />
+        <location filename="../tilauscope/ai_support.py" line="591" />
+        <source>⬥  Save</source>
+        <translation>⬥  저장</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="17" />
+        <location filename="../../mobile/i18n_pages/common.py" line="17" />
+        <location filename="../tilauscope/tilau_updater.py" line="731" />
+        <location filename="../tilauscope/tilau_updater.py" line="552" />
+        <location filename="../tilauscope/routine_check.py" line="395" />
+        <source>Later</source>
+        <translation>나중에</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="1178" />
+        <location filename="../tilauscope/cave/printing.py" line="1067" />
+        <location filename="../tilauscope/cave/printing.py" line="1020" />
+        <location filename="../tilauscope/cave/viewer.py" line="2497" />
+        <location filename="../tilauscope/tilau_exceptions.py" line="265" />
+        <location filename="../tilauscope/routine_check.py" line="522" />
+        <source>Success</source>
+        <translation>성공</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_card.py" line="223" />
+        <source>Tasting notes</source>
+        <translation>테이스팅 노트</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/alarms.py" line="1707" />
+        <location filename="../tilauscope/custom_buttons.py" line="427" />
+        <source>Duplicate</source>
+        <translation>복제</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="357" />
+        <location filename="../tilauscope/onboarding.py" line="1397" />
+        <location filename="../tilauscope/onboarding.py" line="395" />
+        <source>Next</source>
+        <translation>다음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="207" />
+        <location filename="../../mobile/i18n_pages/common.py" line="207" />
+        <location filename="../tilauscope/devices.py" line="592" />
+        <location filename="../tilauscope/onboarding.py" line="421" />
+        <source>Your name</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/device_setup/dialog.py" line="287" />
+        <location filename="../tilauscope/onboarding.py" line="910" />
+        <source>USB port</source>
+        <translation>USB 포트</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/alog_repair.py" line="1264" />
+        <location filename="../tilauscope/onboarding.py" line="932" />
+        <source>Scan again</source>
+        <translation>다시 검색</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="168" />
+        <location filename="../../mobile/i18n_pages/common.py" line="168" />
+        <location filename="../tilauscope/devices.py" line="3065" />
+        <location filename="../tilauscope/roast_properties.py" line="3312" />
+        <location filename="../tilauscope/onboarding.py" line="1153" />
+        <source>Choose…</source>
+        <translation>선택…</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/onboarding.py" line="1273" />
+        <source>Roasted by</source>
+        <translation>로스터</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/webclient.py" line="1002" />
+        <location filename="../tilauscope/onboarding.py" line="1354" />
+        <source>Pair</source>
+        <translation>페어링</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="1899" />
+        <location filename="../tilauscope/onboarding.py" line="1440" />
+        <source>detected ✓</source>
+        <translation>감지됨 ✓</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2310" />
+        <location filename="../tilauscope/onboarding.py" line="1605" />
+        <source>recognised · not configured</source>
+        <translation>인식됨 · 설정 안 됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="33" />
+        <location filename="../tilaucore/roast_summary.py" line="106" />
+        <location filename="../../mobile/i18n_pages/common.py" line="33" />
+        <location filename="../tilauscope/cave/viewer_detail.py" line="116" />
+        <location filename="../tilauscope/devices.py" line="950" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="143" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="173" />
+        <source>Colour</source>
+        <translation>색</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="150" />
+        <location filename="../../mobile/i18n_pages/common.py" line="150" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="246" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="70" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="321" />
+        <source>Essentials</source>
+        <translation>기본 정보</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="189" />
+        <location filename="../../mobile/i18n_pages/common.py" line="189" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="373" />
+        <source>SCA</source>
+        <translation>SCA</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1329" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="416" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="393" />
+        <source>Edit SCA score, flavour notes and memo</source>
+        <translation>SCA 점수, 풍미 노트, 메모를 편집합니다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1326" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="598" />
+        <source>Edit type, category, process, species, varieties, density, humidity</source>
+        <translation>유형, 분류, 가공, 종, 품종, 밀도, 습도를 편집합니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="151" />
+        <location filename="../../mobile/i18n_pages/common.py" line="151" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1054" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="248" />
+        <location filename="../tilauscope/beancave_social_card.py" line="185" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="71" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="689" />
+        <source>Provenance</source>
+        <translation>산지 정보</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="155" />
+        <location filename="../../mobile/i18n_pages/common.py" line="155" />
+        <location filename="../tilauscope/beancave_social_card.py" line="89" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="698" />
+        <source>Farm</source>
+        <translation>농장</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="753" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="252" />
+        <location filename="../tilauscope/beancave_bean_sheet.py" line="745" />
+        <source>New crop</source>
+        <translation>신규 수확</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="32" />
+        <location filename="../../mobile/i18n_pages/common.py" line="32" />
+        <location filename="../tilauscope/roast_asssistant.py" line="121" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1336" />
+        <location filename="../tilauscope/roast_properties.py" line="3544" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="62" />
+        <source>Espresso</source>
+        <translation>에스프레소</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2367" />
+        <source>The label could not be built, so nothing was sent to the printer.</source>
+        <translation>라벨을 만들 수 없어 프린터로 아무것도 보내지 않았습니다.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="875" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2387" />
+        <source>Label printed</source>
+        <translation>라벨 인쇄 완료</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/ambient.py" line="91" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="787" />
+        <location filename="../tilauscope/brew_advisor_dialog.py" line="2458" />
+        <source>No scale configured</source>
+        <translation>설정된 저울이 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="152" />
+        <location filename="../../mobile/i18n_pages/common.py" line="152" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1237" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="250" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="73" />
+        <source>Sensory &amp; notes</source>
+        <translation>관능 평가 &amp; 노트</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/widgets.py" line="663" />
+        <location filename="../tilauscope/moisture_window.py" line="197" />
+        <location filename="../tilauscope/moisture_window.py" line="185" />
+        <location filename="../tilauscope/roast_properties.py" line="571" />
+        <location filename="../tilauscope/roast_properties.py" line="532" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="133" />
+        <source>tap to use</source>
+        <translation>탭하여 사용</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="617" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="318" />
+        <source>Bean name:</source>
+        <translation>생두 이름:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1370" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="341" />
+        <source>Stock:</source>
+        <translation>재고:</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_text.py" line="20" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1070" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="347" />
+        <source>Farm:</source>
+        <translation>농장:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1071" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="771" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="350" />
+        <source>Supplier:</source>
+        <translation>공급업체:</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_text.py" line="23" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1072" />
+        <location filename="../tilauscope/roast_properties.py" line="3080" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="355" />
+        <source>Altitude:</source>
+        <translation>고도:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="773" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="358" />
+        <source>Price:</source>
+        <translation>가격:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab.py" line="1537" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="195" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="112" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="98" />
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="364" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1226" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1215" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1110" />
+        <location filename="../tilauscope/tilauscope_types.py" line="96" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="545" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="535" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="373" />
+        <source>Other</source>
+        <translation type="unfinished">기타</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1137" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="397" />
+        <source>Component 2:</source>
+        <translation>구성 요소 2:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1138" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="409" />
+        <source>Component 3:</source>
+        <translation>구성 요소 3:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1176" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="417" />
+        <source>Category:</source>
+        <translation>분류:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1177" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="423" />
+        <source>Process:</source>
+        <translation>가공:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1178" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="430" />
+        <source>Species:</source>
+        <translation>종:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1179" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="436" />
+        <source>Varieties:</source>
+        <translation>품종:</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="79" />
+        <location filename="../../mobile/i18n_pages/common.py" line="79" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1182" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="453" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="448" />
+        <source>Measure</source>
+        <translation>측정</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1183" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="449" />
+        <source>Measure moisture and density with the meter.</source>
+        <translation>측정기로 수분과 밀도를 측정하세요.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1623" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1191" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1189" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="832" />
+        <location filename="../tilauscope/roast_properties.py" line="3627" />
+        <location filename="../tilauscope/roast_properties.py" line="2688" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="857" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="462" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="460" />
+        <source>Density:</source>
+        <translation type="unfinished">밀도:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1625" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1192" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="833" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="859" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="469" />
+        <source>Humidity:</source>
+        <translation>습도:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1193" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="834" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="476" />
+        <source>Water activity:</source>
+        <translation>수분 활성도:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="777" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="483" />
+        <source>Use the size given on the supplier sheet (AA, Supremo, 17/18…). Leave Unknown if it is not stated.</source>
+        <translation>공급업체 자료에 적힌 크기(AA, 수프레모, 17/18…)를 사용하세요. 표기가 없으면 알 수 없음으로 두세요.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="779" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="485" />
+        <source>Screen size:</source>
+        <translation>스크린 크기:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1265" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="499" />
+        <source>SCA score:</source>
+        <translation>SCA 점수:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="358" />
+        <location filename="../tilauscope/cave/tasting_dialog.py" line="189" />
+        <location filename="../tilauscope/cave/blends_view.py" line="645" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1255" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="503" />
+        <source>Flavors</source>
+        <translation>풍미</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1266" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="861" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="509" />
+        <source>Flavour notes:</source>
+        <translation>풍미 노트:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab.py" line="1571" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="567" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="647" />
+        <source>AI Error</source>
+        <translation>AI 오류</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab.py" line="1572" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="568" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="648" />
+        <source>Failed to extract bean data</source>
+        <translation>원두 정보를 추출하지 못했습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="171" />
+        <location filename="../../mobile/i18n_pages/common.py" line="171" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1580" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="760" />
+        <location filename="../tilauscope/beancave_zone_editors.py" line="740" />
+        <source>probe not connected…</source>
+        <translation>프로브가 연결되지 않았습니다…</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="1906" />
+        <location filename="../tilauscope/roast_properties.py" line="440" />
+        <source>assigned</source>
+        <translation>배정됨</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="1057" />
+        <location filename="../tilauscope/cave/printing.py" line="1012" />
+        <location filename="../tilauscope/roast_properties.py" line="2421" />
+        <source>PDF Files (*.pdf)</source>
+        <translation>PDF 파일 (*.pdf)</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="225" />
+        <location filename="../../mobile/i18n_pages/common.py" line="225" />
+        <location filename="../tilauscope/roast_properties.py" line="3216" />
+        <source>Roast level</source>
+        <translation>로스팅 단계</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="227" />
+        <location filename="../../mobile/i18n_pages/common.py" line="227" />
+        <location filename="../tilauscope/roast_properties.py" line="3229" />
+        <source>Roasting style</source>
+        <translation>로스팅 스타일</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="93" />
+        <location filename="../tilauscope/roast_properties.py" line="3379" />
+        <source>wants a faster roast</source>
+        <translation>빠른 로스팅을 원함</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="95" />
+        <location filename="../tilauscope/roast_properties.py" line="3381" />
+        <source>takes a slower roast</source>
+        <translation>느린 로스팅이 맞음</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/bean_qualifiers.py" line="96" />
+        <location filename="../tilauscope/roast_properties.py" line="3383" />
+        <source>keeps the standard pace</source>
+        <translation>표준 속도를 유지함</translation>
+    </message>
+    <message>
+        <location filename="../tilaucore/roast_summary.py" line="116" />
+        <location filename="../tilauscope/roast_properties.py" line="5978" />
+        <location filename="../tilauscope/roast_properties.py" line="5151" />
+        <location filename="../tilauscope/roast_properties.py" line="4902" />
+        <source>Whole bean</source>
+        <translation>원두 (홀빈)</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="136" />
         <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="136" />
         <location filename="../tilauscope/roast_properties.py" line="5078" />
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="136" />
         <source>Medium Dark</source>
         <translation>미디엄 다크</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="137" />
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="137" />
-        <source>Medium</source>
-        <translation type="unfinished">미디엄</translation>
-    </message>
-    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="138" />
         <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="138" />
         <location filename="../tilauscope/roast_properties.py" line="5080" />
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="138" />
         <source>Medium Light</source>
         <translation>미디엄 라이트</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="139" />
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="139" />
-        <source>Light</source>
-        <translation type="unfinished">라이트</translation>
-    </message>
-    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="140" />
         <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="140" />
         <location filename="../tilauscope/roast_properties.py" line="5082" />
-        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="140" />
         <source>Very Light</source>
         <translation>베리 라이트</translation>
     </message>
     <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="3374" />
+        <location filename="../tilauscope/roast_properties.py" line="5666" />
+        <source>Dev</source>
+        <translation>Dev</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/viewer_multi.py" line="412" />
+        <location filename="../tilauscope/roast_properties.py" line="5667" />
+        <source>DTR</source>
+        <translation>DTR</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="64" />
+        <location filename="../tilaucore/roast_summary.py" line="103" />
+        <location filename="../../mobile/i18n_pages/common.py" line="64" />
+        <location filename="../tilauscope/cave/analysis.py" line="519" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="154" />
+        <location filename="../tilauscope/roast_properties.py" line="5852" />
+        <source>Roasted weight</source>
+        <translation>원두 무게</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="1072" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1369" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1363" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1335" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1329" />
+        <location filename="../tilauscope/cave/viewer_plot.py" line="302" />
+        <location filename="../tilauscope/cave/viewer_plot.py" line="223" />
+        <location filename="../tilauscope/cave/widgets.py" line="581" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1848" />
+        <location filename="../tilauscope/alog_repair.py" line="1984" />
+        <location filename="../tilauscope/alog_repair.py" line="1656" />
+        <location filename="../tilauscope/alog_repair.py" line="1606" />
+        <location filename="../tilauscope/roast_properties.py" line="6601" />
+        <location filename="../tilauscope/roast_properties.py" line="6579" />
+        <source>Save Error</source>
+        <translation>저장 오류</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/alog_repair.py" line="754" />
+        <location filename="../tilauscope/roast_properties.py" line="6925" />
+        <source>All</source>
+        <translation>전체</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="164" />
+        <location filename="../../mobile/i18n_pages/common.py" line="164" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1439" />
+        <location filename="../tilauscope/beancave_social_card.py" line="75" />
+        <source>SCA score</source>
+        <translation>SCA 점수</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="153" />
+        <location filename="../../mobile/i18n_pages/common.py" line="153" />
+        <location filename="../tilauscope/beancave_social_card.py" line="89" />
+        <source>Country</source>
+        <translation>국가</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="161" />
+        <location filename="../../mobile/i18n_pages/common.py" line="161" />
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="522" />
+        <location filename="../tilauscope/beancave_social_card.py" line="97" />
+        <source>Species</source>
+        <translation>종</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="159" />
+        <location filename="../../mobile/i18n_pages/common.py" line="159" />
+        <location filename="../tilauscope/beancave_social_card.py" line="114" />
+        <source>Category</source>
+        <translation>분류</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="263" />
+        <location filename="../../mobile/i18n_pages/common.py" line="263" />
+        <location filename="../tilauscope/tilauscope_types.py" line="1253" />
+        <source>Printing…</source>
+        <translation>인쇄 중…</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/device_setup/dialog.py" line="208" />
+        <location filename="../tilauscope/alog_repair.py" line="902" />
+        <source>ROASTER</source>
+        <translation>로스터</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab.py" line="647" />
+        <location filename="../tilauscope/alog_repair.py" line="1311" />
+        <source>Please select a valid ALog directory first.</source>
+        <translation>먼저 올바른 ALog 폴더를 선택하세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="232" />
+        <location filename="../../mobile/i18n_pages/common.py" line="232" />
+        <location filename="../tilauscope/graph/curve.py" line="720" />
+        <location filename="../tilauscope/alog_repair.py" line="1809" />
+        <source>Undo</source>
+        <translation>실행 취소</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="244" />
+        <location filename="../../mobile/i18n_pages/common.py" line="244" />
+        <location filename="../tilauscope/cave/tasting_dialog.py" line="201" />
+        <location filename="../tilauscope/cave/tasting_dialog.py" line="185" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="409" />
+        <source>optional</source>
+        <translation>선택 사항</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/widgets.py" line="906" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="475" />
+        <source>Enter URL of supplier here...</source>
+        <translation>공급업체 URL을 여기에 입력하세요...</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="815" />
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="746" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="596" />
+        <source>New bean</source>
+        <translation>새 생두</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="360" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1256" />
+        <source>Select flavor notes based on a Flavor Wheel.</source>
+        <translation>풍미 휠을 바탕으로 풍미 노트를 선택하세요.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="1099" />
+        <location filename="../tilauscope/cave/bean_tab.py" line="1272" />
+        <location filename="../tilauscope/cave/viewer.py" line="1848" />
+        <location filename="../tilauscope/beancave_sack_wizard.py" line="1849" />
+        <source>An unexpected error occurred</source>
+        <translation>예기치 않은 오류가 발생했습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="141" />
+        <location filename="../../mobile/i18n_pages/common.py" line="141" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="153" />
+        <source>Green weight</source>
+        <translation>생두 무게</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="142" />
+        <location filename="../../mobile/i18n_pages/common.py" line="142" />
+        <location filename="../tilauscope/cave/viewer_multi.py" line="414" />
+        <location filename="../tilauscope/cave/analysis.py" line="682" />
+        <location filename="../tilauscope/cave/analysis.py" line="517" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="155" />
+        <source>Weight loss</source>
+        <translation>중량 손실률</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="57" />
         <location filename="../../mobile/i18n_pages/common.py" line="26" />
         <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="57" />
+        <location filename="../../mobile/i18n_pages/common.py" line="26" />
         <location filename="../tilauscope/cave/analysis_view.py" line="809" />
         <location filename="../tilauscope/cave/analysis_view.py" line="239" />
         <location filename="../tilauscope/roast_asssistant.py" line="2201" />
         <location filename="../tilauscope/beancave_roast_card.py" line="355" />
         <location filename="../tilauscope/beancave_roast_card.py" line="218" />
-        <location filename="../../mobile/i18n_pages/common.py" line="26" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="57" />
         <source>Dry end</source>
         <translation>드라잉구간끝</translation>
     </message>
     <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="58" />
         <location filename="../../mobile/i18n_pages/common.py" line="27" />
         <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="58" />
+        <location filename="../../mobile/i18n_pages/common.py" line="27" />
         <location filename="../tilauscope/cave/analysis_view.py" line="811" />
         <location filename="../tilauscope/beancave_roast_card.py" line="356" />
         <location filename="../tilauscope/beancave_roast_card.py" line="219" />
-        <location filename="../../mobile/i18n_pages/common.py" line="27" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="58" />
         <source>First crack</source>
         <translation>1차크랙</translation>
     </message>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
-        <source>Cool end</source>
-        <translation type="unfinished">쿨엔드</translation>
+        <location filename="../../mobile/i18n_pages/common.py" line="144" />
+        <location filename="../../mobile/i18n_pages/common.py" line="144" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="335" />
+        <source>Air temperature</source>
+        <translation>공기 온도</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="51" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="65" />
-        <location filename="../../mobile/i18n_pages/common.py" line="51" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="65" />
-        <source>Conditional</source>
-        <translation type="unfinished">조건부</translation>
+        <location filename="../../mobile/i18n_pages/common.py" line="145" />
+        <location filename="../../mobile/i18n_pages/common.py" line="145" />
+        <location filename="../tilauscope/graph/curve.py" line="3349" />
+        <location filename="../tilauscope/cave/viewer.py" line="462" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="336" />
+        <source>Rate of rise</source>
+        <translation>상승률</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="17" />
-        <location filename="../tilauscope/tilau_updater.py" line="731" />
-        <location filename="../tilauscope/tilau_updater.py" line="552" />
-        <location filename="../tilauscope/routine_check.py" line="395" />
-        <location filename="../../mobile/i18n_pages/common.py" line="17" />
-        <source>Later</source>
-        <translation>나중에</translation>
+        <location filename="../../mobile/i18n_pages/common.py" line="148" />
+        <location filename="../../mobile/i18n_pages/common.py" line="148" />
+        <location filename="../tilauscope/beancave_roast_card.py" line="349" />
+        <source>Rise</source>
+        <translation>상승</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="869" />
+        <location filename="../tilauscope/sack_manager.py" line="1117" />
+        <source>Stopped after {0} of {1} labels</source>
+        <translation>라벨 {1}장 중 {0}장 후 중지됨</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="898" />
+        <location filename="../tilauscope/sack_manager.py" line="1177" />
+        <source>Printing stopped — see the message</source>
+        <translation>인쇄가 중지되었습니다 — 메시지를 확인하세요</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2459" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1422" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1069" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1028" />
+        <source>Heater</source>
+        <translation type="unfinished">버너</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="2948" />
+        <location filename="../tilauscope/roast_asssistant.py" line="2588" />
+        <location filename="../tilauscope/roast_asssistant.py" line="2207" />
+        <location filename="../tilauscope/roast_plan_model.py" line="1041" />
+        <source>AirWave</source>
+        <translation>AirWave</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/device_setup/extra_card.py" line="91" />
+        <location filename="../tilauscope/alarms.py" line="796" />
+        <source>Drag to reorder</source>
+        <translation>끌어서 순서 변경</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="1043" />
+        <location filename="../tilauscope/devices.py" line="1032" />
+        <source>Scale</source>
+        <translation type="unfinished">단위</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/moisture_window.py" line="182" />
+        <location filename="../tilauscope/devices.py" line="2189" />
+        <source>Fill the cup and press the button</source>
+        <translation>컵을 채우고 버튼을 누르세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="181" />
+        <location filename="../../mobile/i18n_pages/common.py" line="181" />
+        <location filename="../tilauscope/moisture_window.py" line="85" />
+        <source>MOISTURE &amp; DENSITY</source>
+        <translation>수분 &amp; 밀도</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="180" />
+        <location filename="../../mobile/i18n_pages/common.py" line="180" />
+        <location filename="../tilauscope/moisture_window.py" line="93" />
+        <source>% moisture</source>
+        <translation>% 수분</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/moisture_window.py" line="94" />
+        <source>g/l</source>
+        <translation>g/l</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/moisture_window.py" line="95" />
+        <source>°{0} bean</source>
+        <translation>°{0} 원두</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/moisture_window.py" line="116" />
+        <source>Turn on the meter</source>
+        <translation>측정기를 켜세요</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/moisture_window.py" line="144" />
+        <source>No meter in Config › Sensors</source>
+        <translation>설정 › 센서에 측정기가 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="179" />
+        <location filename="../../mobile/i18n_pages/common.py" line="179" />
+        <location filename="../tilauscope/moisture_window.py" line="191" />
+        <source>Meter disconnected</source>
+        <translation>측정기 연결이 끊겼습니다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/moisture_window.py" line="246" />
+        <source>Outside the field's range</source>
+        <translation>입력 범위를 벗어났습니다</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/moisture_window.py" line="247" />
+        <source>Not used:&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</source>
+        <translation>사용 안 함:&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/common.py" line="182" />
+        <location filename="../../mobile/i18n_pages/common.py" line="182" />
+        <location filename="../tilauscope/moisture_window.py" line="255" />
+        <source>Replace values?</source>
+        <translation>값을 바꾸시겠습니까?</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/graph/annotation_text.py" line="110" />
+        <location filename="../tilauscope/roast_asssistant.py" line="2265" />
+        <source>STABILIZING</source>
+        <translation>안정화 중</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/roast_asssistant.py" line="5031" />
+        <source>just now</source>
+        <translation>방금</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/bean_tab_build.py" line="780" />
+        <source>Print a label</source>
+        <translation>라벨 인쇄</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="902" />
+        <source>The label did not print: {0}
+
+Check the printer is on and the roll is loaded, then try again.</source>
+        <translation>라벨이 인쇄되지 않았습니다: {0}
+
+프린터가 켜져 있고 용지가 장착되었는지 확인한 뒤 다시 시도하세요.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="1032" />
+        <location filename="../tilauscope/cave/printing.py" line="1026" />
+        <location filename="../tilauscope/cave/printing.py" line="988" />
+        <source>PDF file was not generated.</source>
+        <translation>PDF 파일이 생성되지 않았습니다.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/cave/printing.py" line="1056" />
+        <location filename="../tilauscope/cave/printing.py" line="1012" />
+        <source>Save Label PDF</source>
+        <translation>라벨 PDF 저장</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="18" />
@@ -30497,14 +31401,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">로스팅 완료</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="22" />
-        <location filename="../tilauscope/graph/annotation_text.py" line="148" />
-        <location filename="../tilauscope/roast_review_panel.py" line="346" />
-        <location filename="../../mobile/i18n_pages/common.py" line="22" />
-        <source>DEV</source>
-        <translation>DEV</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="23" />
         <location filename="../../mobile/i18n_pages/common.py" line="23" />
         <source>BEANS</source>
@@ -30517,19 +31413,20 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">ROR</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="25" />
-        <location filename="../tilauscope/alarms.py" line="1186" />
-        <location filename="../tilauscope/tilau_exceptions.py" line="240" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="439" />
-        <location filename="../../mobile/i18n_pages/common.py" line="25" />
-        <source>Done</source>
-        <translation>완료</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="28" />
         <location filename="../../mobile/i18n_pages/common.py" line="28" />
         <source>Plan</source>
         <translation type="unfinished">계획</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="101" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
+        <location filename="../../mobile/i18n_pages/common.py" line="29" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="101" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="29" />
+        <location filename="../../mobile/i18n_pages/common.py" line="29" />
+        <source>Extractor</source>
+        <translation type="unfinished">배기팬</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="30" />
@@ -30542,27 +31439,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <location filename="../../mobile/i18n_pages/common.py" line="31" />
         <source>Omni</source>
         <translation type="unfinished">Omni</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="32" />
-        <location filename="../tilauscope/roast_asssistant.py" line="121" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1336" />
-        <location filename="../tilauscope/roast_properties.py" line="3544" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="62" />
-        <location filename="../../mobile/i18n_pages/common.py" line="32" />
-        <source>Espresso</source>
-        <translation>에스프레소</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="106" />
-        <location filename="../../mobile/i18n_pages/common.py" line="33" />
-        <location filename="../tilauscope/cave/viewer_detail.py" line="116" />
-        <location filename="../tilauscope/devices.py" line="950" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="143" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="173" />
-        <location filename="../../mobile/i18n_pages/common.py" line="33" />
-        <source>Colour</source>
-        <translation>색</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="34" />
@@ -30637,15 +31513,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">지금 투입</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="47" />
-        <location filename="../tilauscope/graph/curve.py" line="374" />
-        <location filename="../tilauscope/roast_asssistant.py" line="5034" />
-        <location filename="../tilauscope/roast_review_panel.py" line="388" />
-        <location filename="../../mobile/i18n_pages/common.py" line="47" />
-        <source>FIRST CRACK</source>
-        <translation>1차크랙</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="48" />
         <location filename="../../mobile/i18n_pages/common.py" line="48" />
         <source>FIRST CRACKS</source>
@@ -30662,6 +31529,14 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <location filename="../../mobile/i18n_pages/common.py" line="50" />
         <source>SETTLING</source>
         <translation type="unfinished">안정</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="65" />
+        <location filename="../../mobile/i18n_pages/common.py" line="51" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="65" />
+        <location filename="../../mobile/i18n_pages/common.py" line="51" />
+        <source>Conditional</source>
+        <translation type="unfinished">조건부</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="52" />
@@ -30736,16 +31611,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation>{1} 중 {0}</translation>
     </message>
     <message>
-        <location filename="../tilaucore/roast_summary.py" line="103" />
-        <location filename="../../mobile/i18n_pages/common.py" line="64" />
-        <location filename="../tilauscope/cave/analysis.py" line="519" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="154" />
-        <location filename="../tilauscope/roast_properties.py" line="5852" />
-        <location filename="../../mobile/i18n_pages/common.py" line="64" />
-        <source>Roasted weight</source>
-        <translation>원두 무게</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="65" />
         <location filename="../../mobile/i18n_pages/common.py" line="65" />
         <source>Mould risk</source>
@@ -30762,14 +31627,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <location filename="../../mobile/i18n_pages/common.py" line="67" />
         <source>Too dry</source>
         <translation type="unfinished">너무 건조함</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="68" />
-        <location filename="../tilauscope/cave/analysis.py" line="377" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="90" />
-        <location filename="../../mobile/i18n_pages/common.py" line="68" />
-        <source>Optimal</source>
-        <translation>최적</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="69" />
@@ -30832,13 +31689,12 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">수분 활성도</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="79" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1182" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="453" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="448" />
-        <location filename="../../mobile/i18n_pages/common.py" line="79" />
-        <source>Measure</source>
-        <translation>측정</translation>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="214" />
+        <location filename="../../mobile/i18n_pages/common.py" line="80" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="214" />
+        <location filename="../../mobile/i18n_pages/common.py" line="80" />
+        <source>Now</source>
+        <translation type="unfinished">지금</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="81" />
@@ -31201,43 +32057,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">디벨롭먼트 상승</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="141" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="153" />
-        <location filename="../../mobile/i18n_pages/common.py" line="141" />
-        <source>Green weight</source>
-        <translation>생두 무게</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="142" />
-        <location filename="../tilauscope/cave/viewer_multi.py" line="414" />
-        <location filename="../tilauscope/cave/analysis.py" line="682" />
-        <location filename="../tilauscope/cave/analysis.py" line="517" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="155" />
-        <location filename="../../mobile/i18n_pages/common.py" line="142" />
-        <source>Weight loss</source>
-        <translation>중량 손실률</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="143" />
         <location filename="../../mobile/i18n_pages/common.py" line="143" />
         <source>Bean temperature</source>
         <translation type="unfinished">원두 온도</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="144" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="335" />
-        <location filename="../../mobile/i18n_pages/common.py" line="144" />
-        <source>Air temperature</source>
-        <translation>공기 온도</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="145" />
-        <location filename="../tilauscope/graph/curve.py" line="3349" />
-        <location filename="../tilauscope/cave/viewer.py" line="462" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="336" />
-        <location filename="../../mobile/i18n_pages/common.py" line="145" />
-        <source>Rate of rise</source>
-        <translation>상승률</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="146" />
@@ -31246,64 +32069,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">주요 시점</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="147" />
-        <location filename="../tilauscope/graph/curve.py" line="2684" />
-        <location filename="../tilauscope/graph/curve.py" line="450" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="348" />
-        <location filename="../tilauscope/roast_properties.py" line="2851" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="433" />
-        <location filename="../../mobile/i18n_pages/common.py" line="147" />
-        <source>Bean</source>
-        <translation>원두</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="148" />
-        <location filename="../tilauscope/beancave_roast_card.py" line="349" />
-        <location filename="../../mobile/i18n_pages/common.py" line="148" />
-        <source>Rise</source>
-        <translation>상승</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="149" />
         <location filename="../../mobile/i18n_pages/common.py" line="149" />
         <source>Charge or drop not marked</source>
         <translation type="unfinished">투입 또는 배출이 표시되지 않음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="150" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="246" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="70" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="321" />
-        <location filename="../../mobile/i18n_pages/common.py" line="150" />
-        <source>Essentials</source>
-        <translation>기본 정보</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="151" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1054" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="248" />
-        <location filename="../tilauscope/beancave_social_card.py" line="185" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="71" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="689" />
-        <location filename="../../mobile/i18n_pages/common.py" line="151" />
-        <source>Provenance</source>
-        <translation>산지 정보</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="152" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1237" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="250" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="73" />
-        <location filename="../../mobile/i18n_pages/common.py" line="152" />
-        <source>Sensory &amp; notes</source>
-        <translation>관능 평가 &amp; 노트</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="153" />
-        <location filename="../tilauscope/beancave_social_card.py" line="89" />
-        <location filename="../../mobile/i18n_pages/common.py" line="153" />
-        <source>Country</source>
-        <translation>국가</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="154" />
@@ -31312,85 +32081,16 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">수확 연도</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="155" />
-        <location filename="../tilauscope/beancave_social_card.py" line="89" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="698" />
-        <location filename="../../mobile/i18n_pages/common.py" line="155" />
-        <source>Farm</source>
-        <translation>농장</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="156" />
-        <location filename="../tilauscope/beancave_social_card.py" line="90" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="701" />
-        <location filename="../tilauscope/label_printer.py" line="889" />
-        <location filename="../../mobile/i18n_pages/common.py" line="156" />
-        <source>Supplier</source>
-        <translation>공급업체</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="157" />
-        <location filename="../tilauscope/beancave_social_card.py" line="78" />
-        <location filename="../tilauscope/roast_properties.py" line="1420" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="700" />
-        <location filename="../tilauscope/label_printer.py" line="919" />
-        <location filename="../tilauscope/label_printer.py" line="680" />
-        <location filename="../../mobile/i18n_pages/common.py" line="157" />
-        <source>Altitude</source>
-        <translation>고도</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="158" />
         <location filename="../../mobile/i18n_pages/common.py" line="158" />
         <source>Price</source>
         <translation type="unfinished">가격</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="159" />
-        <location filename="../tilauscope/beancave_social_card.py" line="114" />
-        <location filename="../../mobile/i18n_pages/common.py" line="159" />
-        <source>Category</source>
-        <translation>분류</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_text.py" line="21" />
-        <location filename="../../mobile/i18n_pages/common.py" line="160" />
-        <location filename="../tilauscope/roast_insights.py" line="209" />
-        <location filename="../tilauscope/label_printer.py" line="917" />
-        <location filename="../tilauscope/label_printer.py" line="678" />
-        <location filename="../../mobile/i18n_pages/common.py" line="160" />
-        <source>Process</source>
-        <translation>가공</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="161" />
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="522" />
-        <location filename="../tilauscope/beancave_social_card.py" line="97" />
-        <location filename="../../mobile/i18n_pages/common.py" line="161" />
-        <source>Species</source>
-        <translation>종</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="162" />
         <location filename="../../mobile/i18n_pages/common.py" line="162" />
         <source>Varieties</source>
         <translation type="unfinished">품종</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="163" />
-        <location filename="../tilauscope/beancave_social_card.py" line="117" />
-        <location filename="../tilauscope/roast_insights.py" line="167" />
-        <location filename="../../mobile/i18n_pages/common.py" line="163" />
-        <source>Water activity</source>
-        <translation>수분 활성도</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="164" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1439" />
-        <location filename="../tilauscope/beancave_social_card.py" line="75" />
-        <location filename="../../mobile/i18n_pages/common.py" line="164" />
-        <source>SCA score</source>
-        <translation>SCA 점수</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="165" />
@@ -31411,37 +32111,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">알 수 없음</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="168" />
-        <location filename="../tilauscope/devices.py" line="2962" />
-        <location filename="../tilauscope/roast_properties.py" line="3312" />
-        <location filename="../tilauscope/onboarding.py" line="1153" />
-        <location filename="../../mobile/i18n_pages/common.py" line="168" />
-        <source>Choose…</source>
-        <translation>선택…</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="169" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1089" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="366" />
-        <location filename="../tilauscope/label_printer.py" line="838" />
-        <location filename="../../mobile/i18n_pages/common.py" line="169" />
-        <source>Single origin</source>
-        <translation>싱글 오리진</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="170" />
         <location filename="../../mobile/i18n_pages/common.py" line="170" />
         <source>Flavours</source>
         <translation type="unfinished">풍미</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="171" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1580" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="760" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="740" />
-        <location filename="../../mobile/i18n_pages/common.py" line="171" />
-        <source>probe not connected…</source>
-        <translation>프로브가 연결되지 않았습니다…</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="172" />
@@ -31486,34 +32159,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">영점</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="179" />
-        <location filename="../tilauscope/moisture_window.py" line="191" />
-        <location filename="../../mobile/i18n_pages/common.py" line="179" />
-        <source>Meter disconnected</source>
-        <translation>측정기 연결이 끊겼습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="180" />
-        <location filename="../tilauscope/moisture_window.py" line="93" />
-        <location filename="../../mobile/i18n_pages/common.py" line="180" />
-        <source>% moisture</source>
-        <translation>% 수분</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="181" />
-        <location filename="../tilauscope/moisture_window.py" line="85" />
-        <location filename="../../mobile/i18n_pages/common.py" line="181" />
-        <source>MOISTURE &amp; DENSITY</source>
-        <translation>수분 &amp; 밀도</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="182" />
-        <location filename="../tilauscope/moisture_window.py" line="255" />
-        <location filename="../../mobile/i18n_pages/common.py" line="182" />
-        <source>Replace values?</source>
-        <translation>값을 바꾸시겠습니까?</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="183" />
         <location filename="../../mobile/i18n_pages/common.py" line="183" />
         <source>Replace</source>
@@ -31542,24 +32187,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <location filename="../../mobile/i18n_pages/common.py" line="187" />
         <source>BLEND</source>
         <translation type="unfinished">블렌드</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="188" />
-        <location filename="../tilauscope/beancave_social_card.py" line="65" />
-        <location filename="../tilauscope/roast_properties.py" line="3082" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="367" />
-        <location filename="../tilauscope/label_printer.py" line="896" />
-        <location filename="../tilauscope/label_printer.py" line="682" />
-        <location filename="../../mobile/i18n_pages/common.py" line="188" />
-        <source>Crop</source>
-        <translation>수확 시기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="189" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="373" />
-        <location filename="../../mobile/i18n_pages/common.py" line="189" />
-        <source>SCA</source>
-        <translation>SCA</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="190" />
@@ -31664,14 +32291,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">보관</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="207" />
-        <location filename="../tilauscope/devices.py" line="592" />
-        <location filename="../tilauscope/onboarding.py" line="421" />
-        <location filename="../../mobile/i18n_pages/common.py" line="207" />
-        <source>Your name</source>
-        <translation>이름</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="208" />
         <location filename="../../mobile/i18n_pages/common.py" line="208" />
         <source>Devices</source>
@@ -31774,24 +32393,10 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">계획 RoR</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="225" />
-        <location filename="../tilauscope/roast_properties.py" line="3216" />
-        <location filename="../../mobile/i18n_pages/common.py" line="225" />
-        <source>Roast level</source>
-        <translation>로스팅 단계</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="226" />
         <location filename="../../mobile/i18n_pages/common.py" line="226" />
         <source>What is this coffee for?</source>
         <translation type="unfinished">이 원두는 무엇에 쓰시나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="227" />
-        <location filename="../tilauscope/roast_properties.py" line="3229" />
-        <location filename="../../mobile/i18n_pages/common.py" line="227" />
-        <source>Roasting style</source>
-        <translation>로스팅 스타일</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="228" />
@@ -31816,14 +32421,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <location filename="../../mobile/i18n_pages/common.py" line="231" />
         <source>Normal</source>
         <translation type="unfinished">보통</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="232" />
-        <location filename="../tilauscope/graph/curve.py" line="720" />
-        <location filename="../tilauscope/alog_repair.py" line="1809" />
-        <location filename="../../mobile/i18n_pages/common.py" line="232" />
-        <source>Undo</source>
-        <translation>실행 취소</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="233" />
@@ -31890,15 +32487,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <location filename="../../mobile/i18n_pages/common.py" line="243" />
         <source>What was off?</source>
         <translation type="unfinished">무엇이 아쉬웠나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="244" />
-        <location filename="../tilauscope/cave/tasting_dialog.py" line="201" />
-        <location filename="../tilauscope/cave/tasting_dialog.py" line="185" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="409" />
-        <location filename="../../mobile/i18n_pages/common.py" line="244" />
-        <source>optional</source>
-        <translation>선택 사항</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/common.py" line="245" />
@@ -32009,13 +32597,6 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">생두</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/common.py" line="263" />
-        <location filename="../tilauscope/tilauscope_types.py" line="1253" />
-        <location filename="../../mobile/i18n_pages/common.py" line="263" />
-        <source>Printing…</source>
-        <translation>인쇄 중…</translation>
-    </message>
-    <message>
         <location filename="../../mobile/i18n_pages/common.py" line="264" />
         <location filename="../../mobile/i18n_pages/common.py" line="264" />
         <source>Not confirmed — check the label</source>
@@ -32028,657 +32609,77 @@ Modern: a fixed short pre-infusion (2-3 s bloom, 7-8 s soak) then a fast 9-bar p
         <translation type="unfinished">라벨을 다시 인쇄하기 전에 확인하세요. 프린터가 완료를 확인하지 않았으므로 정상으로 출력되었거나 빈 상태일 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/cave/analysis.py" line="669" />
-        <location filename="../tilauscope/roast_debrief.py" line="305" />
-        <location filename="../tilauscope/roast_coach.py" line="491" />
-        <source>on target</source>
-        <translation>목표 일치</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="129" />
-        <location filename="../tilauscope/roast_debrief.py" line="368" />
-        <source>not measured</source>
-        <translation>측정 안 됨</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/sidebar.py" line="188" />
-        <location filename="../tilauscope/window/sidebar.py" line="179" />
-        <location filename="../tilauscope/visualalarm.py" line="672" />
-        <location filename="../tilauscope/visualalarm.py" line="56" />
-        <source>IF ALARM</source>
-        <translation>알람 시</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/sidebar.py" line="182" />
-        <location filename="../tilauscope/visualalarm.py" line="679" />
-        <source>IF NOT ALARM</source>
-        <translation>알람이 아닐 때</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1398" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1090" />
-        <location filename="../tilauscope/beancave_social_card.py" line="128" />
-        <location filename="../tilauscope/label_printer.py" line="834" />
-        <location filename="../tilauscope/label_printer.py" line="601" />
-        <source>Blend</source>
-        <translation type="unfinished">혼합</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_text.py" line="22" />
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="526" />
-        <location filename="../tilauscope/label_printer.py" line="918" />
-        <location filename="../tilauscope/label_printer.py" line="679" />
-        <source>Variety</source>
-        <translation>품종</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/roast_review_panel.py" line="263" />
-        <location filename="../tilauscope/coach_dialog.py" line="126" />
-        <source>ROAST</source>
-        <translation>로스팅</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/roast_asssistant.py" line="5038" />
-        <location filename="../tilauscope/roast_asssistant.py" line="2989" />
-        <location filename="../tilauscope/roast_review_panel.py" line="426" />
-        <source>DEVELOPMENT</source>
-        <translation>디벨롭먼트</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/alog_repair.py" line="953" />
-        <location filename="../tilauscope/roast_review_panel.py" line="429" />
-        <source>WEIGHT LOSS</source>
-        <translation>중량 손실률</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/window/lifecycle.py" line="624" />
-        <location filename="../tilauscope/roast_review_panel.py" line="589" />
-        <source>Next batch</source>
-        <translation>다음 배치</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="46" />
-        <location filename="../tilauscope/roast_insights.py" line="307" />
-        <location filename="../tilauscope/roast_insights.py" line="130" />
-        <source>dense</source>
-        <translation>밀도 높음</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="47" />
-        <location filename="../tilauscope/roast_insights.py" line="331" />
-        <location filename="../tilauscope/roast_insights.py" line="135" />
-        <source>standard</source>
-        <translation>표준</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="53" />
-        <location filename="../tilauscope/roast_insights.py" line="158" />
-        <source>normal</source>
-        <translation>보통</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/viewer.py" line="258" />
-        <location filename="../tilauscope/ai_float_panel.py" line="331" />
-        <source>Clear</source>
-        <translation type="unfinished">분명한</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_catalogue.py" line="241" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="94" />
-        <source>aw not measured</source>
-        <translation>aw 측정 안 됨</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="687" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="736" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="433" />
-        <source>Sacks</source>
-        <translation>포대</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_storage_tab.py" line="544" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="434" />
-        <source>aw</source>
-        <translation>aw</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/sack_manager.py" line="475" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="573" />
-        <source>Assign</source>
-        <translation>배정</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/sack_manager.py" line="610" />
-        <location filename="../tilauscope/sack_manager.py" line="418" />
-        <location filename="../tilauscope/sack_manager.py" line="221" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="883" />
-        <location filename="../tilauscope/beancave_storage_tab.py" line="791" />
-        <source>(unnamed)</source>
-        <translation>(이름 없음)</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/devices.py" line="518" />
-        <location filename="../tilauscope/ai_support.py" line="591" />
-        <source>⬥  Save</source>
-        <translation>⬥  저장</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="1178" />
-        <location filename="../tilauscope/cave/printing.py" line="1067" />
-        <location filename="../tilauscope/cave/printing.py" line="1020" />
-        <location filename="../tilauscope/cave/viewer.py" line="2497" />
-        <location filename="../tilauscope/tilau_exceptions.py" line="265" />
-        <location filename="../tilauscope/routine_check.py" line="522" />
-        <source>Success</source>
-        <translation>성공</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/roast_card.py" line="223" />
-        <source>Tasting notes</source>
-        <translation>테이스팅 노트</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/alarms.py" line="1707" />
-        <location filename="../tilauscope/custom_buttons.py" line="427" />
-        <source>Duplicate</source>
-        <translation>복제</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="357" />
-        <location filename="../tilauscope/onboarding.py" line="1397" />
-        <location filename="../tilauscope/onboarding.py" line="395" />
-        <source>Next</source>
-        <translation>다음</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/device_setup/dialog.py" line="287" />
-        <location filename="../tilauscope/onboarding.py" line="910" />
-        <source>USB port</source>
-        <translation>USB 포트</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/alog_repair.py" line="1264" />
-        <location filename="../tilauscope/onboarding.py" line="932" />
-        <source>Scan again</source>
-        <translation>다시 검색</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/onboarding.py" line="1273" />
-        <source>Roasted by</source>
-        <translation>로스터</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/webclient.py" line="1002" />
-        <location filename="../tilauscope/onboarding.py" line="1354" />
-        <source>Pair</source>
-        <translation>페어링</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/devices.py" line="1879" />
-        <location filename="../tilauscope/onboarding.py" line="1440" />
-        <source>detected ✓</source>
-        <translation>감지됨 ✓</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/devices.py" line="2207" />
-        <location filename="../tilauscope/onboarding.py" line="1605" />
-        <source>recognised · not configured</source>
-        <translation>인식됨 · 설정 안 됨</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1329" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="416" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="393" />
-        <source>Edit SCA score, flavour notes and memo</source>
-        <translation>SCA 점수, 풍미 노트, 메모를 편집합니다</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1326" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="598" />
-        <source>Edit type, category, process, species, varieties, density, humidity</source>
-        <translation>유형, 분류, 가공, 종, 품종, 밀도, 습도를 편집합니다</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="753" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="252" />
-        <location filename="../tilauscope/beancave_bean_sheet.py" line="745" />
-        <source>New crop</source>
-        <translation>신규 수확</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2367" />
-        <source>The label could not be built, so nothing was sent to the printer.</source>
-        <translation>라벨을 만들 수 없어 프린터로 아무것도 보내지 않았습니다.</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="875" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2387" />
-        <source>Label printed</source>
-        <translation>라벨 인쇄 완료</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/ambient.py" line="91" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="787" />
-        <location filename="../tilauscope/brew_advisor_dialog.py" line="2458" />
-        <source>No scale configured</source>
-        <translation>설정된 저울이 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/widgets.py" line="663" />
-        <location filename="../tilauscope/moisture_window.py" line="197" />
-        <location filename="../tilauscope/moisture_window.py" line="185" />
-        <location filename="../tilauscope/roast_properties.py" line="571" />
-        <location filename="../tilauscope/roast_properties.py" line="532" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="133" />
-        <source>tap to use</source>
-        <translation>탭하여 사용</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="617" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="318" />
-        <source>Bean name:</source>
-        <translation>생두 이름:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1370" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="341" />
-        <source>Stock:</source>
-        <translation>재고:</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_text.py" line="20" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1070" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="347" />
-        <source>Farm:</source>
-        <translation>농장:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1071" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="771" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="350" />
-        <source>Supplier:</source>
-        <translation>공급업체:</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_text.py" line="23" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1072" />
-        <location filename="../tilauscope/roast_properties.py" line="3080" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="355" />
-        <source>Altitude:</source>
-        <translation>고도:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="773" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="358" />
-        <source>Price:</source>
-        <translation>가격:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab.py" line="1537" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="195" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="112" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="98" />
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="364" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1226" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1215" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1110" />
-        <location filename="../tilauscope/tilauscope_types.py" line="96" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="545" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="535" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="373" />
-        <source>Other</source>
-        <translation type="unfinished">기타</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1137" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="397" />
-        <source>Component 2:</source>
-        <translation>구성 요소 2:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1138" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="409" />
-        <source>Component 3:</source>
-        <translation>구성 요소 3:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1176" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="417" />
-        <source>Category:</source>
-        <translation>분류:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1177" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="423" />
-        <source>Process:</source>
-        <translation>가공:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1178" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="430" />
-        <source>Species:</source>
-        <translation>종:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1179" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="436" />
-        <source>Varieties:</source>
-        <translation>품종:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1183" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="449" />
-        <source>Measure moisture and density with the meter.</source>
-        <translation>측정기로 수분과 밀도를 측정하세요.</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1623" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1191" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1189" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="832" />
-        <location filename="../tilauscope/roast_properties.py" line="3627" />
-        <location filename="../tilauscope/roast_properties.py" line="2688" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="857" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="462" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="460" />
-        <source>Density:</source>
-        <translation type="unfinished">밀도:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1625" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1192" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="833" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="859" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="469" />
-        <source>Humidity:</source>
-        <translation>습도:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1193" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="834" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="476" />
-        <source>Water activity:</source>
-        <translation>수분 활성도:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="777" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="483" />
-        <source>Use the size given on the supplier sheet (AA, Supremo, 17/18…). Leave Unknown if it is not stated.</source>
-        <translation>공급업체 자료에 적힌 크기(AA, 수프레모, 17/18…)를 사용하세요. 표기가 없으면 알 수 없음으로 두세요.</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="779" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="485" />
-        <source>Screen size:</source>
-        <translation>스크린 크기:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1265" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="499" />
-        <source>SCA score:</source>
-        <translation>SCA 점수:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="358" />
-        <location filename="../tilauscope/cave/tasting_dialog.py" line="189" />
-        <location filename="../tilauscope/cave/blends_view.py" line="645" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1255" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="503" />
-        <source>Flavors</source>
-        <translation>풍미</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1266" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="861" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="509" />
-        <source>Flavour notes:</source>
-        <translation>풍미 노트:</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab.py" line="1571" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="567" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="647" />
-        <source>AI Error</source>
-        <translation>AI 오류</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab.py" line="1572" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="568" />
-        <location filename="../tilauscope/beancave_zone_editors.py" line="648" />
-        <source>Failed to extract bean data</source>
-        <translation>원두 정보를 추출하지 못했습니다</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/devices.py" line="1886" />
-        <location filename="../tilauscope/roast_properties.py" line="440" />
-        <source>assigned</source>
-        <translation>배정됨</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="1057" />
-        <location filename="../tilauscope/cave/printing.py" line="1012" />
-        <location filename="../tilauscope/roast_properties.py" line="2421" />
-        <source>PDF Files (*.pdf)</source>
-        <translation>PDF 파일 (*.pdf)</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="93" />
-        <location filename="../tilauscope/roast_properties.py" line="3379" />
-        <source>wants a faster roast</source>
-        <translation>빠른 로스팅을 원함</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="95" />
-        <location filename="../tilauscope/roast_properties.py" line="3381" />
-        <source>takes a slower roast</source>
-        <translation>느린 로스팅이 맞음</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/bean_qualifiers.py" line="96" />
-        <location filename="../tilauscope/roast_properties.py" line="3383" />
-        <source>keeps the standard pace</source>
-        <translation>표준 속도를 유지함</translation>
-    </message>
-    <message>
-        <location filename="../tilaucore/roast_summary.py" line="116" />
-        <location filename="../tilauscope/roast_properties.py" line="5978" />
-        <location filename="../tilauscope/roast_properties.py" line="5151" />
-        <location filename="../tilauscope/roast_properties.py" line="4902" />
-        <source>Whole bean</source>
-        <translation>원두 (홀빈)</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/roast_asssistant.py" line="3374" />
-        <location filename="../tilauscope/roast_properties.py" line="5666" />
-        <source>Dev</source>
-        <translation>Dev</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/viewer_multi.py" line="412" />
-        <location filename="../tilauscope/roast_properties.py" line="5667" />
-        <source>DTR</source>
-        <translation>DTR</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="1072" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1369" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1363" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1335" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1329" />
-        <location filename="../tilauscope/cave/viewer_plot.py" line="302" />
-        <location filename="../tilauscope/cave/viewer_plot.py" line="223" />
-        <location filename="../tilauscope/cave/widgets.py" line="581" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1848" />
-        <location filename="../tilauscope/alog_repair.py" line="1984" />
-        <location filename="../tilauscope/alog_repair.py" line="1656" />
-        <location filename="../tilauscope/alog_repair.py" line="1606" />
-        <location filename="../tilauscope/roast_properties.py" line="6601" />
-        <location filename="../tilauscope/roast_properties.py" line="6579" />
-        <source>Save Error</source>
-        <translation>저장 오류</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/alog_repair.py" line="754" />
-        <location filename="../tilauscope/roast_properties.py" line="6925" />
-        <source>All</source>
-        <translation>전체</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/device_setup/dialog.py" line="208" />
-        <location filename="../tilauscope/alog_repair.py" line="902" />
-        <source>ROASTER</source>
-        <translation>로스터</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab.py" line="647" />
-        <location filename="../tilauscope/alog_repair.py" line="1311" />
-        <source>Please select a valid ALog directory first.</source>
-        <translation>먼저 올바른 ALog 폴더를 선택하세요.</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/widgets.py" line="906" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="475" />
-        <source>Enter URL of supplier here...</source>
-        <translation>공급업체 URL을 여기에 입력하세요...</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="815" />
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="746" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="596" />
-        <source>New bean</source>
-        <translation>새 생두</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="360" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1256" />
-        <source>Select flavor notes based on a Flavor Wheel.</source>
-        <translation>풍미 휠을 바탕으로 풍미 노트를 선택하세요.</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="1099" />
-        <location filename="../tilauscope/cave/bean_tab.py" line="1272" />
-        <location filename="../tilauscope/cave/viewer.py" line="1848" />
-        <location filename="../tilauscope/beancave_sack_wizard.py" line="1849" />
-        <source>An unexpected error occurred</source>
-        <translation>예기치 않은 오류가 발생했습니다</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="869" />
-        <location filename="../tilauscope/sack_manager.py" line="1117" />
-        <source>Stopped after {0} of {1} labels</source>
-        <translation>라벨 {1}장 중 {0}장 후 중지됨</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="898" />
-        <location filename="../tilauscope/sack_manager.py" line="1177" />
-        <source>Printing stopped — see the message</source>
-        <translation>인쇄가 중지되었습니다 — 메시지를 확인하세요</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/devices.py" line="2356" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1422" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1069" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1028" />
-        <source>Heater</source>
-        <translation type="unfinished">버너</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/roast_asssistant.py" line="2948" />
-        <location filename="../tilauscope/roast_asssistant.py" line="2588" />
-        <location filename="../tilauscope/roast_asssistant.py" line="2207" />
-        <location filename="../tilauscope/roast_plan_model.py" line="1041" />
-        <source>AirWave</source>
-        <translation>AirWave</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/device_setup/extra_card.py" line="91" />
-        <location filename="../tilauscope/alarms.py" line="796" />
-        <source>Drag to reorder</source>
-        <translation>끌어서 순서 변경</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/devices.py" line="1023" />
-        <location filename="../tilauscope/devices.py" line="1012" />
-        <source>Scale</source>
-        <translation type="unfinished">단위</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/moisture_window.py" line="94" />
-        <source>g/l</source>
-        <translation>g/l</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/moisture_window.py" line="95" />
-        <source>°{0} bean</source>
-        <translation>°{0} 원두</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/moisture_window.py" line="116" />
-        <source>Turn on the meter</source>
-        <translation>측정기를 켜세요</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/moisture_window.py" line="144" />
-        <source>No meter in Config › Sensors</source>
-        <translation>설정 › 센서에 측정기가 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/moisture_window.py" line="182" />
-        <source>Fill the cup and press the button</source>
-        <translation>컵을 채우고 버튼을 누르세요</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/moisture_window.py" line="246" />
-        <source>Outside the field's range</source>
-        <translation>입력 범위를 벗어났습니다</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/moisture_window.py" line="247" />
-        <source>Not used:&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</source>
-        <translation>사용 안 함:&lt;br&gt;&lt;b&gt;{0}&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/graph/annotation_text.py" line="110" />
-        <location filename="../tilauscope/roast_asssistant.py" line="2265" />
-        <source>STABILIZING</source>
-        <translation>안정화 중</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/roast_asssistant.py" line="5031" />
-        <source>just now</source>
-        <translation>방금</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/bean_tab_build.py" line="780" />
-        <source>Print a label</source>
-        <translation>라벨 인쇄</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="902" />
-        <source>The label did not print: {0}
-
-Check the printer is on and the roll is loaded, then try again.</source>
-        <translation>라벨이 인쇄되지 않았습니다: {0}
-
-프린터가 켜져 있고 용지가 장착되었는지 확인한 뒤 다시 시도하세요.</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="1032" />
-        <location filename="../tilauscope/cave/printing.py" line="1026" />
-        <location filename="../tilauscope/cave/printing.py" line="988" />
-        <source>PDF file was not generated.</source>
-        <translation>PDF 파일이 생성되지 않았습니다.</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/cave/printing.py" line="1056" />
-        <location filename="../tilauscope/cave/printing.py" line="1012" />
-        <source>Save Label PDF</source>
-        <translation>라벨 PDF 저장</translation>
-    </message>
-    <message>
         <location filename="../tilaucore/bean_text.py" line="24" />
         <source>SCA: {0}</source>
         <translation>SCA: {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="128" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="128" />
+        <source>Burner {0} %</source>
+        <translation type="unfinished">화력 {0} %</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="218" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="218" />
+        <source>Next: {0} at {1}°</source>
+        <translation type="unfinished">다음: {1}°에서 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="225" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="225" />
+        <source>First crack in about {0}</source>
+        <translation type="unfinished">약 {0} 후 1차크랙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="240" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="229" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="240" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="229" />
+        <source>In about {0}</source>
+        <translation type="unfinished">약 {0} 후</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="233" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="233" />
+        <source>Drop at {0}°</source>
+        <translation type="unfinished">{0}°에서 배출</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="133" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="133" />
+        <source>Extremely Dark</source>
+        <translation type="unfinished">익스트림 다크</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="134" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="134" />
+        <source>Very Dark</source>
+        <translation type="unfinished">베리 다크</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="135" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="135" />
+        <source>Dark</source>
+        <translation type="unfinished">다크</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="137" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="137" />
+        <source>Medium</source>
+        <translation type="unfinished">미디엄</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="139" />
+        <location filename="../../mobile/python/tilauscope_mobile/i18n.py" line="139" />
+        <source>Light</source>
+        <translation type="unfinished">라이트</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="62" />
+        <source>Cool end</source>
+        <translation type="unfinished">쿨엔드</translation>
     </message>
     <message>
         <source>Blend label</source>
@@ -32687,897 +32688,66 @@ Check the printer is on and the roll is loaded, then try again.</source>
 </context><context>
     <name>tilauscope_devices</name>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="43" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="43" />
-        <source>Bluetooth name not known yet</source>
-        <translation>블루투스 이름을 아직 모름</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="44" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="44" />
-        <source>network · later</source>
-        <translation>네트워크 · 나중에</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="45" />
-        <location filename="../../mobile/tests/test_i18n.py" line="106" />
-        <location filename="../../mobile/tests/test_i18n.py" line="81" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="45" />
-        <source>USB only</source>
-        <translation>USB 전용</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="46" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="46" />
-        <source>not supported yet</source>
-        <translation>아직 지원되지 않음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="60" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="60" />
-        <source>AirWave extractor</source>
-        <translation>AirWave 배기팬</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="62" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="62" />
-        <source>TilauAmbient</source>
-        <translation>TilauAmbient</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="63" />
-        <location filename="../../mobile/tests/test_i18n.py" line="83" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="63" />
-        <source>Scale</source>
-        <translation>저울</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="66" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="66" />
-        <source>Colour meter</source>
-        <translation>색도계</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="68" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="68" />
-        <source>Water activity meter</source>
-        <translation>수분 활성도 측정기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="70" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="70" />
-        <source>Moisture &amp; density meter</source>
-        <translation>수분·밀도 측정기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="72" />
-        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="72" />
-        <source>Label printer</source>
-        <translation>라벨 프린터</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="17" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="17" />
-        <source>Cooling the last roast</source>
-        <translation>마지막 로스팅을 식히는 중</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="18" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="18" />
-        <source>Burner off. The roaster cools the beans, then stops by itself.</source>
-        <translation>화력이 꺼졌어요. 로스터가 원두를 식힌 뒤 스스로 멈춰요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="19" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="19" />
-        <source>received</source>
-        <translation>수신됨</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="20" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="20" />
-        <source>Do you hear the fan speed up?</source>
-        <translation>팬 속도가 올라가는 소리가 들리나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="21" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="21" />
-        <source>The roaster is still cooling the last roast</source>
-        <translation>로스터가 아직 마지막 로스팅을 식히는 중이에요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="22" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="22" />
-        <source>To roast back to back, start the next roast from the roast screen: the preheat starts from where the roaster is. Otherwise the check starts by itself once the roaster has stopped.</source>
-        <translation>연속 로스팅을 하려면 로스팅 화면에서 다음 로스팅을 시작하세요. 그러면 예열이 로스터의 현재 상태에서 시작해요. 그렇지 않으면 로스터가 멈춘 뒤 점검이 자동으로 시작돼요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="23" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="656" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="23" />
-        <source>Change</source>
-        <translation>변경</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="24" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="808" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="338" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="24" />
-        <source>Link</source>
-        <translation>연결</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="25" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="809" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="25" />
-        <source>Drum probe</source>
-        <translation>드럼 프로브</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="26" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="26" />
-        <source>Turns</source>
-        <translation>회전함</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="27" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="27" />
-        <source>Heard</source>
-        <translation>들림</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="28" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="28" />
-        <source>No change</source>
-        <translation>변화 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="29" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="29" />
-        <source>Not tested</source>
-        <translation>테스트 안 함</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="30" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="30" />
-        <source>Lost</source>
-        <translation>연결 끊김</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="31" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="31" />
-        <source>Burner on</source>
-        <translation>화력 켜짐</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="32" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="32" />
-        <source>No answer</source>
-        <translation>응답 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="33" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="33" />
-        <source>Heats</source>
-        <translation>가열됨</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="34" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="34" />
-        <source>No heat</source>
-        <translation>가열 안 됨</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="35" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="662" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="35" />
-        <source>Listen to the fan</source>
-        <translation>팬 소리를 들어보세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="36" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="665" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="36" />
-        <source>Watch the drum</source>
-        <translation>드럼을 지켜보세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="37" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="37" />
-        <source>Does the drum turn faster?</source>
-        <translation>드럼이 더 빨리 도나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="38" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="632" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="38" />
-        <source>Yes, it does</source>
-        <translation>네, 더 빨리 돌아요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="39" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="675" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="39" />
-        <source>Stay beside the roaster</source>
-        <translation>로스터 곁에 계세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="40" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="678" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="40" />
-        <source>Burner off, a last look</source>
-        <translation>화력 끔, 마지막 확인</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="41" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="41" />
-        <source>Burner off in {0} s</source>
-        <translation>{0}초 뒤 화력 끔</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="42" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="679" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="42" />
-        <source>The probes keep climbing for a few seconds.</source>
-        <translation>프로브 온도가 몇 초 동안 계속 올라가요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="43" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="553" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="43" />
-        <source>Stop heating</source>
-        <translation>가열 중지</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="44" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="693" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="44" />
-        <source>Check stopped</source>
-        <translation>점검 중지됨</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="45" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="45" />
-        <source>TilauScope left the screen: the roaster was stopped.</source>
-        <translation>TilauScope 화면을 나가서 로스터를 멈췄어요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="46" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="652" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="46" />
-        <source>Reaching the roaster</source>
-        <translation>로스터에 연결하는 중</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="47" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="653" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="47" />
-        <source>The burner is switched off before anything else.</source>
-        <translation>다른 무엇보다 먼저 화력을 꺼요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="48" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="655" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="48" />
-        <source>Leave the roaster alone for a moment</source>
-        <translation>잠시 로스터를 건드리지 마세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="49" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="656" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="49" />
-        <source>TilauScope checks that every reading arrives and makes sense.</source>
-        <translation>TilauScope가 모든 측정값이 도착하고 타당한지 확인해요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="50" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="831" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="50" />
-        <source>{0} of {1} readings</source>
-        <translation>{1}개 중 {0}개 측정값</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="51" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="51" />
-        <source>Is the drum empty?</source>
-        <translation>드럼이 비어 있나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="52" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="52" />
-        <source>TilauScope heats it at {0} % for one minute, to see the temperature climb. Stay beside the roaster.</source>
-        <translation>TilauScope가 {0} %로 1분 동안 가열해 온도가 올라가는지 봐요. 로스터 곁에 계세요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="53" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="435" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="53" />
-        <source>Skip heat</source>
-        <translation>가열 건너뛰기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="54" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="54" />
-        <source>It is empty, warm it up</source>
-        <translation>비어 있어요, 가열하기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="55" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="681" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="55" />
-        <source>Letting go of the roaster</source>
-        <translation>로스터 연결 해제 중</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="56" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="682" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="56" />
-        <source>Burner off. The link is closing.</source>
-        <translation>화력 끔. 연결을 닫는 중이에요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="57" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="57" />
-        <source>Share the report</source>
-        <translation>보고서 공유</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="58" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="699" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="58" />
-        <source>It works, heat not tested</source>
-        <translation>작동해요, 가열은 테스트 안 함</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="59" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="700" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="59" />
-        <source>Your roaster is ready</source>
-        <translation>로스터가 준비됐어요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="60" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="683" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="60" />
-        <source>Burner off, link closed.</source>
-        <translation>화력 끔, 연결 닫힘.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="61" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="61" />
-        <source>The roaster is already hot: let it cool to test the heat.</source>
-        <translation>로스터가 이미 뜨거워요: 가열을 테스트하려면 식히세요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="62" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="62" />
-        <source>Touch a part of the roaster to compare it with last time.</source>
-        <translation>로스터의 부품을 눌러 지난번과 비교하세요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="63" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="63" />
-        <source>Touch a part of the roaster to see its measures.</source>
-        <translation>로스터의 부품을 눌러 측정값을 보세요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="64" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="776" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="64" />
-        <source>Time to connect</source>
-        <translation>연결에 걸린 시간</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="65" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="777" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="65" />
-        <source>Readings lost</source>
-        <translation>놓친 측정값</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="66" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="778" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="66" />
-        <source>Beans minus drum, at rest</source>
-        <translation>원두 - 드럼, 정지 시</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="67" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="779" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="67" />
-        <source>Beans minus room, at rest</source>
-        <translation>원두 - 실내, 정지 시</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="68" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="780" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="68" />
-        <source>Drum minus room, at rest</source>
-        <translation>드럼 - 실내, 정지 시</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="69" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="781" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="69" />
-        <source>Air order to report</source>
-        <translation>공기 명령부터 보고까지</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="70" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="782" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="70" />
-        <source>Beans, rise when heated</source>
-        <translation>원두, 가열 시 상승</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="71" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="783" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="71" />
-        <source>Drum, rise when heated</source>
-        <translation>드럼, 가열 시 상승</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="72" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="784" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="72" />
-        <source>Burner on to first rise</source>
-        <translation>화력 켜짐부터 첫 상승까지</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="73" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="808" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="73" />
-        <source>Bean probe</source>
-        <translation>원두 프로브</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="74" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="810" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="341" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="74" />
-        <source>Heat</source>
-        <translation>가열</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="75" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="817" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="75" />
-        <source>not tested</source>
-        <translation>테스트 안 함</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="76" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="709" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="76" />
-        <source>Back to the result</source>
-        <translation>결과로 돌아가기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="77" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="820" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="77" />
-        <source>answered, then went silent</source>
-        <translation>응답 후 침묵</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="78" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="822" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="78" />
-        <source>answers, but its burner does not go to 0</source>
-        <translation>응답하지만 화력이 0으로 내려가지 않아요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="79" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="826" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="79" />
-        <source>answers in {0} s, burner off confirmed</source>
-        <translation>{0}초 안에 응답, 화력 끔 확인</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="80" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="829" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="80" />
-        <source>no answer</source>
-        <translation>응답 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="81" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="833" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="81" />
-        <source>all at zero</source>
-        <translation>모두 0</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="82" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="834" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="82" />
-        <source>always equal to the other probe</source>
-        <translation>항상 다른 프로브와 같음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="83" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="835" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="83" />
-        <source>does not follow the heat</source>
-        <translation>가열을 따라가지 않음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="84" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="836" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="84" />
-        <source>roaster still warm</source>
-        <translation>로스터가 아직 따뜻함</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="85" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="839" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="85" />
-        <source>{0} from the room</source>
-        <translation>실내와 {0} 차이</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="86" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="841" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="86" />
-        <source>{0} from the drum probe</source>
-        <translation>드럼 프로브와 {0} 차이</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="87" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="845" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="87" />
-        <source>received in {0} s, noticed by you</source>
-        <translation>{0}초 안에 수신, 변화를 느낌</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="88" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="847" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="88" />
-        <source>noticed by you</source>
-        <translation>변화를 느낌</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="89" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="849" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="89" />
-        <source>received in {0} s, not noticed</source>
-        <translation>{0}초 안에 수신, 변화를 못 느낌</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="90" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="851" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="90" />
-        <source>noticed by you, the roaster still reports {0}</source>
-        <translation>변화를 느낌, 로스터는 아직 {0} 보고</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="91" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="852" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="91" />
-        <source>no change</source>
-        <translation>변화 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="92" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="854" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="92" />
-        <source>skipped</source>
-        <translation>건너뜀</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="93" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="856" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="93" />
-        <source>stopped before the end</source>
-        <translation>끝나기 전에 중지됨</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="94" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="858" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="94" />
-        <source>not tested, the roaster is already hot</source>
-        <translation>테스트 안 함, 로스터가 이미 뜨거워요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="95" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="860" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="95" />
-        <source>beans {0}</source>
-        <translation>원두 {0}</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="96" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="861" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="96" />
-        <source>beans {0}, drum {1}</source>
-        <translation>원두 {0}, 드럼 {1}</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="97" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="870" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="97" />
-        <source>Turn Bluetooth on, then test again</source>
-        <translation>Bluetooth를 켠 다음 다시 테스트하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="98" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="98" />
-        <source>This roaster is linked by Bluetooth and it is off.</source>
-        <translation>이 로스터는 Bluetooth로 연결되는데 Bluetooth가 꺼져 있어요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="99" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="99" />
-        <source>Switch the roaster on, close to you</source>
-        <translation>로스터를 켜고 가까이 두세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="100" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="877" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="100" />
-        <source>Bluetooth works but the roaster did not answer. Close any other app, phone or tablet using it, then test again.</source>
-        <translation>Bluetooth는 작동하지만 로스터가 응답하지 않았어요. 이를 사용 중인 다른 앱, 휴대폰, 태블릿을 닫은 뒤 다시 테스트하세요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="101" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="824" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="101" />
-        <source>answers in {0} s, box version {1}</source>
-        <translation>{0}초 안에 응답, 박스 버전 {1}</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="102" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="883" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="102" />
-        <source>Update the box, then test again</source>
-        <translation>박스를 업데이트한 뒤 다시 테스트하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="103" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="884" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="103" />
-        <source>Your box runs version {0}. On newer Skywalker V1 roasters, versions before {1} can make the heat cut out.</source>
-        <translation>사용 중인 박스의 버전은 {0}이에요. 최신 Skywalker V1에서는 {1} 이전 버전을 쓰면 가열이 끊길 수 있어요.</translation>
-    </message>
-    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="104" />
         <location filename="../../mobile/i18n_pages/devices.py" line="104" />
         <location filename="../tilauscope/box_version_card.py" line="91" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="104" />
         <source>Update the box on your roaster</source>
         <translation>로스터의 박스를 업데이트하세요</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="105" />
-        <location filename="../tilauscope/box_version_card.py" line="105" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="105" />
-        <source>On newer Skywalker V1 roasters, this version can make the heat cut out.</source>
-        <translation>최신 Skywalker V1에서는 이 버전을 쓰면 가열이 끊길 수 있어요.</translation>
-    </message>
-    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="106" />
         <location filename="../../mobile/i18n_pages/devices.py" line="106" />
         <location filename="../tilauscope/box_version_card.py" line="99" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="106" />
         <source>Your box</source>
         <translation>현재 박스</translation>
     </message>
     <message>
         <location filename="../../mobile/i18n_pages/devices.py" line="107" />
-        <location filename="../tilauscope/box_version_card.py" line="101" />
         <location filename="../../mobile/i18n_pages/devices.py" line="107" />
+        <location filename="../tilauscope/box_version_card.py" line="101" />
         <source>Needed</source>
         <translation>필요 버전</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="105" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="105" />
+        <location filename="../tilauscope/box_version_card.py" line="105" />
+        <source>On newer Skywalker V1 roasters, this version can make the heat cut out.</source>
+        <translation>최신 Skywalker V1에서는 이 버전을 쓰면 가열이 끊길 수 있어요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="108" />
         <location filename="../../mobile/i18n_pages/devices.py" line="108" />
         <location filename="../tilauscope/roaster_check_dialog.py" line="735" />
         <location filename="../tilauscope/box_version_card.py" line="113" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="108" />
         <source>See how</source>
         <translation>방법 보기</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="109" />
-        <location filename="../tilauscope/box_version_card.py" line="115" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="109" />
-        <source>Don't show again</source>
-        <translation>다시 표시 안 함</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="110" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="110" />
-        <source>Bring the roaster closer, then test again</source>
-        <translation>로스터를 가까이 가져간 뒤 다시 테스트하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="111" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="888" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="111" />
-        <source>The link was lost during the check. In a roast, the temperatures would stop.</source>
-        <translation>점검 중 연결이 끊겼어요. 로스팅 중이었다면 온도 측정이 멈췄을 거예요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="112" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="890" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="112" />
-        <source>Switch the roaster off now, then on again</source>
-        <translation>로스터를 지금 끄고 다시 켜세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="113" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="891" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="113" />
-        <source>It still reports heat after the order to stop heating. Do not roast until this check passes.</source>
-        <translation>가열 중지 명령 후에도 아직 가열 중으로 보고해요. 이 점검을 통과할 때까지 로스팅하지 마세요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="114" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="931" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="893" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="114" />
-        <source>Switch the roaster off and on, then test again</source>
-        <translation>로스터를 껐다 켠 뒤 다시 테스트하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="115" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="115" />
-        <source>The roaster did not answer in time, so TilauScope let go of it and sent nothing else.</source>
-        <translation>로스터가 제때 응답하지 않아 TilauScope가 연결을 해제했고 다른 명령은 보내지 않았어요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="116" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="897" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="116" />
-        <source>Check the cable between the box and the roaster</source>
-        <translation>인터페이스 박스와 로스터 사이 케이블을 확인하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="117" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="898" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="117" />
-        <source>The box answers but every temperature reads zero: no roaster behind it. The roaster must be on, and the cable of the box must carry power and data.</source>
-        <translation>인터페이스 박스가 응답하지만 모든 온도가 0이에요: 뒤에 로스터가 없어요. 로스터가 켜져 있어야 하고, 박스의 케이블은 전원과 데이터를 모두 전달해야 해요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="118" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="901" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="118" />
-        <source>Check the bean probe and its cable</source>
-        <translation>원두 프로브와 케이블을 확인하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="119" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="119" />
-        <source>The roaster answers but no bean temperature comes.</source>
-        <translation>로스터가 응답하지만 원두 온도가 들어오지 않아요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="120" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="905" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="120" />
-        <source>Check the drum probe and its cable</source>
-        <translation>드럼 프로브와 케이블을 확인하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="121" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="121" />
-        <source>This roaster has a drum probe but no value came from it.</source>
-        <translation>이 로스터에는 드럼 프로브가 있지만 값이 들어오지 않았어요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="122" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="909" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="122" />
-        <source>Check the cable, or bring the roaster closer</source>
-        <translation>케이블을 확인하거나 로스터를 가까이 두세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="123" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="910" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="123" />
-        <source>Only {0} readings of {1} arrived: the curve would have holes.</source>
-        <translation>{1}개 중 {0}개 측정값만 도착했어요: 곡선에 빈 구간이 생겼을 거예요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="124" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="124" />
-        <source>Check the cables of the two probes</source>
-        <translation>두 프로브의 케이블을 확인하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="125" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="914" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="125" />
-        <source>Beans and drum always read the same: one probe is probably read twice.</source>
-        <translation>원두와 드럼이 항상 같은 값이에요: 한 프로브를 두 번 읽고 있을 가능성이 커요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="126" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="916" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="126" />
-        <source>Check that this probe is in place and connected</source>
-        <translation>이 프로브가 제자리에 있고 연결되어 있는지 확인하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="127" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="917" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="127" />
-        <source>The other probe climbed with the heat, this one moved by {0}.</source>
-        <translation>다른 프로브는 가열에 따라 올랐고, 이 프로브는 {0} 움직였어요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="128" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="924" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="920" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="128" />
-        <source>Was the roaster used in the last hour?</source>
-        <translation>지난 1시간 안에 로스터를 사용했나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="129" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="921" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="129" />
-        <source>If so, let it cool and test again. If not, this probe reads {0} away from the room temperature.</source>
-        <translation>그랬다면 식힌 뒤 다시 테스트하세요. 아니라면 이 프로브는 실내 온도와 {0} 차이가 나요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="130" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="925" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="130" />
-        <source>If so, let it cool and test again. If not, one of the two probes is off: at rest, beans read {0} from the drum.</source>
-        <translation>그랬다면 식힌 뒤 다시 테스트하세요. 아니라면 두 프로브 중 하나가 어긋나 있어요: 정지 상태에서 원두가 드럼과 {0} 차이를 보여요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="131" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="929" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="131" />
-        <source>Test again, and watch the value the roaster reports</source>
-        <translation>다시 테스트하고 로스터가 보고하는 값을 지켜보세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="132" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="930" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="132" />
-        <source>You noticed the change but the roaster still reports the old level.</source>
-        <translation>변화는 알아챘지만 로스터는 아직 이전 수준을 보고해요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="133" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="932" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="133" />
-        <source>The order went out but nothing changed for you. Heat was not tested: never heat without air and a turning drum.</source>
-        <translation>명령은 전달됐지만 변화를 느끼지 못했어요. 가열은 테스트하지 않았어요: 공기가 없거나 드럼이 돌지 않으면 절대 가열하지 마세요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="134" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="934" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="134" />
-        <source>Check that the burner is allowed to heat on the roaster</source>
-        <translation>로스터에서 화력 가열이 허용되어 있는지 확인하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="135" />
-        <location filename="../tilauscope/roaster_check_dialog.py" line="935" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="135" />
-        <source>The burner was on for a minute and no temperature climbed.</source>
-        <translation>화력이 1분 동안 켜져 있었지만 온도가 올라가지 않았어요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/devices.py" line="136" />
-        <location filename="../tilauscope/device_setup/dialog.py" line="337" />
-        <location filename="../../mobile/i18n_pages/devices.py" line="136" />
-        <source>Check the roaster</source>
-        <translation>로스터 점검하기</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/devices.py" line="3275" />
+        <location filename="../tilauscope/devices.py" line="3382" />
         <location filename="../tilauscope/box_version_card.py" line="114" />
         <source>Later</source>
         <translation>나중에</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="109" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="109" />
+        <location filename="../tilauscope/box_version_card.py" line="115" />
+        <source>Don't show again</source>
+        <translation>다시 표시 안 함</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="305" />
         <source>ROASTER CHECK</source>
         <translation>로스터 점검</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="24" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="24" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="808" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="338" />
+        <source>Link</source>
+        <translation>연결</translation>
     </message>
     <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="339" />
@@ -33588,6 +32758,14 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <location filename="../tilauscope/roaster_check_dialog.py" line="340" />
         <source>Controls</source>
         <translation type="unfinished">통제 수단</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="74" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="74" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="810" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="341" />
+        <source>Heat</source>
+        <translation>가열</translation>
     </message>
     <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="366" />
@@ -33660,6 +32838,13 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation type="unfinished">아니요</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="53" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="53" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="435" />
+        <source>Skip heat</source>
+        <translation>가열 건너뛰기</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="436" />
         <source>Warm it up</source>
         <translation>가열하기</translation>
@@ -33688,6 +32873,13 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>보고서를 거기에 저장할 수 없어요. 다른 폴더를 고르세요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="43" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="43" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="553" />
+        <source>Stop heating</source>
+        <translation>가열 중지</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="614" />
         <source>Bean probe: {0} of {1}</source>
         <translation>원두 프로브: {1}개 중 {0}</translation>
@@ -33703,6 +32895,13 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation type="unfinished">예, 들려요</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="38" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="38" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="632" />
+        <source>Yes, it does</source>
+        <translation>네, 더 빨리 돌아요</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="648" />
         <source>Empty the drum, switch the roaster on</source>
         <translation>드럼을 비우고 로스터를 켜세요</translation>
@@ -33713,9 +32912,51 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>점검은 약 3분 걸려요. 허락하기 전까지 화력은 꺼져 있어요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="46" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="46" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="652" />
+        <source>Reaching the roaster</source>
+        <translation>로스터에 연결하는 중</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="47" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="47" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="653" />
+        <source>The burner is switched off before anything else.</source>
+        <translation>다른 무엇보다 먼저 화력을 꺼요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="48" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="48" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="655" />
+        <source>Leave the roaster alone for a moment</source>
+        <translation>잠시 로스터를 건드리지 마세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="49" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="49" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="656" />
+        <source>TilauScope checks that every reading arrives and makes sense.</source>
+        <translation>TilauScope가 모든 측정값이 도착하고 타당한지 확인해요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="35" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="35" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="662" />
+        <source>Listen to the fan</source>
+        <translation>팬 소리를 들어보세요</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="663" />
         <source>TilauScope raises the air from {0} to {1}, then puts it back.</source>
         <translation>TilauScope가 공기를 {0}에서 {1}로 올렸다가 되돌려요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="36" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="36" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="665" />
+        <source>Watch the drum</source>
+        <translation>드럼을 지켜보세요</translation>
     </message>
     <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="666" />
@@ -33733,14 +32974,63 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>화력이 켜지고 각 프로브가 따라가는지 확실히 하는 유일한 방법이에요. 드럼은 비워 두고 로스터 곁에 계세요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="39" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="39" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="675" />
+        <source>Stay beside the roaster</source>
+        <translation>로스터 곁에 계세요</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="676" />
         <source>Burner at {0}, drum empty.</source>
         <translation>화력 {0}, 드럼 비움.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="40" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="40" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="678" />
+        <source>Burner off, a last look</source>
+        <translation>화력 끔, 마지막 확인</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="42" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="42" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="679" />
+        <source>The probes keep climbing for a few seconds.</source>
+        <translation>프로브 온도가 몇 초 동안 계속 올라가요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="55" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="55" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="681" />
+        <source>Letting go of the roaster</source>
+        <translation>로스터 연결 해제 중</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="56" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="56" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="682" />
+        <source>Burner off. The link is closing.</source>
+        <translation>화력 끔. 연결을 닫는 중이에요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="60" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="60" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="683" />
+        <source>Burner off, link closed.</source>
+        <translation>화력 끔, 연결 닫힘.</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="691" />
         <source>Not ready yet</source>
         <translation type="unfinished">아직 준비 안 됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="44" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="44" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="693" />
+        <source>Check stopped</source>
+        <translation>점검 중지됨</translation>
     </message>
     <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="695" />
@@ -33753,6 +33043,27 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>로스터 값이 정확하게 읽혀요</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="58" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="58" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="699" />
+        <source>It works, heat not tested</source>
+        <translation>작동해요, 가열은 테스트 안 함</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="59" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="59" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="700" />
+        <source>Your roaster is ready</source>
+        <translation>로스터가 준비됐어요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="76" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="76" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="709" />
+        <source>Back to the result</source>
+        <translation>결과로 돌아가기</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="766" />
         <source>Today</source>
         <translation type="unfinished">오늘</translation>
@@ -33761,6 +33072,69 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <location filename="../tilauscope/roaster_check_dialog.py" line="767" />
         <source>Last good check ({0})</source>
         <translation>지난 정상 점검 ({0})</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="64" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="64" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="776" />
+        <source>Time to connect</source>
+        <translation>연결에 걸린 시간</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="65" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="65" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="777" />
+        <source>Readings lost</source>
+        <translation>놓친 측정값</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="66" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="66" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="778" />
+        <source>Beans minus drum, at rest</source>
+        <translation>원두 - 드럼, 정지 시</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="67" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="67" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="779" />
+        <source>Beans minus room, at rest</source>
+        <translation>원두 - 실내, 정지 시</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="68" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="68" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="780" />
+        <source>Drum minus room, at rest</source>
+        <translation>드럼 - 실내, 정지 시</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="69" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="69" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="781" />
+        <source>Air order to report</source>
+        <translation>공기 명령부터 보고까지</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="70" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="70" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="782" />
+        <source>Beans, rise when heated</source>
+        <translation>원두, 가열 시 상승</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="71" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="71" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="783" />
+        <source>Drum, rise when heated</source>
+        <translation>드럼, 가열 시 상승</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="72" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="72" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="784" />
+        <source>Burner on to first rise</source>
+        <translation>화력 켜짐부터 첫 상승까지</translation>
     </message>
     <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="799" />
@@ -33783,14 +33157,196 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>모니터링이 시작되지 않았어요. 열린 로스팅을 저장하거나 버린 뒤 다시 시도하세요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="73" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="73" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="808" />
+        <source>Bean probe</source>
+        <translation>원두 프로브</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="25" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="25" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="809" />
+        <source>Drum probe</source>
+        <translation>드럼 프로브</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="809" />
         <source>Air</source>
         <translation type="unfinished">공기</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="75" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="75" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="817" />
+        <source>not tested</source>
+        <translation>테스트 안 함</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="77" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="77" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="820" />
+        <source>answered, then went silent</source>
+        <translation>응답 후 침묵</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="78" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="78" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="822" />
+        <source>answers, but its burner does not go to 0</source>
+        <translation>응답하지만 화력이 0으로 내려가지 않아요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="101" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="101" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="824" />
+        <source>answers in {0} s, box version {1}</source>
+        <translation>{0}초 안에 응답, 박스 버전 {1}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="79" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="79" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="826" />
+        <source>answers in {0} s, burner off confirmed</source>
+        <translation>{0}초 안에 응답, 화력 끔 확인</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="828" />
         <source>answers in {0} s</source>
         <translation>{0}초 안에 응답</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="80" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="80" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="829" />
+        <source>no answer</source>
+        <translation>응답 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="50" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="50" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="831" />
+        <source>{0} of {1} readings</source>
+        <translation>{1}개 중 {0}개 측정값</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="81" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="81" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="833" />
+        <source>all at zero</source>
+        <translation>모두 0</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="82" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="82" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="834" />
+        <source>always equal to the other probe</source>
+        <translation>항상 다른 프로브와 같음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="83" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="83" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="835" />
+        <source>does not follow the heat</source>
+        <translation>가열을 따라가지 않음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="84" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="84" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="836" />
+        <source>roaster still warm</source>
+        <translation>로스터가 아직 따뜻함</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="85" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="85" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="839" />
+        <source>{0} from the room</source>
+        <translation>실내와 {0} 차이</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="86" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="86" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="841" />
+        <source>{0} from the drum probe</source>
+        <translation>드럼 프로브와 {0} 차이</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="87" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="87" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="845" />
+        <source>received in {0} s, noticed by you</source>
+        <translation>{0}초 안에 수신, 변화를 느낌</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="88" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="88" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="847" />
+        <source>noticed by you</source>
+        <translation>변화를 느낌</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="89" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="89" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="849" />
+        <source>received in {0} s, not noticed</source>
+        <translation>{0}초 안에 수신, 변화를 못 느낌</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="90" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="90" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="851" />
+        <source>noticed by you, the roaster still reports {0}</source>
+        <translation>변화를 느낌, 로스터는 아직 {0} 보고</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="91" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="91" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="852" />
+        <source>no change</source>
+        <translation>변화 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="92" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="92" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="854" />
+        <source>skipped</source>
+        <translation>건너뜀</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="93" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="93" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="856" />
+        <source>stopped before the end</source>
+        <translation>끝나기 전에 중지됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="94" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="94" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="858" />
+        <source>not tested, the roaster is already hot</source>
+        <translation>테스트 안 함, 로스터가 이미 뜨거워요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="95" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="95" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="860" />
+        <source>beans {0}</source>
+        <translation>원두 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="96" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="96" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="861" />
+        <source>beans {0}, drum {1}</source>
+        <translation>원두 {0}, 드럼 {1}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="97" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="97" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="870" />
+        <source>Turn Bluetooth on, then test again</source>
+        <translation>Bluetooth를 켠 다음 다시 테스트하세요</translation>
     </message>
     <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="871" />
@@ -33813,6 +33369,13 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>로스터를 켜고 이 컴퓨터 가까이 두세요</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="100" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="100" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="877" />
+        <source>Bluetooth works but the roaster did not answer. Close any other app, phone or tablet using it, then test again.</source>
+        <translation>Bluetooth는 작동하지만 로스터가 응답하지 않았어요. 이를 사용 중인 다른 앱, 휴대폰, 태블릿을 닫은 뒤 다시 테스트하세요.</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="880" />
         <source>Plug the USB cable in, or choose its port in Devices</source>
         <translation>USB 케이블을 꽂거나 장치에서 포트를 고르세요</translation>
@@ -33823,9 +33386,52 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>이 로스터에 지정된 USB 포트가 지금 이 컴퓨터에 없어요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="102" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="102" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="883" />
+        <source>Update the box, then test again</source>
+        <translation>박스를 업데이트한 뒤 다시 테스트하세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="103" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="103" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="884" />
+        <source>Your box runs version {0}. On newer Skywalker V1 roasters, versions before {1} can make the heat cut out.</source>
+        <translation>사용 중인 박스의 버전은 {0}이에요. 최신 Skywalker V1에서는 {1} 이전 버전을 쓰면 가열이 끊길 수 있어요.</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="887" />
         <source>Bring the roaster and the computer closer, then test again</source>
         <translation>로스터와 컴퓨터를 가까이 두고 다시 테스트하세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="111" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="111" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="888" />
+        <source>The link was lost during the check. In a roast, the temperatures would stop.</source>
+        <translation>점검 중 연결이 끊겼어요. 로스팅 중이었다면 온도 측정이 멈췄을 거예요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="112" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="112" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="890" />
+        <source>Switch the roaster off now, then on again</source>
+        <translation>로스터를 지금 끄고 다시 켜세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="113" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="113" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="891" />
+        <source>It still reports heat after the order to stop heating. Do not roast until this check passes.</source>
+        <translation>가열 중지 명령 후에도 아직 가열 중으로 보고해요. 이 점검을 통과할 때까지 로스팅하지 마세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="114" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="114" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="931" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="893" />
+        <source>Switch the roaster off and on, then test again</source>
+        <translation>로스터를 껐다 켠 뒤 다시 테스트하세요</translation>
     </message>
     <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="894" />
@@ -33833,9 +33439,37 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>온도가 들어오지 않았어요. 다시 발생하면 장치에서 고른 포트와 로스터를 확인하세요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="116" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="116" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="897" />
+        <source>Check the cable between the box and the roaster</source>
+        <translation>인터페이스 박스와 로스터 사이 케이블을 확인하세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="117" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="117" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="898" />
+        <source>The box answers but every temperature reads zero: no roaster behind it. The roaster must be on, and the cable of the box must carry power and data.</source>
+        <translation>인터페이스 박스가 응답하지만 모든 온도가 0이에요: 뒤에 로스터가 없어요. 로스터가 켜져 있어야 하고, 박스의 케이블은 전원과 데이터를 모두 전달해야 해요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="118" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="118" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="901" />
+        <source>Check the bean probe and its cable</source>
+        <translation>원두 프로브와 케이블을 확인하세요</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="902" />
         <source>The roaster answers but no bean temperature comes. If the probe is fine, check the channel chosen for it in Devices.</source>
         <translation>로스터가 응답하지만 원두 온도가 들어오지 않아요. 프로브가 정상이면 장치에서 고른 채널을 확인하세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="120" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="120" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="905" />
+        <source>Check the drum probe and its cable</source>
+        <translation>드럼 프로브와 케이블을 확인하세요</translation>
     </message>
     <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="906" />
@@ -33843,9 +33477,101 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>이 로스터에는 드럼 프로브가 있지만 값이 들어오지 않았어요. 프로브가 정상이면 장치에서 고른 채널을 확인하세요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="122" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="122" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="909" />
+        <source>Check the cable, or bring the roaster closer</source>
+        <translation>케이블을 확인하거나 로스터를 가까이 두세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="123" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="123" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="910" />
+        <source>Only {0} readings of {1} arrived: the curve would have holes.</source>
+        <translation>{1}개 중 {0}개 측정값만 도착했어요: 곡선에 빈 구간이 생겼을 거예요.</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/roaster_check_dialog.py" line="913" />
         <source>Check the channels of the two probes in Devices</source>
         <translation>장치에서 두 프로브의 채널을 확인하세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="125" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="125" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="914" />
+        <source>Beans and drum always read the same: one probe is probably read twice.</source>
+        <translation>원두와 드럼이 항상 같은 값이에요: 한 프로브를 두 번 읽고 있을 가능성이 커요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="126" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="126" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="916" />
+        <source>Check that this probe is in place and connected</source>
+        <translation>이 프로브가 제자리에 있고 연결되어 있는지 확인하세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="127" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="127" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="917" />
+        <source>The other probe climbed with the heat, this one moved by {0}.</source>
+        <translation>다른 프로브는 가열에 따라 올랐고, 이 프로브는 {0} 움직였어요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="128" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="128" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="924" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="920" />
+        <source>Was the roaster used in the last hour?</source>
+        <translation>지난 1시간 안에 로스터를 사용했나요?</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="129" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="129" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="921" />
+        <source>If so, let it cool and test again. If not, this probe reads {0} away from the room temperature.</source>
+        <translation>그랬다면 식힌 뒤 다시 테스트하세요. 아니라면 이 프로브는 실내 온도와 {0} 차이가 나요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="130" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="130" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="925" />
+        <source>If so, let it cool and test again. If not, one of the two probes is off: at rest, beans read {0} from the drum.</source>
+        <translation>그랬다면 식힌 뒤 다시 테스트하세요. 아니라면 두 프로브 중 하나가 어긋나 있어요: 정지 상태에서 원두가 드럼과 {0} 차이를 보여요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="131" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="131" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="929" />
+        <source>Test again, and watch the value the roaster reports</source>
+        <translation>다시 테스트하고 로스터가 보고하는 값을 지켜보세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="132" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="132" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="930" />
+        <source>You noticed the change but the roaster still reports the old level.</source>
+        <translation>변화는 알아챘지만 로스터는 아직 이전 수준을 보고해요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="133" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="133" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="932" />
+        <source>The order went out but nothing changed for you. Heat was not tested: never heat without air and a turning drum.</source>
+        <translation>명령은 전달됐지만 변화를 느끼지 못했어요. 가열은 테스트하지 않았어요: 공기가 없거나 드럼이 돌지 않으면 절대 가열하지 마세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="134" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="134" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="934" />
+        <source>Check that the burner is allowed to heat on the roaster</source>
+        <translation>로스터에서 화력 가열이 허용되어 있는지 확인하세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="135" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="135" />
+        <location filename="../tilauscope/roaster_check_dialog.py" line="935" />
+        <source>The burner was on for a minute and no temperature climbed.</source>
+        <translation>화력이 1분 동안 켜져 있었지만 온도가 올라가지 않았어요.</translation>
     </message>
     <message>
         <location filename="../tilauscope/link_lost_banner.py" line="105" />
@@ -34079,7 +33805,7 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>배출 문</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="3271" />
+        <location filename="../tilauscope/devices.py" line="3378" />
         <location filename="../tilauscope/devices.py" line="449" />
         <source>BEANCAVE SETTINGS</source>
         <translation>BEANCAVE 설정</translation>
@@ -34161,13 +33887,13 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>— 로스터 모델 선택 —</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2944" />
+        <location filename="../tilauscope/devices.py" line="3047" />
         <location filename="../tilauscope/devices.py" line="688" />
         <source>Machine Profile</source>
         <translation>기기 프로필</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2947" />
+        <location filename="../tilauscope/devices.py" line="3050" />
         <location filename="../tilauscope/devices.py" line="691" />
         <source>Model:</source>
         <translation>모델:</translation>
@@ -34238,7 +33964,7 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>라벨 QR 코드를 휴대폰으로 스캔할 때 쓰는 읽기 전용 기록 서버의 포트 (http://tilauscope.local:포트). 인쇄된 라벨에 포함되므로 다른 서비스와 충돌할 때만 변경하세요. 다시 시작한 후 적용됩니다. 기본값: 8123.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1384" />
+        <location filename="../tilauscope/devices.py" line="1404" />
         <location filename="../tilauscope/devices.py" line="795" />
         <location filename="../tilauscope/devices.py" line="766" />
         <source>Port:</source>
@@ -34270,9 +33996,9 @@ Check the printer is on and the roll is loaded, then try again.</source>
         <translation>휴대폰 페어링…</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1057" />
-        <location filename="../tilauscope/devices.py" line="1029" />
-        <location filename="../tilauscope/devices.py" line="1004" />
+        <location filename="../tilauscope/devices.py" line="1077" />
+        <location filename="../tilauscope/devices.py" line="1049" />
+        <location filename="../tilauscope/devices.py" line="1024" />
         <location filename="../tilauscope/devices.py" line="982" />
         <location filename="../tilauscope/devices.py" line="956" />
         <location filename="../tilauscope/devices.py" line="934" />
@@ -34353,536 +34079,581 @@ Check the printer is on and the roll is loaded, then try again.</source>
     </message>
     <message>
         <location filename="../tilauscope/devices.py" line="989" />
+        <source>Key:</source>
+        <translation>키:</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="992" />
+        <source>32 hex characters from the DiFluid app</source>
+        <translation>DiFluid 앱의 16진수 32자</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="994" />
+        <source>Verify</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="1009" />
         <source>Water Quality</source>
         <translation>수질</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1014" />
+        <location filename="../tilauscope/devices.py" line="1034" />
         <source>Scale  (Bluetooth)</source>
         <translation>저울 (블루투스)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1036" />
+        <location filename="../tilauscope/devices.py" line="1056" />
         <source>Label Printer</source>
         <translation>라벨 프린터</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1078" />
+        <location filename="../tilauscope/devices.py" line="1098" />
         <source>Charge and Drop</source>
         <translation>투입과 배출</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1083" />
+        <location filename="../tilauscope/devices.py" line="1103" />
         <source>Charge is marked when bean temperature plunges as the beans go in (from above {0}). Drop is marked once bean temperature has fallen {2} from its peak and keeps falling, about 25 s after the beans come out, and placed back where they left (from 7 min and above {1}). These are the defaults for every roast; Roast Setup can change them for one roast.</source>
         <translation>원두 온도가 생두를 넣을 때 급락하면 투입이 표시됩니다 ({0} 이상에서). 배출은 원두 온도가 정점에서 {2} 떨어지고 계속 내려갈 때, 원두가 빠져나온 후 약 25초 뒤에 표시되며, 그 위치로 되돌려 놓습니다 (7분 이후, {1} 이상에서). 이 값은 모든 로스팅의 기본값이며, 로스팅 설정에서 한 번의 로스팅에 대해 변경할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1100" />
+        <location filename="../tilauscope/devices.py" line="1120" />
         <source>Enable automatic Charge detection &amp; marking</source>
         <translation>자동 투입 감지 및 표시 사용</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1103" />
+        <location filename="../tilauscope/devices.py" line="1123" />
         <source>Enable automatic Drop detection &amp; marking</source>
         <translation>자동 배출 감지 및 표시 사용</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1112" />
+        <location filename="../tilauscope/devices.py" line="1132" />
         <source>First Crack (FC)</source>
         <translation>1차 크랙 (FC)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1118" />
+        <location filename="../tilauscope/devices.py" line="1138" />
         <source>TilauScope calls first crack when bean temperature reaches the first-crack target set in Artisan → Phases. A burst of cracks heard at or above that target calls it sooner.</source>
         <translation>TilauScope는 원두 온도가 Artisan → Phases에서 설정한 1차 크랙 목표에 도달하면 1차 크랙을 판단합니다. 그 목표 이상에서 크랙이 연달아 들리면 더 빨리 판단합니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1131" />
+        <location filename="../tilauscope/devices.py" line="1151" />
         <source>FC Algorithm</source>
         <translation>FC 알고리즘</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1136" />
+        <location filename="../tilauscope/devices.py" line="1156" />
         <source>Enable automatic FC detection &amp; marking</source>
         <translation>자동 FC 감지 및 표시 사용</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1140" />
+        <location filename="../tilauscope/devices.py" line="1160" />
         <source>Marks first crack on bean temperature reaching the target, with a burst of cracks able to call it sooner.</source>
         <translation>원두 온도가 목표에 도달하면 1차 크랙을 표시하며, 크랙이 연달아 들리면 더 일찍 판단할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1163" />
+        <location filename="../tilauscope/devices.py" line="1183" />
         <source>How far bean temperature may sit either side of the first-crack target. Narrower trusts the target; wider gives a missed crack burst more room before first crack is marked anyway.</source>
         <translation>원두 온도가 1차 크랙 목표의 위아래로 얼마나 벗어나도 되는지 설정합니다. 좁히면 목표를 더 신뢰하고, 넓히면 크랙을 놓쳤을 때 1차 크랙이 표시되기 전 여유가 더 생깁니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1184" />
+        <location filename="../tilauscope/devices.py" line="1204" />
         <source>How many cracks must be heard inside the listening window to call first crack early, once the target is in reach.</source>
         <translation>목표 범위에 들어오면, 청취 구간 안에서 몇 번의 크랙이 들려야 1차 크랙을 일찍 판단할지 설정합니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1196" />
+        <location filename="../tilauscope/devices.py" line="1216" />
         <source>How long a crack keeps counting toward that total.</source>
         <translation>크랙 하나가 그 합계에 포함되는 시간.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1212" />
+        <location filename="../tilauscope/devices.py" line="1232" />
         <source>Temperature tolerance:</source>
         <translation>온도 허용 오차:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1216" />
+        <location filename="../tilauscope/devices.py" line="1236" />
         <source>Cracks to confirm:</source>
         <translation>확인할 크랙 수:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1219" />
+        <location filename="../tilauscope/devices.py" line="1239" />
         <source>Listening window:</source>
         <translation>청취 구간:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1229" />
+        <location filename="../tilauscope/devices.py" line="1249" />
         <source>Dry End (DE)</source>
         <translation>드라잉구간끝 (DE)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1231" />
+        <location filename="../tilauscope/devices.py" line="1251" />
         <source>DE Algorithm</source>
         <translation>DE 알고리즘</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1236" />
+        <location filename="../tilauscope/devices.py" line="1256" />
         <source>Enable automatic Dry End detection &amp; marking</source>
         <translation>자동 드라잉구간끝 감지 및 표시 사용</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1240" />
+        <location filename="../tilauscope/devices.py" line="1260" />
         <source>Thermodynamic multi-signal detection: RoR_BT/RoR_ET ratio convergence, Δgap slope, BT progress toward Dry End target set in Phases. Agtron is used as a bonus signal when a color device is configured.</source>
         <translation>열역학 다중 신호 감지: RoR_BT/RoR_ET 비율 수렴, Δgap 기울기, Phases에서 설정한 드라잉구간끝 목표를 향한 BT 진행. 색도계가 설정되어 있으면 Agtron을 보조 신호로 사용합니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1262" />
+        <location filename="../tilauscope/devices.py" line="1282" />
         <source>MQTT Broker</source>
         <translation>MQTT 브로커</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1277" />
+        <location filename="../tilauscope/devices.py" line="1297" />
         <source>TLS (encrypted)</source>
         <translation>TLS (암호화)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1280" />
+        <location filename="../tilauscope/devices.py" line="1300" />
         <source>Encrypts the link to the broker. The broker certificate must be issued by a recognised authority; a self-signed certificate is refused.</source>
         <translation>브로커와의 연결을 암호화합니다. 브로커 인증서는 공인 기관이 발급한 것이어야 하며, 자체 서명 인증서는 거부됩니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1311" />
+        <location filename="../tilauscope/devices.py" line="1331" />
         <source>Version spoken to the broker. Leave on v3.1.1 unless the broker requires otherwise.</source>
         <translation>브로커와 주고받는 버전입니다. 브로커에서 별도로 요구하지 않으면 v3.1.1을 그대로 두세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1366" />
-        <location filename="../tilauscope/devices.py" line="1336" />
-        <location filename="../tilauscope/devices.py" line="1327" />
+        <location filename="../tilauscope/devices.py" line="1386" />
+        <location filename="../tilauscope/devices.py" line="1356" />
+        <location filename="../tilauscope/devices.py" line="1347" />
         <source> s</source>
         <translation> 초</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1328" />
+        <location filename="../tilauscope/devices.py" line="1348" />
         <source>How long the broker is given to accept the connection before it is declared unreachable. A distant or encrypted broker needs more.</source>
         <translation>브로커가 연결을 수락할 때까지 기다리는 시간입니다. 이 시간이 지나면 연결 불가로 판단합니다. 먼 거리 또는 암호화된 브로커는 더 긴 시간이 필요합니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1337" />
+        <location filename="../tilauscope/devices.py" line="1357" />
         <source>Idle time after which the connection is checked. A short value detects a lost broker sooner but talks to it more often.</source>
         <translation>연결을 확인하기 전까지의 유휴 시간입니다. 짧게 설정하면 연결 끊김을 더 빨리 감지하지만 브로커와 더 자주 통신합니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1342" />
+        <location filename="../tilauscope/devices.py" line="1362" />
         <source>Keepalive:</source>
         <translation>Keepalive:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1369" />
+        <location filename="../tilauscope/devices.py" line="1389" />
         <source>off</source>
         <translation>끔</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1371" />
+        <location filename="../tilauscope/devices.py" line="1391" />
         <source>How often a reading is requested from the gateway. Below 10 seconds the network cannot keep up, so 10 seconds is used instead.</source>
         <translation>게이트웨이에서 측정값을 요청하는 주기입니다. 10초 미만이면 네트워크가 따라가지 못하므로 대신 10초가 사용됩니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1378" />
+        <location filename="../tilauscope/devices.py" line="1398" />
         <source>Test Connection</source>
         <translation>연결 테스트</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1383" />
+        <location filename="../tilauscope/devices.py" line="1403" />
         <source>Broker URL:</source>
         <translation>브로커 URL:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1385" />
+        <location filename="../tilauscope/devices.py" line="1405" />
         <source>Protocol:</source>
         <translation>프로토콜:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1386" />
+        <location filename="../tilauscope/devices.py" line="1406" />
         <source>Topic:</source>
         <translation>토픽:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1387" />
+        <location filename="../tilauscope/devices.py" line="1407" />
         <source>Username:</source>
         <translation>사용자 이름:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1388" />
+        <location filename="../tilauscope/devices.py" line="1408" />
         <source>Password:</source>
         <translation>비밀번호:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1389" />
+        <location filename="../tilauscope/devices.py" line="1409" />
         <source>Timeout:</source>
         <translation>제한 시간:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1390" />
+        <location filename="../tilauscope/devices.py" line="1410" />
         <source>Poll request topic:</source>
         <translation>조회 요청 토픽:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1391" />
+        <location filename="../tilauscope/devices.py" line="1411" />
         <source>Poll every:</source>
         <translation>조회 주기:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1402" />
+        <location filename="../tilauscope/devices.py" line="1422" />
         <source>AI Provider</source>
         <translation>AI 제공자</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1403" />
+        <location filename="../tilauscope/devices.py" line="1423" />
         <source>AI Configuration</source>
         <translation>AI 설정</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1413" />
+        <location filename="../tilauscope/devices.py" line="1433" />
         <source>Configure AI Provider…</source>
         <translation>AI 제공자 설정…</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1424" />
+        <location filename="../tilauscope/devices.py" line="1444" />
         <source>Privacy</source>
         <translation>개인정보</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1425" />
+        <location filename="../tilauscope/devices.py" line="1445" />
         <source>What leaves this computer</source>
         <translation>이 컴퓨터에서 나가는 데이터</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1429" />
+        <location filename="../tilauscope/devices.py" line="1449" />
         <source>What leaves this computer does so only after you have been told, once, who receives it. You can ask to be told again.</source>
         <translation>이 컴퓨터에서 나가는 데이터는 누가 받는지 한 번 안내한 후에만 전송됩니다. 다시 안내받기를 요청할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1438" />
+        <location filename="../tilauscope/devices.py" line="1458" />
         <source>AI provider disclosure</source>
         <translation>AI 제공자 고지</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1442" />
+        <location filename="../tilauscope/devices.py" line="1462" />
         <source>Location lookup</source>
         <translation>위치 조회</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1460" />
+        <location filename="../tilauscope/devices.py" line="1480" />
         <source>Labels</source>
         <translation>라벨</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1462" />
+        <location filename="../tilauscope/devices.py" line="1482" />
         <source>Green bean &amp; roasted bean labels</source>
         <translation>생두 및 원두 라벨</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1491" />
+        <location filename="../tilauscope/devices.py" line="1511" />
         <source>Physical size the label PDF is generated at. Print at 100% (no "fit to page") so it comes out the printer at this exact size.</source>
         <translation>라벨 PDF가 생성되는 실제 크기입니다. 이 크기 그대로 인쇄되도록 100%로 인쇄하세요 (“페이지에 맞춤” 사용 안 함).</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1500" />
+        <location filename="../tilauscope/devices.py" line="1520" />
         <source>10 × 15 cm (standard pochette)</source>
         <translation>10 × 15 cm (표준 파우치)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1501" />
+        <location filename="../tilauscope/devices.py" line="1521" />
         <source>7 × 9 cm (compact pochette)</source>
         <translation>7 × 9 cm (소형 파우치)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1508" />
+        <location filename="../tilauscope/devices.py" line="1528" />
         <source>Label size:</source>
         <translation>라벨 크기:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1519" />
+        <location filename="../tilauscope/devices.py" line="1539" />
         <source>Roasted bean label — Niimbot 50 × 30 mm</source>
         <translation>원두 라벨 — Niimbot 50 × 30 mm</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1562" />
+        <location filename="../tilauscope/devices.py" line="1582" />
         <source>Blend</source>
         <translation type="unfinished">혼합</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1563" />
+        <location filename="../tilauscope/devices.py" line="1583" />
         <source>2 or 3 roasts mixed after roasting: select them in the Roasts tab, then the blend icon</source>
         <translation>로스팅 후 2개 또는 3개를 혼합: 로스트 탭에서 선택한 뒤 블렌드 아이콘을 누르세요</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1605" />
+        <location filename="../tilauscope/devices.py" line="1625" />
         <source>Target {0} — listens from {1}, marks from {2}, no later than {3}.</source>
         <translation>목표 {0} — {1}부터 청취, {2}부터 표시, 늦어도 {3}까지.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1615" />
+        <location filename="../tilauscope/devices.py" line="1635" />
         <source>No target in Artisan → Phases — falling back to {0}–{1}: listens from {2}, marks from {3}, no later than {4}.</source>
         <translation>Artisan → Phases에 목표가 없습니다 — {0}–{1}로 대체: {2}부터 청취, {3}부터 표시, 늦어도 {4}까지.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1631" />
+        <location filename="../tilauscope/devices.py" line="1651" />
         <source>Runs once dry end is marked, using the crack counter found in your devices.</source>
         <translation>드라잉구간끝이 표시되면, 장치에서 찾은 크랙 카운터를 사용해 실행됩니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1638" />
+        <location filename="../tilauscope/devices.py" line="1658" />
         <source>No crack counter among your devices — first crack will not be marked automatically. Add an acoustic crack channel in Devices; until then, mark first crack yourself.</source>
         <translation>장치 중 크랙 카운터가 없습니다 — 1차 크랙이 자동으로 표시되지 않습니다. 장치에서 음향 크랙 채널을 추가하세요. 그때까지는 직접 1차 크랙을 표시하세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1771" />
+        <location filename="../tilauscope/devices.py" line="1791" />
         <source>— no device —</source>
         <translation>— 장치 없음 —</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1803" />
+        <location filename="../tilauscope/devices.py" line="1823" />
         <source>Forget this device (unassign)</source>
         <translation>이 장치 연결 해제 (할당 취소)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1866" />
+        <location filename="../tilauscope/devices.py" line="1886" />
         <source>⚠ bluetooth off</source>
         <translation>⚠ 블루투스 꺼짐</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1891" />
+        <location filename="../tilauscope/devices.py" line="1911" />
         <source>found ✓</source>
         <translation>발견됨 ✓</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="1896" />
+        <location filename="../tilauscope/devices.py" line="1916" />
         <source>scanning…</source>
         <translation>검색 중…</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2117" />
+        <location filename="../tilauscope/devices.py" line="2154" />
+        <source>32 hex characters expected.</source>
+        <translation>16진수 32자가 필요합니다.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2160" />
+        <source>Select the meter above first.</source>
+        <translation>먼저 위에서 측정기를 선택하세요.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2165" />
+        <source>Testing — switch the meter on and keep it close…</source>
+        <translation>테스트 중 — 측정기를 켜고 가까이 두세요…</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2182" />
+        <source>Could not start the test.</source>
+        <translation>테스트를 시작할 수 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2197" />
+        <source>Key OK — read {0} %, {1} g/L, {2} °C</source>
+        <translation>키 확인됨 — {0} %, {1} g/L, {2} °C 측정</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2207" />
+        <source>No reading. Check the key, and that the meter is on and nearby.</source>
+        <translation>측정값이 없습니다. 키를 확인하고, 측정기가 켜져 있으며 가까이 있는지 확인하세요.</translation>
+    </message>
+    <message>
+        <location filename="../tilauscope/devices.py" line="2220" />
         <source>Other hardware detected nearby</source>
         <translation>근처에서 다른 하드웨어가 감지됨</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2123" />
+        <location filename="../tilauscope/devices.py" line="2226" />
         <source>nothing else recognised nearby — these are identified, not configured</source>
         <translation>근처에서 인식된 다른 장치가 없습니다 — 식별만 되었고 설정되지는 않았습니다</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2205" />
+        <location filename="../tilauscope/devices.py" line="2308" />
         <source>detected · not linked</source>
         <translation>감지됨 · 연결 안 됨</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2532" />
-        <location filename="../tilauscope/devices.py" line="2249" />
+        <location filename="../tilauscope/devices.py" line="2635" />
+        <location filename="../tilauscope/devices.py" line="2352" />
         <source>Sensors</source>
         <translation>센서</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2257" />
+        <location filename="../tilauscope/devices.py" line="2360" />
         <source>Multiplier</source>
         <translation>배율</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2288" />
+        <location filename="../tilauscope/devices.py" line="2391" />
         <source>Add sensor</source>
         <translation>센서 추가</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2614" />
-        <location filename="../tilauscope/devices.py" line="2602" />
-        <location filename="../tilauscope/devices.py" line="2298" />
+        <location filename="../tilauscope/devices.py" line="2717" />
+        <location filename="../tilauscope/devices.py" line="2705" />
+        <location filename="../tilauscope/devices.py" line="2401" />
         <source>Check sensor</source>
         <translation>센서 확인</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2301" />
+        <location filename="../tilauscope/devices.py" line="2404" />
         <source>Connect to the broker with the settings above and read the selected sensor once.</source>
         <translation>위 설정으로 MQTT 브로커에 연결하여 선택한 센서를 한 번 읽습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2314" />
+        <location filename="../tilauscope/devices.py" line="2417" />
         <source>Extractor is plugged into the roaster meter</source>
         <translation>배기팬이 로스터 계측기에 연결되어 있음</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2316" />
+        <location filename="../tilauscope/devices.py" line="2419" />
         <source>Counts the extractor inside the roaster reading instead of adding it. Applies from the next monitoring session, or now before START.</source>
         <translation>배기팬을 따로 더하지 않고 로스터 측정값에 포함해 계산합니다. 다음 모니터링 세션부터 적용되며, START 전이라면 지금 바로 적용됩니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2330" />
+        <location filename="../tilauscope/devices.py" line="2433" />
         <source>Without a meter</source>
         <translation>계측기 없음</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2340" />
+        <location filename="../tilauscope/devices.py" line="2443" />
         <source>● A meter named "roaster" is set — it always comes first; the estimate only fills the moments it falls silent.</source>
         <translation>● “roaster”라는 이름의 계측기가 설정되어 있습니다 — 항상 우선 사용되며, 추정값은 계측기가 침묵하는 순간에만 채웁니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2344" />
+        <location filename="../tilauscope/devices.py" line="2447" />
         <source>◑ Estimated from TilauScope's power curve for {0}</source>
         <translation>◑ {0}의 TilauScope 전력 곡선으로 추정</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2347" />
+        <location filename="../tilauscope/devices.py" line="2450" />
         <source>◑ Estimated from TilauScope's rated power for {0} ({1} kW)</source>
         <translation>◑ {0}의 TilauScope 정격 전력으로 추정 ({1} kW)</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2351" />
+        <location filename="../tilauscope/devices.py" line="2454" />
         <source>◑ Estimated from the heater power below</source>
         <translation>◑ 아래 히터 전력으로 추정</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2353" />
+        <location filename="../tilauscope/devices.py" line="2456" />
         <source>◑ Estimated from the heater Artisan rates for this roaster</source>
         <translation>◑ 이 로스터에 대해 Artisan이 제시한 히터 값으로 추정</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2355" />
+        <location filename="../tilauscope/devices.py" line="2458" />
         <source>{0} · {1} kW · follows {2}</source>
         <translation>{0} · {1} kW · {2} 따름</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2358" />
+        <location filename="../tilauscope/devices.py" line="2461" />
         <source>○ No estimate for this roaster. Add a power meter above to track its energy.</source>
         <translation>○ 이 로스터의 추정값이 없습니다. 에너지를 추적하려면 위에 전력 계측기를 추가하세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2372" />
+        <location filename="../tilauscope/devices.py" line="2475" />
         <source> W</source>
         <translation> W</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2373" />
+        <location filename="../tilauscope/devices.py" line="2476" />
         <source>none</source>
         <translation>없음</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2374" />
+        <location filename="../tilauscope/devices.py" line="2477" />
         <source>The power the heater draws at full burner, as on the roaster's rating plate. Without a meter, the roast energy is estimated from it and the burner setting.</source>
         <translation>버너를 최대로 켰을 때 히터가 소비하는 전력으로, 로스터 명판에 적힌 값입니다. 계측기가 없으면 이 값과 버너 설정으로 로스팅 에너지를 추정합니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2377" />
+        <location filename="../tilauscope/devices.py" line="2480" />
         <source>Heater power:</source>
         <translation>히터 전력:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2398" />
+        <location filename="../tilauscope/devices.py" line="2501" />
         <source>Unit the sensor publishes in. A temperature is converted to the unit the application works in; W marks a power reading for the energy view; leave empty for anything else.</source>
         <translation>센서가 발행하는 단위입니다. 온도는 애플리케이션이 사용하는 단위로 변환되고, W는 에너지 보기용 전력 값으로 표시됩니다. 그 외에는 비워 두세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2413" />
+        <location filename="../tilauscope/devices.py" line="2516" />
         <source>Power reading detected.</source>
         <translation>전력 값이 감지되었습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2418" />
+        <location filename="../tilauscope/devices.py" line="2521" />
         <source>⚡ Use as roaster</source>
         <translation>⚡ 로스터로 사용</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2419" />
+        <location filename="../tilauscope/devices.py" line="2522" />
         <source>💨 Use as extractor</source>
         <translation>💨 배기팬으로 사용</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2423" />
+        <location filename="../tilauscope/devices.py" line="2526" />
         <source>Names this sensor for the energy view and sets its unit to W</source>
         <translation>에너지 보기에서 이 센서의 이름을 지정하고 단위를 W로 설정합니다</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2468" />
+        <location filename="../tilauscope/devices.py" line="2571" />
         <source>Name this sensor — "{0}" moved to the row you chose.</source>
         <translation>이 센서의 이름을 지정하세요 — “{0}”은(는) 선택하신 행으로 옮겨졌습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2498" />
+        <location filename="../tilauscope/devices.py" line="2601" />
         <source>Used as the roaster meter for energy</source>
         <translation>에너지용 로스터 계측기로 사용됨</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2502" />
+        <location filename="../tilauscope/devices.py" line="2605" />
         <source>Used as the extractor meter for energy</source>
         <translation>에너지용 배기팬 계측기로 사용됨</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2508" />
+        <location filename="../tilauscope/devices.py" line="2611" />
         <source>⚠ Two sensors are named "{0}" — rename one. Until then, neither is used for energy and its curve may show the other.</source>
         <translation>⚠ 센서 두 개가 “{0}”이라는 이름입니다 — 하나의 이름을 바꾸세요. 그때까지 두 센서 모두 에너지에 사용되지 않으며 곡선이 다른 센서 값을 보여줄 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2521" />
+        <location filename="../tilauscope/devices.py" line="2624" />
         <source>This sensor has no name. Name it, then save again.</source>
         <translation>이 센서에는 이름이 없습니다. 이름을 입력한 후 다시 저장하세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2524" />
+        <location filename="../tilauscope/devices.py" line="2627" />
         <source>Two sensors are named "{0}". Rename one, then save again.</source>
         <translation>센서 두 개가 “{0}”이라는 이름입니다. 하나의 이름을 바꾼 후 다시 저장하세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2603" />
+        <location filename="../tilauscope/devices.py" line="2706" />
         <source>Select a sensor row first.</source>
         <translation>먼저 센서 행을 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2615" />
+        <location filename="../tilauscope/devices.py" line="2718" />
         <source>This row needs an ID and a topic before it can be checked.</source>
         <translation>확인하려면 이 행에 ID와 토픽이 필요합니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2635" />
+        <location filename="../tilauscope/devices.py" line="2738" />
         <source>MQTT Sensor OK</source>
         <translation>MQTT 센서 정상</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2636" />
+        <location filename="../tilauscope/devices.py" line="2739" />
         <source>Value read for {0}: {1} {2}</source>
         <translation>{0} 값 읽기: {1} {2}</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2644" />
+        <location filename="../tilauscope/devices.py" line="2747" />
         <source>MQTT Sensor Check Failed</source>
         <translation>MQTT 센서 확인 실패</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2645" />
+        <location filename="../tilauscope/devices.py" line="2748" />
         <source>No value could be read for {0}.
 {1}
 
@@ -34893,150 +34664,150 @@ The sensor is kept: a topic that is silent right now may still be valid.</source
 센서는 유지됩니다. 지금 조용한 토픽도 여전히 유효할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2698" />
-        <location filename="../tilauscope/devices.py" line="2692" />
+        <location filename="../tilauscope/devices.py" line="2801" />
+        <location filename="../tilauscope/devices.py" line="2795" />
         <source>MQTT Connection Test</source>
         <translation>MQTT 연결 테스트</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2693" />
+        <location filename="../tilauscope/devices.py" line="2796" />
         <source>Connection to MQTT broker successful!</source>
         <translation>MQTT 브로커 연결에 성공했습니다!</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2699" />
+        <location filename="../tilauscope/devices.py" line="2802" />
         <source>Failed to connect to MQTT broker.</source>
         <translation>MQTT 브로커에 연결하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2718" />
+        <location filename="../tilauscope/devices.py" line="2821" />
         <source>Not configured — AI features disabled</source>
         <translation>설정되지 않음 — AI 기능 꺼짐</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2755" />
+        <location filename="../tilauscope/devices.py" line="2858" />
         <source>Ask me again</source>
         <translation>다시 묻기</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2778" />
+        <location filename="../tilauscope/devices.py" line="2881" />
         <source>acknowledged for {0}</source>
         <translation>{0}에 대해 확인됨</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2797" />
-        <location filename="../tilauscope/devices.py" line="2784" />
+        <location filename="../tilauscope/devices.py" line="2900" />
+        <location filename="../tilauscope/devices.py" line="2887" />
         <source>not asked yet</source>
         <translation>아직 묻지 않음</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2792" />
+        <location filename="../tilauscope/devices.py" line="2895" />
         <source>allowed</source>
         <translation>허용됨</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2875" />
+        <location filename="../tilauscope/devices.py" line="2978" />
         <source>Remote control is off</source>
         <translation>원격 제어가 꺼져 있습니다</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2876" />
+        <location filename="../tilauscope/devices.py" line="2979" />
         <source>Enable remote control, click OK, restart TilauScope, then pair a phone.</source>
         <translation>원격 제어를 켜고 확인을 누른 뒤 TilauScope를 다시 시작하고 휴대폰을 페어링하세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2889" />
+        <location filename="../tilauscope/devices.py" line="2992" />
         <source>BeanCave files</source>
         <translation>BeanCave 파일</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2892" />
+        <location filename="../tilauscope/devices.py" line="2995" />
         <source>Choose where the green-bean database and the Artisan roast logs (.alog) are stored.</source>
         <translation>생두 데이터베이스와 Artisan 로스팅 기록(.alog)을 저장할 위치를 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2900" />
+        <location filename="../tilauscope/devices.py" line="3003" />
         <source>Directories</source>
         <translation>디렉터리</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2909" />
+        <location filename="../tilauscope/devices.py" line="3012" />
         <source>BeanCave database:</source>
         <translation>BeanCave 데이터베이스:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2915" />
+        <location filename="../tilauscope/devices.py" line="3018" />
         <source>Roast logs (.alog):</source>
         <translation>로스팅 기록(.alog):</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2922" />
+        <location filename="../tilauscope/devices.py" line="3025" />
         <source>Currency</source>
         <translation>통화</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2924" />
+        <location filename="../tilauscope/devices.py" line="3027" />
         <source>Purchase prices</source>
         <translation>구매 가격</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2935" />
+        <location filename="../tilauscope/devices.py" line="3038" />
         <source>Currency of the green-bean prices and of the roast and stock costs shown in BeanCave.</source>
         <translation>생두 가격과 BeanCave에 표시되는 로스팅 및 재고 비용의 통화입니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2938" />
+        <location filename="../tilauscope/devices.py" line="3041" />
         <source>Currency:</source>
         <translation>통화:</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2961" />
+        <location filename="../tilauscope/devices.py" line="3064" />
         <source>Not configured</source>
         <translation>설정되지 않음</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2975" />
+        <location filename="../tilauscope/devices.py" line="3078" />
         <source>Select BeanCave directory</source>
         <translation>BeanCave 디렉터리 선택</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2977" />
+        <location filename="../tilauscope/devices.py" line="3080" />
         <source>Select ALog directory</source>
         <translation>ALog 디렉터리 선택</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2985" />
+        <location filename="../tilauscope/devices.py" line="3088" />
         <source>Invalid directory</source>
         <translation>잘못된 디렉터리</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="2986" />
+        <location filename="../tilauscope/devices.py" line="3089" />
         <source>Choose an existing directory where TilauScope has write permission.</source>
         <translation>TilauScope가 쓰기 권한을 가진 기존 디렉터리를 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="3245" />
-        <location filename="../tilauscope/devices.py" line="3229" />
+        <location filename="../tilauscope/devices.py" line="3352" />
+        <location filename="../tilauscope/devices.py" line="3336" />
         <source>Restart required</source>
         <translation>다시 시작 필요</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="3230" />
+        <location filename="../tilauscope/devices.py" line="3337" />
         <source>The record web server will take effect the next time you start TilauScope. Labels printed from now on will encode the new port.</source>
         <translation>기록 웹 서버 변경 사항은 TilauScope를 다음에 시작할 때 적용됩니다. 지금부터 인쇄되는 라벨에는 새 포트가 포함됩니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="3246" />
+        <location filename="../tilauscope/devices.py" line="3353" />
         <source>Remote control will take effect the next time you start TilauScope.</source>
         <translation>원격 제어 변경 사항은 TilauScope를 다음에 시작할 때 적용됩니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="3272" />
+        <location filename="../tilauscope/devices.py" line="3379" />
         <source>BeanCave uses the new devices after it restarts.</source>
         <translation>BeanCave는 다시 시작한 후 새 장치를 사용합니다.</translation>
     </message>
     <message>
-        <location filename="../tilauscope/devices.py" line="3274" />
+        <location filename="../tilauscope/devices.py" line="3381" />
         <source>Restart now</source>
         <translation>지금 다시 시작</translation>
     </message>
@@ -35182,6 +34953,13 @@ The sensor is kept: a topic that is silent right now may still be valid.</source
         <translation>모두 잘 작동하나요? 연결, 온도, 조작부를 테스트하세요.</translation>
     </message>
     <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="136" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="136" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="337" />
+        <source>Check the roaster</source>
+        <translation>로스터 점검하기</translation>
+    </message>
+    <message>
         <location filename="../tilauscope/device_setup/dialog.py" line="346" />
         <source>Need network, Modbus or Phidget options?</source>
         <translation>네트워크, Modbus 또는 Phidget 옵션이 필요하신가요?</translation>
@@ -35297,6 +35075,13 @@ The sensor is kept: a topic that is silent right now may still be valid.</source
         <location filename="../tilauscope/device_setup/dialog.py" line="655" />
         <source>CHANGE DEVICE</source>
         <translation>장치 변경</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="23" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="23" />
+        <location filename="../tilauscope/device_setup/dialog.py" line="656" />
+        <source>Change</source>
+        <translation>변경</translation>
     </message>
     <message>
         <location filename="../tilauscope/device_setup/dialog.py" line="686" />
@@ -35575,6 +35360,267 @@ The sensor is kept: a topic that is silent right now may still be valid.</source
         <location filename="../tilauscope/device_setup/catalogue.py" line="162" />
         <source>Calculated channels</source>
         <translation>계산된 채널</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="17" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="17" />
+        <source>Cooling the last roast</source>
+        <translation>마지막 로스팅을 식히는 중</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="18" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="18" />
+        <source>Burner off. The roaster cools the beans, then stops by itself.</source>
+        <translation>화력이 꺼졌어요. 로스터가 원두를 식힌 뒤 스스로 멈춰요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="19" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="19" />
+        <source>received</source>
+        <translation>수신됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="20" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="20" />
+        <source>Do you hear the fan speed up?</source>
+        <translation>팬 속도가 올라가는 소리가 들리나요?</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="21" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="21" />
+        <source>The roaster is still cooling the last roast</source>
+        <translation>로스터가 아직 마지막 로스팅을 식히는 중이에요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="22" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="22" />
+        <source>To roast back to back, start the next roast from the roast screen: the preheat starts from where the roaster is. Otherwise the check starts by itself once the roaster has stopped.</source>
+        <translation>연속 로스팅을 하려면 로스팅 화면에서 다음 로스팅을 시작하세요. 그러면 예열이 로스터의 현재 상태에서 시작해요. 그렇지 않으면 로스터가 멈춘 뒤 점검이 자동으로 시작돼요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="26" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="26" />
+        <source>Turns</source>
+        <translation>회전함</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="27" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="27" />
+        <source>Heard</source>
+        <translation>들림</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="28" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="28" />
+        <source>No change</source>
+        <translation>변화 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="29" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="29" />
+        <source>Not tested</source>
+        <translation>테스트 안 함</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="30" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="30" />
+        <source>Lost</source>
+        <translation>연결 끊김</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="31" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="31" />
+        <source>Burner on</source>
+        <translation>화력 켜짐</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="32" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="32" />
+        <source>No answer</source>
+        <translation>응답 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="33" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="33" />
+        <source>Heats</source>
+        <translation>가열됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="34" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="34" />
+        <source>No heat</source>
+        <translation>가열 안 됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="37" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="37" />
+        <source>Does the drum turn faster?</source>
+        <translation>드럼이 더 빨리 도나요?</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="41" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="41" />
+        <source>Burner off in {0} s</source>
+        <translation>{0}초 뒤 화력 끔</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="45" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="45" />
+        <source>TilauScope left the screen: the roaster was stopped.</source>
+        <translation>TilauScope 화면을 나가서 로스터를 멈췄어요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="51" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="51" />
+        <source>Is the drum empty?</source>
+        <translation>드럼이 비어 있나요?</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="52" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="52" />
+        <source>TilauScope heats it at {0} % for one minute, to see the temperature climb. Stay beside the roaster.</source>
+        <translation>TilauScope가 {0} %로 1분 동안 가열해 온도가 올라가는지 봐요. 로스터 곁에 계세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="54" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="54" />
+        <source>It is empty, warm it up</source>
+        <translation>비어 있어요, 가열하기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="57" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="57" />
+        <source>Share the report</source>
+        <translation>보고서 공유</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="61" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="61" />
+        <source>The roaster is already hot: let it cool to test the heat.</source>
+        <translation>로스터가 이미 뜨거워요: 가열을 테스트하려면 식히세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="62" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="62" />
+        <source>Touch a part of the roaster to compare it with last time.</source>
+        <translation>로스터의 부품을 눌러 지난번과 비교하세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="63" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="63" />
+        <source>Touch a part of the roaster to see its measures.</source>
+        <translation>로스터의 부품을 눌러 측정값을 보세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="98" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="98" />
+        <source>This roaster is linked by Bluetooth and it is off.</source>
+        <translation>이 로스터는 Bluetooth로 연결되는데 Bluetooth가 꺼져 있어요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="99" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="99" />
+        <source>Switch the roaster on, close to you</source>
+        <translation>로스터를 켜고 가까이 두세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="110" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="110" />
+        <source>Bring the roaster closer, then test again</source>
+        <translation>로스터를 가까이 가져간 뒤 다시 테스트하세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="115" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="115" />
+        <source>The roaster did not answer in time, so TilauScope let go of it and sent nothing else.</source>
+        <translation>로스터가 제때 응답하지 않아 TilauScope가 연결을 해제했고 다른 명령은 보내지 않았어요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="119" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="119" />
+        <source>The roaster answers but no bean temperature comes.</source>
+        <translation>로스터가 응답하지만 원두 온도가 들어오지 않아요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="121" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="121" />
+        <source>This roaster has a drum probe but no value came from it.</source>
+        <translation>이 로스터에는 드럼 프로브가 있지만 값이 들어오지 않았어요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/devices.py" line="124" />
+        <location filename="../../mobile/i18n_pages/devices.py" line="124" />
+        <source>Check the cables of the two probes</source>
+        <translation>두 프로브의 케이블을 확인하세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="43" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="43" />
+        <source>Bluetooth name not known yet</source>
+        <translation>블루투스 이름을 아직 모름</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="44" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="44" />
+        <source>network · later</source>
+        <translation>네트워크 · 나중에</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="45" />
+        <location filename="../../mobile/tests/test_i18n.py" line="106" />
+        <location filename="../../mobile/tests/test_i18n.py" line="81" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="45" />
+        <source>USB only</source>
+        <translation>USB 전용</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="46" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="46" />
+        <source>not supported yet</source>
+        <translation>아직 지원되지 않음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="60" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="60" />
+        <source>AirWave extractor</source>
+        <translation>AirWave 배기팬</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="62" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="62" />
+        <source>TilauAmbient</source>
+        <translation>TilauAmbient</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="63" />
+        <location filename="../../mobile/tests/test_i18n.py" line="83" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="63" />
+        <source>Scale</source>
+        <translation>저울</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="66" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="66" />
+        <source>Colour meter</source>
+        <translation>색도계</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="68" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="68" />
+        <source>Water activity meter</source>
+        <translation>수분 활성도 측정기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="70" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="70" />
+        <source>Moisture &amp; density meter</source>
+        <translation>수분·밀도 측정기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="72" />
+        <location filename="../../mobile/python/tilauscope_mobile/catalogue.py" line="72" />
+        <source>Label printer</source>
+        <translation>라벨 프린터</translation>
     </message>
     <message>
         <source>The box answers but every temperature reads zero: no roaster behind it. The roaster must be on, and the cable of the box must carry power.</source>
@@ -36530,30 +36576,30 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
 </context><context>
     <name>tilauscope_energy</name>
     <message>
+        <location filename="../tilauscope/energy_panel.py" line="101" />
+        <source>Not tracked</source>
+        <translation>추적 안 됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
         <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
         <location filename="../tilauscope/energy_panel.py" line="102" />
-        <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="55" />
         <source>Measured</source>
         <translation>측정됨</translation>
     </message>
     <message>
         <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="56" />
-        <location filename="../tilauscope/energy_panel.py" line="104" />
         <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="56" />
+        <location filename="../tilauscope/energy_panel.py" line="104" />
         <source>Mixed</source>
         <translation>혼합</translation>
     </message>
     <message>
         <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="59" />
-        <location filename="../tilauscope/energy_panel.py" line="107" />
         <location filename="../../mobile/python/tilauscope_mobile/roasts.py" line="59" />
+        <location filename="../tilauscope/energy_panel.py" line="107" />
         <source>{0} · incomplete</source>
         <translation>{0} · 불완전</translation>
-    </message>
-    <message>
-        <location filename="../tilauscope/energy_panel.py" line="101" />
-        <source>Not tracked</source>
-        <translation>추적 안 됨</translation>
     </message>
     <message>
         <location filename="../tilauscope/energy_panel.py" line="118" />
@@ -37449,168 +37495,6 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
 </context><context>
     <name>tilauscope_onboarding</name>
     <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="17" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="17" />
-        <source>First setup</source>
-        <translation>처음 설정</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="18" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="18" />
-        <source>Check</source>
-        <translation>점검</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="19" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="19" />
-        <source>Signal</source>
-        <translation>신호</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="20" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="20" />
-        <source>strong signal</source>
-        <translation>신호 강함</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="21" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="21" />
-        <source>medium signal</source>
-        <translation>신호 보통</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="22" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="22" />
-        <source>weak signal</source>
-        <translation>신호 약함</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="23" />
-        <location filename="../tilauscope/onboarding.py" line="478" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="23" />
-        <source>Which roaster do you use?</source>
-        <translation>어떤 로스터를 사용하시나요?</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="24" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="24" />
-        <source>TilauScope talks to it over Bluetooth.</source>
-        <translation>TilauScope는 블루투스로 이 기기와 통신해요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="25" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="25" />
-        <source>NOT AVAILABLE HERE YET</source>
-        <translation>아직 여기서 사용할 수 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="26" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="26" />
-        <source>Nothing is changed before the last step.</source>
-        <translation>마지막 단계 전에는 아무것도 바뀌지 않아요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="27" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="27" />
-        <source>Next ›</source>
-        <translation>다음 ›</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="28" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="28" />
-        <source>Switch on your {0}</source>
-        <translation>{0}의 전원을 켜세요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="29" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="29" />
-        <source>Keep it close by. It appears here as soon as it is found.</source>
-        <translation>가까이 두세요. 찾으면 바로 여기에 나타나요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="30" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="30" />
-        <source>FOUND NEARBY</source>
-        <translation>주변에서 찾음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="31" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="31" />
-        <source>Still looking…</source>
-        <translation>계속 찾는 중…</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="32" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="32" />
-        <source>Next connects to the roaster. Before anything else, TilauScope makes sure the burner is off.</source>
-        <translation>다음 단계에서 로스터에 연결해요. 그 전에 TilauScope가 화력이 꺼졌는지 먼저 확인해요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="33" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="33" />
-        <source>‹ Back</source>
-        <translation>‹ 이전</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="34" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="34" />
-        <source>You can link it later in Settings.</source>
-        <translation>나중에 설정에서 연결할 수 있어요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="35" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="35" />
-        <source>Skip the check</source>
-        <translation>점검 건너뛰기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="36" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="36" />
-        <source>Your other devices</source>
-        <translation>다른 기기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="37" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="37" />
-        <source>Switch on the ones you use. Each one found nearby can be added.</source>
-        <translation>사용하는 기기를 켜세요. 주변에서 찾은 기기는 각각 추가할 수 있어요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="38" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="38" />
-        <source>Found · {0}</source>
-        <translation>찾음 · {0}</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="39" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="39" />
-        <source>Not found · switch it on to add it</source>
-        <translation>찾지 못함 · 켜면 추가할 수 있어요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="40" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="40" />
-        <source>ALSO NEARBY · RECOGNISED, NOT USED BY TILAUSCOPE</source>
-        <translation>주변의 다른 기기 · 인식됨, TilauScope는 사용하지 않음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="41" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="41" />
-        <source>You can add the others later in Settings.</source>
-        <translation>나머지 기기는 나중에 설정에서 추가할 수 있어요.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="42" />
-        <location filename="../../mobile/i18n_pages/onboarding.py" line="42" />
-        <source>✓ Finish</source>
-        <translation>✓ 완료</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/tests/test_i18n.py" line="82" />
-        <source>Later</source>
-        <translation type="unfinished">나중에</translation>
-    </message>
-    <message>
         <location filename="../tilauscope/onboarding.py" line="83" />
         <source>USB cable</source>
         <translation>USB 케이블</translation>
@@ -37784,6 +37668,13 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
         <location filename="../tilauscope/onboarding.py" line="471" />
         <source>roasted by {0}</source>
         <translation>{0} 로스팅</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="23" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="23" />
+        <location filename="../tilauscope/onboarding.py" line="478" />
+        <source>Which roaster do you use?</source>
+        <translation>어떤 로스터를 사용하시나요?</translation>
     </message>
     <message>
         <location filename="../tilauscope/onboarding.py" line="479" />
@@ -38224,6 +38115,161 @@ Enter your passwords and API keys again: AI assistant, MQTT.</source>
         <location filename="../tilauscope/onboarding.py" line="1431" />
         <source>Turn monitoring off, then press Finish again. The roaster setup cannot change while it is being read.</source>
         <translation>모니터링을 끄고 다시 완료를 누르세요. 읽는 중에는 로스터 설정을 바꿀 수 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="17" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="17" />
+        <source>First setup</source>
+        <translation>처음 설정</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="18" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="18" />
+        <source>Check</source>
+        <translation>점검</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="19" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="19" />
+        <source>Signal</source>
+        <translation>신호</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="20" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="20" />
+        <source>strong signal</source>
+        <translation>신호 강함</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="21" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="21" />
+        <source>medium signal</source>
+        <translation>신호 보통</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="22" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="22" />
+        <source>weak signal</source>
+        <translation>신호 약함</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="24" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="24" />
+        <source>TilauScope talks to it over Bluetooth.</source>
+        <translation>TilauScope는 블루투스로 이 기기와 통신해요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="25" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="25" />
+        <source>NOT AVAILABLE HERE YET</source>
+        <translation>아직 여기서 사용할 수 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="26" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="26" />
+        <source>Nothing is changed before the last step.</source>
+        <translation>마지막 단계 전에는 아무것도 바뀌지 않아요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="27" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="27" />
+        <source>Next ›</source>
+        <translation>다음 ›</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="28" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="28" />
+        <source>Switch on your {0}</source>
+        <translation>{0}의 전원을 켜세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="29" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="29" />
+        <source>Keep it close by. It appears here as soon as it is found.</source>
+        <translation>가까이 두세요. 찾으면 바로 여기에 나타나요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="30" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="30" />
+        <source>FOUND NEARBY</source>
+        <translation>주변에서 찾음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="31" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="31" />
+        <source>Still looking…</source>
+        <translation>계속 찾는 중…</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="32" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="32" />
+        <source>Next connects to the roaster. Before anything else, TilauScope makes sure the burner is off.</source>
+        <translation>다음 단계에서 로스터에 연결해요. 그 전에 TilauScope가 화력이 꺼졌는지 먼저 확인해요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="33" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="33" />
+        <source>‹ Back</source>
+        <translation>‹ 이전</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="34" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="34" />
+        <source>You can link it later in Settings.</source>
+        <translation>나중에 설정에서 연결할 수 있어요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="35" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="35" />
+        <source>Skip the check</source>
+        <translation>점검 건너뛰기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="36" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="36" />
+        <source>Your other devices</source>
+        <translation>다른 기기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="37" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="37" />
+        <source>Switch on the ones you use. Each one found nearby can be added.</source>
+        <translation>사용하는 기기를 켜세요. 주변에서 찾은 기기는 각각 추가할 수 있어요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="38" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="38" />
+        <source>Found · {0}</source>
+        <translation>찾음 · {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="39" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="39" />
+        <source>Not found · switch it on to add it</source>
+        <translation>찾지 못함 · 켜면 추가할 수 있어요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="40" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="40" />
+        <source>ALSO NEARBY · RECOGNISED, NOT USED BY TILAUSCOPE</source>
+        <translation>주변의 다른 기기 · 인식됨, TilauScope는 사용하지 않음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="41" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="41" />
+        <source>You can add the others later in Settings.</source>
+        <translation>나머지 기기는 나중에 설정에서 추가할 수 있어요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="42" />
+        <location filename="../../mobile/i18n_pages/onboarding.py" line="42" />
+        <source>✓ Finish</source>
+        <translation>✓ 완료</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/tests/test_i18n.py" line="82" />
+        <source>Later</source>
+        <translation type="unfinished">나중에</translation>
     </message>
     <message>
         <source>Devices</source>
@@ -42965,27 +43011,6 @@ FC START</source>
 </context><context>
     <name>tilauscope_roast_setup</name>
     <message>
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="68" />
-        <location filename="../tilauscope/roast_properties.py" line="2231" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="68" />
-        <source>Burner {0} %</source>
-        <translation>화력 {0} %</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="68" />
-        <location filename="../tilauscope/roast_properties.py" line="2232" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="68" />
-        <source>Air {0} %</source>
-        <translation>풍량 {0} %</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="75" />
-        <location filename="../tilauscope/roast_properties.py" line="2238" />
-        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="75" />
-        <source>Drum {0} %</source>
-        <translation>드럼 {0} %</translation>
-    </message>
-    <message>
         <location filename="../tilauscope/roast_properties.py" line="331" />
         <source>track batches</source>
         <translation>배치 추적</translation>
@@ -43251,6 +43276,27 @@ FC START</source>
         <location filename="../tilauscope/roast_properties.py" line="2196" />
         <source>Load the plan's alarms at start — replaces your current alarms</source>
         <translation>시작 시 계획의 알람 불러오기 — 현재 알람을 대체합니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="68" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="68" />
+        <location filename="../tilauscope/roast_properties.py" line="2231" />
+        <source>Burner {0} %</source>
+        <translation>화력 {0} %</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="68" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="68" />
+        <location filename="../tilauscope/roast_properties.py" line="2232" />
+        <source>Air {0} %</source>
+        <translation>풍량 {0} %</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="75" />
+        <location filename="../../mobile/python/tilauscope_mobile/plan.py" line="75" />
+        <location filename="../tilauscope/roast_properties.py" line="2238" />
+        <source>Drum {0} %</source>
+        <translation>드럼 {0} %</translation>
     </message>
     <message>
         <location filename="../tilauscope/roast_properties.py" line="2255" />
@@ -45129,332 +45175,6 @@ You can tap the colour meter card to populate this field automatically.</source>
     </message>
 </context><context>
     <name>tilauscope_tablet</name>
-    <message>
-        <location filename="../../mobile/i18n_native.py" line="19" />
-        <source>Recording session</source>
-        <translation>기록 세션</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_native.py" line="20" />
-        <source>Session in progress</source>
-        <translation>세션 진행 중</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_native.py" line="21" />
-        <source>This file cannot be opened as a coffee</source>
-        <translation>이 파일은 커피로 열 수 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_native.py" line="22" />
-        <source>The coffee file opens when the roast is over</source>
-        <translation>커피 파일은 로스팅이 끝나면 열립니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_native.py" line="27" />
-        <source>TilauScope connects to your roaster and its accessories over Bluetooth.</source>
-        <translation>TilauScope는 Bluetooth로 로스터와 액세서리에 연결합니다.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/i18n_native.py" line="29" />
-        <source>TilauScope reads network roasters and your MQTT broker on the local network.</source>
-        <translation>TilauScope는 로컬 네트워크에서 네트워크 로스터와 MQTT 브로커를 읽습니다.</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="131" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="56" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="131" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="56" />
-        <source>The roast is losing speed</source>
-        <translation>로스팅 속도가 떨어지고 있습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="58" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="58" />
-        <source>Air and burner up one step</source>
-        <translation>풍량과 화력을 한 단계 올리기</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="60" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="60" />
-        <source>Air up one step · leave the burner</source>
-        <translation>풍량을 한 단계 올리기 · 화력은 그대로</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="61" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="61" />
-        <source>Air up one step, then the burner if it does not pick up</source>
-        <translation>풍량을 한 단계 올리고, 반응이 없으면 화력을 올리세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="130" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="130" />
-        <source>Air +{0} %</source>
-        <translation>풍량 +{0} %</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="133" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="133" />
-        <source>Dry end marked</source>
-        <translation>드라잉구간끝 표시됨</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="134" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="134" />
-        <source>First crack marked</source>
-        <translation>1차크랙 표시됨</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="136" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="136" />
-        <source>Drop marked</source>
-        <translation>배출 표시됨</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="141" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="141" />
-        <source>Paused: the levers are yours</source>
-        <translation>일시정지: 레버는 사용자가 조작하세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="142" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="142" />
-        <source>Paused: the roast is losing speed</source>
-        <translation>일시정지: 로스팅 속도가 떨어지고 있습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="144" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="144" />
-        <source>Back on the levers</source>
-        <translation>수동 레버로 복귀</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="228" />
-        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="228" />
-        <source>Listen: first crack soon</source>
-        <translation>들어보세요: 곧 1차크랙입니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="59" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="59" />
-        <source>First crack end</source>
-        <translation>1차크랙 끝</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="60" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="60" />
-        <source>Second crack</source>
-        <translation>2차크랙</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="61" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="61" />
-        <source>Second crack end</source>
-        <translation>2차크랙 끝</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
-        <source>Setup</source>
-        <translation>셋업</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
-        <source>Finish</source>
-        <translation>완료</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
-        <source>below</source>
-        <translation>미만</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
-        <source>above</source>
-        <translation>초과</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
-        <source>at</source>
-        <translation>~에서</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
-        <source>not at</source>
-        <translation>~에서 아님</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
-        <source>Call program</source>
-        <translation>프로그램 호출</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
-        <source>Ramp/soak on</source>
-        <translation>램프/소크 켬</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
-        <source>Ramp/soak off</source>
-        <translation>램프/소크 끔</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
-        <source>PID on</source>
-        <translation>PID 켬</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
-        <source>PID off</source>
-        <translation>PID 끔</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
-        <source>Playback on</source>
-        <translation>재생 켬</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
-        <source>Playback off</source>
-        <translation>재생 끔</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="82" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="82" />
-        <source>Canvas colour</source>
-        <translation>캔버스 색상</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="83" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="83" />
-        <source>Canvas colour reset</source>
-        <translation>캔버스 색상 초기화</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="84" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="84" />
-        <source>Kernel command</source>
-        <translation>커널 명령</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="307" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="307" />
-        <source>then</source>
-        <translation>그다음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="317" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="317" />
-        <source>{0} and {1}</source>
-        <translation>{0} 및 {1}</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="321" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="321" />
-        <source>Off in this list</source>
-        <translation>이 목록에서 꺼짐</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="323" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="323" />
-        <source>This milestone is not marked here</source>
-        <translation>이 마일스톤은 여기서 표시되지 않습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="330" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="330" />
-        <source>Extra probe {0}</source>
-        <translation>추가 프로브 {0}</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="331" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="331" />
-        <source>The computer's extra devices are not known yet: import its roasts</source>
-        <translation>컴퓨터의 추가 장치는 아직 알 수 없습니다: 로스팅 기록을 가져오세요</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="337" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="337" />
-        <source>This device of the computer is not read here</source>
-        <translation>컴퓨터의 이 장치는 여기서 읽을 수 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="345" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="345" />
-        <source>No {0} on this roaster</source>
-        <translation>이 로스터에는 {0} 없음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="353" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="353" />
-        <source>This button is not in the roaster setup here</source>
-        <translation>이 버튼은 여기 로스터 설정에 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="354" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="354" />
-        <source>Button {0}</source>
-        <translation>버튼 {0}</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="356" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="356" />
-        <source>Message “{0}”</source>
-        <translation>메시지 “{0}”</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="359" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="359" />
-        <source>No extractor in the setup here</source>
-        <translation>여기 설정에 배기팬이 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="361" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="361" />
-        <source>Only FAN, MODE and POWER run here</source>
-        <translation>여기서는 FAN, MODE, POWER만 작동합니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="365" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="365" />
-        <source>No TilauAmbient in the setup here</source>
-        <translation>여기 설정에 TilauAmbient가 없습니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="367" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="367" />
-        <source>Unknown TilauAmbient command</source>
-        <translation>알 수 없는 TilauAmbient 명령</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="371" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="371" />
-        <source>The preheat is set in Roast Setup</source>
-        <translation>예열은 Roast Setup에서 설정합니다</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="372" />
-        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="372" />
-        <source>Not run here</source>
-        <translation>여기서는 실행되지 않음</translation>
-    </message>
-    <message>
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="2015" />
-        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="2015" />
-        <source>After another alarm</source>
-        <translation>다른 알람 후</translation>
-    </message>
     <message>
         <location filename="../../mobile/i18n_pages/tablet.py" line="17" />
         <location filename="../../mobile/i18n_pages/tablet.py" line="17" />
@@ -49466,362 +49186,718 @@ You can tap the colour meter card to populate this field automatically.</source>
     <message>
         <location filename="../../mobile/i18n_pages/tablet.py" line="685" />
         <location filename="../../mobile/i18n_pages/tablet.py" line="685" />
+        <source>Key</source>
+        <translation>키</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="686" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="686" />
+        <source>From the DiFluid app · kept on this tablet</source>
+        <translation>DiFluid 앱에서 가져옴 · 이 태블릿에 저장됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="687" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="687" />
+        <source>32 hex characters</source>
+        <translation>16진수 32자</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="688" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="688" />
+        <source>Check the key, and that the meter is on and nearby.</source>
+        <translation>키를 확인하고, 측정기가 켜져 있으며 가까이 있는지 확인하세요.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="689" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="689" />
+        <source>Check the key</source>
+        <translation>키 확인</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_pages/tablet.py" line="690" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="690" />
         <source>Measure a sample</source>
         <translation>샘플 측정</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="686" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="686" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="691" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="691" />
         <source>Fill the meter's cup with green beans.</source>
         <translation>측정기 컵에 생두를 채우세요.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="687" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="687" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="692" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="692" />
         <source>Start a measurement on the meter.</source>
         <translation>측정기에서 측정을 시작하세요.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="688" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="688" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="693" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="693" />
         <source>The result appears here when the meter sends it.</source>
         <translation>측정기가 결과를 보내면 여기에 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="689" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="689" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="694" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="694" />
         <source>Waiting for the meter…</source>
         <translation>측정기 대기 중…</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="690" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="690" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="695" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="695" />
         <source>No measurement yet.</source>
         <translation>아직 측정값이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="691" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="691" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="696" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="696" />
         <source>Not saved yet: the green coffee cave will keep it on the bean.</source>
         <translation>아직 저장되지 않았습니다: 생두 저장고가 이를 생두에 보관합니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="692" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="692" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="697" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="697" />
         <source>The meter stopped answering</source>
         <translation>측정기 응답이 멈췄습니다</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="693" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="693" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="698" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="698" />
         <source>Switch the meter on and keep it close by: TilauScope reconnects by itself.</source>
         <translation>측정기를 켜고 가까이 두세요: TilauScope가 자동으로 다시 연결합니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="694" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="694" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="699" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="699" />
         <source>Check the moisture &amp; density meter</source>
         <translation>수분 &amp; 밀도 측정기 확인</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="695" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="695" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="700" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="700" />
         <source>TilauScope connects to {0} and shows each measurement it sends.</source>
         <translation>TilauScope가 {0}에 연결하고 보내오는 측정값을 각각 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="696" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="696" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="701" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="701" />
         <source>Measure again on the meter to replace the reading.</source>
         <translation>측정기에서 다시 측정하면 값이 바뀝니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="697" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="697" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="702" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="702" />
         <source>the meter</source>
         <translation>측정기</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="698" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="698" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="703" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="703" />
         <source>The printer could not be reached</source>
         <translation>프린터에 연결할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="699" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="699" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="704" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="704" />
         <source>The printer did not answer</source>
         <translation>프린터가 응답하지 않았습니다</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="700" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="700" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="705" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="705" />
         <source>Nothing was printed. Keep it close by, then print again.</source>
         <translation>인쇄되지 않았습니다. 가까이 두고 다시 인쇄하세요.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="701" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="701" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="706" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="706" />
         <source>The cover is open</source>
         <translation>덮개가 열려 있습니다</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="702" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="702" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="707" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="707" />
         <source>Close the printer cover, then print again. Nothing was printed.</source>
         <translation>프린터 덮개를 닫고 다시 인쇄하세요. 아무것도 인쇄되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="703" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="703" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="708" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="708" />
         <source>Labels with gaps</source>
         <translation>간격이 있는 라벨</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="704" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="704" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="709" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="709" />
         <source>Black</source>
         <translation>검정</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="705" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="705" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="710" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="710" />
         <source>Continuous</source>
         <translation>연속</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="706" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="706" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="711" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="711" />
         <source>Perforated</source>
         <translation>천공</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="707" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="707" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="712" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="712" />
         <source>Transparent</source>
         <translation>투명</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="708" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="708" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="713" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="713" />
         <source>PVC tag</source>
         <translation>PVC 태그</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="709" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="709" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="714" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="714" />
         <source>Black mark gap</source>
         <translation>검은 마크 간격</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="710" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="710" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="715" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="715" />
         <source>Heat shrink tube</source>
         <translation>열수축 튜브</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="711" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="711" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="716" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="716" />
         <source>Test label · 30 mm</source>
         <translation>테스트 라벨 · 30 mm</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="712" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="712" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="717" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="717" />
         <source>If this text is sharp and the frame complete, the printer is ready.</source>
         <translation>이 글자가 선명하고 테두리가 온전하면 프린터가 준비된 것입니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="713" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="713" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="718" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="718" />
         <source>The printer confirmed the label.</source>
         <translation>프린터가 라벨을 확인했습니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="714" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="714" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="719" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="719" />
         <source>The printer answers.</source>
         <translation>프린터가 응답합니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="715" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="715" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="720" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="720" />
         <source>No paper</source>
         <translation>용지 없음</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="716" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="716" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="721" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="721" />
         <source>Battery</source>
         <translation>배터리</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="717" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="717" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="722" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="722" />
         <source>Cover</source>
         <translation>덮개</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="718" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="718" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="723" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="723" />
         <source>Roll</source>
         <translation>롤</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="719" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="719" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="724" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="724" />
         <source>No tag read</source>
         <translation>태그를 읽지 못함</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="720" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="720" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="725" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="725" />
         <source>Type {0}</source>
         <translation>{0} 입력</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="721" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="721" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="726" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="726" />
         <source>Labels left</source>
         <translation>남은 라벨</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="722" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="722" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="727" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="727" />
         <source>Test label</source>
         <translation>테스트 라벨</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="723" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="723" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="728" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="728" />
         <source>Sending the label to the printer</source>
         <translation>라벨을 프린터로 보내는 중</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="724" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="724" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="729" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="729" />
         <source>The printer is printing the label</source>
         <translation>프린터가 라벨을 인쇄하고 있습니다</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="725" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="725" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="730" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="730" />
         <source>Keep this device close until the label is out.</source>
         <translation>라벨이 나올 때까지 이 기기를 가까이 두세요.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="726" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="726" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="731" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="731" />
         <source>The label is out</source>
         <translation>라벨 용지가 떨어졌습니다</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="727" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="727" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="732" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="732" />
         <source>Check that the text is sharp and the frame complete.</source>
         <translation>글자가 선명하고 테두리가 온전한지 확인하세요.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="728" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="728" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="733" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="733" />
         <source>Print again</source>
         <translation>다시 인쇄</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="729" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="729" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="734" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="734" />
         <source>Load a 30 mm roll and close the cover. One label is used.</source>
         <translation>30 mm 롤을 넣고 덮개를 닫으세요. 라벨 한 장이 사용됩니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="730" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="730" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="735" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="735" />
         <source>Print test label</source>
         <translation>테스트 라벨 인쇄</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="731" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="731" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="736" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="736" />
         <source>The printer stopped answering</source>
         <translation>프린터 응답이 멈췄습니다</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="732" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="732" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="737" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="737" />
         <source>The label may have come out correctly or blank. Switch the printer on and keep it close by: TilauScope reconnects by itself.</source>
         <translation>라벨이 정상으로 나왔거나 비어 있을 수 있습니다. 프린터 전원을 켜고 가까이 두세요: TilauScope가 자동으로 다시 연결합니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="733" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="733" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="738" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="738" />
         <source>Switch the printer on and keep it close by: TilauScope reconnects by itself.</source>
         <translation>프린터를 켜고 가까이 두세요: TilauScope가 자동으로 다시 연결합니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="734" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="734" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="739" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="739" />
         <source>Check the label printer</source>
         <translation>라벨 프린터 확인</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="735" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="735" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="740" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="740" />
         <source>TilauScope connects to {0}, reads its state and prints one test label.</source>
         <translation>TilauScope가 {0}에 연결해 상태를 읽고 테스트 라벨 하나를 출력합니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="736" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="736" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="741" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="741" />
         <source>the printer</source>
         <translation>프린터</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="737" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="737" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="742" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="742" />
         <source>Close it and start a measurement on the meter.</source>
         <translation>닫고 측정기에서 측정을 시작하세요.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="738" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="738" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="743" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="743" />
         <source>The result appears here when the meter has finished.</source>
         <translation>측정기가 끝나면 결과가 여기에 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="739" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="739" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="744" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="744" />
         <source>Intermediate value. A measurement usually takes about 2 minutes.</source>
         <translation>중간 값입니다. 측정은 보통 약 2분 걸립니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="740" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="740" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="745" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="745" />
         <source>The meter is starting its measurement.</source>
         <translation>측정기가 측정을 시작하고 있습니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="741" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="741" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="746" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="746" />
         <source>The measurement was interrupted. Switch the meter on and keep it close by: TilauScope reconnects by itself.</source>
         <translation>측정이 중단되었습니다. 측정기 전원을 켜고 가까이 두세요: TilauScope가 자동으로 다시 연결합니다.</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="742" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="742" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="747" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="747" />
         <source>Check the water activity meter</source>
         <translation>수분 활성도 측정기 확인</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="743" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="743" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="748" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="748" />
         <source>Import 1 roast</source>
         <translation>로스팅 1개 가져오기</translation>
     </message>
     <message>
-        <location filename="../../mobile/i18n_pages/tablet.py" line="744" />
-        <location filename="../../mobile/i18n_pages/tablet.py" line="744" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="749" />
+        <location filename="../../mobile/i18n_pages/tablet.py" line="749" />
         <source>1 coffee</source>
         <translation>원두 1개</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="19" />
+        <source>Recording session</source>
+        <translation>기록 세션</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="20" />
+        <source>Session in progress</source>
+        <translation>세션 진행 중</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="21" />
+        <source>This file cannot be opened as a coffee</source>
+        <translation>이 파일은 커피로 열 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="22" />
+        <source>The coffee file opens when the roast is over</source>
+        <translation>커피 파일은 로스팅이 끝나면 열립니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="27" />
+        <source>TilauScope connects to your roaster and its accessories over Bluetooth.</source>
+        <translation>TilauScope는 Bluetooth로 로스터와 액세서리에 연결합니다.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/i18n_native.py" line="29" />
+        <source>TilauScope reads network roasters and your MQTT broker on the local network.</source>
+        <translation>TilauScope는 로컬 네트워크에서 네트워크 로스터와 MQTT 브로커를 읽습니다.</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="131" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="56" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="131" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="56" />
+        <source>The roast is losing speed</source>
+        <translation>로스팅 속도가 떨어지고 있습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="58" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="58" />
+        <source>Air and burner up one step</source>
+        <translation>풍량과 화력을 한 단계 올리기</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="60" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="60" />
+        <source>Air up one step · leave the burner</source>
+        <translation>풍량을 한 단계 올리기 · 화력은 그대로</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="61" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="61" />
+        <source>Air up one step, then the burner if it does not pick up</source>
+        <translation>풍량을 한 단계 올리고, 반응이 없으면 화력을 올리세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="130" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="130" />
+        <source>Air +{0} %</source>
+        <translation>풍량 +{0} %</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="133" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="133" />
+        <source>Dry end marked</source>
+        <translation>드라잉구간끝 표시됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="134" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="134" />
+        <source>First crack marked</source>
+        <translation>1차크랙 표시됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="136" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="136" />
+        <source>Drop marked</source>
+        <translation>배출 표시됨</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="141" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="141" />
+        <source>Paused: the levers are yours</source>
+        <translation>일시정지: 레버는 사용자가 조작하세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="142" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="142" />
+        <source>Paused: the roast is losing speed</source>
+        <translation>일시정지: 로스팅 속도가 떨어지고 있습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="144" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="144" />
+        <source>Back on the levers</source>
+        <translation>수동 레버로 복귀</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="228" />
+        <location filename="../../mobile/python/tilauscope_mobile/guided.py" line="228" />
+        <source>Listen: first crack soon</source>
+        <translation>들어보세요: 곧 1차크랙입니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="59" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="59" />
+        <source>First crack end</source>
+        <translation>1차크랙 끝</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="60" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="60" />
+        <source>Second crack</source>
+        <translation>2차크랙</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="61" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="61" />
+        <source>Second crack end</source>
+        <translation>2차크랙 끝</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="63" />
+        <source>Setup</source>
+        <translation>셋업</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="64" />
+        <source>Finish</source>
+        <translation>완료</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
+        <source>below</source>
+        <translation>미만</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="70" />
+        <source>above</source>
+        <translation>초과</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
+        <source>at</source>
+        <translation>~에서</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="71" />
+        <source>not at</source>
+        <translation>~에서 아님</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="73" />
+        <source>Call program</source>
+        <translation>프로그램 호출</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="78" />
+        <source>Ramp/soak on</source>
+        <translation>램프/소크 켬</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
+        <source>Ramp/soak off</source>
+        <translation>램프/소크 끔</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="79" />
+        <source>PID on</source>
+        <translation>PID 켬</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="80" />
+        <source>PID off</source>
+        <translation>PID 끔</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
+        <source>Playback on</source>
+        <translation>재생 켬</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="81" />
+        <source>Playback off</source>
+        <translation>재생 끔</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="82" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="82" />
+        <source>Canvas colour</source>
+        <translation>캔버스 색상</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="83" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="83" />
+        <source>Canvas colour reset</source>
+        <translation>캔버스 색상 초기화</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="84" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="84" />
+        <source>Kernel command</source>
+        <translation>커널 명령</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="307" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="307" />
+        <source>then</source>
+        <translation>그다음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="317" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="317" />
+        <source>{0} and {1}</source>
+        <translation>{0} 및 {1}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="321" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="321" />
+        <source>Off in this list</source>
+        <translation>이 목록에서 꺼짐</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="323" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="323" />
+        <source>This milestone is not marked here</source>
+        <translation>이 마일스톤은 여기서 표시되지 않습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="330" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="330" />
+        <source>Extra probe {0}</source>
+        <translation>추가 프로브 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="331" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="331" />
+        <source>The computer's extra devices are not known yet: import its roasts</source>
+        <translation>컴퓨터의 추가 장치는 아직 알 수 없습니다: 로스팅 기록을 가져오세요</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="337" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="337" />
+        <source>This device of the computer is not read here</source>
+        <translation>컴퓨터의 이 장치는 여기서 읽을 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="345" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="345" />
+        <source>No {0} on this roaster</source>
+        <translation>이 로스터에는 {0} 없음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="353" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="353" />
+        <source>This button is not in the roaster setup here</source>
+        <translation>이 버튼은 여기 로스터 설정에 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="354" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="354" />
+        <source>Button {0}</source>
+        <translation>버튼 {0}</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="356" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="356" />
+        <source>Message “{0}”</source>
+        <translation>메시지 “{0}”</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="359" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="359" />
+        <source>No extractor in the setup here</source>
+        <translation>여기 설정에 배기팬이 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="361" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="361" />
+        <source>Only FAN, MODE and POWER run here</source>
+        <translation>여기서는 FAN, MODE, POWER만 작동합니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="365" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="365" />
+        <source>No TilauAmbient in the setup here</source>
+        <translation>여기 설정에 TilauAmbient가 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="367" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="367" />
+        <source>Unknown TilauAmbient command</source>
+        <translation>알 수 없는 TilauAmbient 명령</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="371" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="371" />
+        <source>The preheat is set in Roast Setup</source>
+        <translation>예열은 Roast Setup에서 설정합니다</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="372" />
+        <location filename="../../mobile/python/tilauscope_mobile/alarms.py" line="372" />
+        <source>Not run here</source>
+        <translation>여기서는 실행되지 않음</translation>
+    </message>
+    <message>
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="2015" />
+        <location filename="../../mobile/python/tilauscope_mobile/demo.py" line="2015" />
+        <source>After another alarm</source>
+        <translation>다른 알람 후</translation>
     </message>
 </context><context>
     <name>tilauscope_ticker</name>

@@ -314,9 +314,9 @@ class SessionService : Service() {
         water?.disconnect()
     }
 
-    fun connectMoisture(address: String) {
+    fun connectMoisture(address: String, key: ByteArray) {
         val current = moisture ?: MoistureLink(this) { state -> AppLog.state("Moisture meter", state.optString("state")); main.post { moistureListener?.invoke(state) } }.also { moisture = it }
-        current.connect(address)
+        current.connect(address, key)
     }
 
     fun disconnectMoisture() {

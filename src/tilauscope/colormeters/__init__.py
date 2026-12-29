@@ -87,6 +87,11 @@ def model_for_advertisement(name: str | None, service_uuids: list[str] | None) -
         for m in COLOR_METER_MODELS:
             if any(name.startswith(p) for p in m.name_prefixes):
                 return m
+        # DiFluid shares one service between products: the CoffMeter M1 advertises the Omni's 00E0
+        # (bench 2026-12-05). A device named as a moisture meter is never a colour meter by its service.
+        from tilauscope import moisturemeters
+        if any(name.startswith(p) for p in moisturemeters.all_prefixes()):
+            return None
     uuids = {u.casefold() for u in (service_uuids or [])}
     for m in COLOR_METER_MODELS:
         if m.detect_uuid is not None and m.detect_uuid.casefold() in uuids:

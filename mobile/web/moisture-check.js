@@ -8,9 +8,12 @@
 // Needs common.js, check styles (common.css), an esc() helper and the page's setup (get_setup reply).
 "use strict";
 var MoistureCheck = (function () {
-  var box = null, address = "", name = "", link = {}, wasConnected = false;
+  var box = null, address = "", key = "", name = "", link = {}, wasConnected = false;
+  // No measurement this long after the first connection: the key may be wrong, a frame it cannot read is ignored.
+  var SILENT_MS = 90000, timer = null, silent = false;
   var TICK = '<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="10" fill="#A6E3A1"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#1E1E2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ALERT = '<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true" style="flex:none"><circle cx="10" cy="10" r="9" fill="none" stroke="#F38BA8" stroke-width="1.8"/><path d="M10 5.5v5.5" stroke="#F38BA8" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.2" fill="#F38BA8"/></svg>';
+  var WARN = ALERT.replace(/#F38BA8/g, "#F9E2AF");
   var PROBLEMS = {
     lost: [tr("The meter could not be reached"), tr("Switch it on, keep it close by, then try again.")],
     bluetooth_off: [tr("Bluetooth is off"), tr("Turn it on, then try again.")],
@@ -26,11 +29,16 @@ var MoistureCheck = (function () {
     return "";
   }
 
+  function noReading() {
+    return '<div class="ck-card warn"><div style="display:flex;align-items:center;gap:12px">' + WARN + "<b>" + trh("No reading") + '</b></div><div class="lede">' +
+      trh("Check the key, and that the meter is on and nearby.") + '</div><button class="ck-btn primary" id="mk-key" style="align-self:flex-start">' + trh("Check the key") + "</button></div>";
+  }
+
   function waiting() {
-    return '<div class="ck-card on"><b>' + trh("Measure a sample") + '</b><ol class="wc-steps"><li>' + trh("Fill the meter's cup with green beans.") + '</li>' +
+    return (silent ? noReading() : "") + '<div class="ck-card on"><b>' + trh("Measure a sample") + '</b><ol class="wc-steps"><li>' + trh("Fill the meter's cup with green beans.") + '</li>' +
       "<li>" + trh("Start a measurement on the meter.") + "</li><li>" + trh("The result appears here when the meter sends it.") + "</li></ol>" +
-      '<div class="wc-wait"><span class="ck-dot pulse" style="background:var(--blue)"></span>' + trh("Waiting for the meter…") + '</div></div>' +
-      '<div class="ck-card wait"><b style="color:var(--muted)">' + trh("Reading") + '</b><small>' + trh("No measurement yet.") + '</small></div>';
+      '<div class="wc-wait"><span class="ck-dot pulse" style="background:var(--blue)"></span>' + trh("Waiting for the meter…") + '</div></div>' + (silent ? "" :
+      '<div class="ck-card wait"><b style="color:var(--muted)">' + trh("Reading") + '</b><small>' + trh("No measurement yet.") + '</small></div>');
   }
 
   function cell(v, digits, unit) {
@@ -59,19 +67,28 @@ var MoistureCheck = (function () {
       '</div><div class="ck-right">' + right + "</div></div>";
     var retry = document.getElementById("mk-retry");
     if (retry) retry.onclick = connect;
+    var key = document.getElementById("mk-key");
+    if (key) key.onclick = function () { document.getElementById("ckback").click(); }; // Devices, where the key is
   }
 
-  function connect() { link = { state: "connecting" }; wasConnected = false; send("moisture_connect", address); draw(); }
+  function forget() { clearTimeout(timer); timer = null; silent = false; }
+
+  function connect() { forget(); link = { state: "connecting" }; wasConnected = false; send("moisture_connect", JSON.stringify({ address: address, key: key })); draw(); }
 
   window.onMoisture = function (d) {
     if (!box) return;
-    if (d.state === "connected") wasConnected = true;
+    // timed once: a meter that keeps reconnecting does not push the message back
+    if (d.state === "connected" && !wasConnected) {
+      wasConnected = true;
+      timer = setTimeout(function () { silent = true; draw(); }, SILENT_MS);
+    }
     link = d;
+    if (measured()) forget();
     draw();
   };
 
   return {
-    open: function (container, device) { box = container; address = device.address; name = device.name || tr("the meter"); connect(); },
-    close: function () { if (box) send("moisture_disconnect"); box = null; }
+    open: function (container, device) { box = container; address = device.address; key = device.key || ""; name = device.name || tr("the meter"); connect(); },
+    close: function () { forget(); if (box) send("moisture_disconnect"); box = null; }
   };
 })();

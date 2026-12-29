@@ -238,7 +238,8 @@ function renderDevices() {
   $("body").querySelectorAll(".switch").forEach(function (b) {
     b.onclick = function () {
       var k = b.dataset.k, cur = draft.devices[k];
-      if (cur && cur.enabled) delete draft.devices[k];
+      if (cur && cur.key) cur.enabled = !cur.enabled; // the moisture meter's key, pasted by its owner, is not lost here
+      else if (cur && cur.enabled) delete draft.devices[k];
       else draft.devices[k] = { name: b.dataset.n, address: b.dataset.a, enabled: true };
       render();
     };

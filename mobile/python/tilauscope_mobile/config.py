@@ -53,6 +53,21 @@ def _link(value) -> dict:
     return {"name": str(value.get("name") or ""), "address": value["address"]}
 
 
+def _device(key: str, value) -> dict:
+    """One saved device: address, name, enabled — plus the moisture meter's key (the M1 encrypts its
+    link; DiFluid publishes no SDK, so the owner pastes the key, kept on the tablet, sent nowhere)."""
+    entry = {**_link(value), "enabled": bool(value.get("enabled", True))}
+    if key == "moisture":
+        hexed = "".join(str(value.get("key") or "").split())
+        try:
+            if len(hexed) == 32:
+                bytes.fromhex(hexed)
+                entry["key"] = hexed
+        except ValueError:
+            pass
+    return entry
+
+
 def validate(data: dict) -> dict:
     """A clean copy of data, or ValueError naming the first problem."""
     if not isinstance(data, dict):
@@ -66,8 +81,7 @@ def validate(data: dict) -> dict:
     devices = data.get("devices") or {}
     if not isinstance(devices, dict) or any(key not in DEVICES for key in devices):
         raise ValueError("Unknown device")
-    clean["devices"] = {key: {**_link(value), "enabled": bool(value.get("enabled", True))}
-                        for key, value in devices.items()}
+    clean["devices"] = {key: _device(key, value) for key, value in devices.items()}
     for key, lever in (data.get("levers") or {}).items():
         if key not in LEVER_NAMES or not isinstance(lever, dict):
             raise ValueError("Unknown lever")

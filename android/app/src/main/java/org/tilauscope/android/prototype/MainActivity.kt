@@ -454,7 +454,11 @@ class MainActivity : Activity() {
             "colour_disconnect" -> service.disconnectColour()
             "water_connect" -> withConnect { service.connectWater(argument) }
             "water_disconnect" -> service.disconnectWater()
-            "moisture_connect" -> withConnect { service.connectMoisture(argument) }
+            // {address, key}: the M1 key the owner pasted in settings, used to decrypt its link
+            "moisture_connect" -> runCatching { JSONObject(argument) }.getOrNull()?.let { m ->
+                val key = runCatching { hexToBytes(m.optString("key")) }.getOrNull()
+                if (key != null && key.size == 16) withConnect { service.connectMoisture(m.optString("address"), key) }
+            }
             "moisture_disconnect" -> service.disconnectMoisture()
             "printer_connect" -> withConnect { service.connectPrinter(argument) }
             "printer_disconnect" -> service.disconnectPrinter()
@@ -532,6 +536,13 @@ class MainActivity : Activity() {
     }
 
     /** Runs [connect] once Android lets the app connect to Bluetooth devices. */
+    // "aa bb…" or "aabb…" (spaces tolerated) to bytes; throws on an odd or non-hex string.
+    private fun hexToBytes(text: String): ByteArray {
+        val clean = text.filterNot { it.isWhitespace() }
+        require(clean.length % 2 == 0)
+        return ByteArray(clean.length / 2) { clean.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
+    }
+
     private fun withConnect(connect: () -> Unit) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {

@@ -215,6 +215,7 @@ def migrate_identity(app: QCoreApplication | None = None) -> bool:
 # Device — so a secret left behind in either is a secret still on disk.
 _AI_KEYS: tuple[str, ...] = ('tilauai', 'Device/tilauai')
 _MQTT_KEYS: tuple[str, ...] = ('tilaumqttbridge', 'Device/tilaumqttbridge')
+_MOISTURE_KEY: str = 'tilauscope/moisture_meter_key'
 
 
 def _plain(entry: dict, encoded_field: str, clear_field: str) -> str:
@@ -241,7 +242,7 @@ def migrate_secrets_to_keyring(settings: QSettings | None = None) -> None:
     Runs on every launch and is a no-op once there is nothing left to move.
     Never removes a credential it did not manage to store somewhere first.
     """
-    from tilauscope.tilau_secrets import ai_account, mqtt_account, set_secret
+    from tilauscope.tilau_secrets import ai_account, moisture_account, mqtt_account, set_secret
 
     # The argument exists so this can be pointed at a copy of a real settings
     # file and its effect read before it is let loose on the original.
@@ -274,6 +275,14 @@ def migrate_secrets_to_keyring(settings: QSettings | None = None) -> None:
             continue
         if _strip(settings, key, entry, ('password_encoded', '_password')):
             moved += 1
+
+    meter_key = settings.value(_MOISTURE_KEY, '', type=str)
+    if meter_key:
+        if set_secret(moisture_account(), meter_key):
+            settings.remove(_MOISTURE_KEY)
+            moved += 1
+        else:
+            _log.warning('keychain refused the moisture meter key; leaving %s alone', _MOISTURE_KEY)
 
     if moved:
         settings.sync()

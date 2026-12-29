@@ -2533,7 +2533,7 @@ class RoastSetupDialog(QDialog):
 
         # moisture & density meter — its card floats under the scale's when one is configured
         self._moisture_window: MoistureFloatWindow | None = None
-        if moisturemeters.is_configured():
+        if moisturemeters.can_read():
             self._moisture_window = MoistureFloatWindow(self, self._temp_unit())
             self._moisture_window.values_picked.connect(self.receive_moisture_reading)
             self._moisture_window.start()

@@ -95,6 +95,12 @@ density counts as an average bean, 700 g/L. The coffee's
 [screen size](glossary.md#screen-size), when the record has one, is written into the roast's
 properties at the same time; it is kept with the roast and does not change the plan.
 
+With a [moisture & density meter](hardware.md#moisture-density-meter) paired and its key set, a
+**MOISTURE & DENSITY** window floats beside the sheet, under the scale. Fill the meter with green
+beans and measure on it: the window fills with the moisture, density and bean temperature, and a
+tap on it writes all three into *Physical properties*. A value a field cannot hold is left out and
+said so, and values already there are replaced after one confirmation.
+
 With an ambient probe configured, a **🌡 AMBIENT** window floats beside the sheet with live
 room temperature, humidity and pressure, and those readings are stored in the roast file
 when the sheet is confirmed. The day's conditions are recorded and accounted for without

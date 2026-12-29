@@ -8,9 +8,6 @@
 "use strict";
 var DeviceCards = (function () {
   var VOLUMES = [50, 100, 200, 250, 500];
-  // The moisture & density meter's link decodes no result yet (MoistureLink): until it does, Measure keeps
-  // the scale's density beside the meter. true once the result frame is decoded.
-  var MOISTURE_READS = false;
   function card(cls, eyebrow, status, body) {
     return '<div class="ce-dev' + (cls ? " " + cls : "") + '"><div class="ce-eb">' + eyebrow + (status ? '<span class="st">' + status + "</span>" : "") + "</div>" + body + "</div>";
   }
@@ -46,8 +43,10 @@ var DeviceCards = (function () {
     },
     // The moisture & density meter's last reading (onMoisture's state). The measurement starts on the meter;
     // onUse({moisture, density, temp_c}) hands the values over. temp_c stays °C: each page converts what it shows.
-    // Measure shows the scale's density card: no meter, or a meter that cannot read yet and a scale to do it.
-    scaleDensity: function (devices) { return !devices.moisture || (!MOISTURE_READS && !!devices.scale); },
+    // The meter Measure reads, by the desktop's rule (moisturemeters.can_read): enabled, and its key set (a saved
+    // key is always a valid one). Otherwise null, and Measure is the scale's density.
+    readableMeter: function (m) { return m && m.enabled && m.key ? m : null; },
+    scaleDensity: function (devices) { return !devices.moisture; },
     moisture: function (el, m, onUse) {
       if (heldWhilePressed(el, function () { DeviceCards.moisture(el, m, onUse); })) return;
       var up = !!m && m.state === "connected";

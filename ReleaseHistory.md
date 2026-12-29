@@ -1,4 +1,9 @@
 ## [5.1] 2026-12-21
+build 10
+* ⚡ [feat(sensors)] : on the computer, a DiFluid CoffMeter M1 can be paired in Configuration → SENSORS to read a green bean's moisture, density and temperature; because the meter protects its Bluetooth link and DiFluid publishes no way to read it, you paste the meter's own key (from the DiFluid app) in a Key field, and Verify confirms it against the meter; the key stays on your computer. Once set, a MOISTURE & DENSITY card fills those fields in Roast Setup, the bean editor and the new-sack assistant; without a key the meter is detected but the scale measures density as before
+* ⚡ [feat(tablet)] : in the Android, iPad and iPhone apps, the same CoffMeter M1 is paired in Settings, with its key, and fills a green bean's moisture, density and temperature from Roast Setup and the coffee editor
+* ⚡ [feat(tablet)] : in the Android, iPad and iPhone apps, Test, in Settings → Devices, says No reading when the connected CoffMeter M1 has sent nothing after 90 seconds, and Check the key takes you back to its key; a measurement that comes later is still shown
+* ⚡ [feat(i18n)] : the moisture & density meter, on the computer and in the apps, is translated into French, German, Spanish, Italian, Japanese, Korean, Dutch, Portuguese, Brazilian Portuguese and Chinese (simplified and traditional)
 build 9
 * ⚡ [feat(beancave)] : on the computer, two or three roasts mixed after roasting can be kept as a blend, with its name, its shares, how it tasted and each time it was made; Blends, above the list of the Roasts tab, shows them, and Make it again proposes your present roasts of the same coffees, close in colour
 * ⚡ [feat(tablet)] : in the Android, iPad and iPhone apps, BeanCave's Roasts tab keeps the same blends; bringing the computer's BeanCave into the app puts the blends of both together

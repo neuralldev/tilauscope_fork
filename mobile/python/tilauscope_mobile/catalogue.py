@@ -95,8 +95,13 @@ def classify(name: str | None, uuids: list[str] | None = None) -> tuple[str, str
     for key, machine in MACHINES.items():
         if _hit(name, [], machine["prefixes"], []):
             return "machine", key
+    # Names first, services after: DiFluid shares one service between products (the Omni's 00E0 is
+    # the CoffMeter M1's too), so a device that names itself is never taken for another by its service.
     for key, device in DEVICES.items():
-        if _hit(name, uuids, device["prefixes"], [u.casefold() for u in device["uuids"]]):
+        if _hit(name, [], device["prefixes"], []):
+            return "device", key
+    for key, device in DEVICES.items():
+        if _hit("", uuids, [], [u.casefold() for u in device["uuids"]]):
             return "device", key
     for label, prefix, uuid in OTHERS:
         if _hit(name, uuids, [prefix], [uuid.casefold()] if uuid else []):

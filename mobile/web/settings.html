@@ -302,10 +302,17 @@ window.onSnapshot = function (method, d) {
     mqHeard[d.reply.key] = d.reply;
     if (tab === "network") { if (d.reply.key === "sheet") renderSheetLive(); else renderSensorValues(); }
   } else if (method === "classify_scan" && d.reply) {
-    heard = d.reply; if (tab === "devices" && !checking) render();
+    heard = d.reply; if (tab === "devices" && !checking) { if (typingKey()) allowMeterTest(); else render(); }
   }
 };
-window.onScanState = function (state) { scanState = state; if (!checking) render(); };
+window.onScanState = function (state) { scanState = state; if (!checking && !typingKey()) render(); };
+// The meter's key being typed or pasted: a scan rebuilding the page would take the field away.
+function typingKey() { return !!document.activeElement && document.activeElement.id === "mkey"; }
+// The field keeps the focus after a paste: Test follows the scan and the key without a rebuild.
+function allowMeterTest() {
+  var m = draft.devices.moisture;
+  $("mtest").disabled = !(m && heardNow("device", m.address) && keyOk(m.key));
+}
 
 function selectTab(t) {
   stopCheck();
@@ -409,6 +416,9 @@ function stopCheck() { if (checking) { checking.close(); checking = false; } }
 // A test needs the device nearby: its Test button stays grey until the scan hears it.
 function heardNow(kind, address) { return heard.some(function (h) { return h.kind === kind && h.address === address; }); }
 
+// The meter answers only to its key: 32 hex characters, spaces ignored (config.py keeps no other).
+function keyOk(key) { return /^[0-9a-f]{32}$/i.test(String(key || "").replace(/\s+/g, "")); }
+
 // The roast label's templates as they print, drawn once the label fonts are in.
 var labelThumbs = {};
 function drawLabelThumbs() {
@@ -445,11 +455,16 @@ function renderDevices() {
     html += '<div class="row"><span class="k"><b>' + esc(cat.devices[key].label) + '</b><small>' + esc(status) + '</small></span><span style="flex:1"></span>' +
       (kept && key === "extractor" ? '<button class="btn primary" id="xtest"' + (heardNow("device", kept.address) ? "" : " disabled") + '>' + trh("Test") + '</button>' : "") +
       (kept && key === "water" ? '<button class="btn primary" id="wtest"' + (heardNow("device", kept.address) ? "" : " disabled") + '>' + trh("Test") + '</button>' : "") +
-      (kept && key === "moisture" ? '<button class="btn primary" id="mtest"' + (heardNow("device", kept.address) ? "" : " disabled") + '>' + trh("Test") + '</button>' : "") +
+      (kept && key === "moisture" ? '<button class="btn primary" id="mtest"' + (heardNow("device", kept.address) && keyOk(kept.key) ? "" : " disabled") + '>' + trh("Test") + '</button>' : "") +
       (kept && key === "printer" ? '<button class="btn primary" id="ptest"' + (heardNow("device", kept.address) ? "" : " disabled") + '>' + trh("Test") + '</button>' : "") +
       (kept ? '<button class="btn" data-forget="' + key + '">' + trh("Forget") + '</button>' : "") +
       (f || kept ? '<button class="switch' + (on ? " on" : "") + '" role="switch" aria-checked="' + !!on + '" aria-label="' + trf("Use {0}", esc(cat.devices[key].label)) + '" data-k="' + key +
         '" data-a="' + esc(f ? f.address : kept.address) + '" data-n="' + esc(f ? f.name : kept.name) + '"></button>' : "") + "</div>";
+    // the M1 encrypts its link: its owner pastes the key (from the DiFluid app); it stays on this tablet
+    if (key === "moisture" && kept)
+      html += '<div class="row"><span class="k"><b>' + trh("Key") + '</b><small>' + trh("From the DiFluid app · kept on this tablet") +
+        '</small></span><input class="field" id="mkey" inputmode="latin" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="' +
+        trh("32 hex characters") + '" value="' + esc(kept.key || "") + '"></div>';
   });
   html += '</div><div class="panel"><div class="row" style="border-top:0"><span class="k"><b>' + trh("Roast label") + '</b><small>' + trh("What the 30 mm label says") + '</small></span></div><div class="lbls">' +
     (setup.label_samples || []).map(function (t) {
@@ -464,6 +479,12 @@ function renderDevices() {
   if ($("test")) $("test").onclick = function () { startCheck(Check, draft.roaster); };
   if ($("xtest")) $("xtest").onclick = function () { startCheck(ExtractorCheck, draft.devices.extractor); };
   if ($("wtest")) $("wtest").onclick = function () { startCheck(WaterCheck, draft.devices.water); };
+  if ($("mkey")) $("mkey").oninput = function () {
+    var m = draft.devices.moisture;
+    if (!m) return;
+    m.key = this.value.trim();
+    allowMeterTest();
+  };
   if ($("mtest")) $("mtest").onclick = function () { startCheck(MoistureCheck, draft.devices.moisture); };
   if ($("ptest")) $("ptest").onclick = function () { startCheck(PrinterCheck, draft.devices.printer); };
   if ($("forget")) $("forget").onclick = function () { draft.roaster = null; render(); };

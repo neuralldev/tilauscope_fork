@@ -444,7 +444,7 @@ class ZoneEditorDialog(QDialog):
             # scale-piloted density measurement only in the targeted editor —
             # in the expert Add form the scale already serves the stock field
             # a configured moisture meter takes the place of the scale measurement
-            if moisturemeters.is_configured():
+            if moisturemeters.can_read():
                 measure_btn = QPushButton("🌾 " + QApplication.translate("tilauscope_common", "Measure"))
                 measure_btn.setToolTip(QApplication.translate(
                     "tilauscope_common", "Measure moisture and density with the meter."))
@@ -847,7 +847,7 @@ class ZoneEditorDialog(QDialog):
             self._moisture_win.raise_()
             # a meter that cannot decode its result yet leaves the scale's density offered, below it
             sm = getattr(self._aw, 'scale_manager', None)
-            if not moisturemeters.configured_meter_reads() and sm is not None and sm.is_scale1_configured():
+            if not moisturemeters.can_read() and sm is not None and sm.is_scale1_configured():
                 self._open_density_window(180 + self._moisture_win.height() + 8)
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
             _logd.exception("moisture window unavailable")

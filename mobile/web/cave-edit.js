@@ -236,7 +236,7 @@ var CaveEdit = (function () {
   function wakeMoisture() { // Measure, when a moisture & density meter is set up
     if (ed.connected.indexOf("moisture") >= 0) return;
     if (!mt || mt.state !== "connected") ed.connected.push("moisture");
-    send("moisture_connect", devices.moisture.address);
+    send("moisture_connect", JSON.stringify({ address: devices.moisture.address, key: devices.moisture.key }));
   }
   function wakeScale() { // the stock field, or Measure for the density
     if (!devices.scale || ed.connected.indexOf("scale") >= 0) return;
@@ -270,7 +270,7 @@ var CaveEdit = (function () {
     setCave: function (c) { cave = c; },
     setDevices: function (d) {
       devices = { scale: d.scale && d.scale.enabled ? d.scale : null, water: d.water && d.water.enabled ? d.water : null,
-        moisture: d.moisture && d.moisture.enabled ? d.moisture : null };
+        moisture: DeviceCards.readableMeter(d.moisture) };
     },
     /** `known`: what a new coffee already has (the country touched on the map). */
     open: function (zone, coffee, known) {

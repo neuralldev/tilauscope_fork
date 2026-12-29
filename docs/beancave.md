@@ -178,7 +178,9 @@ fields of **New sack** work the same way.
 
 **Density** is entered in g/l, up to 900, and can be measured the same way, from a fixed-volume container, with **Measure**. If no
 scale is set up, the dialog says so plainly — *No scale configured* — rather than offering a
-button that does nothing.
+button that does nothing. With a [moisture & density meter](hardware.md#moisture-density-meter)
+paired and its key set, **Measure** instead reads the meter, which fills the density and moisture
+together from a cup of green beans.
 
 An unmeasured density now reads *not measured*, and the roast plan leaves the coffee's structure
 alone rather than treating the empty field as a very light bean. Records saved before this
