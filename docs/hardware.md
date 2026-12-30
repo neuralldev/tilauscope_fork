@@ -487,6 +487,11 @@ reading is picked out by naming which topic carries it.
 **What changes on screen.** Wherever a network reading is used, a **⚙ configure** control
 sets or tests which topic and value feed it.
 
+**In the tablet and phone apps.** The broker and its sensors are set in **Settings → Network**. Each
+sensor feeds one reading: the temperature, humidity or pressure of the roasting room, the temperature
+or humidity of the [storage room](sacks-and-storage.md#storage-room-humidity), or the power of the
+roaster or the extractor. For the roasting room, a paired TilauAmbient comes first while it reads.
+
 **Known limits.** Read-only: TilauScope reads a value a sensor publishes, it does not
 configure or control the sensor itself.
 

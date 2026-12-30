@@ -259,6 +259,23 @@ configured. This reading comes from a network broker rather than a paired probe 
     MQTT-capable humidity sensor. It is independent of the ambient probe paired for roast
     day, which is not read here.
 
+**In the tablet and phone apps**, the storage room and the roasting room are told apart by what
+each network sensor feeds. In **Settings → Network**, open the sensor and choose:
+
+| Feeds | Where the reading goes |
+|---|---|
+| **Storage temperature**, **Storage humidity** | The Storage tab only, never the roast. |
+| **Room temperature**, **Room humidity** | The roasting room: the roast screen, the conditions saved at charge and the plan. |
+
+The Storage tab then uses the **Storage humidity** sensor by itself, with the storage temperature.
+**Room**, at the top of the tab, shows both and lets you pick another humidity sensor — the
+roasting room's, for instance, when the coffees are kept where they are roasted.
+
+!!! note
+    A storage sensor added as **Room temperature** or **Room humidity** before these choices
+    existed still counts as the roasting room. Open it in **Settings → Network** and change what
+    it feeds.
+
 ![the Storage tab bean listr](assets/sacks-and-storage-3.10.png)
 
 ---

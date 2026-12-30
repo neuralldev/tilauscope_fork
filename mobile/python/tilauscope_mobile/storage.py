@@ -5,8 +5,8 @@
 """BeanCave › Storage (android/CAVE-SPEC.md §9): the desktop's Storage tab, on the tablet.
 
 The coffees in stock, the one to look after first at the top, each read by the desktop's engine
-(tilaucore.storage_advisor) against the storage room's humidity, an MQTT sensor picked on the
-tablet. The history shows the dated values of the record, and the older ones the roasts carry,
+(tilaucore.storage_advisor) against the storage room's humidity, the MQTT sensor declared for it
+or another one picked on the tablet. The history shows the dated values of the record, and the older ones the roasts carry,
 as the desktop draws it; nothing judges them.
 """
 
@@ -28,10 +28,20 @@ def zones() -> dict:
     return {"dry": t.dry, "warn": t.warn, "risk": t.risk}
 
 
+def _temperature(sensors: list[dict], humidity: dict) -> dict | None:
+    """The temperature sensor that goes with a humidity sensor: the one on its topic, the storage's
+    first; a storage humidity also takes a storage temperature on a topic of its own."""
+    stored = [s for s in sensors if s["feeds"] == "storage_c"]
+    same = [s for s in stored + [s for s in sensors if s["feeds"] == "room_c"] if s["topic"] == humidity["topic"]]
+    found = [s for s in same if s["feeds"] == "storage_c"] + (stored if humidity["feeds"] == "storage_rh" else []) + same
+    return found[0] if found else None
+
+
 def room(config: dict, heard: dict) -> dict:
-    """The storage room: the humidity sensor picked ({topic, field} in the configuration), its last
-    value whatever its age (a room changes slowly; the desktop keeps the last message too), the
-    temperature a sensor of the same topic gives, and every humidity sensor to pick from."""
+    """The storage room: the humidity sensor picked ({topic, field} in the configuration), else the
+    first one feeding the storage humidity; its last value whatever its age (a room changes slowly;
+    the desktop keeps the last message too), its temperature, and every humidity sensor to pick
+    from: a roasting room's too, for the coffees kept where they are roasted."""
     sensors = (config.get("mqtt") or {}).get("sensors", [])
     chosen = config.get("storage_sensor")
 
@@ -39,10 +49,12 @@ def room(config: dict, heard: dict) -> dict:
         message = heard.get(sensor["topic"])
         return None if message is None else mqtt.reading(sensor, message[1])
 
-    humidity = [s for s in sensors if s["feeds"] == "room_rh"]
-    picked = next((s for s in humidity if chosen and (s["topic"], s["field"]) == (chosen["topic"], chosen["field"])), None)
+    stored = [s for s in sensors if s["feeds"] == "storage_rh"]
+    humidity = stored + [s for s in sensors if s["feeds"] == "room_rh"]
+    picked = next((s for s in humidity if chosen and (s["topic"], s["field"]) == (chosen["topic"], chosen["field"])),
+                  stored[0] if stored else None)
     rh = value(picked) if picked else None
-    temperature = next((s for s in sensors if picked and s["feeds"] == "room_c" and s["topic"] == picked["topic"]), None)
+    temperature = _temperature(sensors, picked) if picked else None
     c = value(temperature) if temperature else None
     unit = config.get("unit", "C")
     return {"name": picked["name"] if picked else None, "rh": rh, "c": c,
@@ -50,7 +62,8 @@ def room(config: dict, heard: dict) -> dict:
             # the whole degree the rule judges and its limit, in the unit shown: the page prints these, never its own rounding
             "whole": SA.shown_whole_degree(c, unit) if c is not None else None, "limit": SA.warm_room_limit(unit),
             "emc": SA.estimate_emc(rh / 100.0) if rh is not None else None,
-            "sensors": [{"name": s["name"], "topic": s["topic"], "field": s["field"], "rh": value(s), "on": s is picked}
+            "sensors": [{"name": s["name"], "topic": s["topic"], "field": s["field"], "rh": value(s), "on": s is picked,
+                         "storage": s["feeds"] == "storage_rh"}
                         for s in humidity]}
 
 

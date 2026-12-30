@@ -32,7 +32,6 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
-import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
@@ -49,11 +48,10 @@ class MainActivity : Activity() {
     private var asking = false
     private var connectRefused = false // the page is told when Android's settings allow it
     private var quietSave = false // the roast saved as it is by a held New roast: no share sheet over the next preheat
-    private var pickedCave: Pair<String, String>? = null // staged BeanCave files and the picked folder's name, until imported
+    private var pickedBackup: File? = null // the app's copy of the computer's backup on the sheet, until restored or dismissed
+    private var restoring: File? = null // the backup a restore is reading: another one picked does not delete it meanwhile
     private var previewPending = false // the picker returned before the service was bound again
-    private var pendingImport: String? = null // a roast folder's preview asked before the service was bound again
     private var pendingAlarms: Pair<String, String>? = null // an alarm list picked before the service was bound again: its copy and name
-    private var stagedImport: String? = null // the staged roast files of the folder shown in the preview
     private var staged: File? = null // the coffee file on the preview sheet (opened from another app, or downloaded), until imported or dismissed
     private var importing: File? = null // the coffee file an import is reading: no new copy deletes it meanwhile
     private var coffeeWaiting = false // a coffee was opened while a roast is on: its sheet waits for the roast's end
@@ -88,9 +86,8 @@ class MainActivity : Activity() {
                 if (pageLoaded) it.resync()
                 if (previewPending) {
                     previewPending = false
-                    pickedCave?.let { (stage, name) -> it.execute("cave_preview", stage, name) }
+                    pickedBackup?.let { file -> it.execute("backup_preview", file.absolutePath) }
                 }
-                pendingImport?.let { request -> pendingImport = null; it.execute("roasts_preview", request) }
                 pendingAlarms?.let { (path, name) -> pendingAlarms = null; it.execute("import_alarms", path, name) }
                 openCoffee(it) // `session` is assigned once this block ends
             }
@@ -377,9 +374,13 @@ class MainActivity : Activity() {
             }
             "open_source" -> try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_CODE))) } catch (error: ActivityNotFoundException) { /* no browser */ }
             "unmark", "stop", "reset", "roaster_is_off", "box_later", "box_keep", "next_batch", "toggle_signal", "get_setup", "get_cave", "cave_start_empty", "get_coffees", "get_coffee_map", "get_storage", "get_storage_room", "get_planning" -> service.execute(method)
-            // The desktop's BeanCave folder: the cave comes with the files that depend on it.
-            "cave_pick" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_CAVE)
-            "cave_import" -> pickedCave?.let { (stage, name) -> service.execute("cave_import", stage, name) }
+            // A backup made on the computer, one file: what it holds is shown before anything is replaced.
+            // The picker opens on Downloads: its default, Recent, does not list a file copied by cable.
+            "backup_pick" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("*/*").putExtra(DocumentsContract.EXTRA_INITIAL_URI,
+                    DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download")), PICK_BACKUP)
+            "backup_restore" -> pickedBackup?.let { restoring = it; service.execute("backup_restore", it.absolutePath) }
+            "backup_dismiss" -> dropBackup(pickedBackup)
             "cave_export" -> sendCave()
             "save_setup", "save_mqtt", "choose_coffee", "save_coffee", "save_storage", "set_roast_setup", "get_roast", "get_plan", "set_plan_choice", "save_tasting", "roast_label", "blend_label", "blends", "roast_card", "get_roast_energy", "edit_roast" ->
                 service.execute(method, argument)
@@ -396,10 +397,6 @@ class MainActivity : Activity() {
             // An Artisan alarm list (.alrm) from anywhere the tablet reaches: kept, then active.
             "alarms_pick" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType("*/*"), PICK_ALARMS)
-            // A folder, not files: the app then says what it holds and asks Import in its own words.
-            "roasts_import" -> startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_ROASTS)
-            "roasts_import_confirm" -> stagedImport?.let { service.execute("import_roasts", it) }
-            "roasts_import_cancel" -> { stagedImport = null; File(cacheDir, "roast-import").deleteRecursively() }
             "roasts_send" -> sendRoasts()
             // A coffee in one file: the staged package, the library and the coffee sent to the computer.
             "coffee_opened" -> staged?.let { service.execute("coffee_preview", it.absolutePath) }
@@ -653,57 +650,30 @@ class MainActivity : Activity() {
         startActivity(Intent.createChooser(send, null))
     }
 
-    /** The files of a picked folder that [keep] names, copied to [stage]: the folder's name and the copies. */
-    private fun copyFolder(tree: Uri, stage: File, keep: (String) -> Boolean): Pair<String, List<File>> = try {
-        listFolder(tree, stage, keep)
-    } catch (error: RuntimeException) { // a provider that cannot list the folder (cloud, revoked access): nothing copied
-        AppLog.w("TilauScopeAndroid", "The picked folder could not be read", error)
-        "" to emptyList()
-    }
-
-    private fun listFolder(tree: Uri, stage: File, keep: (String) -> Boolean): Pair<String, List<File>> {
-        val folderId = DocumentsContract.getTreeDocumentId(tree)
-        val folder = contentResolver.query(DocumentsContract.buildDocumentUriUsingTree(tree, folderId),
-            arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)
-            ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: ""
-        stage.deleteRecursively()
-        stage.mkdirs()
-        val copied = mutableListOf<File>()
-        contentResolver.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, folderId),
-            arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)
-            ?.use { rows ->
-                while (rows.moveToNext()) {
-                    val name = File(rows.getString(1) ?: continue).name
-                    if (!keep(name)) continue
-                    val target = File(stage, name)
-                    val ok = runCatching {
-                        contentResolver.openInputStream(DocumentsContract.buildDocumentUriUsingTree(tree, rows.getString(0)))
-                            ?.use { input -> target.outputStream().use { input.copyTo(it) } }
-                            ?: error("no stream for $name")
-                    }.isSuccess
-                    if (ok) copied.add(target) else {
-                        // Not copied is not absent: the marker makes the session refuse the folder
-                        // (cave.NOT_COPIED) instead of deleting the tablet's own file.
-                        target.delete()
-                        File(stage, name + NOT_COPIED).createNewFile()
-                        AppLog.w("TilauScopeAndroid", "$name could not be copied from the picked folder")
-                    }
-                }
-            }
-        return folder to copied
-    }
-
-    /** The BeanCave files of the picked folder are staged; the session checks them all before anything is replaced. */
-    private fun importCave(tree: Uri) {
-        val stage = File(cacheDir, "cave-import")
-        // A folder on Drive can take seconds: copied off the main thread.
+    /** The picked backup is copied, then read by the session. A file that could not be copied is refused there, as a damaged one. */
+    private fun previewBackup(uri: Uri) {
+        if (pageLoaded) web.evaluateJavascript("window.onBackupPicked && onBackupPicked()", null)
+        val keep = restoring?.parentFile
+        pickedBackup = null
+        // A file on Drive can take seconds: copied off the main thread.
         Thread {
-            val (folder, _) = copyFolder(tree, stage) { it in CAVE_FILES }
+            // A folder each: the session unpacks a backup beside it.
+            File(cacheDir, BACKUP_FOLDER).listFiles()?.filter { it != keep }?.forEach { it.deleteRecursively() }
+            val copy = File(cacheDir, "$BACKUP_FOLDER/${System.nanoTime()}/picked.tilaubackup")
+            copy.parentFile?.mkdirs()
+            runCatching {
+                contentResolver.openInputStream(uri)?.use { input -> copy.outputStream().use { input.copyTo(it) } }
+            }.onFailure { AppLog.w("TilauScopeAndroid", "The picked backup could not be copied", it) }
             runOnUiThread {
-                pickedCave = stage.absolutePath to folder
-                session?.execute("cave_preview", stage.absolutePath, folder) ?: run { previewPending = true }
+                pickedBackup = copy
+                session?.execute("backup_preview", copy.absolutePath) ?: run { previewPending = true }
             }
         }.start()
+    }
+
+    private fun dropBackup(file: File?) {
+        if (pickedBackup == file) pickedBackup = null
+        file?.parentFile?.deleteRecursively()
     }
 
     /** The picked .alrm is copied, then kept by the session under its file's name. */
@@ -720,32 +690,13 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    /** The .alog files of the picked folder are copied to a staging folder; the session previews, then imports, from there. */
-    private fun importRoasts(data: Intent) {
-        val tree = data.data ?: return
-        Thread {
-            val (folder, copied) = copyFolder(tree, File(cacheDir, "roast-import")) { it.lowercase().endsWith(".alog") }
-            val paths = JSONArray(copied.map { it.absolutePath })
-            val request = JSONObject().put("folder", folder).put("paths", paths).toString()
-            runOnUiThread {
-                stagedImport = paths.toString()
-                // The picker can return before the session is bound again: kept until it is.
-                session?.execute("roasts_preview", request) ?: run { pendingImport = request }
-            }
-        }.start()
-    }
-
     @Deprecated("Activity results without AndroidX")
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
         super.onActivityResult(request, result, data)
-        if (request == PICK_ROASTS && result == RESULT_OK && data != null) {
-            importRoasts(data)
-            return
-        }
         val uri = data?.data
         if (result != RESULT_OK || uri == null) return
         when (request) {
-            PICK_CAVE -> importCave(uri)
+            PICK_BACKUP -> previewBackup(uri)
             PICK_ALARMS -> importAlarms(uri)
         }
     }
@@ -774,8 +725,7 @@ class MainActivity : Activity() {
         }
         if (method == "coffee_send") result?.optString("reply")?.takeIf { it.isNotEmpty() }?.let { shareCoffee(File(it)) }
         if (coffeeWaiting && result != null && result.has("state")) openCoffee() // the roast may have ended
-        if (method == "cave_import" && result != null) { pickedCave = null; File(cacheDir, "cave-import").deleteRecursively() }
-        if (method == "import_roasts") { stagedImport = null; File(cacheDir, "roast-import").deleteRecursively() }
+        if (method == "backup_restore") { dropBackup(restoring); restoring = null }
         if ((method == "stop" || method == "exit_simulation") && result != null) session?.release()
         // A refused START (no plan ready, no roast to follow) leaves the foreground it entered; a second
         // touch refused because the roast already records keeps it. `recording` is the last state the
@@ -802,8 +752,7 @@ class MainActivity : Activity() {
         const val EXTRA_READONLY = "simulate_readonly"
         const val SCAN_REQUEST = 1
         const val LINK_REQUEST = 2
-        const val PICK_CAVE = 3
-        const val PICK_ROASTS = 5
+        const val PICK_BACKUP = 3
         const val PICK_ALARMS = 6
         var jingled = false // per process: a new activity of the same run plays no jingle
         const val BOX_HELP = "https://docs.tilauscope.org/hardware/#skywalker-v1-box" // tilaucore.box_version.HELP_URL
@@ -811,6 +760,6 @@ class MainActivity : Activity() {
         const val LIBRARY_FOLDER = "coffee-library" // in the cache: the package last downloaded from the library
         const val LIBRARY_CARD_FOLDER = "coffee-library-cards" // in the cache: a selected roast's package, only while it is read
         val CAVE_FILES = listOf("beancave.json", "tastings.json", "brewlog.json") // as tilauscope_mobile.cave.FILES
-        const val NOT_COPIED = ".not-copied" // as tilauscope_mobile.cave.NOT_COPIED
+        const val BACKUP_FOLDER = "backup-restore" // in the cache: the backup picked, while its sheet is open
     }
 }

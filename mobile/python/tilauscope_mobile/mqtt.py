@@ -8,8 +8,10 @@ carries, scaled as the desktop scales it (tilauscope/mqttbridge.py, _scale_readi
 import json
 import math
 
-# What a sensor feeds: the room readings the tablet records, and the power of the energy session.
-FEEDS = ("room_c", "room_rh", "pressure_hpa", "roaster_w", "extractor_w")
+# What a sensor feeds: the roasting room's readings the tablet records, the storage room's (BeanCave › Storage
+# only, never the roast), and the power of the energy session.
+FEEDS = ("room_c", "room_rh", "pressure_hpa", "storage_c", "storage_rh", "roaster_w", "extractor_w")
+TEMPERATURES = ("room_c", "storage_c")
 ROOM_KEYS = {"room_c": "temperature_c", "room_rh": "humidity_pct", "pressure_hpa": "pressure_hpa"}
 MAX_TEXT = 200
 
@@ -45,11 +47,11 @@ def validate(data: dict) -> dict:
 def sensor(data: dict) -> dict:
     """A clean copy of one sensor, or ValueError naming the first problem."""
     if not isinstance(data, dict) or data.get("feeds") not in FEEDS:
-        raise ValueError("MQTT: a sensor feeds a room reading or a power")
+        raise ValueError("MQTT: a sensor feeds a room reading, a storage reading or a power")
     topic = _text(data.get("topic"), "a topic")
     if "+" in topic or "#" in topic:
         raise ValueError("MQTT: a sensor reads one topic, without + or #")
-    unit = ("F" if data.get("unit") == "F" else "C") if data["feeds"] == "room_c" else ""
+    unit = ("F" if data.get("unit") == "F" else "C") if data["feeds"] in TEMPERATURES else ""
     return {"name": _text(data.get("name"), "a name", 24), "topic": topic,
             "field": _text(data.get("field"), "a field", 64, required=False),
             "feeds": data["feeds"], "unit": unit,
@@ -59,7 +61,7 @@ def sensor(data: dict) -> dict:
 
 def reading(sensor: dict, payload: str) -> float | None:
     """The sensor's value in a message: its field (else "value") of a JSON object, or the payload
-    itself; times the multiplier, over the divider; a °F room temperature in °C. None when the
+    itself; times the multiplier, over the divider; a °F temperature in °C. None when the
     message does not carry a number."""
     try:
         data = json.loads(payload)

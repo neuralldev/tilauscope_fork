@@ -652,9 +652,9 @@ function renderNone() {
   $("seg").classList.add("hidden");
   $("list").innerHTML = "";
   $("sheet").innerHTML = '<div class="empty"><b>' + trh("No coffee here yet") + "</b><p>" + (cave.present ?
-    (cave.editable ? trh("Your BeanCave is empty. Add a coffee with + New coffee, or import the BeanCave folder of TilauScope desktop in Settings › BeanCave.") :
-      trh("Your BeanCave is empty. Import the BeanCave folder of TilauScope desktop in Settings › BeanCave.")) :
-    trh("Import the BeanCave folder of TilauScope desktop, or start an empty BeanCave, in Settings › BeanCave.")) +
+    (cave.editable ? trh("Your BeanCave is empty. Add a coffee with + New coffee, or restore a backup from the computer in Settings › BeanCave.") :
+      trh("Your BeanCave is empty. Restore a backup from the computer in Settings › BeanCave.")) :
+    trh("Restore a backup from the computer, or start an empty BeanCave, in Settings › BeanCave.")) +
     '</p><button class="go" id="tosettings" style="margin-top:8px">' + trh("Open Settings › BeanCave") + "</button></div>";
   $("tosettings").onclick = function () { go("settings.html#cave"); };
 }

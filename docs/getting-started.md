@@ -297,6 +297,9 @@ app run in the background without restriction so that a roast is not stopped whe
 turns off. A later version installs over the previous one and keeps the roasts, coffees and
 settings. The iPad version is not open to everyone yet.
 
+To find the coffees and roasts of the computer in the app, restore a backup of TilauScope there: see
+[Restore on a tablet or a phone](configuration.md#restore-on-a-tablet-or-a-phone).
+
 Its first setup finds the roaster, then checks it as the computer does: link, temperatures, air, drum
 and, if you agree, one minute of heat on an empty drum — see
 [Check the roaster](devices.md#check-the-roaster). If the roaster does not answer, close TilauScope on the

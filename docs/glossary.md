@@ -507,8 +507,8 @@ See [The roasting window](the-window.md#cutting-the-heat-in-an-emergency).
 
 One file, ending in `.tilaubackup`, that holds everything TilauScope keeps: the roasts, the
 BeanCave, what TilauScope has learned and the settings. Passwords and API keys are not in it. It
-is restored as a whole, never in part. See
-[Configuration](configuration.md#-back-up-and-restore--help-menu).
+is restored as a whole on a computer; a tablet or a phone takes the coffees, tastings, brews and
+roasts from it. See [Configuration](configuration.md#-back-up-and-restore--help-menu).
 
 #### Coffee package
 

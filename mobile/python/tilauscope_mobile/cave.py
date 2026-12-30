@@ -10,7 +10,7 @@ as the desktop writes it. An empty cave is written as the desktop writes an
 empty BeanCaveContainer. A note beside the file says where it came from and when.
 
 The cave moves as one set with the files that depend on it (tastings, brews),
-from the desktop's BeanCave folder and back: never one without the others.
+from the desktop's backup and back: never one without the others.
 """
 
 from collections.abc import Callable
@@ -37,8 +37,6 @@ NOTE = "beancave.note.json"
 EMPTY = to_json(BeanCaveContainer()) # the desktop's empty container
 COMPANIONS = {tasting_log.TASTINGS_FILE_NAME: TastingLog, "brewlog.json": BrewLog} # beside beancave.json; absent until first used
 FILES = (FILE, *COMPANIONS)
-# Left beside a staged folder by the app (MainActivity.listFolder) for a file it could not copy.
-NOT_COPIED = ".not-copied"
 
 
 def parse(text: str) -> list[GreenBean]:
@@ -54,9 +52,6 @@ def parse(text: str) -> list[GreenBean]:
 
 def read_folder(folder: str) -> dict[str, str]:
     """The BeanCave files of a folder, each checked as the desktop reads it, or ValueError saying which is not."""
-    for name in FILES: # a file the app failed to copy is not a file the folder lacks: the tablet's must not go
-        if (Path(folder) / (name + NOT_COPIED)).exists():
-            raise ValueError(f"{name} cannot be read")
     if not (Path(folder) / FILE).is_file():
         raise ValueError("No BeanCave in this folder")
     texts = {}
@@ -149,7 +144,7 @@ class Cave:
             return {"present": False}
         note = self._note()
         return {"present": True, **summary(parse(self.path.read_text(encoding="utf-8"))), "tastings": len(tasting_log.load(self.directory).entries),
-                "source": note.get("source"), "since": note.get("since")}
+                "source": note.get("source"), "since": note.get("since"), "backup": note.get("backup")}
 
     def beans(self) -> list[GreenBean]:
         return parse(self.path.read_text(encoding="utf-8")) if self.path.exists() else []
@@ -162,14 +157,15 @@ class Cave:
         return {**summary(parse(texts[FILE])), "files": [name for name in FILES if name in texts],
                 "tastings": len(from_json(TastingLog, tasted.lstrip("\ufeff")).entries) if tasted else 0}
 
-    def replace_folder(self, folder: str, source: str) -> dict:
-        """The tablet's cave and its files become the folder's, all checked first; a file the folder lacks goes."""
+    def replace_folder(self, folder: str, source: str, made: float | None = None) -> dict:
+        """The tablet's cave and its files become the folder's, all checked first; a file the folder lacks goes.
+        `made`: when the backup they come from was made."""
         texts = read_folder(folder)
         parse(texts[FILE])
         # one replacement: the cave, its note and its files together; a file the folder lacks belonged
         # to the cave being replaced
         self._write_all({**{name: texts[name] for name in COMPANIONS if name in texts}, FILE: self._with_blends(texts[FILE]),
-                         NOTE: json.dumps({"source": source, "since": time.time()})},
+                         NOTE: json.dumps({"source": source, "since": time.time(), "backup": made})},
                         remove=tuple(name for name in COMPANIONS if name not in texts))
         return self.state()
 

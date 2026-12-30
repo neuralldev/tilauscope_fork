@@ -38,7 +38,7 @@ from tilaucore.roast_analysis import roast_weight_loss_band
 from tilaucore.units import weight_loss_pct
 from tilaucore import label_30mm
 
-from . import alog, blending, catalogue, coffee_share, config as configuration, cracks, i18n, machine, mqtt, planning, roaster_check, storage
+from . import alog, blending, catalogue, coffee_share, config as configuration, cracks, i18n, machine, mqtt, planning, restore, roaster_check, storage
 from .i18n import LEVEL_WORDS, level_name, translate
 from .automation import AutoMarks
 from .follow import LEVER_OF, FollowedRoast, live as follow_live
@@ -692,19 +692,22 @@ class Demo:
     def get_cave(self) -> str:
         return json.dumps(self.cave.state() if self.cave else {"present": False})
 
-    @staticmethod
-    def cave_preview(folder: str, source: str) -> str:
-        """What a folder's BeanCave holds, every file checked, before it replaces the tablet's."""
-        try:
-            return json.dumps({"valid": True, "source": source, **Cave.preview(folder)})
-        except ValueError as refused:
-            return json.dumps({"valid": False, "source": source, "reason": str(refused)})
+    def _between_roasts(self) -> None:
+        """A whole backup takes seconds to read, on the thread that runs the roast."""
+        if self.session.state == "recording":
+            raise ValueError("A backup is restored between roasts")
 
-    def cave_import(self, folder: str, source: str) -> str:
-        state = self.cave.replace_folder(folder, source)
-        self._planner = None
+    def backup_preview(self, path: str) -> str:
+        """What a backup made on the computer would bring, before it does (`path`: the app's copy of the picked file)."""
+        self._between_roasts()
+        return json.dumps(restore.preview(path, self.roasts))
+
+    def backup_restore(self, path: str) -> str:
+        self._between_roasts()
+        self._planner = None # even if it fails half-way: roasts may have been added
+        done = restore.apply(path, self.cave, self.roasts)
         self._refresh_coffee()
-        return json.dumps(state)
+        return json.dumps(done)
 
     def cave_start_empty(self) -> str:
         state = self.cave.start_empty()
@@ -861,16 +864,6 @@ class Demo:
             self.cave.set_reference(detail["bean_uuid"], detail["roast_uuid"], bool(request["reference"]))
         self._planner = None # the plan reads the last tasting and the reference
         return self.get_roast(json.dumps({"origin": request["origin"], "name": request["name"]}))
-
-    def roasts_preview(self, data: str) -> str:
-        """The roast files of a folder picked on the tablet: how many are new, already here, not roasts."""
-        request = json.loads(data)
-        return json.dumps({"folder": request["folder"], **self.roasts.preview(request["paths"])})
-
-    def import_roasts(self, data: str) -> str:
-        """Roast files picked on the tablet (copied to a staging folder by the app)."""
-        self._planner = None
-        return json.dumps(self.roasts.import_files(json.loads(data)))
 
     def _machine_name(self) -> str:
         """The configured roaster, as a roast names it ("Skywalker V2"); '' when none is set."""

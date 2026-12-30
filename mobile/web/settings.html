@@ -52,6 +52,7 @@ input.field:focus{border-color:var(--blue)}
 .seg button.on{background:var(--blue);color:var(--bg)}.seg button.on small{color:var(--overlay)}
 .facts{display:flex;gap:10px;flex:1}.facts div{flex:1;background:var(--bg);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
 .facts span{font-size:12px;color:var(--muted)}.facts b{font-size:22px}
+.sheet .facts div{background:var(--surface)}
 .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:var(--surface);border-radius:18px;padding:30px}
 .empty b{font-size:20px}.empty p{margin:0;color:var(--sub);font-size:15px;max-width:52ch;line-height:1.5}
 .btn.danger{background:var(--red);color:var(--bg);border:0}
@@ -228,6 +229,7 @@ input.field:focus{border-color:var(--blue)}
 <div id="scrim"><div class="sheet" id="sheet"></div></div>
 <script>
 "use strict";
+var recording = false; // a roast is on: a backup waits for its end
 var cave = null; // what the tablet holds (get_cave)
 var alarms = null; // the alarm lists on the tablet and the active one (get_alarms)
 var roastCount = null; // {tablet, computer}: the roasts it holds (get_roasts)
@@ -247,8 +249,9 @@ function toast(text) { var t = $("toast"); t.textContent = text; t.style.display
 window.onSnapshot = function (method, d) {
   if (Check.reply(method, d)) return;
   if (d && d.unit) setUnit(draft && draft.unit || d.unit); // the unit being chosen, until saved
+  if (d && d.state) recording = d.state === "recording";
   if (!d) {
-    if (method === "cave_import") toast(tr("The BeanCave could not be imported"));
+    if (method === "backup_restore" || method === "backup_preview") { closeSheet(); toast(recording ? tr("Settings change only between roasts") : tr("The backup could not be restored")); }
     else if (leaving || relanguage) { leaving = false; relanguage = false; draft.language = setup.config.language; render(); toast(tr("Settings change only between roasts")); }
     return;
   }
@@ -264,30 +267,16 @@ window.onSnapshot = function (method, d) {
   } else if (method === "save_setup" && d.reply) {
     if (relanguage) { location.hash = "language"; reload(); return; } // the app gives the new words
     go(leaving || home);
-  } else if ((method === "get_cave" || method === "cave_import" || method === "cave_start_empty") && d.reply) {
+  } else if ((method === "get_cave" || method === "cave_start_empty") && d.reply) {
     cave = d.reply; closeSheet(); if (tab === "cave") render();
   } else if (method === "get_roasts" && d.reply) {
     roastCount = { tablet: 0, computer: 0 };
     d.reply.roasts.forEach(function (r) { roastCount[r.origin]++; });
     if (tab === "cave") render();
-  } else if (method === "roasts_preview" && d.reply) {
-    // What the picked folder holds, and Import in our own words (the system picker cannot say it).
-    var v = d.reply;
-    openSheet("<h3>" + trh("Roasts from the computer") + "</h3><p>" + trf("{0} files in “{1}”.", v.new + v.already + v.invalid, esc(v.folder)) + "</p>" +
-      '<div class="facts"><div><span>' + trh("To import") + '</span><b class="num">' + v.new + '</b></div><div><span>' + trh("Already here") + '</span><b class="num">' + v.already +
-      '</b></div><div><span>' + trh("Not a roast file") + '</span><b class="num">' + v.invalid + "</b></div></div>" +
-      '<div style="display:flex;justify-content:flex-end;gap:10px"><button class="btn primary" id="imp-go"' +
-      (v.new ? "" : " disabled") + ">" + (v.new === 1 ? trh("Import 1 roast") : v.new ? trf("Import {0} roasts", v.new) : trh("Import")) + "</button></div>", function () { send("roasts_import_cancel"); });
-    $("imp-go").onclick = function () { send("roasts_import_confirm"); closeSheet(); };
-  } else if (method === "import_roasts" && d.reply) {
-    var n = d.reply;
-    openSheet("<h3>" + trh("Roasts from the computer") + "</h3><div class=\"facts\"><div><span>" + trh("Imported") + "</span><b class=\"num\">" + n.imported + "</b></div><div><span>" + trh("Already here") + "</span><b class=\"num\">" +
-      n.already + "</b></div><div><span>" + trh("Not a roast file") + "</span><b class=\"num\">" + n.invalid + "</b></div></div><p>" + trh("They show in BeanCave › Roasts, marked from the computer.") + "</p>" +
-      '<div style="display:flex;justify-content:flex-end"><button class="btn primary" id="imp-ok">' + trh("Done") + "</button></div>");
-    $("imp-ok").onclick = closeSheet;
-    send("get_roasts");
-  } else if (method === "cave_preview" && d.reply) {
-    previewFile(d.reply);
+  } else if (method === "backup_preview" && d.reply) {
+    previewBackup(d.reply);
+  } else if (method === "backup_restore" && d.reply) {
+    backupRestored(d.reply);
   } else if (d.reply && onAlarmReply(method, d.reply)) {
     // the alarm editor took it (alarm-editor.js)
   } else if ((method === "get_alarms" || method === "set_alarm_list" || method === "import_alarms" || method === "delete_alarm_list") && d.reply) {
@@ -515,11 +504,15 @@ function currencyCodes() {
   return codes;
 }
 function currencyLabel(code) { return '<b>' + esc(code) + '</b><span class="sym">— ' + esc(setup.catalogue.currencies[code] || code) + "</span>"; }
-// Roasts in and out, the only place they are exchanged: the computer's files in, the tablet's out.
+// Everything the computer holds comes in one file, its backup; the tablet's roasts and BeanCave go out.
+function restoreRow() {
+  return '<div class="row"><span class="k"><b>' + trh("From the computer") + '</b><small>' + trh("Coffees, tastings, brews and roasts") + '</small></span><span style="flex:1"></span>' +
+    '<button class="btn primary" id="bk-pick">' + trh("Restore a backup…") + '</button></div>';
+}
 function roastsRow() {
   var held = roastCount ? trf("{0} made here · {1} from the computer", roastCount.tablet, roastCount.computer) : "";
   return '<div class="row"><span class="k"><b>' + trh("Roasts") + '</b><small>' + held + '</small></span><span style="flex:1"></span>' +
-    '<button class="btn" id="rs-import">' + trh("Import from the computer…") + '</button><button class="btn primary" id="rs-send">' + trh("Send the roasts made here…") + '</button></div>';
+    '<button class="btn" id="rs-send">' + trh("Send the roasts made here…") + '</button></div>';
 }
 function currencyRow() {
   var code = draft.currency || systemCurrency();
@@ -573,25 +566,24 @@ function renderCave() {
     '<button data-o="computer"' + (tablet ? "" : ' class="on"') + ">" + trh("A computer") + "<small>" + trh("TilauScope desktop") + "</small></button></div></div>";
   if (cave && cave.present) {
     html += '<div class="row"><span class="k"><b>' + (tablet ? trh("On this device") : trh("Copy from the computer")) + "</b><small>" +
-      (cave.source ? trf("Imported from {0} on {1}", esc(cave.source), day(cave.since)) : trf("Started empty {0}", day(cave.since))) + (tablet ? "" : " · " + trh("read only")) + "</small></span>" + facts(cave) + "</div>";
+      (cave.backup ? trf("Restored from the backup of {0}", day(cave.backup)) : cave.source ? trf("Imported from {0} on {1}", esc(cave.source), day(cave.since)) : trf("Started empty {0}", day(cave.since))) + (tablet ? "" : " · " + trh("read only")) + "</small></span>" + facts(cave) + "</div>";
     if (!tablet) html += '<div class="row"><span class="k"><b>' + trh("To send back") + '</b><small>' + trh("Applied once by the computer") + '</small></span><span class="status" style="flex:1">' + trh("Nothing waiting. Roasts and measurements made on this device will wait here.") + '</span></div>';
-    html += '<div class="row"><span class="k"><b>' + trh("BeanCave files") + '</b><small>beancave.json · tastings.json · brewlog.json</small></span><span style="flex:1"></span>' +
-      '<button class="btn" id="cv-import">' + trh("Import the BeanCave…") + '</button><button class="btn primary" id="cv-export">' + trh("Send the BeanCave…") + '</button></div>' + roastsRow() + currencyRow() + "</div>" +
-      '<div class="note">' + trh("Import: choose the BeanCave folder of TilauScope; the coffees and their tastings are read together. Send: put the files in the BeanCave folder of TilauScope on the computer, replacing the ones there.") + "</div>";
+    html += restoreRow() + '<div class="row"><span class="k"><b>' + trh("BeanCave files") + '</b><small>beancave.json · tastings.json · brewlog.json</small></span><span style="flex:1"></span>' +
+      '<button class="btn" id="cv-export">' + trh("Send the BeanCave…") + '</button></div>' + roastsRow() + currencyRow() + "</div>" +
+      '<div class="note">' + trh("Restore: on the computer, Help › Back up TilauScope…, then bring the file here by AirDrop, cable or cloud folder. Send: put the files in the BeanCave folder of TilauScope on the computer, replacing the ones there.") + "</div>";
   } else if (cave) {
-    html += roastsRow() + currencyRow() + '</div><div class="empty"><b>' + trh("No coffee here yet") + '</b><p>' + (tablet ?
-      trh("Import the BeanCave folder of TilauScope desktop, or start an empty BeanCave and add your coffees here.") :
-      trh("Import the BeanCave folder of TilauScope desktop: TilauScope keeps a read-only copy.")) + '</p><div style="display:flex;gap:12px">' +
-      (tablet ? '<button class="btn" id="cv-empty">' + trh("Start empty") + '</button>' : "") + '<button class="btn primary" id="cv-import">' + trh("Import the BeanCave…") + '</button></div></div>';
+    html += restoreRow() + roastsRow() + currencyRow() + '</div><div class="empty"><b>' + trh("No coffee here yet") + '</b><p>' + (tablet ?
+      trh("Restore a backup from the computer: Help › Back up TilauScope…, then bring the file here by AirDrop, cable or cloud folder. Or start empty and add your coffees here.") :
+      trh("Restore a backup from the computer: Help › Back up TilauScope…, then bring the file here by AirDrop, cable or cloud folder. TilauScope keeps a read-only copy.")) + '</p>' +
+      (tablet ? '<button class="btn" id="cv-empty">' + trh("Start empty") + '</button>' : "") + '</div>';
   } else html += roastsRow() + currencyRow() + "</div>";
   $("main").innerHTML = html;
   $("main").querySelectorAll(".seg button").forEach(function (b) { b.onclick = function () { draft.cave_owner = b.dataset.o; render(); }; });
   var on = function (id, fn) { var el = $(id); if (el) el.onclick = fn; };
-  on("cv-import", function () { send("cave_pick"); });
+  on("bk-pick", function () { if (recording) toast(tr("Settings change only between roasts")); else send("backup_pick"); });
   on("cv-export", function () { send("cave_export"); });
   on("cv-empty", function () { send("cave_start_empty"); });
   on("cv-currency", pickCurrency);
-  on("rs-import", function () { send("roasts_import"); });
   on("rs-send", function () { send("roasts_send"); });
 }
 
@@ -600,27 +592,52 @@ function openSheet(html, onDismiss) { $("sheet").innerHTML = html; $("scrim").st
 function closeSheet() { $("scrim").style.display = "none"; }
 $("scrim").onclick = function (e) { if (e.target !== this) return; var dismiss = sheetDismiss; closeSheet(); if (dismiss) dismiss(); };
 
-// The picked folder: refused unless every BeanCave file in it reads, compared before it replaces the tablet's.
-function previewFile(p) {
+// A backup from the computer: read whole before anything changes, then compared with what is held here.
+function dismissBackup() { send("backup_dismiss"); }
+function fact(name, value) { return "<div><span>" + name + '</span><b class="num">' + value + "</b></div>"; }
+window.onBackupPicked = function () { openSheet("<h3>" + trh("Reading the backup…") + "</h3>"); };
+function previewBackup(p) {
   if (!p.valid) {
-    openSheet('<h3 style="color:var(--red)">' + esc(p.reason) + '</h3><p>' + trf("Folder “{0}”. Nothing was changed here.", esc(p.source)) + '</p>' +
-      '<div style="display:flex;justify-content:flex-end"><button class="btn primary" id="sh-ok">' + trh("OK") + '</button></div>');
+    dismissBackup();
+    openSheet('<h3 style="color:var(--red)">' + trh("This file cannot be restored") + "</h3><p>" +
+      (p.reason === "newer" ? trh("This backup was made by a newer TilauScope. Update the app, then try again.") :
+        p.reason === "empty" ? trh("This backup holds no coffee and no roast.") : trh("It is not a TilauScope backup, or it is damaged.")) + " " + trh("Nothing was changed here.") + "</p>" +
+      '<div style="display:flex;justify-content:flex-end"><button class="btn primary" id="sh-ok">' + trh("OK") + "</button></div>");
     $("sh-ok").onclick = closeSheet;
     return;
   }
-  if (!cave || !cave.present) { send("cave_import"); return; }
-  openSheet("<h3>" + trh("Replace the BeanCave on this device?") + "</h3><div class=\"cmp\"><div><span>" + trh("On this device") + "</span><b class=\"num\">" + (cave.coffees === 1 ? trh("1 coffee") : trf("{0} coffees", cave.coffees)) + "</b><small>" +
-    trf("{0} in stock · {1} tastings · since {2}", cave.in_stock, cave.tastings, day(cave.since)) + '</small></div><div><span>' + trh("In the folder") + '</span><b class="num">' + (p.coffees === 1 ? trh("1 coffee") : trf("{0} coffees", p.coffees)) + "</b><small>" +
-    trf("{0} in stock · {1} tastings · {2}", p.in_stock, p.tastings, esc(p.source)) + "</small></div></div><p>" + trf("Files in the folder: {0}.", esc(p.files.join(" · "))) +
-    "</p><p>" + trh("The folder replaces the coffees, tastings and brews held here. Send them first to keep a copy of them.") + "</p>" +
-    '<div style="display:flex;gap:12px;justify-content:flex-end"><button class="btn" id="sh-export">' + trh("Send first…") + '</button>' +
-    '<button class="btn danger" id="sh-replace">' + trh("Replace") + '</button></div>');
-  $("sh-export").onclick = function () { send("cave_export"); };
-  $("sh-replace").onclick = function () { send("cave_import"); };
+  var here = cave && cave.present, replaces = here && p.cave, r = p.roasts;
+  function side(name, c) {
+    return "<div><span>" + name + '</span><b class="num">' + (c.coffees === 1 ? trh("1 coffee") : trf("{0} coffees", c.coffees)) + "</b><small>" + trf("{0} in stock · {1} tastings", c.in_stock, c.tastings) + "</small></div>";
+  }
+  openSheet("<h3>" + trh("Restore this backup?") + "</h3><p>" + trf("Made by {0} on {1}, on “{2}”.", esc(p.app), day(p.made), esc(p.host)) + "</p>" +
+    (p.cave ? '<div class="cmp">' + (here ? side(trh("On this device"), cave) : "") + side(trh("In the backup"), p.cave) + "</div>" : "") +
+    '<div class="facts">' + fact(trh("Roasts to add"), r["new"]) + fact(trh("Already here"), r.already) + (r.invalid ? fact(trh("Not a roast file"), r.invalid) : "") + "</div><p>" +
+    (!p.cave ? trh("This backup holds no coffees: those held here stay.") + " " : replaces ? trh("The backup replaces the coffees, tastings and brews held here.") + " " : "") +
+    trh("Roasts are only added: those made here stay.") + '</p><div style="display:flex;gap:12px;justify-content:flex-end">' +
+    (replaces ? '<button class="btn" id="sh-export">' + trh("Send first…") + "</button>" : "") +
+    '<button class="btn ' + (replaces ? "danger" : "primary") + '" id="bk-restore">' + trh("Restore") + "</button></div>", dismissBackup);
+  if (replaces) $("sh-export").onclick = function () { send("cave_export"); };
+  $("bk-restore").onclick = function () {
+    this.disabled = true;
+    this.textContent = tr("Restoring…");
+    sheetDismiss = null; // the file is being read: closing the sheet no longer drops it
+    send("backup_restore");
+  };
+}
+function backupRestored(done) {
+  cave = done.cave;
+  if (tab === "cave") render();
+  send("get_roasts");
+  openSheet("<h3>" + trh("Backup restored") + '</h3><div class="facts">' + (cave.present ? fact(trh("Coffees"), cave.coffees) + fact(trh("Tastings"), cave.tastings) : "") +
+    fact(trh("Roasts added"), done.roasts.imported) + "</div><p>" + trh("Everything is in BeanCave.") +
+    '</p><div style="display:flex;justify-content:flex-end"><button class="btn primary" id="sh-ok">' + trh("Done") + "</button></div>");
+  $("sh-ok").onclick = closeSheet;
 }
 /* ---------- Network: the MQTT broker and its sensors (MQTT-SPEC) ---------- */
-var MQ_FEEDS = [["room_c", tr("Room temperature")], ["room_rh", tr("Room humidity")], ["pressure_hpa", tr("Pressure")], ["roaster_w", tr("Roaster power")], ["extractor_w", tr("Extractor power")]];
-var MQ_UNIT = { room_c: "°C", room_rh: "%", pressure_hpa: "hPa", roaster_w: "W", extractor_w: "W" };
+var MQ_FEEDS = [["room_c", tr("Room temperature")], ["room_rh", tr("Room humidity")], ["pressure_hpa", tr("Pressure")], ["storage_c", tr("Storage temperature")], ["storage_rh", tr("Storage humidity")], ["roaster_w", tr("Roaster power")], ["extractor_w", tr("Extractor power")]];
+var MQ_UNIT = { room_c: "°C", room_rh: "%", pressure_hpa: "hPa", storage_c: "°C", storage_rh: "%", roaster_w: "W", extractor_w: "W" };
+function isTemp(feeds) { return feeds === "room_c" || feeds === "storage_c"; }
 var mqState = "", mqHeard = {}, mqSheet = null, mqTimer = null;
 // Names, topics and fields are case-sensitive: some keyboards capitalise the first letter whatever the
 // field asks, so a first letter typed into an empty field is put back in lower case (operator, 2026-10-23).
@@ -653,8 +670,8 @@ function askReadings() {
 function shownValue(h, feeds) {
   if (!h || !h.heard) return '<span style="color:var(--muted)">' + trh("not heard") + '</span>';
   if (h.value == null) return '<span style="color:var(--peach)">' + trh("no number") + '</span>';
-  var v = feeds === "room_c" ? shownT(h.value).toFixed(1) : Math.round(h.value); // a room temperature in the unit shown
-  return '<span style="color:var(--green)">' + v + " " + (feeds === "room_c" ? deg() : MQ_UNIT[feeds]) + "</span>";
+  var v = isTemp(feeds) ? shownT(h.value).toFixed(1) : Math.round(h.value); // a temperature in the unit shown
+  return '<span style="color:var(--green)">' + v + " " + (isTemp(feeds) ? deg() : MQ_UNIT[feeds]) + "</span>";
 }
 
 // Live values and the broker's state are written in place: a full render would drop what is being typed.
@@ -716,7 +733,7 @@ function renderSheet() {
     '<label>' + esc(caps(tr("Field"))) + '<input class="field" id="sh-field" value="' + esc(s.field) + '" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="value"></label></div>' +
     '<div style="display:flex;flex-direction:column;gap:6px"><span class="zh">' + esc(caps(tr("Feeds"))) + '</span><div class="chips">' + MQ_FEEDS.map(function (f) {
       return '<button class="chipb' + (s.feeds === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + esc(f[1]) + "</button>"; }).join("") + "</div></div>" +
-    (s.feeds === "room_c" ? '<div class="seg" style="align-self:flex-start"><button data-u="C"' + (s.unit !== "F" ? ' class="on"' : "") + '>°C</button><button data-u="F"' + (s.unit === "F" ? ' class="on"' : "") + ">°F</button></div>" : "") +
+    (isTemp(s.feeds) ? '<div class="seg" style="align-self:flex-start"><button data-u="C"' + (s.unit !== "F" ? ' class="on"' : "") + '>°C</button><button data-u="F"' + (s.unit === "F" ? ' class="on"' : "") + ">°F</button></div>" : "") +
     '<div style="display:flex;align-items:flex-end;gap:10px"><label class="zh" style="flex-direction:column;align-items:flex-start;width:110px">' + esc(caps(tr("Multiply by"))) + '<input class="field" id="sh-mul" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" inputmode="decimal" value="' + s.multiplier + '" style="width:110px"></label>' +
     '<label class="zh" style="flex-direction:column;align-items:flex-start;width:110px">' + esc(caps(tr("Divide by"))) + '<input class="field" id="sh-div" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" inputmode="decimal" value="' + s.divider + '" style="width:110px"></label>' +
     '<span style="flex:1"></span><span class="live" id="sh-live"></span></div>';
@@ -730,7 +747,7 @@ function renderSheet() {
     if (!s.name.trim() || !s.topic.trim()) { toast(tr("A sensor needs a name and a topic")); return; }
     if (/[+#]/.test(s.topic)) { toast(tr("A sensor reads one topic, without + or #")); return; }
     if (!(+s.multiplier) || !(+s.divider)) { toast(tr("Multiply and divide by a number other than 0")); return; }
-    var next = broker(), kept = { name: s.name.trim(), topic: s.topic.trim(), field: s.field.trim(), feeds: s.feeds, unit: s.feeds === "room_c" ? s.unit || "C" : "", multiplier: +s.multiplier, divider: +s.divider };
+    var next = broker(), kept = { name: s.name.trim(), topic: s.topic.trim(), field: s.field.trim(), feeds: s.feeds, unit: isTemp(s.feeds) ? s.unit || "C" : "", multiplier: +s.multiplier, divider: +s.divider };
     if (mqSheet.index == null) next.sensors.push(kept); else next.sensors[mqSheet.index] = kept;
     draft.mqtt = next; mqSheet = null; mqHeard = {}; closeSheet(); render(); brokerConnect(); saveBroker(); askReadings();
   };
@@ -745,7 +762,7 @@ function renderSheetLive() {
   var h = mqHeard.sheet, el = $("sh-live");
   if (!el) return;
   el.innerHTML = !h ? trh("Type the topic to listen") : !h.heard ? '<span style="color:var(--muted)">● ' + trh("nothing on this topic yet") + '</span>' :
-    '<span style="color:var(--green)">●</span> ' + trf("heard {0} s ago", h.age_s) + " " + (h.value == null ? '<b style="color:var(--peach)">' + trh("no number") + '</b>' : "<b>" + (mqSheet.s.feeds === "room_c" ? shownT(h.value).toFixed(1) + " " + deg() : Math.round(h.value) + " " + MQ_UNIT[mqSheet.s.feeds]) + "</b>");
+    '<span style="color:var(--green)">●</span> ' + trf("heard {0} s ago", h.age_s) + " " + (h.value == null ? '<b style="color:var(--peach)">' + trh("no number") + '</b>' : "<b>" + (isTemp(mqSheet.s.feeds) ? shownT(h.value).toFixed(1) + " " + deg() : Math.round(h.value) + " " + MQ_UNIT[mqSheet.s.feeds]) + "</b>");
 }
 
 window.onRoastsSent = function (n) { if (!n) toast(tr("No roast saved here yet")); };

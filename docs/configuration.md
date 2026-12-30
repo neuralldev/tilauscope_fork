@@ -493,6 +493,29 @@ Roasts go to row, and Restore and restart. -->
 
 ![Restore TilauScope: the backup beside this computer, the replacement warning, where the roasts go, and Restore and restart.](assets/configuration-4.16.png)
 
+### Restore on a tablet or a phone
+
+The Android, iPad and iPhone apps read the same file, so that the coffees and roasts of the computer
+can be used there. A backup made by the BeanCave application works too.
+
+1. On the computer, make a backup with **Help → Back up TilauScope...**, then **Back up now**.
+2. Bring the `.tilaubackup` file to the device: by AirDrop, by cable (into **Downloads** on Android)
+   or through a cloud folder such as iCloud Drive or Google Drive.
+3. In the app, open **Settings › BeanCave**, touch **Restore a backup…** and choose the file.
+4. The app shows what the device holds beside what the backup holds, and how many roasts would be
+   added. Nothing changes until **Restore** is touched.
+
+<!-- CAPTURE 4.17 [scene:tablet_restore] — Settings › BeanCave › Restore a backup… on a tablet, a backup just read: ON THIS
+DEVICE beside IN THE BACKUP, roasts to add and already here, Send first… and Restore. -->
+
+![Restore a backup on a tablet: the coffees held here beside those of the backup, the roasts to add, and Restore.](assets/configuration-4.17.png)
+
+The coffees, tastings and brews of the device are replaced by those of the backup: **Send first…**
+sends a copy of them elsewhere beforehand. Roasts are only added: those made on the device stay, and
+one already there is not added twice. [Saved blends](after-the-roast.md#saved-blends) made on the device stay as
+well. The settings of the computer are not applied to the app. A file that is damaged, or made by a
+newer version, is refused and nothing changes.
+
 ---
 
 ## Artisan settings TilauScope keeps fixed

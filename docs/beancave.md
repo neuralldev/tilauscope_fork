@@ -572,7 +572,9 @@ after new roasts, and an extra copy can go to a network or cloud folder. **BeanC
 BeanCave…** shows what a backup holds, keeps a safety copy of the current state, then BeanCave
 restarts and applies it. A TilauScope backup is refused by BeanCave, and a BeanCave backup by
 TilauScope: nothing is replaced. Passwords and API keys stay in the system keychain, and
-Artisan's own settings are not in the backup.
+Artisan's own settings are not in the backup. The
+Android, iPad and iPhone apps take a backup of either program: see
+[Restore on a tablet or a phone](configuration.md#restore-on-a-tablet-or-a-phone).
 
 The **Use as reference in Artisan** button is not offered on its own: Artisan cannot receive a
 background curve that way. The reference roast reaches Artisan through **Prepare in Artisan**.

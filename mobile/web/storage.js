@@ -156,9 +156,11 @@ var StorageTab = (function () {
     var rows = r.sensors.map(function (s, i) {
       return '<button class="st-sensor' + (s.on ? " on" : "") + '" data-i="' + i + '"><span class="st-radio"></span><span class="st-sn"><b>' + esc(s.name) + "</b><small>" + esc(s.topic) + "</small></span>" +
         '<b class="num">' + (s.rh == null ? "…" : Math.round(s.rh) + " %") + "</b></button>";
-    }).join("") + '<button class="st-sensor' + (r.name ? "" : " on") + '" data-i="-1"><span class="st-radio"></span><span class="st-sn"><b>' + trh("None") + "</b><small>" + trh("No trend without the room") + "</small></span></button>";
+    }).join("");
+    // A sensor declared for the storage is the room unless another is picked: None is offered without one only.
+    if (!r.sensors.some(function (s) { return s.storage; })) rows += '<button class="st-sensor' + (r.name ? "" : " on") + '" data-i="-1"><span class="st-radio"></span><span class="st-sn"><b>' + trh("None") + "</b><small>" + trh("No trend without the room") + "</small></span></button>";
     var inner = '<div class="tsheet st-rs"><div class="st-rh"><h3>' + trh("Storage room") + '</h3><button class="gl" id="st-add" aria-label="' + trh("Add a sensor in Settings › Network") + '">' + ICON.plus + "</button></div>" +
-      (r.sensors.length ? "" : '<p class="sb">' + trh("No humidity sensor yet: add one in Settings › Network, feeding the room humidity.") + "</p>") + rows +
+      (r.sensors.length ? "" : '<p class="sb">' + trh("No humidity sensor yet: add one in Settings › Network, feeding the storage humidity.") + "</p>") + rows +
       (r.emc != null ? '<p class="sb">' + trf("An open bag kept here settles near {0} % moisture.", r.emc.toFixed(1)) + "</p>" : "") + "</div>";
     var s = old || document.createElement("div");
     s.id = "st-sheet"; s.className = "ce-scrim";
