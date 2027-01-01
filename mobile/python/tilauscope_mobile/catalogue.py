@@ -14,6 +14,7 @@ from tilaucore.currency import CURRENCIES
 from tilaucore import storage_advisor
 from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
 
+from . import govee
 from .i18n import translate
 
 # Machines reachable over Bluetooth, with the levers they expose.
@@ -59,7 +60,8 @@ UNAVAILABLE = [
 DEVICES = {
     "extractor": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "AirWave extractor"), "prefixes": ["AirWave "],
                   "uuids": ["000000e3-0000-1000-8000-00805f9b34fb"]}, # difluid.AirwaveUUID
-    "ambient": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "TilauAmbient"), "prefixes": ["TLSCAM"], "uuids": []},
+    # TilauAmbient, or a Govee room sensor (govee.identify): one of them is the room probe
+    "ambient": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "Room probe"), "prefixes": ["TLSCAM"], "uuids": []},
     "scale": {"label": QT_TRANSLATE_NOOP("tilauscope_devices", "Scale"), "uuids": ["00000ffe-0000-1000-8000-00805f9b34fb"],
               "prefixes": ["ACAIAS-P", "ACAIA", "LUNAR-", "PROCHBT", "PEARLS", "PEARL-", "CINCO",
                            "PYXIS", "UMBRA", "COSMO-10", "COSMO-100", "Decent Scale", "BOOKOO_SC"]},
@@ -95,6 +97,8 @@ def classify(name: str | None, uuids: list[str] | None = None) -> tuple[str, str
     for key, machine in MACHINES.items():
         if _hit(name, [], machine["prefixes"], []):
             return "machine", key
+    if govee.identify(name):
+        return "device", "ambient"
     # Names first, services after: DiFluid shares one service between products (the Omni's 00E0 is
     # the CoffMeter M1's too), so a device that names itself is never taken for another by its service.
     for key, device in DEVICES.items():

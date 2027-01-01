@@ -7,6 +7,7 @@ package org.tilauscope.android.prototype
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothManager
 import android.bluetooth.le.ScanCallback
+import android.bluetooth.le.ScanRecord
 import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.content.Context
@@ -21,7 +22,7 @@ import org.json.JSONObject
  * app, main thread only. Every second it hands over what was heard recently.
  */
 class BleScanner(context: Context, private val onBatch: (JSONArray) -> Unit) {
-    private class Heard(val name: String?, val rssi: Int, val uuids: List<String>, val at: Long)
+    private class Heard(val name: String?, val rssi: Int, val uuids: List<String>, val mfr: List<String>, val at: Long)
 
     private val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
     private val main = Handler(Looper.getMainLooper())
@@ -42,7 +43,10 @@ class BleScanner(context: Context, private val onBatch: (JSONArray) -> Unit) {
                 name = parsed.first
                 uuids = parsed.second
             }
-            heard[result.device.address] = Heard(name, result.rssi, uuids, SystemClock.elapsedRealtime())
+            // A Govee probe may send its name and its reading in two packets: each is kept while it is heard.
+            val before = heard[result.device.address]
+            heard[result.device.address] = Heard(name ?: before?.name, result.rssi, uuids,
+                manufacturerFields(record).ifEmpty { before?.mfr ?: emptyList() }, SystemClock.elapsedRealtime())
         }
     }
 
@@ -53,7 +57,7 @@ class BleScanner(context: Context, private val onBatch: (JSONArray) -> Unit) {
             val batch = JSONArray()
             heard.forEach { (address, h) ->
                 batch.put(JSONObject().put("address", address).put("name", h.name ?: JSONObject.NULL)
-                    .put("rssi", h.rssi).put("uuids", JSONArray(h.uuids)))
+                    .put("rssi", h.rssi).put("uuids", JSONArray(h.uuids)).put("mfr", JSONArray(h.mfr)))
             }
             onBatch(batch)
             if (scanning) main.postDelayed(this, 1000)
@@ -82,8 +86,18 @@ class BleScanner(context: Context, private val onBatch: (JSONArray) -> Unit) {
     }
 
     companion object {
+        private const val APPLE = 0x004C
         private const val FORGET_MS = 10_000L
         private const val BASE_UUID = "-0000-1000-8000-00805f9b34fb"
+
+        /** The manufacturer fields in hex, company identifier first as sent; Apple's beacons left out. */
+        fun manufacturerFields(record: ScanRecord?): List<String> {
+            val fields = record?.manufacturerSpecificData ?: return emptyList()
+            return (0 until fields.size()).filter { fields.keyAt(it) != APPLE }.map { i ->
+                val company = fields.keyAt(i)
+                "%02x%02x".format(company and 0xff, company shr 8) + fields.valueAt(i).joinToString("") { "%02x".format(it) }
+            }
+        }
 
         /** Local name and service UUIDs from raw advertising fields, skipping what does not parse. */
         fun parse(bytes: ByteArray): Pair<String?, List<String>> {

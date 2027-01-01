@@ -22,7 +22,9 @@
 Independent of the assistant and of any open panel: it listens to
 `qmc.tilauUpdateSignal` like `TelemetryTap`, starts a session on monitoring ON
 and keeps it through START, so the energy spent before CHARGE is kept even
-though Artisan records nothing before START.
+though Artisan records nothing before START. A roast's energy ends at OFF, or at
+the START of the next batch, which opens a session of its own; the roast's file,
+when already saved, then gets that final energy and nothing else.
 
 Sources are MQTT sensors whose id is a reserved name (`roaster`, `extractor`)
 and whose declared unit is `W`. Each reading is stamped with its ARRIVAL time
@@ -41,6 +43,7 @@ from typing import Any, Final
 from PyQt6.QtCore import QObject, QSettings, pyqtSlot
 
 from tilaucore.guidance_phase import milestone_marked
+from tilaucore.roast_edit import set_roast_energy
 from tilauscope.roasters import canonical_roaster_name
 from tilauscope.energy_model import (
     CHANNELS, EXTRACTOR, HEATER_FROM_ARTISAN, HEATER_FROM_CONFIG, ROASTER, SOURCE_CURVE, SOURCE_RATED,
@@ -158,6 +161,9 @@ class EnergyTap(QObject):
         self._rec = False
         self._last_sec = -1
         self._last_on = 0.0
+        self._charged = False                       # the session holds a roast: CHARGE was marked
+        self._roast_uuid = ""
+        self._file = ""                             # where that roast is saved, "" while it is not
         try:
             aw.qmc.tilauUpdateSignal.connect(self._on_update)
         except Exception as e:  # noqa: BLE001
@@ -193,13 +199,15 @@ class EnergyTap(QObject):
         aw = self._aw
         qmc = aw.qmc
         on = bool(getattr(qmc, "flagon", False)) and getattr(aw, "simulator", None) is None
+        if self._on and self.session is not None:
+            self._follow_roast()
         if on and not self._on:
             self._begin(now)
         elif not on and self._on:
             self._on = False
             # OFF may come before the next reading: close at the last tick
             if self.session is not None:
-                self.session.end = max(self.session.end, self._last_on)
+                self._close(self._last_on)
             return
         self._on = on
         if not on or self.session is None:
@@ -212,13 +220,59 @@ class EnergyTap(QObject):
         rec = bool(getattr(qmc, "flagstart", False))
         if rec and not self._rec:
             # timex 0 is START: remember where it sits on the wall clock
-            self.session.offset = now - float(qmc.timeclock.elapsedMilli())
+            start = now - float(qmc.timeclock.elapsedMilli())
+            if self._charged:
+                self._next_batch(start)
+            self.session.offset = start
             self.session.recorded = True
         self._rec = rec
         self._feed(now)
         # RESET under monitoring clears the profile's reference; put it back
         if getattr(qmc, "tilau_energy", None) is not self.session:
             qmc.tilau_energy = self.session
+
+    def _follow_roast(self) -> None:
+        """The roast this session measures and the file it is saved in. RESET clears
+        both in Artisan: what was last seen of that roast is kept."""
+        qmc = self._aw.qmc
+        uuid = str(getattr(qmc, "roastUUID", None) or "")
+        if getattr(qmc, "flagstart", False) and self._rec:
+            self._charged = milestone_marked(qmc.timeindex, 0)
+            self._roast_uuid = uuid
+        elif self._charged and uuid:
+            self._roast_uuid = self._roast_uuid or uuid
+            path = str(getattr(self._aw, "curFile", None) or "")
+            if path and uuid == self._roast_uuid:   # never another roast opened meanwhile
+                self._file = path
+
+    def _close(self, t: float) -> None:
+        """End the session at `t`, in memory and in the roast's file when it has one."""
+        assert self.session is not None
+        live, self.session = self.session, self.session.closed_at(t)
+        qmc = self._aw.qmc
+        if getattr(qmc, "tilau_energy", None) is live:
+            qmc.tilau_energy = self.session
+        if not self._file:
+            return
+        try:
+            if set_roast_energy(self._file, self._roast_uuid, self.session.to_dict()):
+                from tilauscope.alogmanager import note_profile_saved
+                note_profile_saved(self._file)
+        except Exception as e:  # noqa: BLE001  the roast stays as it was saved
+            _log.warning("EnergyTap: final energy not written into %s: %s", self._file, e)
+
+    def _next_batch(self, start: float) -> None:
+        """START after a charged roast, monitoring never stopped: that roast's energy
+        ends here and the new batch counts its own, from the same instant."""
+        self._close(start)
+        before, sensors, last_ts, arrivals = self.session, self._sensors, self._last_ts, self._arrivals
+        assert before is not None
+        self._begin(start)
+        assert self.session is not None
+        self._sensors, self._last_ts, self._arrivals = sensors, last_ts, arrivals
+        for name, ch in before.channels.items():
+            if ch.mt and ch.mt[-1] >= start:   # held up to START: the meter is alive, its power goes on
+                self.session.channel(name, ch.source, ch.topic, ch.period_s).add_measure(start, ch.mw[-1])
 
     def _begin(self, now: float) -> None:
         aw = self._aw
@@ -229,6 +283,7 @@ class EnergyTap(QObject):
         self._sensors, self._last_ts, self._arrivals = {}, {}, {}
         self._rec = False
         self._last_sec = -1
+        self._charged, self._roast_uuid, self._file = False, "", ""
         source = self._read_heater()
         aw.qmc.tilau_energy = self.session
         _log.info("EnergyTap: session started (heater %s %s W, exponent %s, curve %s)",

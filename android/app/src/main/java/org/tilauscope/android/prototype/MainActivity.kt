@@ -44,6 +44,7 @@ class MainActivity : Activity() {
     private var recording = false // as the session last said; no page change meanwhile
     private var checking = false // a roaster check holds the link
     private val pendingConnects = mutableListOf<() -> Unit>() // every link waiting for the connect permission
+    private var pendingRoom: (() -> Unit)? = null // the room probe waiting for the scan permission
     private val asks = ArrayDeque<Pair<Array<String>, Int>>() // permission requests waiting their turn
     private var asking = false
     private var connectRefused = false // the page is told when Android's settings allow it
@@ -117,10 +118,11 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun firstPage(): Boolean = synchronized(MainActivity) { !jingled.also { jingled = true } }
 
-        /** {"platform", "version", "build"} for Settings › General › About (about.js). */
+        /** {"platform", "version", "build", "sdk"}: Settings › General › About (about.js), the room probe's list (room-probe.js). */
         @JavascriptInterface
         fun about(): String = packageManager.getPackageInfo(packageName, 0).let {
-            JSONObject().put("platform", "android").put("version", it.versionName ?: "").put("build", AppLog.build(it).toString()).toString()
+            JSONObject().put("platform", "android").put("version", it.versionName ?: "").put("build", AppLog.build(it).toString())
+                .put("sdk", Build.VERSION.SDK_INT).toString()
         }
 
         /** {"name", "code"} of a newer test build on the download page, or "" (UPDATE-SPEC §4). */
@@ -439,6 +441,15 @@ class MainActivity : Activity() {
                 withConnect { service.connectExtractor(argument, method == "extractor_connect") }
             "extractor_disconnect" -> service.disconnectExtractor()
             "ambient_connect" -> withConnect { service.connectAmbient(argument) }
+            // {address, name}: a Govee room probe, never connected to; it needs the scan permission only
+            "room_listen" -> runCatching { JSONObject(argument) }.getOrNull()?.let { probe ->
+                val listen = { service.listenRoom(probe.optString("address"), probe.optString("name")) }
+                val missing = scanPermissions().filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+                if (missing.isEmpty()) listen() else {
+                    pendingRoom = listen
+                    ask(missing.toTypedArray(), ROOM_REQUEST)
+                }
+            }
             "mqtt_connect" -> service.connectMqtt(argument) // the network, not Bluetooth
             "mqtt_disconnect" -> service.disconnectMqtt()
             // {address, name}: the name says which protocol the scale speaks.
@@ -496,6 +507,10 @@ class MainActivity : Activity() {
         val granted = results.isNotEmpty() && results.all { it == PackageManager.PERMISSION_GRANTED }
         when (code) {
             SCAN_REQUEST -> if (granted) startScan() else scanState("denied")
+            ROOM_REQUEST -> {
+                if (granted) pendingRoom?.invoke()
+                pendingRoom = null
+            }
             LINK_REQUEST -> if (granted) {
                 if (connectRefused) { // granted at a later prompt: the page drops its warning
                     connectRefused = false
@@ -752,6 +767,7 @@ class MainActivity : Activity() {
         const val EXTRA_READONLY = "simulate_readonly"
         const val SCAN_REQUEST = 1
         const val LINK_REQUEST = 2
+        const val ROOM_REQUEST = 7
         const val PICK_BACKUP = 3
         const val PICK_ALARMS = 6
         var jingled = false // per process: a new activity of the same run plays no jingle

@@ -13067,7 +13067,7 @@ class tgraphcanvas(QObject):
                 # Fire and forget: the sensor list is loaded by the connected
                 # slot (slotStartTilauScopeMqtt), so switching monitoring on no
                 # longer waits for a broker that may never answer.
-                self.aw.tilauscope_mqtt_client.start()
+                self.aw.tilauscope_mqtt_client.start_in_background()
                 _logd.info('TilauScope MQTT manager started')
             else:
                 _logd.warning('Tilau MQTT manager not started: broker username or password is empty')
@@ -13099,7 +13099,7 @@ class tgraphcanvas(QObject):
         ## TILAU ##
         if self.aw.mqttConfig is not None:
             if self.aw.tilauscope_mqtt_client is not None : # TilauScope support
-                self.aw.tilauscope_mqtt_client.stop()
+                self.aw.tilauscope_mqtt_client.stop_without_waiting()
                 self.aw.tilauscope_mqtt_client = None
             self.tilau_mqtt_ports = None # dropped with the client, so the next start reloads the sensors
             _logd.info('TilauScope MQTT manager stopped')
@@ -13262,6 +13262,9 @@ class tgraphcanvas(QObject):
         elif code == "burner_overshoot":
             message = QApplication.translate("Message",
                 "Roaster burner above the commanded level: command sent again.")
+        elif code == "temps_frozen":
+            message = QApplication.translate("Message",
+                "Temperatures frozen with the burner on: check the roaster connection.")
         else:
             return
         self.aw.sendmessageSignal.emit(message, True, None)

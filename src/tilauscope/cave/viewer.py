@@ -407,6 +407,10 @@ class ViewerMixin:
         self.stats_layout.addWidget(self.stats_multi_widget, 1)
         self.viewer_pages.addWidget(self.stats_tab)
 
+        from tilauscope.cave.plan_view import RoastPlanView
+        self.roast_plan_view = RoastPlanView()
+        self.viewer_pages.addWidget(self.roast_plan_view)
+
         from tilauscope.cave.journal_view import RoastJournalView
         self.roast_journal_view = RoastJournalView()
         self.roast_journal_view.taste_requested.connect(self._open_tasting)
@@ -424,6 +428,7 @@ class ViewerMixin:
         self.detail_page_switch = SegmentedControl(
             [QApplication.translate("tilauscope_beancave", "Curve"),
              QApplication.translate("Tab", "Statistics"),
+             QApplication.translate("tilauscope_common", "Plan"),
              QApplication.translate("tilauscope_beancave", "Journal"),
              QApplication.translate("tilauscope_beancave", "Analysis")], compact=True)
         self.detail_page_switch.set_current(0)
@@ -1627,6 +1632,7 @@ class ViewerMixin:
             self.roast_shared_banner.hide()
             self.roast_tasting_banner.hide()
         self._refresh_journal()
+        self._refresh_plan()
 
     def _show_all_figures(self, on: bool) -> None:
         self._stats_all_figures = on
@@ -1663,6 +1669,17 @@ class ViewerMixin:
                 view.show_rows(rows, str(profile.get('roastUUID') or ''), self.aw.qmc.mode)
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
             _log.exception("the journal could not be shown")
+
+    def _refresh_plan(self) -> None:
+        """The Plan page follows the roast on screen, and is read only while it shows."""
+        # Reached from slots: an escape here would close the application.
+        try:
+            view = getattr(self, 'roast_plan_view', None)
+            if view is not None and self.viewer_pages.currentWidget() is view:
+                view.show_roast(self.displayed_profile() if self._detail_mode == 'single' else None,
+                                self.aw.qmc.mode)
+        except Exception:  # noqa: BLE001  pylint: disable=broad-except
+            _log.exception("the roast could not be shown beside its plan")
 
     def _show_tiles(self, texts: list) -> None:
         for tile, text in zip(self.roast_tiles, texts):
@@ -1715,6 +1732,7 @@ class ViewerMixin:
         except Exception:  # noqa: BLE001  pylint: disable=broad-except
             _log.exception("the roast's tasting could not be shown")
         self._refresh_journal()
+        self._refresh_plan()
         if not profile:
             self._clear_stats_summary()
         try:
@@ -1972,6 +1990,7 @@ class ViewerMixin:
         self.zoom_button.setVisible(index == 0)
         self.curve_bar.setVisible(index == 0)
         self._refresh_journal()
+        self._refresh_plan()
 
     @pyqtSlot(int)
     def _on_curve_view_changed(self, index: int) -> None:

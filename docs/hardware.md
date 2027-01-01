@@ -58,6 +58,12 @@ the burner slider shows that actual output, and resuming heat or pressing STOP i
 again once the roaster is back. A burner that does not confirm it is off when the link opens, or that runs
 above its command, is also reported on screen.
 
+**If the temperatures stop moving.** On the Skywalker V2 over Bluetooth, the link can stay up while the
+readings repeat themselves. When the bean and drum temperatures both stand still for 10 seconds with
+the burner on, a message asks you to check the roaster connection. It shows at most once a minute and
+does not change the heat: lowering the burner or pressing STOP is your decision. During a TilauPID
+preheat, the [preheat protections](preparing-a-roast.md) still apply.
+
 A roaster switched on after monitoring has started is found on its own: TilauScope keeps trying
 to connect and says once that the roaster does not answer. Its sliders stay greyed out until it
 does.
@@ -265,6 +271,44 @@ The probe is read in the background, once a second: if it stops answering, its c
 reading after three seconds while the rest of the recording carries on, and the crack count can
 lag the curve by up to one second. A probe built without its room sensor still counts cracks and
 watches the drop door; the AMBIENT window then says *no sensor*.
+
+---
+
+## Govee room sensors
+
+**What it adds.** In the Android, iPad and iPhone apps, the temperature and humidity of the roasting
+room, read from a Govee Bluetooth thermometer-hygrometer in place of a TilauAmbient. The computer
+does not read Govee sensors.
+
+**Which ones.** H5051, H5052, H5071, H5072, H5074, H5075, H5100 to H5105, H5108, H5110, H5174, H5177
+and H5179. Govee meat thermometers are not offered.
+
+**Pairing.** None: the sensor broadcasts its readings and the app listens. In **Settings → Devices**, or
+in the last step of the first setup, touch the **Room probe** line. The list shows every probe heard
+nearby, each Govee with what it reads now, which tells the roasting room's from the living room's. Touch
+the right one. There is one room probe at a time: a TilauAmbient or a Govee.
+
+<!-- CAPTURE 9.11 [scene:tablet_room_probe] — Settings › Devices › Room probe on a tablet: a TilauAmbient and two Govee
+sensors heard, each Govee with its temperature and humidity. -->
+
+![The room probes heard by a tablet: a TilauAmbient, then two Govee sensors with the temperature and humidity each one reads.](assets/hardware-9.11.png)
+
+**What changes on screen.** The room's temperature and humidity show in the header of the roast screen and
+in Roast Setup, serve the plan, and are kept with the roast at CHARGE. A reading stays valid for one
+minute, since these sensors broadcast at irregular intervals; after that, a dash replaces it.
+
+**Known limits.**
+
+- **On Android, it needs Android 11 or earlier.** From Android 12 on, the system hides these sensors
+  from apps that do not ask for your location, and TilauScope does not ask for it. The Room probe list
+  says so on those versions. On an iPad or an iPhone, there is no such limit.
+- On an iPad or an iPhone, keep TilauScope on screen: in the background, the readings may stop.
+- On Android 10 and 11, keep TilauScope on screen too: after a few minutes in the background, the
+  readings may stop. They come back when you return to TilauScope. The roast itself goes on.
+- A Govee does not measure air pressure. The preheat counts on standard pressure, which is not
+  written to the roast. A [network sensor](#network-sensors-mqtt) set as the room's pressure completes it.
+- It does not hear cracks and has no drop door contact: **Crack detection** needs a TilauAmbient.
+- Support is based on recorded Govee broadcasts; it has not yet been tried with a real sensor.
 
 ---
 
@@ -490,7 +534,8 @@ sets or tests which topic and value feed it.
 **In the tablet and phone apps.** The broker and its sensors are set in **Settings → Network**. Each
 sensor feeds one reading: the temperature, humidity or pressure of the roasting room, the temperature
 or humidity of the [storage room](sacks-and-storage.md#storage-room-humidity), or the power of the
-roaster or the extractor. For the roasting room, a paired TilauAmbient comes first while it reads.
+roaster or the extractor. For the roasting room, the room probe
+(a TilauAmbient or a [Govee sensor](#govee-room-sensors)) comes first while it reads.
 
 **Known limits.** Read-only: TilauScope reads a value a sensor publishes, it does not
 configure or control the sensor itself.

@@ -69,6 +69,7 @@ class Session:
         self.title = "" # roast title and beans text of the chosen coffee ("" = none)
         self.beans = ""
         self.greens: dict | None = None # Roast Setup: density, moisture, greens_temp, beansize
+        self.forecast: dict | None = None # what the plan announced at START, never changed after it
         self.stock_move: dict | None = None # the stock taken at the start, and by whom
         self.exported: str | None = None # file name of the saved roast
         self.started_epoch: float | None = None # wall clock at the start, for the roast date
@@ -76,7 +77,7 @@ class Session:
         self.pid_source = 1 # the probe the preheat read: Artisan's pidSource (1 BT, 2 ET)
         self.pid_settings: set[int] = set() # indices of the settings the preheat commanded
         self.late_sampling: tuple[int, float] | None = None # (late ticks, longest gap in s): the tablet fell behind
-        self.energy: dict | None = None # the energy session closed at STOP (tilau_energy)
+        self.energy: dict | None = None # the energy up to now, once stopped (tilau_energy)
         self.alarm_settings: dict[int, int] = {} # index of a setting an alarm made -> the alarm's number (from 1)
         self.tz_offset = 0 # seconds west of UTC, as Artisan stores it
         self._window: deque[Sample] = deque()

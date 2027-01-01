@@ -79,6 +79,7 @@ h1{margin:0;font-size:28px;font-weight:600;line-height:1.2}
 </head>
 <body class="fits">
 <script src="common.js"></script>
+<script src="room-probe.js"></script>
 <script src="check.js"></script>
 <div id="page">
  <div class="steps">
@@ -126,6 +127,7 @@ window.onSnapshot = function (method, d) {
     go("roast.html");
   } else if (method === "classify_scan" && d.reply) {
     heard = d.reply; if (step === 2 || step === 4) render();
+    RoomProbe.refresh(heard);
   }
 };
 window.onScanState = function (state) { scanState = state; if (step !== 3) render(); };
@@ -219,6 +221,12 @@ function renderDevices() {
   Object.keys(devices).forEach(function (key) {
     var f = heard.filter(function (h) { return h.kind === "device" && h.key === key; }).sort(function (a, b) { return b.rssi - a.rssi; })[0];
     var kept = draft.devices[key], on = kept && kept.enabled;
+    if (key === "ambient") { // one probe, chosen in a list: a Govee may be the living room's
+      f = heard.some(RoomProbe.is);
+      html += '<div class="drow' + (f || kept ? " ok" : "") + '"><span class="ic">' + RoomProbe.icon(20, f || kept ? "#A6E3A1" : "#6C7086") + '</span><span class="t" style="flex:none">' + esc(devices[key].label) + "</span>" + RoomProbe.zone(kept) +
+        (kept ? '<button class="switch' + (on ? " on" : "") + '" role="switch" aria-checked="' + !!on + '" aria-label="' + trf("Use {0}", esc(devices[key].label)) + '" data-k="ambient"></button>' : "") + "</div>";
+      return;
+    }
     var status = f ? tr("Found · {0}").replace("{0}", strength(f.rssi)) : kept ? tr("Saved · not heard right now") : tr("Not found · switch it on to add it");
     html += '<div class="drow' + (f || kept ? " ok" : "") + '"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[key] +
       '" fill="none" stroke="' + (f || kept ? "#A6E3A1" : "#6C7086") + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
@@ -234,11 +242,12 @@ function renderDevices() {
     html += "</div></div>";
   }
   $("body").innerHTML = html;
+  $("probezone").onclick = function () { RoomProbe.open(heard, draft.devices.ambient, function (p) { draft.devices.ambient = p; render(); }); };
   if ($("retry")) $("retry").onclick = function () { send("scan_start"); };
   $("body").querySelectorAll(".switch").forEach(function (b) {
     b.onclick = function () {
       var k = b.dataset.k, cur = draft.devices[k];
-      if (cur && cur.key) cur.enabled = !cur.enabled; // the moisture meter's key, pasted by its owner, is not lost here
+      if (cur && (cur.key || k === "ambient")) cur.enabled = !cur.enabled; // the moisture meter's key, pasted by its owner, is not lost here, nor the probe chosen
       else if (cur && cur.enabled) delete draft.devices[k];
       else draft.devices[k] = { name: b.dataset.n, address: b.dataset.a, enabled: true };
       render();

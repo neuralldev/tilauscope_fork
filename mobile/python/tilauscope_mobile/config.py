@@ -17,7 +17,7 @@ from tilaucore.label_30mm import DEFAULT_TEMPLATE, TEMPLATES
 from tilaucore.roast_colour import AGTRON_SCALES
 from tilaucore.roast_plan import ROAST_DESTINATION_KEYS
 
-from . import i18n, mqtt
+from . import govee, i18n, mqtt
 from .catalogue import DEVICES, MACHINES
 
 DEFAULT_STEP = 5
@@ -55,7 +55,8 @@ def _link(value) -> dict:
 
 def _device(key: str, value) -> dict:
     """One saved device: address, name, enabled — plus the moisture meter's key (the M1 encrypts its
-    link; DiFluid publishes no SDK, so the owner pastes the key, kept on the tablet, sent nowhere)."""
+    link; DiFluid publishes no SDK, so the owner pastes the key, kept on the tablet, sent nowhere), and the
+    model of a Govee room probe: it is listened to, never connected, and has no crack counter nor door."""
     entry = {**_link(value), "enabled": bool(value.get("enabled", True))}
     if key == "moisture":
         hexed = "".join(str(value.get("key") or "").split())
@@ -65,7 +66,15 @@ def _device(key: str, value) -> dict:
                 entry["key"] = hexed
         except ValueError:
             pass
+    if key == "ambient" and (found := govee.identify(entry["name"])):
+        entry["model"] = found[0]
     return entry
+
+
+def tilau_ambient(config: dict | None) -> bool:
+    """A TilauAmbient switched on: the only room probe with a crack counter."""
+    probe = ((config or {}).get("devices") or {}).get("ambient")
+    return bool(probe and probe.get("enabled") and not probe.get("model"))
 
 
 def validate(data: dict) -> dict:

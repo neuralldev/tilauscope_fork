@@ -22,7 +22,7 @@ h1{margin:0;font-size:24px;font-weight:600}
 .panel{background:var(--surface);border-radius:18px;padding:4px 20px}
 .row{display:flex;align-items:center;gap:16px;min-height:72px;border-top:1px solid var(--overlay)}
 .row:first-child{border-top:0}
-.row .k{width:190px;flex:none;display:flex;flex-direction:column;gap:2px}
+.row .k{width:min-content;min-width:190px;flex:none;display:flex;flex-direction:column;gap:2px}
 .row .k b{font-size:16px;font-weight:600}.row .k small{font-size:12px;color:var(--muted)}
 .field{flex:1;height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--overlay);padding:0 14px;font:inherit;font-size:16px;color:var(--text)}
 .field[readonly]{color:var(--sub)}
@@ -163,7 +163,7 @@ input.field:focus{border-color:var(--blue)}
  :where(.phone) h1{font-size:19px}:where(.phone) .lede{margin-top:2px;font-size:13px}
  :where(.phone) .panel{border-radius:14px;padding:2px 14px}
  :where(.phone) .row{gap:10px;min-height:52px}
- :where(.phone) .row .k{width:140px}:where(.phone) .row .k b{font-size:14px}:where(.phone) .row .k small{font-size:11px}
+ :where(.phone) .row .k{min-width:140px}:where(.phone) .row .k b{font-size:14px}:where(.phone) .row .k small{font-size:11px}
  /* a row with two buttons or figures: its name on a line of its own, what it does under it */
  :where(.phone) .row:has(.btn + .btn),:where(.phone) .row:has(.facts),:where(.phone) .row:has(.curbtn){flex-wrap:wrap;row-gap:6px;padding:8px 0}
  :where(.phone) .row:has(.btn + .btn)>.k,:where(.phone) .row:has(.facts)>.k,:where(.phone) .row:has(.curbtn)>.k{width:100%}
@@ -201,6 +201,7 @@ input.field:focus{border-color:var(--blue)}
 </head>
 <body class="fits">
 <script src="common.js"></script>
+<script src="room-probe.js"></script>
 <script src="check.js"></script>
 <script src="extractor-check.js"></script>
 <script src="water-check.js"></script>
@@ -291,7 +292,7 @@ window.onSnapshot = function (method, d) {
     mqHeard[d.reply.key] = d.reply;
     if (tab === "network") { if (d.reply.key === "sheet") renderSheetLive(); else renderSensorValues(); }
   } else if (method === "classify_scan" && d.reply) {
-    heard = d.reply; if (tab === "devices" && !checking) { if (typingKey()) allowMeterTest(); else render(); }
+    heard = d.reply; if (tab === "devices" && !checking) { if (typingKey()) allowMeterTest(); else render(); RoomProbe.refresh(heard); }
   }
 };
 window.onScanState = function (state) { scanState = state; if (!checking && !typingKey()) render(); };
@@ -332,7 +333,8 @@ function renderGeneral() {
     languageRow() + detectRow("det_curve", tr("ΔET curve"), tr("How fast the drum air heats, on the RoR scale")) +
     detectRow("charge_detection", tr("Charge detection"), tr("Marks Charge from the bean probe, by hand or following a roast")) +
     detectRow("dry_end_detection", tr("Dry end detection"), tr("Marks Dry end from the bean probe when you roast without a plan")) +
-    detectRow("crack_detection", tr("Crack detection"), tr("TilauAmbient listens to the cracks: CAL1, CAL2, then counting to Drop")) + logRow() + aboutRow() + "</div>";
+    detectRow("crack_detection", tr("Crack detection"), draft.devices.ambient && draft.devices.ambient.model ? trt("Needs a TilauAmbient · {0} does not hear the cracks", draft.devices.ambient.model) :
+      tr("TilauAmbient listens to the cracks: CAL1, CAL2, then counting to Drop"), !!(draft.devices.ambient && draft.devices.ambient.model)) + logRow() + aboutRow() + "</div>";
   $("main").querySelectorAll(".seg[data-key] button").forEach(function (b) {
     b.onclick = function () { draft[b.parentNode.dataset.key] = b.dataset.v === "1"; render(); };
   });
@@ -358,8 +360,9 @@ function logRow() {
     '<circle cx="18" cy="18.5" r="2.5" fill="none" stroke="#1E1E2E" stroke-width="2"/><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" stroke="#1E1E2E" stroke-width="2"/></svg></button></div>';
 }
 
-function detectRow(key, title, sub) {
-  return '<div class="row"><span class="k"><b>' + esc(title) + "</b><small>" + esc(sub) + '</small></span><div class="seg" data-key="' + key + '">' +
+// `off`: the row says why it cannot be used, its switch greyed
+function detectRow(key, title, sub, off) {
+  return '<div class="row"' + (off ? ' style="opacity:.45;pointer-events:none"' : "") + '><span class="k"><b>' + esc(title) + "</b><small>" + esc(sub) + '</small></span><div class="seg" data-key="' + key + '">' +
     '<button data-v="0"' + (draft[key] ? "" : ' class="on"') + '>' + trh("Off") + '</button><button data-v="1"' + (draft[key] ? ' class="on"' : "") + ">" + trh("On") + "</button></div></div>";
 }
 
@@ -440,6 +443,12 @@ function renderDevices() {
   Object.keys(cat.devices).forEach(function (key) {
     var f = heard.filter(function (h) { return h.kind === "device" && h.key === key; }).sort(function (a, b) { return b.rssi - a.rssi; })[0];
     var kept = draft.devices[key], on = kept && kept.enabled;
+    if (key === "ambient") {
+      html += '<div class="row"><span class="k"><b>' + esc(cat.devices[key].label) + "</b><small>" + esc(RoomProbe.status(heard, kept)) + "</small></span>" + RoomProbe.zone(kept) +
+        (kept ? '<button class="btn" data-forget="ambient">' + trh("Forget") + '</button><button class="switch' + (on ? " on" : "") + '" role="switch" aria-checked="' + !!on +
+          '" aria-label="' + trf("Use {0}", esc(cat.devices[key].label)) + '" data-k="ambient"></button>' : "") + "</div>";
+      return;
+    }
     var status = kept ? (f && f.address === kept.address ? tr("Saved · heard now") : tr("Saved · not heard right now")) : f ? tr("Found nearby") : tr("Not found");
     html += '<div class="row"><span class="k"><b>' + esc(cat.devices[key].label) + '</b><small>' + esc(status) + '</small></span><span style="flex:1"></span>' +
       (kept && key === "extractor" ? '<button class="btn primary" id="xtest"' + (heardNow("device", kept.address) ? "" : " disabled") + '>' + trh("Test") + '</button>' : "") +
@@ -465,6 +474,7 @@ function renderDevices() {
   $("main").querySelectorAll("[data-label]").forEach(function (b) { b.onclick = function () { draft.roast_label = b.dataset.label; render(); }; });
   drawLabelThumbs();
   if ($("retry")) $("retry").onclick = function () { send("scan_start"); };
+  $("probezone").onclick = function () { RoomProbe.open(heard, draft.devices.ambient, function (p) { draft.devices.ambient = p; render(); }); };
   if ($("test")) $("test").onclick = function () { startCheck(Check, draft.roaster); };
   if ($("xtest")) $("xtest").onclick = function () { startCheck(ExtractorCheck, draft.devices.extractor); };
   if ($("wtest")) $("wtest").onclick = function () { startCheck(WaterCheck, draft.devices.water); };
@@ -687,7 +697,7 @@ function brokerState() {
 function renderNetwork() {
   if (!mqTimer) mqTimer = setInterval(askReadings, 2000);
   var b = broker();
-  var html = '<div><h1>' + trh("Network") + '</h1><div class="lede">' + trh("Sensors read over MQTT: room conditions and power. TilauAmbient wins over them when it reads.") + '</div></div>' +
+  var html = '<div><h1>' + trh("Network") + '</h1><div class="lede">' + trh("Sensors read over MQTT: room conditions and power. The room probe wins over them when it reads.") + '</div></div>' +
     '<div class="panel"><div class="row" style="border:0"><span class="k"><b>' + trh("Broker") + '</b><small id="mq-state">' + brokerState() + '</small></span><span style="flex:1"></span>' +
     '<span class="status">TLS</span><button class="switch' + (b.tls ? " on" : "") + '" role="switch" aria-checked="' + b.tls + '" aria-label="' + trh("Encrypted connection") + '" id="mq-tls"></button></div>' +
     '<div class="mq-grid"><label>' + esc(caps(tr("Host"))) + '<input class="field" id="mq-host" value="' + esc(b.host) + '" placeholder="192.168.1.20" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></label>' +

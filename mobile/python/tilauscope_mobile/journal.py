@@ -22,12 +22,13 @@ AMBIENT_KEYS = ("temperature_c", "humidity_pct", "pressure_hpa")
 
 class Journal:
     def __init__(self, path: str, *, simulated: bool, uuid: str = "", epoch: float | None = None,
-                 tz_offset: int = 0, title: str = "", beans: str = "", greens: dict | None = None) -> None:
+                 tz_offset: int = 0, title: str = "", beans: str = "", greens: dict | None = None,
+                 forecast: dict | None = None) -> None:
         self._stream = open(path, "w", encoding="utf-8")
         self._synced_at = time.monotonic()
         self._write({"format": FORMAT, "schema_version": 1, "simulated": simulated,
                      "uuid": uuid, "epoch": epoch, "tz_offset": tz_offset,
-                     "title": title, "beans": beans, "greens": greens}, sync=True)
+                     "title": title, "beans": beans, "greens": greens, "forecast": forecast}, sync=True)
 
     def _write(self, event: dict, *, sync: bool = False) -> None:
         self._stream.write(json.dumps(event, allow_nan=False) + "\n")
@@ -104,6 +105,7 @@ def recover(path: str) -> tuple[Session, bool]:
     session.title = str(events[0].get("title") or "")
     session.beans = str(events[0].get("beans") or "")
     session.greens = events[0].get("greens")
+    session.forecast = events[0].get("forecast")
     session.start(0)
     last = 0.0
     stopped = False

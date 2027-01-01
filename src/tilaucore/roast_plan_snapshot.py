@@ -11,10 +11,24 @@ from datetime import datetime, timezone
 from typing import Final
 
 from tilaucore.roast_colour import to_agtron
+from tilaucore.roast_plan_view import control_trajectories
 from tilaucore.roasters import machine_value
 
 
 ROAST_PLAN_SNAPSHOT_SCHEMA: Final[int] = 1
+
+# Who the plan was made by: the assistant that guided the roast, or Roast Setup for a roast driven
+# by hand. A plan shown is not a plan followed: a "setup" forecast changes nothing in the next plans.
+ORIGIN_ASSISTANT: Final[str] = "assistant"
+ORIGIN_SETUP: Final[str] = "setup"
+
+# The planned curve is kept one point every so many seconds.
+_CURVE_STEP_S: Final[int] = 10
+
+
+def from_setup(snapshot: "dict | None") -> bool:
+    """Whether this forecast is Roast Setup's. A snapshot without an origin is the assistant's."""
+    return isinstance(snapshot, dict) and snapshot.get("origin") == ORIGIN_SETUP
 
 
 def _number(value) -> "float | None":
@@ -59,6 +73,20 @@ def _last_ramp_value(entries, key: str, fallback: "float | None") -> "float | No
     return value
 
 
+def _planned_course(plan: dict, mode: str) -> dict:
+    """The planned roast over time: [seconds, BT in °C], and [seconds, %] for the burner and the air."""
+    planned = plan.get("bt_plan_curve") or {}
+    # round(float()) leaves plain numbers: the roast file and the tablets' journal hold nothing else
+    points = [[round(float(t) * 60.0), round(_temperature_c(bt, mode) or 0.0, 1)]
+              for t, bt in zip(planned.get("time_min", ()), planned.get("bt_plan", ()), strict=False)]
+    heater, airflow, _marks = control_trajectories(plan)
+    return {
+        "curve": points[:-1:_CURVE_STEP_S] + points[-1:],
+        "steps": {key: [[round(float(t) * 60.0), round(float(pct))] for t, pct in steps]
+                  for key, steps in (("heater", heater), ("airflow", airflow))},
+    }
+
+
 def _source_kinds(sources: dict[str, str]) -> list[str]:
     kinds: set[str] = set()
     for source in sources.values():
@@ -90,9 +118,12 @@ def _tasting_change(plan: dict, mode: str) -> "dict | None":
 def build_prediction_snapshot(
         plan: dict, *, plan_id: str, target_color_agtron: float,
         expected_color_basis: str = "ground", mode: str = "C",
-        created_at_utc: "str | None" = None, model_version: "str | None" = None) -> dict:
+        created_at_utc: "str | None" = None, model_version: "str | None" = None,
+        origin: str = ORIGIN_ASSISTANT, bean_uuid: str = "",
+        charge_weight_g: "float | None" = None) -> dict:
     """Freeze the plan values that exist before the roast starts. `model_version`: the
     roaster's plan_model_version (roasters.json), the common default without one."""
+    followed = origin != ORIGIN_SETUP
     heater = _phase_controls(plan.get("Heater (%) (Dry|Mai|Dev)"))
     airflow = _phase_controls(plan.get("Airflow (%) (Dry|Mai|Dev)"))
     sources = {
@@ -103,7 +134,15 @@ def build_prediction_snapshot(
         "heater": str(plan.get("Heater Source") or "grid"),
         "development_profile": str(plan.get("Dev Profile Source") or "grid"),
     }
+    turning = next((point for point in (plan.get("bt_plan_curve") or {}).get("waypoints") or ()
+                    if point.get("key") == "tp"), {})
+    turning_min = _number(turning.get("time_min"))
     milestones = {
+        "charge": {"time_s": 0.0, "bt_c": _temperature_c(plan.get("Charge Temp"), mode)},
+        "turning_point": {
+            "time_s": None if turning_min is None else round(turning_min * 60.0, 1),
+            "bt_c": _temperature_c(turning.get("bt"), mode),
+        },
         "dry_end": {
             "time_s": _time_seconds(plan.get("Dry Phase")),
             "bt_c": _temperature_c(plan.get("End of Dry Temp"), mode),
@@ -136,12 +175,17 @@ def build_prediction_snapshot(
         "model_version": model_version or machine_value(None, "plan_model_version"),
         "created_at_utc": created_at_utc or datetime.now(timezone.utc).isoformat(),
         "status": "planned",
+        "origin": origin,
+        "bean_uuid": str(bean_uuid or ""),
+        "charge_weight_g": _number(charge_weight_g),
         "source_kinds": _source_kinds(sources),
         "sources": sources,
-        # The reference roast this plan stood on, '' when it stood on none.
+        # The reference roast this plan stood on, '' when it stood on none. It and the tasting's
+        # change count as done only when the assistant guided the roast on this plan.
         "reference_roast_uuid": (str((plan.get("Reference Roast") or {}).get("roast_uuid") or "")
-                                 if (plan.get("Reference Roast") or {}).get("status") == "used" else ""),
-        "tasting_change": _tasting_change(plan, mode),
+                                 if followed and (plan.get("Reference Roast") or {}).get("status") == "used"
+                                 else ""),
+        "tasting_change": _tasting_change(plan, mode) if followed else None,
         # The roast style the plan replays, '' for the usual plan: the roast then never teaches (recorded_style).
         "style": (str(plan["Roast Style"]["key"])
                   if (plan.get("Roast Style") or {}).get("status") == "used" else ""),
@@ -154,6 +198,7 @@ def build_prediction_snapshot(
                                       if expected_color_basis in ("ground", "whole")
                                       else "ground"),
             "controls": controls,
+            **_planned_course(plan, mode),
         },
         "actual": {},
         "errors": {},
@@ -216,12 +261,13 @@ def complete_prediction_snapshot(snapshot: dict, profile: dict) -> dict:
 def summarize_prediction_errors(
         snapshots: "list[dict]", model_version: "str | None" = None) -> dict:
     """Return version-isolated MAE from genuinely pre-roast snapshots (the roaster's
-    plan_model_version, the common default without one)."""
+    plan_model_version, the common default without one). A roast driven by hand is left out:
+    its gap mixes the plan's error with the operator's own choices."""
     model_version = model_version or machine_value(None, "plan_model_version")
     samples: dict[str, list[float]] = {}
     contributing_ids: set[str] = set()
     for snapshot in snapshots:
-        if (not snapshot.get("plan_id")
+        if (not snapshot.get("plan_id") or from_setup(snapshot)
                 or snapshot.get("model_version") != model_version):
             continue
         plan_id = str(snapshot["plan_id"])

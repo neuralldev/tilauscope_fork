@@ -90,6 +90,10 @@ _DRUM_DEFAULT    = 80      # drum duty the controller assumes at connect (never 
 # echoed value (0) — heat is never re-applied automatically.
 _RX_STALL_S       = 3.0    # no telemetry for this long -> force a clean reconnect
 _RX_STALL_CHECK_S = 1.0    # watchdog wake cadence
+# A box can answer every poll with the same old temperatures. With the burner on,
+# 37 recorded roasts never held both still for more than 7 s.
+_FROZEN_AFTER_S   = 10.0
+_FROZEN_ALERT_EVERY_S = 60.0   # on screen at most this often; each episode is logged
 _RECONNECT_CAP_S  = 2.0    # reconnect backoff ceiling (roast is time-critical)
 # Fire-and-forget writes kept alive until done: the loop holds tasks only weakly.
 _BACKGROUND_WRITES: set[asyncio.Task] = set()
@@ -155,6 +159,12 @@ class TilauTC4BLE(QObject):
     safetyAlert  = pyqtSignal(str)                  # safety condition identifier
     roastInterrupted = pyqtSignal(str, float, int)  # reason, last_bt, burner_echo
     guardChanged     = pyqtSignal(bool)             # recovery guard armed/disarmed
+
+    # Frozen temperatures, see _watch_frozen_temps
+    _temps_seen: Optional[tuple[float, float]] = None
+    _temps_since = 0.0                  # monotonic ts they have been still since, burner on
+    _frozen = False
+    _frozen_alert_at: Optional[float] = None
 
     def __init__(self, address: str, poll_s: float = _POLL_S,
                  parent: Optional[QObject] = None,
@@ -641,6 +651,7 @@ class TilauTC4BLE(QObject):
         self._burner_echo = None
         self._airflow_echo = None
         self._drum_echo = None
+        self._temps_seen, self._frozen = None, False
         return self._link_gen
 
     def _on_notify(self, _ch, data: bytearray, gen: Optional[int] = None) -> None:
@@ -666,7 +677,9 @@ class TilauTC4BLE(QObject):
             bt = float(parts[_IDX_BT])
             et = float(parts[_IDX_ET])
         except (ValueError, IndexError):
-            _logd.debug("unparsable TC4 line: %r", line)
+            # '#' opens the controller's own remarks (its reply to CHAN)
+            _logd.log(logging.DEBUG if line.startswith(b"#") else logging.WARNING,
+                      "unparsable TC4 line: %r", line)
             return
         # Actuator duty echoes (field 3 burner, field 4 airflow).
         try:
@@ -689,8 +702,25 @@ class TilauTC4BLE(QObject):
                               float(self._burner_echo if self._burner_echo is not None else -1),
                               float(self._airflow_echo if self._airflow_echo is not None else -1))
             self._monitor_burner()
+            self._watch_frozen_temps(bt, et)
         _logd.debug("RX ambient=%.1f BT=%.1f ET=%.1f OT1=%s OT2=%s",
                    ambient, bt, et, self._burner_echo, self._airflow_echo)
+
+    def _watch_frozen_temps(self, bt: float, et: float) -> None:
+        """Say so when the box keeps answering but its temperatures stand still, burner on."""
+        now = time.monotonic()
+        if (bt, et) != self._temps_seen or self._cmd_burner <= 0:
+            if self._frozen:
+                self._link.event("temps_moving", after=f"{now - self._temps_since:.0f}s", bt=bt, et=et)
+            self._temps_seen, self._temps_since, self._frozen = (bt, et), now, False
+            return
+        if self._frozen or now - self._temps_since < _FROZEN_AFTER_S:
+            return
+        self._frozen = True
+        self._link.event("temps_frozen", logging.WARNING, bt=bt, et=et, burner=self._cmd_burner)
+        if self._frozen_alert_at is None or now - self._frozen_alert_at >= _FROZEN_ALERT_EVERY_S:
+            self._frozen_alert_at = now
+            self.safetyAlert.emit("temps_frozen")
 
     def _monitor_burner(self) -> None:
         # Defence in depth: the burner must never exceed the commanded level.

@@ -19,6 +19,7 @@
 # TiLau 2025-2026
 
 import base64
+import threading
 import time
 import logging
 import json
@@ -349,6 +350,7 @@ class TilauscopeMQTTClient(QObject):
         self.seen_topics: set[str] = set()
         self._poll_targets: list[_PollTarget] = []
         self._poll_timer: Any = None
+        self._opening: threading.Thread | None = None   # see start_in_background
 
         self._port = _TilauMqttTransport(aw)
         self._port.owner = self  # back-reference for callbacks
@@ -392,7 +394,10 @@ class TilauscopeMQTTClient(QObject):
     # -- lifecycle -----------------------------------------------------------
 
     def start(self, device_logging: bool = False) -> bool:
-        """Start the transport and return at once.
+        """Start the transport, without waiting for the broker's confirmation.
+
+        Opening the socket still waits on the network, up to 5 s for a machine that
+        is off: the GUI thread goes through start_in_background().
 
         Returns whether the transport could be LAUNCHED — not whether the broker
         answered. The CONNACK arrives on `connected_signal`, and everything that
@@ -409,6 +414,33 @@ class TilauscopeMQTTClient(QObject):
             _logd.error("TilauMQTT start() error: %s", e)
             return False
         return True
+
+    def start_in_background(self) -> None:
+        """start() on its own thread; `connected_signal` tells when the broker answers."""
+        self._opening = threading.Thread(target=self.start, name="tilau-mqtt-start", daemon=True)
+        self._opening.start()
+
+    def stop_without_waiting(self) -> None:
+        """stop() for the GUI thread. With a live link it is stop() itself, which sends
+        what is still queued; without one, the network thread can take seconds to end
+        and is waited for elsewhere. The client is not to be used again."""
+        opening = self._opening
+        if self.is_connected and (opening is None or not opening.is_alive()):
+            self.stop()
+            return
+        self.blockSignals(True)   # a late answer must not reach the slots of the next client
+        self.is_connected = False
+        self.stop_polling()
+        threading.Thread(target=self._close_transport, args=(opening,),
+                         name="tilau-mqtt-stop", daemon=True).start()
+
+    def _close_transport(self, opening: threading.Thread | None) -> None:
+        if opening is not None:
+            opening.join()
+        try:
+            self._port.stop()
+        except Exception as e:
+            _logd.error("TilauMQTT stop error: %s", e)
 
     def wait_connected(self, timeout: float | None = None) -> bool:
         """Block until the broker confirms, or the timeout expires.

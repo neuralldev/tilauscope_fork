@@ -52,7 +52,7 @@ from tilauscope.roast_plan_model import (TilauScopeRoastPlan, heat_soak_correcti
                                          destination_dev_bonus_sec,
                                          ROAST_DESTINATION_KEYS,
                                          ROAST_DESTINATION_SETTING)
-from tilauscope.roast_plan_snapshot import build_prediction_snapshot
+from tilauscope.roast_plan_snapshot import build_prediction_snapshot, record_setup_forecast
 # moteur de trim pur (v1b) — calé hors-app sur le corpus de roasts
 from tilaucore.guidance_core import GuidanceMode, GuidanceParams
 from tilaucore.autopilot import (TP_GRACE_S as _TP_GRACE_S, AutoPilot, burner_may_rise as _burner_may_rise,
@@ -6073,6 +6073,7 @@ class RoastAssistantPanel(QWidget):
             self.aw._tilau_planned_room = None   # the next roast plans on its own room
             if not getattr(self.aw, "_tilau_batch_mode", False):
                 self.aw._tilau_roast_style = None   # the next roast is the usual one; a series keeps its style
+                self.aw._tilau_setup_forecast = None
         if active and getattr(self.aw, "_tilau_roast_style", None):
             # Another hand's roast, with or without the assistant, whatever started the recording.
             # An assistant started by Roast Setup set the veto before ON, whose reset cleared it.
@@ -6084,6 +6085,8 @@ class RoastAssistantPanel(QWidget):
                 or self._relaunch_requested):             # relance back-to-back : tous niveaux
             self._relaunch_requested = False
             self._start_assistant()
+        if active:
+            record_setup_forecast(self.aw)   # after the assistant: its own plan comes first
 
     # ── Régénération partielle du plan ─────────────────────────────────────────
 
@@ -6139,7 +6142,8 @@ class RoastAssistantPanel(QWidget):
         qmc.tilau_roast_plan_snapshot = build_prediction_snapshot(
             plan, plan_id=qmc.roastUUID, target_color_agtron=target_mid,
             expected_color_basis="ground", mode=qmc.mode,
-            model_version=machine_value(self.roast_context, "plan_model_version"))
+            model_version=machine_value(self.roast_context, "plan_model_version"),
+            bean_uuid=getattr(self._bean, "uuid", "") or "", charge_weight_g=self._charge_weight_g())
 
     def _regenerate_plan(self, ambient_temp: float, ambient_hum: float) -> None:
         """Régénère le plan prédictif avec des valeurs ambiantes mises à jour.

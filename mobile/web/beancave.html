@@ -159,6 +159,9 @@
 .rprint{margin-left:auto;width:44px;height:44px;flex:none;border-radius:22px;border:2px solid;display:flex;align-items:center;justify-content:center}
 @keyframes rpulse{0%{box-shadow:0 0 0 0 rgba(205,214,244,.45)}70%{box-shadow:0 0 0 8px rgba(205,214,244,0)}100%{box-shadow:0 0 0 0 rgba(205,214,244,0)}}
 .rprint.working{animation:rpulse 1.8s ease-out infinite}.btn.pri{border-color:var(--blue);color:var(--blue)}
+/* The roast over its plan, in the curve's place */
+.rhead{flex:none;display:flex;align-items:flex-start;gap:12px}.rhead>div:first-child{flex:1;min-width:0}.rhead .seg{flex:none}
+.mini.plan{--pg:var(--bg);--pb:var(--surface);padding:10px;box-sizing:border-box}.mini.big.plan{--pg:var(--surface);--pb:var(--bg)}.mini svg{display:block}
 /* The blend label: the blend icon beside the search picks 2 or 3 roasts, the panel beside the list splits them */
 .rsrow{display:flex;gap:10px;flex:none}.rsrow #rsearch{flex:1;min-width:0}
 #rblend{width:56px;height:42px;flex:none;border-radius:12px;border:2px solid var(--line);color:var(--sub);display:flex;align-items:center;justify-content:center}
@@ -409,6 +412,7 @@ button.bs-r{padding:0 10px;border-radius:10px}button.bs-r.on{background:var(--ov
  :where(.phone) .rr{min-height:46px;padding:6px 10px;gap:10px}:where(.phone) .rt .l1{font-size:14px}:where(.phone) .rt .l2{font-size:12px}
  :where(.phone) #rdetail{padding:10px 12px;gap:8px;overflow-y:auto}:where(.phone) #rdetail h3{font-size:17px}:where(.phone) .when{font-size:13px}
  :where(.phone) #rdetail .mini{flex:none;height:150px}
+ :where(.phone) #rdetail .mini.plan{height:400px}
  :where(.phone) #roastsview.blending .rl{width:200px}:where(.phone) #rblend{width:46px;height:38px}:where(.phone) .rnum{width:28px;height:28px;font-size:14px}
  :where(.phone) .bl{gap:8px}:where(.phone) .bl-wait{gap:14px;font-size:17px}:where(.phone) .bl-slot{width:72px;height:72px;font-size:28px;border-radius:18px}
  :where(.phone) .bl-bar{height:62px}:where(.phone) .bl-seg{padding:0 12px}:where(.phone) .bl-seg b{font-size:26px}:where(.phone) .bl-seg span{font-size:12px}

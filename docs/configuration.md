@@ -124,7 +124,7 @@ nothing in progress to watch.
 | **Color & Airflow** | Difluid AirWave (BLE) | Which extractor to use, how fast it may change speed, the fan output, duct limit and mode for each phase, and whether it should emulate an Omniflux colour channel. |
 | **Roaster Link** | Skywalker V2 (TC4-BLE) | Which roaster link to use. |
 | **Color Meter** | Roast colour (Bluetooth) | Which colour meter the roast result form reads, among the [supported colour meters](hardware.md#colour-meter) found nearby. |
-| **Green beans** | Moisture & density (Bluetooth) | Which [moisture & density meter](hardware.md#moisture-density-meter) fills the green bean's moisture, density and temperature before a roast. Below it, a **Key** field (see note). |
+| **Green beans** | Moisture & density (Bluetooth) | Which [moisture & density meter](hardware.md#moisture--density-meter) fills the green bean's moisture, density and temperature before a roast. Below it, a **Key** field (see note). |
 | **Water Quality** | Lebrew AquaGauge (BLE) | Which water probe to use. |
 | **Scale** | Scale (Bluetooth) | Which scale every weight capture reads, among the [supported scales](hardware.md#bluetooth-scale) found nearby. A new choice connects to it when you save. |
 | **Label Printer** | Niimbot (BLE), named after the last printer connected | Which printer to use: a Niimbot B21S, B21 or B1. |

@@ -107,6 +107,7 @@
 </head>
 <body class="fits">
 <script src="common.js"></script>
+<script src="room-probe.js"></script>
 <script src="device-cards.js"></script>
 <script src="wheel.js"></script>
 <div id="app">
@@ -175,7 +176,7 @@ window.onSnapshot = function (method, d) {
     devices.scale = s && s.enabled ? s : null;
     if (devices.scale) send("scale_connect", JSON.stringify({ address: devices.scale.address, name: devices.scale.name }));
     var p = d.reply.config.devices.ambient;
-    if (p && p.enabled) send("ambient_connect", p.address);
+    if (p && p.enabled) RoomProbe.connect(p);
     devices.probe = p && p.enabled ? p : null;
     // a moisture & density meter takes the place of the scale's density measurement
     devices.moisture = DeviceCards.readableMeter(d.reply.config.devices.moisture);
@@ -197,6 +198,7 @@ window.onSnapshot = function (method, d) {
   snap = d;
   if (!asked) { asked = true; send("get_coffees"); send("get_setup"); }
   if (cave) renderBar();
+  if (cave && devices.probe && devices.probe.model) { room = d.room_source === "probe" ? d.room : null; renderLeft(); } // a Govee is read by the session
 };
 window.onScale = function (d) { sc = d; if (cave) renderDevices(); };
 window.onMoisture = function (d) { meter = d; if (d && d.state !== "connected") mmReleased = false; if (cave) renderDevices(); };
@@ -348,6 +350,7 @@ function renderPreheat() {
 }
 
 function renderLeft() {
+  if (heldWhilePressed($("left"), renderLeft)) return;
   $("left").innerHTML = '<div class="card"><div class="eb">' + esc(caps(tr("The coffee"))) + '<span class="st"><button class="mini" id="nocoffee">' + trh("No coffee") + '</button><button class="mini" id="change">' + trh("Change coffee") + '</button></span></div><span class="nm">' + esc(coffee.name) + '</span><span class="sb">' +
     esc([coffee.country, coffee.process, coffee.varieties, coffee.sca > 0 ? "SCA " + coffee.sca.toFixed(1) : ""].filter(Boolean).join(" · ")) + "</span>" +
     '<div class="stock"><b class="num">' + Math.round(coffee.stock_g) + ' g</b><span>' + trh("in stock") + '</span></div><div class="fam">' + trf("🌱 Bean family {0}", "<b>" + esc(coffee.family) + "</b>") + "</div></div>" +

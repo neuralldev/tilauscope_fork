@@ -935,7 +935,8 @@ class BuildMixin:
 
             val_pct = ClickableValue(
                 _initial_vals[i], color, sld, unit, i,
-                self.handle_ui_input_released, int(min_val), int(max_val), int(step)
+                self.handle_ui_input_released, int(min_val), int(max_val),
+                lambda n=i: self.slider_step(n)
             )
             sld.valueChanged.connect(lambda v, l=val_pct, u=unit: l.setText(f"{v}{u}"))
             sld.valueChanged.connect(lambda v, n=i: self.handle_ui_input_move(n, v))
@@ -953,10 +954,7 @@ class BuildMixin:
             btn_minus.setAutoRepeatDelay(350)
             btn_minus.setAutoRepeatInterval(120)
             btn_minus.setStyleSheet(self._get_stepper_style(color))
-            btn_minus.clicked.connect(lambda _, s=sld, n=i: [
-                s.setValue(max(s.minimum(), s.value() - s.singleStep())),
-                self.handle_ui_input_released(n),
-            ])
+            btn_minus.clicked.connect(lambda _, n=i: self.step_slider(n, -1))
 
             btn_plus = QPushButton("+")
             btn_plus.setFixedSize(24, 24)
@@ -965,10 +963,7 @@ class BuildMixin:
             btn_plus.setAutoRepeatDelay(350)
             btn_plus.setAutoRepeatInterval(120)
             btn_plus.setStyleSheet(self._get_stepper_style(color))
-            btn_plus.clicked.connect(lambda _, s=sld, n=i: [
-                s.setValue(min(s.maximum(), s.value() + s.singleStep())),
-                self.handle_ui_input_released(n),
-            ])
+            btn_plus.clicked.connect(lambda _, n=i: self.step_slider(n, 1))
 
             row.addWidget(lbl)
             row.addWidget(sld)

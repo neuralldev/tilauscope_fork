@@ -33,7 +33,7 @@ At the [Guided](getting-started.md#guided-or-expert) level the docked assistant 
 the review, since the roast it was guiding is over. Calling the assistant back — with the
 assistant button, or by setting up the next roast from BeanCave — hands it the column again.
 
-The review reads from the top down:
+For a roast that followed the guided assistant, the review reads from the top down:
 
 **The verdict.** One sentence saying whether the roast ran to plan, the single deviation that
 mattered most, and one thing to do differently next time. It is the only part meant to be read
@@ -71,10 +71,10 @@ selected. It keeps the roasting target of the last setup when that setup was for
 for another coffee the target is left empty, and the assistant waits until you pick one.
 
 !!! note "When there is no plan to compare against"
-    A roast started outside the guided assistant, and any roast file recorded before this feature
-    existed, carries no plan. The review then sets each figure against its typical range for the
-    roast level — **COMPARED TO TYPICAL RANGES** — and gives no verdict, since there is no plan
-    to judge the roast by.
+    Only a roast that followed the guided assistant, or **The plan** or **AUTO** in the apps, is
+    judged by its plan. For any other, the review sets each figure against its typical range for
+    the roast level — **COMPARED TO TYPICAL RANGES** — and gives no verdict. A roast driven by hand
+    may still have kept its plan: see [The roast and its plan](#the-roast-and-its-plan).
 
 !!! note "Colour is reported, never prescribed"
     When the plan has a colour target, the measured colour is shown next to it. The advice never
@@ -176,7 +176,7 @@ and batch number, and five figures, each with what it means underneath:
 | **Roast time** | The [development](glossary.md#dtr--development-time-ratio) time, when first crack was marked |
 | **Drop temperature** | The bean temperature at first crack |
 | **Colour** | **Ground** and its colour category — or, without a ground reading, **Ground (est.)** with a **~** before the figure, or **Whole bean** on a roaster with no declared gap |
-| **Energy** | The roast's kWh, Charge to Drop (the line under it says **Charge → Drop**), and where the figure comes from — see [Energy](energy.md#after-the-roast); a **›** opens the roast's energy detail |
+| **Energy** | The roast's total kWh, preheat and cooling included, and where the figure comes from; without a power meter, the roast alone, and the line says **Charge → Drop** — see [Energy](energy.md#after-the-roast); a **›** opens the roast's energy detail |
 
 A figure that was never recorded reads **Not recorded**. With several roasts selected, the head
 reads how many are compared, names each one in its curve's colour, and gives the roast time,
@@ -184,7 +184,7 @@ drop temperature and colour as a range with its spread. Colour is compared only 
 was measured the same way, all ground or all whole bean. **Clear** returns to the first of them,
 on its own. Up to five roasts are drawn at once.
 
-Beside the roast's name, **Load in Artisan** opens the roast in Artisan's own view for full
+Beside the roast's name, **Open in Artisan** opens the roast in Artisan's own view for full
 analysis, drawn with bean temperature, its [projection](glossary.md#projection) and its rate of
 rise — see [Configuration](configuration.md#artisan-settings-tilauscope-keeps-fixed).
 **Background** loads it as a comparison curve behind whatever is roasting or being reviewed next.
@@ -213,7 +213,8 @@ curve rather than sitting on it, and the same lever strips underneath. A roast r
 same picture as the roast that was driven. When a crack probe counted during the
 roast, one tick per crack runs along the foot of the plot, exactly as in the roasting window — see
 [Listening to the crack](the-window.md#listening-to-the-crack). **Statistics**, beside it, holds
-the reading described under [Coach's Advice](#coachs-advice), and **Analysis** the one described
+the reading described under [Coach's Advice](#coachs-advice), **Plan** the page described under
+[The roast and its plan](#the-roast-and-its-plan), and **Analysis** the one described
 under [Profile analysis](#profile-analysis). At the right of that row, on
 **Curve**, the full-screen button opens the curve on the whole window; the same button, or ESC,
 closes it.
@@ -364,9 +365,52 @@ with the time it happened — so you can go and look at that spot yourself.
 
 ---
 
+## The roast and its plan
+
+**Plan**, beside **Statistics** in the Roasts tab, draws one roast over the plan it
+[kept at START](the-roast-plan.md#predictive-validation). Everything is given as values, the real
+one and the planned one; the page gives no verdict, since you may leave the plan on purpose.
+
+- **Two curves.** The bean temperature of the roast is the solid line, the planned one the dashed
+  line. The legend, at the top right, names each with its own colour reading. The planned colour is
+  a ground colour; a roast measured whole only shows the ground colour it would read, marked **~**.
+- **Milestones.** A vertical dashed line marks charge, turning point, dry end, first crack and drop
+  as the roast reached them, with the temperature and the time above it. The planned values are
+  written beside the hollow points of the dashed line.
+- **Burner and air.** Under the curves, each has its own strip: solid for the roast, dashed for the
+  plan. At each milestone, the upper figure is the setting in place when the roast reached it, and
+  the lower one is the planned setting. A change made just after a milestone counts for the next phase.
+
+On a small window, scroll the page to reach the air strip. A milestone that was not marked is left out.
+
+The page says so when there is nothing to draw: several roasts are selected, no plan was kept,
+CHARGE or DROP is not marked, or the charge weight is more than 10 % away from the one the plan was
+made for. Roasts recorded before TilauScope kept the plan have none, and it cannot be added later.
+
+![The Plan page: the roast drawn over its plan, the real and planned values at each milestone, burner and air underneath.](assets/after-the-roast-8.22.png)
+
+<!-- CAPTURE 8.22 [scene:cave_plan] (image) — Plan chosen in the Roasts tab: the roast over its plan, a dashed line at each milestone, both colours named in the legend, the burner and air strips -->
+
+### On a tablet or a phone
+
+In the Android, iPad and iPhone apps, open **BeanCave › Roasts** and touch a roast. When it kept a plan
+that can be compared, **Curve / Plan** appears beside its name: **Plan** puts the same picture in the
+curve's place. Tap it twice to open it full screen, and twice again to close it. On a phone, scroll or
+open it full screen to see the burner and the air. Without such a plan, the choice does not appear.
+
+![The Plan view of a roast on a tablet: the roast over its plan, with the real and planned values at each milestone.](assets/after-the-roast-8.23.png)
+
+<!-- CAPTURE 8.23 [scene:tablet_plan] — BeanCave › Roasts on a tablet, a roast that kept its plan, Plan chosen beside its name -->
+
+![The same Plan view on a phone.](assets/after-the-roast-8.24.png)
+
+<!-- CAPTURE 8.24 [scene:phone_plan] — the same on a phone, in landscape -->
+
+---
+
 ## The journal
 
-**Journal**, beside **Statistics** in the Roasts tab, follows one coffee from roast to roast, so
+**Journal**, beside **Plan** in the Roasts tab, follows one coffee from roast to roast, so
 you can see what you have already tried. Select one roast: the page shows all the roasts of its
 coffee, latest first. Roasts received from another roaster and simulated roasts are left out.
 
@@ -551,7 +595,7 @@ The next plan of that coffee makes the change; see
 **most recent** roast counts: once you have roasted it again, the older tasting has done its job.
 When that roast is [excluded from learning](#repairing-incomplete-roast-files), its tasting changes nothing.
 
-Cupping scores and Artisan's own cupping tools, reached from **Load in Artisan**, are untouched.
+Cupping scores and Artisan's own cupping tools, reached from **Open in Artisan**, are untouched.
 
 ### Marking the reference roast
 

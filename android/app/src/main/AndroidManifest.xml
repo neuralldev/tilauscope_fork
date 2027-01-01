@@ -13,7 +13,8 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Detection only: the scan reads advertised names, never derives a location
-         (the roaster and accessories are not beacons, so neverForLocation filters nothing they send). -->
+         (the roaster and accessories are not beacons). Android 12 and later drop beacons under neverForLocation:
+         a Govee room probe also sends one, so it is not heard there, as the room probe's list says. -->
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation" tools:targetApi="s" />
     <!-- The roaster link: the setup check, later the roast itself. -->

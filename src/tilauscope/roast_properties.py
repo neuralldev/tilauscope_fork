@@ -36,6 +36,7 @@ from tilauscope import auto_marks
 from tilauscope.header_icons import SVG_BACK, SVG_SHIELD, make_icon
 from tilaucore.guidance_phase import milestone_marked
 from tilauscope.roast_debrief import roast_colour_agtron
+from tilauscope.roast_plan_snapshot import record_setup_forecast
 from tilauscope.theme_qss import base_qss, apply_tilau_theme, tooltip_qss, tint, mono_family
 from tilauscope.alogmanager import AlogIndex
 from tilauscope.roasters import RoasterManager, canonical_roaster_name
@@ -2386,6 +2387,20 @@ class _RoastInsightsPanel(QWidget):
         return (self._load_alarms and self._plan is not None
                 and operator_level(self._aw) == "expert")
 
+    def forecast(self) -> dict | None:
+        """What the plan on show announces, to be kept in the roast's file; None without a plan."""
+        setup = self._last_setup or {}
+        if self._plan is None or self._target_scale is None or not (setup.get("green_weight") or 0) > 0:
+            return None   # without a green weight nothing is on show: the plan held is the one before
+        from tilaucore.roast_plan_snapshot import ORIGIN_SETUP, build_prediction_snapshot  # noqa: PLC0415
+        from tilaucore.roasters import machine_value  # noqa: PLC0415
+        level = self._target_scale.agtron_range
+        return build_prediction_snapshot(
+            self._plan, plan_id="", target_color_agtron=(level.min_value + level.max_value) / 2.0,
+            mode=self._aw.qmc.mode, model_version=machine_value(setup.get("ctx"), "plan_model_version"),
+            origin=ORIGIN_SETUP, bean_uuid=getattr(setup.get("bean"), "uuid", "") or "",
+            charge_weight_g=setup.get("green_weight"))
+
     def write_plan_alarms(self) -> str | None:
         """Export the current plan's alarm set; returns the file, or None."""
         if self._plan is None or self._target_scale is None:
@@ -4445,6 +4460,17 @@ class RoastSetupDialog(QDialog):
             # Confirmed during the preheat: START is past and the reset above cleared the veto it had set.
             # In Guided the assistant restarts on this setup and decides on its plan.
             self._aw.qmc.tilau_exclude_learning = True
+
+        # Kept on the window: each START resets qmc after a preheat stopped before CHARGE. A replay follows
+        # its own roast, not this plan.
+        self._aw._tilau_setup_forecast = None
+        if not replay_wanted:
+            try:
+                self._aw._tilau_setup_forecast = self._insights_panel.forecast()
+                if self._aw.qmc.flagstart:
+                    record_setup_forecast(self._aw)   # confirmed during the preheat: START is past
+            except Exception as exc:  # noqa: BLE001
+                _log.warning("RoastSetupDialog: plan forecast not kept: %s", exc)
 
         # The window reads both at the end of each roast of the series.
         self._aw._tilau_batch_mode = self._batch_mode_switch.isChecked()

@@ -14,6 +14,8 @@ def QT_TRANSLATE_NOOP(context: str, text: str) -> tuple[str, str]:  # noqa: N802
 
 
 WORDS = (
+    QT_TRANSLATE_NOOP("tilauscope_common", "Planned"),
+    QT_TRANSLATE_NOOP("tilauscope_common", "This roast"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Later"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Try again"),
     QT_TRANSLATE_NOOP("tilauscope_common", "Starting…"),

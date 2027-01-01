@@ -162,6 +162,19 @@ header{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 
 .ce-hint{font-size:13px;color:var(--sub);line-height:1.45}
 .ce-vols{display:flex;gap:6px}.ce-vols button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);font-size:13px;color:var(--sub)}.ce-vols button.on{border:2px solid var(--accent);color:var(--text);font-weight:600}
 .ce-row{display:flex;align-items:center;gap:10px}.ce-tare{margin-left:auto;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:var(--sub)}
+/* The room probe's list (room-probe.js) */
+.rp-zone{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px;display:flex;align-items:center;gap:10px;font-size:16px;text-align:left}
+.rp-zone span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rp-zone small{color:var(--muted);font-size:13px}.rp-zone i{margin-left:auto;font-style:normal;color:var(--muted);font-size:20px}
+.rp-card{width:620px;max-width:calc(100% - 32px);max-height:calc(100% - 24px);background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}.rp-card h3{margin:0;font-size:22px;font-weight:600}
+.rp-list{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.rp-one{flex:none;height:88px;border-radius:18px;background:var(--surface);border:2px solid transparent;padding:0 18px;display:flex;align-items:center;gap:16px;text-align:left}.rp-one.sel{border-color:var(--blue);background:rgba(137,180,250,.12)}
+.rp-one svg{flex:none}.rp-n{flex:1;min-width:0;display:flex;flex-direction:column}.rp-n b{font-size:18px}.rp-n small{font-size:13px;color:var(--muted)}
+.rp-t{font-size:28px;font-weight:700;white-space:nowrap}.rp-h{font-size:22px;font-weight:700;color:var(--teal);white-space:nowrap}
+.rp-can{min-width:80px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--sub)}.rp-can svg{color:var(--peach)}
+.rp-bars{display:flex;align-items:flex-end;gap:3px}.rp-bars i{width:5px;border-radius:2px;background:var(--overlay)}
+.rp-none{padding:30px 0;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:16px;color:var(--sub)}
+.rp-note{font-size:14px;line-height:1.4;color:var(--muted)}
+:where(.phone) .rp-card{padding:14px 16px;gap:10px;border-radius:18px}:where(.phone) .rp-card h3{font-size:18px}:where(.phone) .rp-one{height:76px}
 /* The energy sheet (energy-sheet.js) */
 .escrim{position:fixed;inset:0;z-index:35;background:rgba(17,17,27,.78);display:none;align-items:center;justify-content:center}
 .ecard{background:var(--bg);border:1px solid var(--line);border-radius:20px;box-sizing:border-box}

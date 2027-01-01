@@ -30,7 +30,10 @@ from typing import Final
 
 from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import QApplication
+from artisanlib.util import float2float
+from tilaucore.roast_style import opening_air
 from tilauscope.graph.common import preheat_arrived
+from tilauscope.roasters import AgitationType, roast_context_for
 
 
 _log: Final[logging.Logger] = logging.getLogger(__name__)
@@ -41,6 +44,7 @@ _logd: Final[logging.Logger] = logging.getLogger("tilau")
 # this delay sends a single hardware command with the final value instead of
 # one command (and one recorded event) per click.
 _SLIDER_COMMIT_DEBOUNCE_MS: Final[int] = 300
+_OPENING_AIR_RETRY_MS: Final[int] = 500   # until the roast's first sample
 
 
 class SlidersMixin:
@@ -287,6 +291,18 @@ class SlidersMixin:
         slider = self._slider(n)
         return None if slider is None else int(slider.value())
 
+    def slider_step(self, n) -> int:
+        """Step of control `n` in the settings in force. Read at each use: loading other settings
+        changes it while the window is open, and a smaller step is rounded back to where it was."""
+        return int(self.aw.eventSliderStepSize(n)) if n < 4 else int(self.sld_list[n].singleStep())
+
+    def step_slider(self, n, direction: int) -> None:
+        """One click on the - (-1) or + (1) button of control `n`."""
+        slider = self.sld_list[n]
+        slider.setValue(max(slider.minimum(), min(slider.maximum(),
+                                                  slider.value() + direction * self.slider_step(n))))
+        self.handle_ui_input_released(n)
+
     def set_slider_value(self, n, value, immediate: bool = False) -> bool:
         """Set control `n` and send it out to Artisan. Clamped to its range.
 
@@ -302,6 +318,44 @@ class SlidersMixin:
         slider.setValue(max(slider.minimum(), min(slider.maximum(), int(value))))
         self.handle_ui_input_released(n, immediate)
         return True
+
+    def set_opening_air(self) -> None:
+        """At START, the air the roast opens on: 20 % for the usual hand, the style's own otherwise.
+
+        Left alone: a replayed roast, which has its own, an undeclared roaster, and a
+        fluid bed, whose air carries the beans.
+        """
+        try:
+            context = roast_context_for(self.aw)
+            if (context is None or not context.has_airflow_control
+                    or context.agitation_type == AgitationType.AIR_ONLY
+                    or self.replay_enabled or self._replay_externally_active()
+                    or not self.aw.eventslidervisibilities[0]):
+                return
+            chosen = getattr(self.aw, '_tilau_roast_style', None)
+            style = chosen[1] if chosen and self.roast_assistant.style_followed() else ''
+            if self.set_slider_value(0, opening_air(context, style)):
+                self._record_opening_air()
+        except Exception:  # pylint: disable=broad-except
+            _log.exception("opening air not set")
+
+    def _record_opening_air(self) -> None:
+        """Keep the opening air in the roast. Artisan drops an event that comes before the first sample,
+        and the air is sent before it: the event waits for that sample, the machine does not."""
+        try:
+            qmc = self.aw.qmc
+            if not qmc.flagstart:
+                return
+            if not qmc.timex or self._has_pending_commit(0):
+                QTimer.singleShot(_OPENING_AIR_RETRY_MS, self._record_opening_air)
+                return
+            if 0 in qmc.specialeventstype:
+                return   # recorded already, by its own move or a later one
+            sent = str(float2float(self.aw.calcSliderSendValue(0), 2)).rstrip('0').rstrip('.')
+            qmc.eventRecordActionSignal.emit(0, qmc.eventsExternal2InternalValue(self.aw.eventslidervalues[0]),
+                                             sent + self.aw.eventsliderunits[0], True)
+        except Exception:  # pylint: disable=broad-except
+            _log.exception("opening air not recorded")
 
     def mirror_slider_from_artisan(self, n, value) -> None:
         """Show a value Artisan already holds. Never travels back outward.

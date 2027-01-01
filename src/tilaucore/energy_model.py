@@ -21,7 +21,7 @@ wiki/Energy-Simplified-View-Spec.md.
 
 import math
 from bisect import bisect_left, bisect_right
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Final
 
 VERSION: Final[int] = 1
@@ -39,6 +39,10 @@ NONE: Final[str] = "none"
 _EPS_S: Final[float] = 0.5
 # Cadence assumed until the channel has shown its own.
 DEFAULT_PERIOD_S: Final[float] = 10.0
+
+# Share of the session that must be covered for the Energy figure to read as complete:
+# a meter's first report always comes a few seconds after monitoring starts.
+_FIGURE_COVERAGE: Final[float] = 0.99
 
 # What a roaster estimate without a meter rests on.
 SOURCE_CURVE: Final[str] = "curve"            # TilauScope's measured heater curve
@@ -167,6 +171,14 @@ class Channel:
         if self.ew and self.ew[-1] >= 0 and t > self.et[-1]:
             self.et.append(float(t))
             self.ew.append(-1.0)
+
+    def held_to(self, t: float) -> Channel:
+        """A copy whose last reading, while still fresh, holds up to `t`: a meter
+        silent within its own rhythm says "unchanged"."""
+        out = self.shifted(0.0)
+        if self.mt and self.mt[-1] < t <= self.mt[-1] + self.max_gap_s:
+            out.add_measure(t, self.mw[-1])
+        return out
 
     def _estimate_at(self, t: float) -> float | None:
         j = bisect_right(self.et, t) - 1
@@ -308,6 +320,20 @@ class Summary:
                 out += per_channel[name]
         return out
 
+    def figure(self) -> tuple[Totals, bool] | None:
+        """The one Energy figure of a roast, and whether it is the whole session,
+        preheat and cooling included. Without a meter neither is known: CHARGE to
+        DROP alone. None without both milestones."""
+        if self.roast is None:
+            return None
+        around = [self.total(p.per_channel) for p in (self.before_charge, self.after_drop) if p is not None]
+        if all(t.provenance == NONE for t in around):
+            return self.total(self.roast.per_channel), False
+        total = self.total(self.since_start)
+        if total.coverage >= _FIGURE_COVERAGE:
+            total.unknown_s = 0.0
+        return total, True
+
     def complete(self, per_channel: dict[str, Totals]) -> bool:
         """Every expected source present and covered over the whole period."""
         return all(name in per_channel and not per_channel[name].incomplete
@@ -358,6 +384,11 @@ class EnergySession:
         for ch in self.channels.values():
             h = min(h, ch.settled(now))
         return max(h, self.start)
+
+    def closed_at(self, t: float) -> EnergySession:
+        """A copy of the session ended at `t`; this one can go on being fed."""
+        return replace(self, end=max(self.end, t), context=list(self.context),
+                       channels={n: ch.held_to(t) for n, ch in self.channels.items()})
 
     # ── reading ──────────────────────────────────────────────────────────
 

@@ -23,6 +23,8 @@ from __future__ import annotations
 from tilauscope.theme_qss import apply_tilau_theme
 
 import logging
+import threading
+import time
 from typing import TYPE_CHECKING
 
 from datetime import datetime
@@ -257,6 +259,8 @@ class StorageTab(QWidget):
         # Dedicated MQTT connection for the storage sensor, used when no roast is
         # running (the shared roast client only lives during monitoring).
         self._mqtt: TilauscopeMQTTClient | None = None
+        self._link_thread: threading.Thread | None = None   # opens that connection
+        self._link_dropped: threading.Event | None = None   # set: it is no longer wanted
         self._sub_client: object | None = None      # client we last subscribed on
         self._subscribed: set[str] = set()
         self._build_ui()
@@ -613,20 +617,52 @@ class StorageTab(QWidget):
     # -- MQTT connection (independent of the roast monitoring lifecycle) ------ #
 
     def _stop_dedicated(self) -> None:
-        if self._mqtt is not None:
-            try:
-                self._mqtt.stop()
-            except Exception:
-                _logd.exception("StorageTab: stopping dedicated MQTT failed")
-            self._mqtt = None
+        """Drop our connection. Stopping it waits for its network thread, which an
+        unreachable broker holds for seconds: never done on the GUI thread."""
+        client, thread = self._mqtt, self._link_thread
+        if self._link_dropped is not None:
+            self._link_dropped.set()
+        self._mqtt = self._link_thread = self._link_dropped = None
         self._sub_client = None
         self._subscribed = set()
+        if client is not None:
+            threading.Thread(target=self._close_link, args=(client, thread),
+                             name="storage-mqtt-stop", daemon=True).start()
+
+    @staticmethod
+    def _close_link(client: TilauscopeMQTTClient, opening: threading.Thread | None = None) -> None:
+        if opening is not None:
+            opening.join()
+        try:
+            client.stop()
+        except Exception:
+            _logd.exception("StorageTab: stopping dedicated MQTT failed")
+
+    @staticmethod
+    def _open_link(client: TilauscopeMQTTClient, dropped: threading.Event, timeout: float) -> None:
+        """Connect, on a background thread; a client that gets no answer is stopped here."""
+        try:
+            started = client.start()
+            deadline = time.monotonic() + timeout
+            while (started and not client.is_connected and time.monotonic() < deadline
+                   and not dropped.wait(0.05)):
+                pass
+            _logd.info("StorageTab: dedicated MQTT connected=%s", client.is_connected)
+        except Exception:
+            _logd.exception("StorageTab: dedicated MQTT start failed")
+        if dropped.is_set() or not client.is_connected:
+            StorageTab._close_link(client)
 
     def _ensure_dedicated(self, topics: list[str]):
-        """Open our own broker connection when no roast client is running."""
+        """Our own broker connection, for when no roast client is running.
+
+        Returns None while it is being opened: the next read finds it.
+        """
         if self._mqtt is not None and getattr(self._mqtt, "is_connected", False):
             self._subscribe_storage(self._mqtt, topics)
             return self._mqtt
+        if self._link_thread is not None and self._link_thread.is_alive():
+            return None
         cfg = getattr(self.host.aw, "mqttConfig", None)
         if cfg is None or not getattr(cfg, "username", "") or not getattr(cfg, "password", ""):
             _logd.info("StorageTab: no MQTT broker credentials configured — "
@@ -640,17 +676,16 @@ class StorageTab(QWidget):
             _logd.info("StorageTab: starting dedicated MQTT client (broker=%s:%s)",
                        getattr(cfg, "broker_url", "?"), getattr(cfg, "port", "?"))
             self._mqtt = TilauscopeMQTTClient(cfg, self.host.aw)
-            connected = self._mqtt.start() and self._mqtt.wait_connected()
-            _logd.info("StorageTab: dedicated MQTT connected=%s", connected)
-            if connected:
-                self._subscribe_storage(self._mqtt, topics)
-                return self._mqtt
-            self._stop_dedicated()
-            return None
+            self._link_dropped = threading.Event()
+            self._link_thread = threading.Thread(
+                target=self._open_link,
+                args=(self._mqtt, self._link_dropped, getattr(cfg, "connect_timeout", 3.0)),
+                name="storage-mqtt-start", daemon=True)
+            self._link_thread.start()
         except Exception:
             _logd.exception("StorageTab: dedicated MQTT start failed")
             self._stop_dedicated()
-            return None
+        return None
 
     def _subscribe_storage(self, client, topics: list[str]) -> None:
         """Explicitly subscribe to the storage topics on whichever client we use
@@ -1155,6 +1190,7 @@ class StorageMqttConfigDialog(QDialog):
         # paints the rectangle opaque and squares off the rounded card.
         apply_tilau_theme(self, ground=False)
         self._tab = tab
+        self._tests_left = 0
         self.setWindowFlags(Qt.WindowType.Dialog | Qt.WindowType.FramelessWindowHint)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setMinimumWidth(540)
@@ -1267,12 +1303,15 @@ class StorageMqttConfigDialog(QDialog):
         """
 
     def _test(self) -> None:
-        self._run_test(retry=True)
+        self._tests_left = _FIRST_READ_TRIES
+        self._run_test()
 
-    def _retest(self) -> None:
-        self._run_test(retry=False)
+    def _retry_test(self) -> None:
+        # Once closed, a read would open a connection that a tab left meanwhile never stops.
+        if self.isVisible():
+            self._run_test()
 
-    def _run_test(self, retry: bool) -> None:
+    def _run_test(self) -> None:
         for topic_edit, field_edit, prev in (
             (self.h_topic, self.h_field, self.h_preview),
             (self.t_topic, self.t_field, self.t_preview),
@@ -1283,9 +1322,11 @@ class StorageMqttConfigDialog(QDialog):
                 continue
             payload = self._tab._poll_topic(topic)
             mono = "font-size:10px; font-family: monospace;"
-            if payload is None and retry:
-                # a topic just subscribed: the broker's retained message lands a moment later
-                QTimer.singleShot(1000, self._retest)
+            if payload is None and self._tests_left > 0:
+                # the connection opens in the background, then the broker's retained message lands
+                self._tests_left -= 1
+                prev.setText("…")
+                QTimer.singleShot(1000, self._retry_test)
                 return
             if payload is None:
                 prev.setText("⚠ " + QApplication.translate("tilauscope_storage", "no data received on this topic"))

@@ -69,7 +69,27 @@ def edit_roast_file(path: str | Path, field: str, value: float) -> dict:
     """The roast saved at `path` rewritten whole with one field given again (atomic); returns the new profile."""
     target = Path(path)
     profile = edited_profile(ast.literal_eval(target.read_text(encoding="utf-8")), field, value)
+    _write(target, profile)
+    return profile
+
+
+def set_roast_energy(path: str | Path, roast_uuid: str, energy: dict) -> bool:
+    """The final energy of a roast already saved at `path`, everything else as the file holds it.
+
+    False, and the file untouched, when it is gone or is no longer that roast's."""
+    target = Path(path)
+    if not roast_uuid or not target.is_file():
+        return False
+    profile = ast.literal_eval(target.read_text(encoding="utf-8"))
+    if not isinstance(profile, dict) or str(profile.get("roastUUID") or "") != roast_uuid:
+        return False
+    profile.pop("hash", None) # as in edited_profile
+    profile["tilau_energy"] = energy
+    _write(target, profile)
+    return True
+
+
+def _write(target: Path, profile: dict) -> None:
     temporary = target.with_suffix(".tmp")
     temporary.write_text(repr(profile), encoding="utf-8")
     os.replace(temporary, target)
-    return profile

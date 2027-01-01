@@ -85,7 +85,8 @@ def roast_tiles(facts: RoastFacts | None, price_per_kg: float = 0.0) -> list[Til
 
 
 def energy_tile(profile: Mapping | None) -> TileText:
-    """Energy of the roast, CHARGE to DROP: kWh, then where it comes from (kWh/kg green is in the energy view).
+    """Energy of the roast, preheat and cooling included: kWh, then where it comes from (kWh/kg green is in the
+    energy view). Without a meter only CHARGE to DROP is known, and the tile says so.
 
     From the profile's own energy bill, else rebuilt from its saved power curve.
     """
@@ -96,17 +97,19 @@ def energy_tile(profile: Mapping | None) -> TileText:
     from tilauscope.energy_panel import fmt_kwh, provenance, summarize_profile
     session = session_for_profile(dict(profile))
     summary = summarize_profile(dict(profile), session) if session is not None else None
-    if summary is None or summary.roast is None:
+    figure = summary.figure() if summary is not None else None
+    if figure is None or figure[0].provenance == NONE:
         return _not_recorded(caption)
-    roast = summary.total(summary.roast.per_channel)
-    if roast.provenance == NONE:
-        return _not_recorded(caption)
-    glyph, _colour, words = provenance(roast)
-    bits = [QApplication.translate('tilauscope_beancave', 'Charge → Drop')]
-    bits.append(f'{glyph} {words}')
+    total, whole = figure
+    glyph, _colour, words = provenance(total)
+    bits = [f'{glyph} {words}']
     if session is not None and session.rebuilt:
         bits.append(QApplication.translate('tilauscope_beancave', 'rebuilt'))
-    return TileText(caption, fmt_kwh(roast.wh), ' · '.join(bits))
+    sub = ' · '.join(bits)
+    if not whole:
+        return TileText(caption, fmt_kwh(total.wh), f"{QApplication.translate('tilauscope_beancave', 'Charge → Drop')} · {sub}")
+    period = f"{QApplication.translate('Label', 'Preheat')} → {QApplication.translate('Label', 'Cooling')}"
+    return TileText(caption, fmt_kwh(total.wh), sub, tip=f'{period} · {sub}')
 
 
 def comparison_tiles(all_facts: Sequence[RoastFacts] | None) -> list[TileText]:

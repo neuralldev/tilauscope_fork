@@ -25,7 +25,7 @@ in its setup: *Filter*, *Espresso* or *[Omni](glossary.md#omni)*. Espresso and o
 methods want three extra days' rest beyond filter. A filter or espresso roast has one line,
 marked with a filter or a cup; an [omni](glossary.md#omni) roast has two, filter above
 espresso, each with its own window. A roast that recorded no destination (roasted before
-TilauScope kept it, or without the plan) takes its coffee's, and its card says so; with
+TilauScope kept it, or not prepared in Roast Setup with a roast level) takes its coffee's, and its card says so; with
 neither, it shows both lines.
 
 Hovering a roast shows exactly where it stands, for each way it is brewed — *ready in N

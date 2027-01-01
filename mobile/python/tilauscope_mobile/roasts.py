@@ -20,6 +20,7 @@ from tilaucore.artisan_compat import events_internal_to_external_value, fromCtoF
 from tilaucore.display_colours import LEVER_COLOURS
 from tilaucore.energy_model import ESTIMATED, MEASURED, MIXED, NONE
 from tilaucore import roast_card as rc
+from tilaucore.roast_beside import planned_course, roast_course, same_charge
 from tilaucore.roast_colour import agtron_text, get_agtron_color
 from tilaucore.roast_edit import edit_roast_file
 from tilaucore.roast_summary import roast_facts, roast_tiles
@@ -38,8 +39,8 @@ CURVE_STEP_S = 2.0 # enough to draw a curve, small enough to send to the screen
 
 
 def energy_tile(profile: dict) -> dict:
-    """The desktop's Energy tile (cave/viewer_detail.energy_tile): the roast's kWh, CHARGE to DROP, then where
-    it comes from; from the roast's own energy bill, else rebuilt from its saved power curve."""
+    """The desktop's Energy tile (cave/viewer_detail.energy_tile): the roast's kWh, preheat and cooling
+    included, or CHARGE to DROP alone without a meter, then where it comes from; from the roast's own energy bill, else rebuilt from its saved power curve."""
     # key: the English caption the pages compare; caption and sub: in the app's language, as the desktop words them
     tile = {"key": "Energy", "caption": translate("Tab", "Energy"), "value": "—",
             "sub": translate("tilauscope_beancave", "Not recorded"), "swatch": "", "filled": False}
@@ -47,19 +48,18 @@ def energy_tile(profile: dict) -> dict:
     if saved is None:
         return tile
     session, summary = saved
-    if summary.roast is None:
+    figure = summary.figure()
+    if figure is None or figure[0].provenance == NONE:
         return tile
-    roast = summary.total(summary.roast.per_channel)
-    if roast.provenance == NONE:
-        return tile
+    total, whole = figure
     word = {MEASURED: QT_TRANSLATE_NOOP("tilauscope_energy", "Measured"), ESTIMATED: QT_TRANSLATE_NOOP("tilauscope_common", "Estimated"),
-            MIXED: QT_TRANSLATE_NOOP("tilauscope_energy", "Mixed")}[roast.provenance]
+            MIXED: QT_TRANSLATE_NOOP("tilauscope_energy", "Mixed")}[total.provenance]
     word = translate(*word)
-    bits = [translate("tilauscope_beancave", "Charge → Drop")]
-    bits.append("◐ " + translate("tilauscope_energy", "{0} · incomplete").format(word) if roast.incomplete else f"● {word}")
+    bits = [] if whole else [translate("tilauscope_beancave", "Charge → Drop")]
+    bits.append("◐ " + translate("tilauscope_energy", "{0} · incomplete").format(word) if total.incomplete else f"● {word}")
     if session.rebuilt:
         bits.append(translate("tilauscope_beancave", "rebuilt"))
-    return {**tile, "value": f"{roast.wh / 1000:.3f} kWh", "sub": " · ".join(bits)}
+    return {**tile, "value": f"{total.wh / 1000:.3f} kWh", "sub": " · ".join(bits)}
 
 
 def _said(part) -> str:
@@ -109,6 +109,23 @@ def profile_detail(profile: dict, unit: str = "C") -> dict:
             "bean_uuid": found.group(1) if found else "", "roast_uuid": str(profile.get("roastUUID") or ""),
             "green_g": round(facts.weight_in_g) if facts.weight_in_g > 0 else None, # where the roasted weight's wheel starts
             "tiles": tiles, "curve": curve, "marks": marks, "points": sorted(points, key=lambda p: p["t"]), "lanes": lanes}
+
+
+def beside(profile: dict) -> dict | None:
+    """The plan kept at START and the roast, for the page to draw one over the other: seconds from CHARGE, °C, %.
+    None without a plan, or when it was made for another weight."""
+    try: # a file written by anything: the roast still opens
+        snapshot = profile.get("tilau_roast_plan_snapshot") or {}
+        plan, roast = planned_course(snapshot), roast_course(profile)
+        if plan is None or roast is None or "drop" not in roast.marks or not same_charge(snapshot, profile):
+            return None
+        return {name: {"marks": course.marks, "curve": [[round(t, 1), round(bt, 1)] for t, bt in course.curve],
+                       "steps": course.steps, "levels": course.levels,
+                       "colour": {"text": course.colour_text, "swatch": get_agtron_color(course.colour)}
+                       if course.colour is not None else None}
+                for name, course in (("plan", plan), ("roast", roast))}
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+        return None
 
 
 def _figure(value: float | None, digits: int = 2) -> float | None:
@@ -227,7 +244,7 @@ class Roasts:
     def detail(self, origin: str, name: str, unit: str = "C") -> dict:
         """One roast file read whole, as profile_detail draws it."""
         profile = ast.literal_eval(self.path(origin, name).read_text(encoding="utf-8"))
-        return {"origin": origin, "name": name, **profile_detail(profile, unit)}
+        return {"origin": origin, "name": name, **profile_detail(profile, unit), "beside": beside(profile)}
 
     def _sorted(self, paths: list[str]):
         """(path, metadata, verdict) of each file: 'new', 'already' (same roast held, or twice in the lot) or 'invalid'."""

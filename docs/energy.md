@@ -109,13 +109,23 @@ Energy is counted from the moment monitoring starts, not from START: the energy 
 kept even though Artisan itself records nothing before START. Nothing is shown while you roast —
 energy never calls for a gesture on the machine.
 
-Each roast saves its energy record with it, preheat included. Opening the roast again — right
-after STOP or months later — gives the same figures, recalculated on its milestones: moving
-CHARGE or DROP afterwards moves the periods with them.
+With a meter, counting goes on after DROP, while the roaster cools, until **monitoring is turned
+OFF** or **the next batch is started**, whichever comes first. The next batch then counts from its
+own START. A preheat stopped before CHARGE stays with the roast that follows it.
 
-**BeanCave → Roasts** shows an **Energy** figure beside the four others: the roast's kWh from CHARGE
-to DROP, with **Charge → Drop** and the [provenance](glossary.md#energy-provenance) underneath; the
-kWh per kg is in the sheet. Its **›** opens the
+Each roast saves its energy record with it, preheat included. When the roast is saved while the
+roaster is still cooling, its file receives the final energy at OFF or at the next START; nothing
+else you recorded in it changes. A roast that was not saved stays unsaved. If TilauScope is closed
+before OFF, the file keeps the energy counted up to the save.
+
+Opening the roast again gives figures recalculated on its milestones: moving CHARGE or DROP
+afterwards moves the periods with them.
+
+**BeanCave → Roasts** shows an **Energy** figure beside the four others: the roast's total kWh,
+preheat and cooling included, with its [provenance](glossary.md#energy-provenance) underneath —
+hover that line for the period it covers, **Preheat → Cooling**. When nothing measured the preheat
+or the cooling, as without a meter, the figure is the roast alone and the line starts with
+**Charge → Drop**. The kWh per kg is in the sheet. Its **›** opens the
 **energy sheet** of that roast, a floating window:
 
 - **The total** since monitoring started. It is only called *Total* when every expected source was
@@ -125,8 +135,9 @@ kWh per kg is in the sheet. Its **›** opens the
   during the preheat, with CHARGE and DROP marked. A dotted line is an estimate; a grey band
   marked *no reading* is time with no source at all. Hovering the curve gives the time and the
   power at that point.
-- **Three periods**: **Preheat** (monitoring ON to CHARGE), **Roast** (CHARGE to DROP) and
-  **Cooling** (DROP to monitoring OFF), each in kWh. Preheat and Cooling also count any wait at
+- **Three periods**: **Preheat** (monitoring ON, or START for a batch that follows another, to
+  CHARGE), **Roast** (CHARGE to DROP) and **Cooling** (DROP to monitoring OFF, or to the next
+  START), each in kWh. Preheat and Cooling also count any wait at
   either end of the session; hovering a period gives its exact bounds. Hovering **Roast**, once
   dry end and first crack are marked, splits it into drying, Maillard and development.
 - **One line per source**, with its energy and its provenance, and a short note when something is

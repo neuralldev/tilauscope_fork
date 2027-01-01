@@ -527,6 +527,7 @@ var RoastsTab = (function () {
   function wireActions(d) {
     if ($("rtaste")) $("rtaste").onclick = function () { tasteSheet(d); };
     if ($("rcoffee")) $("rcoffee").onclick = function () { closeFull(); onOpenCoffee(d.bean_uuid); };
+    $("rdetail").querySelectorAll("#rviews button").forEach(function (b) { b.onclick = function () { view = b.dataset.v; showDetail(d); }; });
     $("rshare").onclick = function () { send("roast_share", d.origin + "/" + d.name); };
     $("rcard").onclick = function () { cardSharer.ask(this, JSON.stringify({ origin: d.origin, name: d.name })); };
     if ($("rpub")) $("rpub").onclick = function () { send("library_publish_check", JSON.stringify({ origin: d.origin, name: d.name })); };
@@ -536,12 +537,123 @@ var RoastsTab = (function () {
       if (labelPrinter.start()) send("roast_label", JSON.stringify({ origin: d.origin, name: d.name }));
     };
   }
+  // The roast drawn over the plan it kept, the values of both at each milestone; `view` stays from one roast to the next.
+  var view = "curve";
+  function clock(s) { s = Math.round(s); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  function planned(d) { return view === "plan" && !!d.beside; }
+  // At most: a Chinese, Japanese or Korean character is square
+  function wide(text, size) { return Array.from(text).reduce(function (w, ch) { return w + (ch > "\u2E7F" ? 1 : ch === " " ? 0.3 : 0.6) * size; }, 0); }
+  // The same texts, in order, moved as little as needed to clear one another between low and high
+  function spread(items, low, high) {
+    items.forEach(function (it, i) { it.x = Math.max(it.x, i ? items[i - 1].x + items[i - 1].w + 7 : low); });
+    for (var i = items.length - 1, edge = high; i >= 0; i--) { items[i].x = Math.min(items[i].x, edge - items[i].w); edge = items[i].x - 7; }
+    return items;
+  }
+  function planPicture(d, W, H) {
+    var roast = d.beside.roast, plan = d.beside.plan, TEXT = "#CDD6F4", SUB = "#A6ADC8", ROAST = "#89B4FA", PLAN = "#B4BEFE";
+    var KEYS = ["charge", "turning_point", "dry_end", "first_crack", "drop"];
+    var NAMES = { charge: tr("Charge"), turning_point: tr("Turning point"), dry_end: tr("Dry end"), first_crack: tr("First crack"), drop: tr("Drop") };
+    var bands = [["heater", tr("Burner"), "#F38BA8"], ["airflow", tr("Air"), "#89DCEB"]].filter(function (b) {
+      return Object.keys(roast.levels[b[0]]).length || Object.keys(plan.levels[b[0]]).length;
+    });
+    var bandH = 74, gap = 6, L = Math.max.apply(null, [64].concat(bands.map(function (b) { return Math.ceil(wide(b[1], 14)) + 22; }))), R = 64;
+    var T = 82, B = H - bands.length * (bandH + gap), end = Math.max(roast.marks.drop[0], plan.marks.drop[0]), all = [], svg = "";
+    [roast, plan].forEach(function (c) {
+      c.curve.forEach(function (p) { all.push(p[1]); });
+      KEYS.forEach(function (k) { if (c.marks[k]) all.push(c.marks[k][1]); });
+    });
+    var low = Math.min.apply(null, all), high = Math.max.apply(null, all);
+    function X(t) { return L + t / end * (W - L - R); }
+    function Y(v) { return B - 28 - (v - low) / Math.max(1, high - low) * (B - T - 50); }
+    function text(x, y, size, weight, fill, words, ground) { // ringed with its ground: a line passing behind never crosses it
+      return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + size + '" font-weight="' + weight + '" fill="' + fill + '" stroke="' + (ground || "var(--pg)") +
+        '" stroke-width="5" stroke-linejoin="round" paint-order="stroke">' + esc(words) + "</text>";
+    }
+    function degrees(v) { return Math.round(shownT(v)) + "\u00a0" + deg(); }
+    function line(points, stroke, width, dash) {
+      return '<path d="' + points.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("") + '" fill="none" stroke="' + stroke +
+        '" stroke-width="' + width + '" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="7 5"' : "") + "/>";
+    }
+    // Each line with its name and its own colour figure, read together
+    var right = W - 8, size = W < 560 ? 12 : 13;
+    [[plan, tr("Planned"), PLAN, PLAN, 2, true], [roast, tr("This roast"), TEXT, ROAST, 3, false]].forEach(function (c) {
+      function ending(x, weight, words) { return text(x, 16, size, weight, c[2], words).replace("<text", '<text text-anchor="end"'); } // held against what follows it
+      var figure = c[0].colour ? c[0].colour.text : "—", words = c[1] + " · " + tr("Colour"), x = right - figure.length * size * 0.66;
+      svg += ending(right, 700, figure);
+      if (c[0].colour) { svg += '<circle cx="' + (x - 9).toFixed(1) + '" cy="11.5" r="6" fill="' + c[0].colour.swatch + '" stroke="' + SUB + '"/>'; x -= 16; }
+      x -= 5;
+      svg += ending(x, 500, words);
+      x -= wide(words, size * 0.92);
+      svg += line([[x - 32, 11.5], [x - 8, 11.5]], c[3], c[4], c[5]);
+      right = x - 32 - (W < 560 ? 18 : 30);
+    });
+    [["charge", "dry_end", "#89DCEB"], ["dry_end", "first_crack", "#F9E2AF"], ["first_crack", "drop", "#F38BA8"]].forEach(function (b) {
+      var from = roast.marks[b[0]], to = roast.marks[b[1]];
+      if (from && to) svg += '<rect x="' + X(from[0]).toFixed(1) + '" y="' + T + '" width="' + (X(to[0]) - X(from[0])).toFixed(1) + '" height="' + (B - T) + '" fill="' + b[2] + '" opacity=".08"/>';
+    });
+    bands.forEach(function (b, n) {
+      var top = B + gap + n * (bandH + gap), foot = top + bandH - 4;
+      function steps(c) {
+        var points = [], last = c.marks.drop[0];
+        c.steps[b[0]].forEach(function (s) {
+          var x = X(Math.min(s[0], last)), y = foot - s[1] * 0.3;
+          if (points.length) points.push([x, points[points.length - 1][1]]);
+          points.push([x, y]);
+        });
+        if (points.length) points.push([X(last), points[points.length - 1][1]]);
+        return points;
+      }
+      var done = steps(roast), asked = steps(plan);
+      svg += '<rect x="0" y="' + top + '" width="' + W + '" height="' + bandH + '" rx="10" fill="var(--pb)"/>';
+      if (done.length) svg += '<path d="M' + done[0][0].toFixed(1) + " " + foot + done.map(function (p) { return "L" + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("") + "L" + done[done.length - 1][0].toFixed(1) + " " + foot +
+        'Z" fill="' + b[2] + '" opacity=".14"/>' + line(done, b[2], 2.5);
+      if (asked.length) svg += line(asked, PLAN, 2, true);
+      svg += text(10, top + 21, 14, 700, b[2], b[1], "var(--pb)");
+    });
+    KEYS.forEach(function (k) {
+      if (roast.marks[k]) { var x = X(roast.marks[k][0]).toFixed(1); svg += '<line x1="' + x + '" x2="' + x + '" y1="' + T + '" y2="' + H + '" stroke="#9399B2" stroke-width="1.2" stroke-dasharray="4 4"/>'; }
+    });
+    bands.forEach(function (b, n) { // the setting held on reaching each milestone, the planned one under it
+      var top = B + gap + n * (bandH + gap);
+      spread(KEYS.filter(function (k) { return k !== "turning_point" && roast.marks[k] && (roast.levels[b[0]][k] != null || plan.levels[b[0]][k] != null); }).map(function (k) {
+        var pair = [roast, plan].map(function (c) { var v = c.levels[b[0]][k]; return v == null ? "—" : Math.round(v) + "\u00a0%"; });
+        return { x: X(roast.marks[k][0]) + 7, w: Math.max(wide(pair[0], 16), wide(pair[1], 14)), pair: pair };
+      }), L, W - 4).forEach(function (it) { svg += text(it.x, top + 19, 16, 700, TEXT, it.pair[0], "var(--pb)") + text(it.x, top + 36, 14, 500, PLAN, it.pair[1], "var(--pb)"); });
+    });
+    svg += line(plan.curve.map(function (p) { return [X(p[0]), Y(p[1])]; }), PLAN, 2, true) + line(roast.curve.map(function (p) { return [X(p[0]), Y(p[1])]; }), ROAST, 3);
+    KEYS.forEach(function (k) { var m = roast.marks[k]; if (m) svg += '<circle cx="' + X(m[0]).toFixed(1) + '" cy="' + Y(m[1]).toFixed(1) + '" r="6.5" fill="' + ROAST + '" stroke="var(--pg)" stroke-width="2.5"/>'; });
+    KEYS.forEach(function (k) { var m = plan.marks[k]; if (m) svg += '<circle cx="' + X(m[0]).toFixed(1) + '" cy="' + Y(m[1]).toFixed(1) + '" r="5" fill="var(--pg)" stroke="' + PLAN + '" stroke-width="2"/>'; });
+    spread(KEYS.filter(function (k) { return roast.marks[k]; }).map(function (k) {
+      var m = roast.marks[k], rows = [[NAMES[k], 13, 600, SUB, 38], [degrees(m[1]), 18, 700, TEXT, 58]].concat(k === "charge" ? [] : [[clock(m[0]), 14, 500, TEXT, 75]]);
+      var w = Math.max.apply(null, rows.map(function (r) { return wide(r[0], r[1]); }));
+      return { x: X(m[0]) - w / 2, w: w, rows: rows };
+    }), 2, W - 2).forEach(function (it) {
+      it.rows.forEach(function (r) { svg += text(it.x + it.w / 2, r[4], r[1], r[2], r[3], r[0]).replace("<text", '<text text-anchor="middle"'); });
+    });
+    // The planned values beside each hollow point, on the side away from the roast's curve
+    var charge = plan.marks.charge, tp = plan.marks.turning_point;
+    if (charge) svg += text(X(0) - 11, Y(charge[1]) + 5, 14, 500, PLAN, degrees(charge[1])).replace("<text", '<text text-anchor="end"');
+    if (tp) svg += text(X(tp[0]) + 11, Y(tp[1]) + 20, 14, 500, PLAN, degrees(tp[1]) + " · " + clock(tp[0]));
+    spread(["dry_end", "first_crack", "drop"].filter(function (k) { return plan.marks[k]; }).map(function (k) {
+      var m = plan.marks[k], over = roast.curve.filter(function (p) { return p[0] >= m[0]; })[0];
+      return { x: X(m[0]) + 4, w: wide(degrees(m[1]), 14), m: m, y: Y(m[1]) + (!over || over[1] >= m[1] ? 23 : -28) };
+    }), L, W - 2).forEach(function (it) { svg += text(it.x, it.y, 14, 500, PLAN, degrees(it.m[1])) + text(it.x, it.y + 17, 14, 500, PLAN, clock(it.m[0])); });
+    return '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">' + svg + "</svg>";
+  }
+  function picture(el, d, W, H) { // the plan is drawn at the size of its place, so its figures keep theirs
+    el.classList.toggle("plan", planned(d));
+    el.innerHTML = planned(d) ? planPicture(d, Math.max(el.clientWidth - 20 || W, 460), Math.max(el.clientHeight - 20 || H, 360)) : curve(d, W, H);
+  }
   function showDetail(d) {
     detail = d;
-    $("rdetail").innerHTML = '<div><h3>' + esc(d.title) + '</h3><span class="when num">' + esc(when(d)) + "</span></div>" + banner(d) +
-      '<div class="mini">' + curve(d, 760, 330) + "</div>" + tiles(d, editable(d)) + actions(d);
+    $("rdetail").innerHTML = '<div class="rhead"><div><h3>' + esc(d.title) + '</h3><span class="when num">' + esc(when(d)) + "</span></div>" +
+      (d.beside ? '<div class="seg" id="rviews">' + [["curve", tr("Curve")], ["plan", tr("Plan")]].map(function (v) {
+        return '<button data-v="' + v[0] + '"' + (v[0] === view ? ' class="on"' : "") + ">" + esc(v[1]) + "</button>";
+      }).join("") + "</div>" : "") + "</div>" + banner(d) + '<div class="mini"></div>' + tiles(d, editable(d)) + actions(d);
+    var mini = $("rdetail").querySelector(".mini");
+    picture(mini, d, 760, 330);
     wireActions(d);
-    doubleTap($("rdetail").querySelector(".mini"), function () { full(d); }); // the curve opens full screen
+    doubleTap(mini, function () { full(d); }); // the picture opens full screen
     if (labelPrinter.state !== "working") labelPrinter.state = null; // "printed" was another roast's label
     labelPrinter.watch(printable(d));
     drawPrint();
@@ -550,8 +662,9 @@ var RoastsTab = (function () {
     box = document.createElement("div");
     box.id = "rview";
     box.innerHTML = '<header><button class="back" id="rback">‹ ' + trh("Roasts") + '</button><span class="brand">' + esc(d.title) + '</span><span class="sb num">' + esc(when(d)) + tasted(d) +
-      '</span><span style="flex:1"></span></header><div class="rvbody"><div class="mini big">' + curve(d, 1160, 470) + "</div>" + tiles(d) + "</div>";
+      '</span><span style="flex:1"></span></header><div class="rvbody"><div class="mini big"></div>' + tiles(d) + "</div>";
     document.body.appendChild(box);
+    picture(box.querySelector(".mini"), d, 1160, 470);
     $("rback").onclick = closeFull;
     doubleTap(box.querySelector(".mini"), closeFull); // and closes it the same way
   }

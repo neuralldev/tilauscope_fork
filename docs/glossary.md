@@ -305,7 +305,8 @@ is working now; a kWh figure says what a period cost. "W/h" is not a unit of eit
 
 Where an energy figure comes from, stated beside it:
 
-- **Measured** — read from a power meter over the whole period.
+- **Measured** — read from a power meter over the whole period; the Energy figure of a
+  roast in BeanCave allows up to 1 % of it without a reading.
 - **Estimated** — worked out from the burner setting and the machine's known power, with no
   meter reading; only ever between CHARGE and DROP.
 - **Mixed** — measured, with an estimate filling stretches where the meter was silent.
@@ -324,7 +325,8 @@ neither its own machine database nor the Heater power set for the roaster gives 
 
 #### kWh per kg green
 
-The energy of the roast, CHARGE to DROP, divided by the weight of green coffee charged. It
+The energy of the roast, CHARGE to DROP, divided by the weight of green coffee charged. The
+preheat and the cooling are not in it, though they are in the roast's total energy. It
 lets batches of different sizes be compared. It is only given when the roast is fully covered
 by every expected source and the green weight is known.
 

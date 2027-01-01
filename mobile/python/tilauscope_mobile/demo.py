@@ -29,8 +29,11 @@ from tilaucore.currency import CURRENCIES
 from tilaucore import blends, coffee_map, tasting_log
 from tilaucore.flavour_wheel import FLAVOR_WHEEL_DATA
 from tilaucore.roast_colour import get_agtron_color, roast_agtron, whole_from_ground
+from tilaucore.roast_edit import set_roast_energy
 from tilaucore.roast_memory import last_roast
-from tilaucore.roast_style import style_choices, style_status
+from tilaucore.roast_plan_snapshot import (ORIGIN_ASSISTANT, ORIGIN_SETUP, build_prediction_snapshot,
+                                           complete_prediction_snapshot)
+from tilaucore.roast_style import opening_air, style_choices, style_status
 from tilaucore.roast_plan_view import english
 from tilaucore.stock_from_roasts import recount_roasts
 from tilaucore.roast_colour import AGTRON_SCALES
@@ -38,7 +41,7 @@ from tilaucore.roast_analysis import roast_weight_loss_band
 from tilaucore.units import weight_loss_pct
 from tilaucore import label_30mm
 
-from . import alog, blending, catalogue, coffee_share, config as configuration, cracks, i18n, machine, mqtt, planning, restore, roaster_check, storage
+from . import alog, blending, catalogue, coffee_share, config as configuration, cracks, govee, i18n, machine, mqtt, planning, restore, roaster_check, storage
 from .i18n import LEVEL_WORDS, level_name, translate
 from .automation import AutoMarks
 from .follow import LEVER_OF, FollowedRoast, live as follow_live
@@ -48,7 +51,7 @@ from tilaucore.alarms import (ANCHORS, NEW_ALARM, Alarm, TurningPoint, append_ro
                               write_alrm)
 from tilaucore.artisan_compat import events_internal_to_external_value
 from tilaucore.ror import RoRSettings, rate_now
-from tilaucore.roasters import RoasterManager, roaster_display_name
+from tilaucore.roasters import RoasterManager, machine_value, roaster_display_name
 from .energy import TabletEnergy, bill as energy_bill, sheet as energy_sheet
 from tilaucore.energy_model import EnergySession, PhaseBounds, phase_bounds
 from tilaucore.artisan_setup import read_setup
@@ -90,8 +93,8 @@ def _profile() -> list[float]:
 
 PROFILE = _profile()
 
-# Simulated machine: the level each lever starts from.
-INITIAL_LEVERS = {"burner": 65, "air": 40, "drum": 70, "extractor": 20}
+# The level each lever has when the app opens; START sets the roast's own air.
+INITIAL_LEVERS = {"burner": 65, "air": 20, "drum": 70, "extractor": 20}
 
 
 # Roast levels for the colour row: name, lowest and highest value, tint (shared SCA scale).
@@ -114,13 +117,16 @@ LEFT_HEATING_FILE = "left_heating.json" # the red card not answered yet, kept ac
 CHOICE_FILE = "roast_choice.json" # the chosen coffee and its Roast Setup, kept across restarts
 FORECAST_ALPHA = 0.2 # weight of the newest reading in the drawn forecast, as the desktop's
 FORECAST_DEADBAND_S = 3.0 # the drawn forecast moves once the average has drifted this far
+STANDARD_PRESSURE_HPA = 1013.25
 ROOM_MAX_AGE_S = 3.0 # an older ambient reading is no reading (as on the desktop)
+HEARD_ROOM_MAX_AGE_S = 60.0 # a Govee probe is only listened to: its broadcasts come irregularly (Tilau, 2026-12-31)
 MQTT_ROOM_MAX_AGE_S = 600.0 # an MQTT room sensor reports on change or every few minutes (MQTT-SPEC)
 MQTT_MAX_PAYLOAD = 4096
 # The crack counter's sequence (AUTOMATION-SPEC decision 11): each step, its code and its delay after its anchor
 CRACK_CODES = {"cal1": 0x0000, "cal2": 0x0006, "start": 0x0001, "stop": 0x0002}
 CRACK_DELAYS_S = {"cal1": 20, "cal2": 90, "start": 40} # after Start, after Dry end, after CAL2
 CRACK_ACQUISITION_S = 30
+ENERGY_REFRESH_S = 30.0 # the end card's energy while the roaster cools
 LINK_ALIVE = ("connecting", "verifying", "connected", "cooling", "reconnecting") # as SessionService, Android and iOS
 LATE_SAMPLING_S = 2.0 # a tick this long after the previous one: the tablet fell behind (ACQUISITION-SPEC 1b)
 LATE_SHOWN_S = 30.0 # the link pill tells it this long after the last late tick
@@ -285,7 +291,9 @@ class Demo:
         self._room: tuple[float, dict] | None = None # last room reading and when it came
         self._extras: dict[str, tuple[float, float]] = {} # channel: (when, value)
         self._mqtt_raw: dict[str, tuple[float, str]] = {} # topic: (when, the last message)
-        self.energy: TabletEnergy | None = None # a real roast's energy, START to STOP
+        self.energy: TabletEnergy | None = None # a real roast's energy, on after its Stop (_energy_after_stop)
+        self._energy_uuid = "" # the roast it is
+        self._energy_file: Path | None = None # and where that roast is saved, None while it is not
         self._energy_bill: tuple | None = None # (what it was read on, its session and summary)
         self._planner: TabletPlan | None = None # kept while its history holds: its caches are the costly part
         self._planner_key: tuple | None = None
@@ -336,7 +344,8 @@ class Demo:
         self.preheat = None
         self.alarms = None
         self.auto = None
-        self.energy = None
+        if self._energy_file is None:
+            self.energy = None # discarded with its roast; a saved one is counted up to the next START
         self.guide = self.pilot = self._live_plan = self._bubble = None
         if self.journal:
             self.journal.close()
@@ -503,7 +512,7 @@ class Demo:
     def start(self, mode: str = "hand") -> str:
         """START, by hand, with the plan, on AUTO or following a roast: the one choice that sets alarms, AUTO and
         the probe. AUTO follows the plan and drives the levers (GUIDED-SPEC decision 2)."""
-        targets = live = None
+        targets = live = shown = None
         if mode in ("plan", "auto"):
             try: # once, before the session starts: a plan that fails leaves no roast half started
                 live = self._roast_plan()
@@ -517,6 +526,12 @@ class Demo:
                 raise ValueError("No roast to follow: star a reference roast, or pick one in Roasts")
         elif mode != "hand":
             raise ValueError("Start by hand, with the plan, on AUTO or following a roast")
+        else:
+            try: # the plan drawn behind a roast by hand, only kept with it
+                shown = self._roast_plan()
+            except Exception as error: # noqa: BLE001 - a roast by hand needs no plan
+                print(f"TilauScope roast plan not kept: {error}")
+        self._end_energy() # the roast before: its energy stops where this one's begins
         self.session.start(self.now)
         self._stopped_by_fault = False # a new roast: the roaster is the operator's again
         self._stopped_linked = None
@@ -539,16 +554,21 @@ class Demo:
         self.session.uuid = uuid.uuid4().hex
         self.session.started_epoch = time.time()
         self.session.tz_offset = time.timezone
+        self.session.forecast = self._forecast_of(live or shown, ORIGIN_ASSISTANT if live else ORIGIN_SETUP)
         if self.coffee:
             self.session.title, self.session.beans = self.setup["title"], self.coffee["beans"]
             self.session.greens = {k: self.setup[k] for k in ("density", "moisture", "greens_temp", "beansize")}
             green, style = float(self.setup.get("green") or 0), self.setup.get("style") or ""
             if style and mode != "roast" and style_status(style, self._roast_context(), green, self._plan_settings()["plan_level"])[0]:
                 self.session.greens["style"] = style # in the journal: the roast keeps its mark if the app restarts
+        if "air" in self.levers and mode != "roast": # a roast followed has its own
+            self.levers["air"] = self.echo["air"] = opening_air(self._roast_context(), (self.session.greens or {}).get("style") or "")
+            self.pending.discard("air")
         if self.journal_path:
             self.journal = Journal(self.journal_path, simulated=self.session.simulated, uuid=self.session.uuid,
                                    epoch=self.session.started_epoch, tz_offset=self.session.tz_offset,
-                                   title=self.session.title, beans=self.session.beans, greens=self.session.greens)
+                                   title=self.session.title, beans=self.session.beans, greens=self.session.greens,
+                                   forecast=self.session.forecast)
         self._take_stock()
         self._slowed_for_charge = False
         self._tp = TurningPoint()
@@ -1021,12 +1041,17 @@ class Demo:
 
     @staticmethod
     def classify_scan(results: str) -> str:
-        """Scan results [{address, name, rssi, uuids}] with what each one is, if known."""
+        """Scan results [{address, name, rssi, uuids, mfr}] with what each one is, if known; a Govee
+        room probe also with its model, the end of its name and the room it reads now."""
         out = []
         for item in json.loads(results):
             found = catalogue.classify(item.get("name"), item.get("uuids"))
             if found:
-                out.append({**item, "kind": found[0], "key": found[1]})
+                item = {**item, "kind": found[0], "key": found[1]}
+                fields = item.pop("mfr", None) or []
+                if found[1] == "ambient" and (probe := govee.identify(item.get("name"))):
+                    item.update(model=probe[0], end=probe[1], room=govee.read(item["name"], fields))
+                out.append(item)
         return json.dumps(out)
 
     def set_lever(self, lever: str, value: int) -> str:
@@ -1159,7 +1184,11 @@ class Demo:
                 return
             self._sampled_frame = self._live[0]
         now = self.clock()
-        extras = {key: value for key, (at, value) in self._extras.items() if now - at <= ROOM_MAX_AGE_S} or None
+        extras = {key: value for key, (at, value) in self._extras.items() if now - at <= ROOM_MAX_AGE_S}
+        heard = self._probe_room()
+        if self.replay is None and heard is not None and "pressure_hpa" not in heard: # a Govee: each sample takes its last broadcast; a replay has its own room
+            extras.update(room_c=heard["temperature_c"], room_rh=heard["humidity_pct"])
+        extras = extras or None
         self.session.ingest(reading, self.now, extras)
         if self.journal:
             self.journal.sample(self.now, reading, extras)
@@ -1177,6 +1206,8 @@ class Demo:
         """The roast as a desktop .alog in `directory`; returns its path."""
         if self.session.state != "stopped" or not self.session.samples:
             raise ValueError("A roast is exported once it is over")
+        if self.energy is not None and self._origin is not None:
+            self.session.energy = self.energy.block(self.real_clock() - self._origin)
         profile = self._profile()
         target = Path(directory) / alog.file_name(profile)
         # Saved again, a roast keeps its file; another roast of the same title and minute never takes it.
@@ -1187,6 +1218,7 @@ class Demo:
         target.parent.mkdir(parents=True, exist_ok=True)
         alog.write(str(target), profile)
         self.session.exported = target.name
+        self._energy_file = target
         self._exported_card = self._card_of_export(target.name)
         self._planner = None
         self._after_stop({"event": "exported", "name": target.name, "t": self.now})
@@ -1208,6 +1240,8 @@ class Demo:
         style = (self.session.greens or {}).get("style")
         if style: # another hand's roast: it teaches the usual plans nothing, here or on the computer
             profile["tilau_roast_style"], profile["tilau_exclude_learning"] = style, True
+        if self.session.forecast:
+            profile["tilau_roast_plan_snapshot"] = complete_prediction_snapshot(self.session.forecast, profile)
         number = self._batch_number()
         if number:
             profile["roastbatchprefix"], profile["roastbatchnr"] = "#", number
@@ -1320,6 +1354,8 @@ class Demo:
         """The service's 1 Hz tick: a live roast's time is the real clock, as Artisan's timex; a replay counts
         simulated seconds. A late tick keeps its real time, so the curve shows the gap; nothing is filled in."""
         if self._origin is None or self.session.state != "recording":
+            if self.energy is not None and self._origin is not None:
+                self._guarded("energy", self._energy_after_stop)
             return self.advance(1)
         self._confirm_pending()
         now = round(self.real_clock() - self._origin, 3)
@@ -1378,6 +1414,28 @@ class Demo:
         self.energy.step(self.now, *(float(self.echo.get(k, -1)) for k in ("burner", "air", "extractor")),
                          roasting="charge" in m and "drop" not in m)
 
+    def _energy_after_stop(self) -> None:
+        """Each second after Stop: the meter still counts the roaster cooling, until the roaster is let go."""
+        t = self.real_clock() - self._origin
+        self.energy.step(t, *(float(self.echo.get(k, -1)) for k in ("burner", "air", "extractor")), roasting=False)
+        if self.link is None or self.link["state"] not in LINK_ALIVE:
+            self._end_energy()
+        elif self.session.state == "stopped" and t - self.session.energy["end"] >= ENERGY_REFRESH_S:
+            self.session.energy = self.energy.block(t)
+
+    def _end_energy(self) -> None:
+        """The last roast's energy is final: on the end card while it shows, and in its file when it is saved."""
+        if self.energy is None or self._origin is None:
+            return
+        block, self.energy = self.energy.block(self.real_clock() - self._origin), None
+        if self.session.state == "stopped" and self.session.uuid == self._energy_uuid:
+            self.session.energy = block
+        if self._energy_file is not None:
+            try:
+                set_roast_energy(self._energy_file, self._energy_uuid, block)
+            except (OSError, ValueError, SyntaxError) as error: # the roast stays as it was saved
+                print(f"TilauScope: the final energy is not written: {error!r}")
+
     def _guarded(self, part: str, step) -> None:
         try:
             step()
@@ -1418,15 +1476,31 @@ class Demo:
             raise ValueError("An ambient reading has a temperature, a humidity and a pressure")
         self._room = (self.clock(), {key: float(values[key]) for key in AMBIENT_KEYS})
 
+    def room_advert(self, data: str) -> None:
+        """A broadcast of the Govee room probe: {name, mfr: [hex]}. It gives no pressure."""
+        heard = json.loads(data)
+        values = govee.read(heard.get("name"), heard.get("mfr") or [])
+        if values is not None:
+            self._room = (self.clock(), values)
+
+    def _probe_room(self) -> dict | None:
+        """The room probe's last reading while fresh: TilauAmbient's three values, or a Govee's two."""
+        if self._room is None:
+            return None
+        at, values = self._room
+        limit = ROOM_MAX_AGE_S if "pressure_hpa" in values else HEARD_ROOM_MAX_AGE_S
+        return values if self.clock() - at <= limit else None
+
     def room(self) -> dict | None:
-        """The room: TilauAmbient's three readings while fresh, else what the MQTT sensors give, each
+        """The room: the room probe's readings while fresh, else what the MQTT sensors give, each
         reading on its own as on the desktop (MQTT-SPEC decision 5); None when nothing reads."""
         return self._room_and_source()[0]
 
     def _room_and_source(self) -> tuple[dict | None, str | None]:
-        if self._room is not None and self.clock() - self._room[0] <= ROOM_MAX_AGE_S:
-            return self._room[1], "probe"
+        probe = self._probe_room()
         values = self._mqtt_values(mqtt.ROOM_KEYS, MQTT_ROOM_MAX_AGE_S)
+        if probe is not None: # a Govee gives no pressure: an MQTT sensor's completes it
+            return {**values, **probe}, "probe"
         return (values, "mqtt") if values else (None, None)
 
     def _mqtt_values(self, feeds: dict, max_age_s: float) -> dict:
@@ -1622,7 +1696,9 @@ class Demo:
         return reading.et_c if self.session.pid_source == INPUTS["ET"] else reading.bt_c
 
     def _preheat_room(self) -> AmbientConditions | None:
-        room = self.room()
+        room, source = self._room_and_source()
+        if room and source == "probe": # a Govee has no pressure: without an MQTT one, the standard one (Tilau, 2026-12-31), never written to the roast
+            room = {"pressure_hpa": STANDARD_PRESSURE_HPA, **room}
         if not room or set(AMBIENT_KEYS) - set(room):
             return None
         return AmbientConditions(room["temperature_c"], room["humidity_pct"], room["pressure_hpa"])
@@ -1764,6 +1840,7 @@ class Demo:
     def _start_energy(self) -> None:
         """A real roast's energy, as the desktop's from monitoring on: the preheat is part of it."""
         config = self.config or {}
+        self._energy_uuid, self._energy_file = self.session.uuid, None
         if not self._real():
             self.energy = None
             return
@@ -1776,7 +1853,7 @@ class Demo:
         """The closed energy session and its summary on the roast's milestones, kept until they change."""
         if not self.session.energy:
             return None
-        key = (id(self.session.energy), tuple(self.session.milestones.items()), self.session.weights["green"])
+        key = (self.session.uuid, self.session.energy["end"], tuple(self.session.milestones.items()), self.session.weights["green"])
         if self._energy_bill is None or self._energy_bill[0] != key:
             session = EnergySession.from_dict(self.session.energy)
             bounds = PhaseBounds(*(self._elapsed(k) for k in ("charge", "dry_end", "first_crack", "drop")))
@@ -1784,15 +1861,15 @@ class Demo:
         return self._energy_bill[1:]
 
     def _energy_card(self) -> dict | None:
-        """The end card's Energy: the roast's kWh once CHARGE and DROP are marked, else since START."""
+        """The end card's Energy: since START, preheat and cooling included, as the Roasts tile; the roast alone,
+        with its kWh per kg, when no meter tells the rest."""
         bill = self._bill()
         if bill is None:
             return None
         _, summary = bill
-        per = summary.roast.per_channel if summary.roast is not None else summary.since_start
-        total = summary.total(per)
-        return {"kwh": round(total.wh / 1000, 3), "roast": summary.roast is not None, "provenance": total.provenance,
-                "per_kg_kwh": None if summary.wh_per_kg is None else round(summary.wh_per_kg / 1000, 2)}
+        total, whole = summary.figure() or (summary.total(summary.since_start), True)
+        return {"kwh": round(total.wh / 1000, 3), "roast": not whole, "provenance": total.provenance,
+                "per_kg_kwh": None if whole or summary.wh_per_kg is None else round(summary.wh_per_kg / 1000, 2)}
 
     def get_energy(self) -> str:
         """The energy sheet of the roast just over."""
@@ -1941,8 +2018,9 @@ class Demo:
         self.playback = None
         self.session.stop(self.now)
         if self.energy is not None:
-            self.session.energy = self.energy.close(self.now)
-            self.energy = None
+            self.session.energy = self.energy.block(self.now)
+            if not self.energy.metered:
+                self.energy = None
         if self._machine():
             self._send(machine.end_roast(self._machine()))
             self._cool_extractor()
@@ -2092,7 +2170,7 @@ class Demo:
         levers = configuration.levers(config) if config["machine"] else {}
         devices = config["devices"]
         extractor = bool((devices.get("extractor") or {}).get("enabled"))
-        ambient = bool((devices.get("ambient") or {}).get("enabled"))
+        ambient = configuration.tilau_ambient(config)
         return TabletAlarms(name, self.alarm_lists.rows(name), setup or read_setup(""), levers, extractor, ambient,
                             self._desktop_devices(), config.get("unit", "C"))
 
@@ -2124,6 +2202,8 @@ class Demo:
             armed = ["charge"] if config.get("charge_detection", True) else []
             if not following:
                 armed += [m for m, key in (("dry_end", "dry_end_detection"), ("first_crack", "crack_detection")) if config.get(key)]
+                if self.replay is None and ((config.get("devices") or {}).get("ambient") or {}).get("model"):
+                    armed = [m for m in armed if m != "first_crack"] # a Govee hears no crack: Settings greys the detection
         if armed:
             found = self._milestone_targets()
             drop = machine.drop_detection(self._machine()) if self._machine() else (None, None)
@@ -2163,8 +2243,7 @@ class Demo:
         """A crack counter to listen to: TilauAmbient switched on, or the replayed file's."""
         if self.replay is not None:
             return self._replay_cracks is not None
-        probe = ((self.config or {}).get("devices") or {}).get("ambient")
-        return bool(probe and probe.get("enabled"))
+        return configuration.tilau_ambient(self.config)
 
     def _crack_listening(self) -> bool:
         """The probe's sequence this roast: for the plan's AUTO First crack, or by hand for Crack detection."""
@@ -2363,6 +2442,22 @@ class Demo:
         return plan_generate(self._plan_engine(), bean, self._plan_settings()["plan_level"], green,
                              (temperature, humidity, altitude, (self.room() or {}).get("pressure_hpa")),
                              extractor="extractor" in self.lever_setup, style=(self.setup or {}).get("style") or "")
+
+    def _forecast_of(self, plan: dict | None, origin: str) -> dict | None:
+        """What `plan` announces, frozen under the desktop's shape; None without a plan. Never stops a START."""
+        if plan is None:
+            return None
+        try:
+            level = next(s for s in AGTRON_SCALES if s.name == self._plan_settings()["plan_level"]).agtron_range
+            forecast = build_prediction_snapshot(
+                plan, plan_id=self.session.uuid, target_color_agtron=(level.min_value + level.max_value) / 2.0,
+                model_version=machine_value(self._roast_context(), "plan_model_version"), origin=origin,
+                bean_uuid=self.coffee["uuid"], charge_weight_g=float(self.setup["green"]))
+            json.dumps(forecast, allow_nan=False) # the journal and the roast file hold nothing else
+            return forecast
+        except Exception as error: # noqa: BLE001
+            print(f"TilauScope forecast not kept: {error}")
+            return None
 
     def _roast_context(self):
         entry = catalogue.MACHINES.get(self._machine() or "")

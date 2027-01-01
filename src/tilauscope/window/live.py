@@ -794,6 +794,7 @@ class LiveMixin:
                     # whatever pressed START, so two back-to-back roasts never
                     # share cards.
                     self.clear_live_events()
+                    self.set_opening_air()
                 else:
                     # A replay never carries over to the next roast, and the
                     # level it borrowed comes back — whatever ended the

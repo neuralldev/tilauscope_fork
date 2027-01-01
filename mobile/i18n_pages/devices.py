@@ -134,4 +134,5 @@ WORDS = (
     QT_TRANSLATE_NOOP("tilauscope_devices", "Check that the burner is allowed to heat on the roaster"),
     QT_TRANSLATE_NOOP("tilauscope_devices", "The burner was on for a minute and no temperature climbed."),
     QT_TRANSLATE_NOOP("tilauscope_devices", "Check the roaster"),
+    QT_TRANSLATE_NOOP("tilauscope_devices", "Room probe"),
 )

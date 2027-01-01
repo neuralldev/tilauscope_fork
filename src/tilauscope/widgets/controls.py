@@ -151,14 +151,14 @@ class SmartRoller(QWidget):
 
 class ClickableValue(QLabel):
     # Added release_callback and index to the parameters
-    def __init__(self, value, color, slider_ref, unit, index, release_callback, min_val=0, max_val=100, step:int =1):
+    def __init__(self, value, color, slider_ref, unit, index, release_callback, min_val=0, max_val=100, step=lambda: 1):
         super().__init__(f"{value}{unit}")
         self.color = color
         self.slider_ref = slider_ref
         self.min_val = min_val
         self.max_val = max_val
         self.index = index  # Store which slider this is
-        self.step = step
+        self.step = step   # called at each opening: the step is a setting that can change
         self.release_callback = release_callback  # Store reference to handle_ui_input_released
         self.setFixedWidth(55)
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -175,7 +175,7 @@ class ClickableValue(QLabel):
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
             pos = self.mapToGlobal(QPoint(-85, -110))
-            self.roller = SmartRoller(self.slider_ref.value(), self.color, self.set_new_value, self.min_val, self.max_val, self.step)
+            self.roller = SmartRoller(self.slider_ref.value(), self.color, self.set_new_value, self.min_val, self.max_val, self.step())
             self.roller.move(pos)
             self.roller.show()
 

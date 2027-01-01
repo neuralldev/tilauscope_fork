@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from tilauscope.tilauscope_types import GreenBean
+from tilaucore.roast_style import opening_air
 from tilauscope.roasters import RoasterContext, machine_value
 from tilauscope.alogmanager import AlogIndex, AlogMetadata
 from tilauscope import text_shaping
@@ -207,9 +208,11 @@ class TilauscopeAlarmFactory:
         # The preheat is not started here: it stays the operator's gesture.
         self._add_row(alarms, 1, -1,-1, self.EVENTS.get("ON")   , 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("PopUp"), 0,    "Starting PLAN"   )
         modes = machine_value(self._roaster_ctx, "extractor_by_phase")["modes"]
+        roast_style = self.plan.get("Roast Style") or {}
+        style = roast_style.get("key", "") if roast_style.get("status") == "used" else ""
         fixed = machine_value(self._roaster_ctx, "plan_alarms")   # the machine's (roasters.json, P4-44)
         self._add_row(alarms, 1, -1,-1, self.EVENTS.get("ON")   , 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Air"), 0,    f"{fixed['on_air_pct']:g}"   )
-        self._add_row(alarms, 1, -1,-1, self.EVENTS.get("START"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Air"), 0,    f"{fixed['start_air_pct']:g}"   )
+        self._add_row(alarms, 1, -1,-1, self.EVENTS.get("START"), 1.      , -3       , 2, 0.0, self.ACTION_LIST.get("Slider Air"), 0,    f"{opening_air(self._roaster_ctx, style)}"   )
 
         # 2. ÉVÉNEMENTS DE SÉCURITÉ & POPUPS
         # Alerte à CHARGE

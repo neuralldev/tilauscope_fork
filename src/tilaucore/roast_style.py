@@ -14,6 +14,7 @@ from collections.abc import Callable
 from typing import Any, Final
 
 from tilaucore.bean_qualifiers import QT_TRANSLATE_NOOP
+from tilaucore.roasters import machine_value
 
 HEATER_KEY: Final = "Heater (%) (Dry|Mai|Dev)"
 AIR_KEY: Final = "Airflow (%) (Dry|Mai|Dev)"
@@ -32,6 +33,13 @@ def style_status(style: str, context: Any, weight_g: float, level: str) -> tuple
     if level not in spec["levels"]:
         return None, "level"
     return _for_level(spec, level), "used"
+
+
+def opening_air(context: Any, style: str = "") -> int:
+    """The air % a roast opens on, from START to CHARGE: the style's own, else the machine's.
+    `style` is one the roast really follows ('' for the usual hand)."""
+    spec = (getattr(context, "roast_styles", None) or {}).get(style)
+    return int(spec["start"]["air"] if spec is not None else machine_value(context, "plan_alarms")["start_air_pct"])
 
 
 def _for_level(spec: dict, level: str) -> dict:

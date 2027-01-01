@@ -95,7 +95,7 @@ density counts as an average bean, 700 g/L. The coffee's
 [screen size](glossary.md#screen-size), when the record has one, is written into the roast's
 properties at the same time; it is kept with the roast and does not change the plan.
 
-With a [moisture & density meter](hardware.md#moisture-density-meter) paired and its key set, a
+With a [moisture & density meter](hardware.md#moisture--density-meter) paired and its key set, a
 **MOISTURE & DENSITY** window floats beside the sheet, under the scale. Fill the meter with green
 beans and measure on it: the window fills with the moisture, density and bean temperature, and a
 tap on it writes all three into *Physical properties*. A value a field cannot hold is left out and
@@ -177,7 +177,8 @@ coffee, and a coffee with no choice yet starts from the last one you made. The s
 on the PLAN tab and in the [guided assistant](the-guided-roast.md#the-panel) — one setting,
 three places to set it.
 
-The roast keeps what it was roasted for when the plan is in use, and the
+The roast keeps what it was roasted for when it is prepared here with a roast level, at the Guided
+and the Expert level alike, and the
 [rest calendar](brew.md#when-a-coffee-is-ready) rests it for that: filter, espresso, or both for
 omni.
 
@@ -313,6 +314,13 @@ temporarily enable or disable TilauPID; it disappears once CHARGE is marked.
 slider yourself during this roast: your own value is then kept. When TilauPID was enabled in
 Roast Setup, or when no plan is being followed, it aims at the SV slider.
 Choosing **PID OFF** also removes TilauPID from the preheating status immediately.
+
+START also sets the air for the preheat: **20 %**, or **40 %** for a roast in
+[Modern style](#choosing-a-roasting-style). It replaces the air set before START; it can be moved
+freely afterwards. The plan gives its own air
+values from CHARGE on. The Android, iPad and iPhone apps do the
+same. The air is left as it is when a past roast is replayed or followed and, on the computer, when
+no roaster is chosen or when the roaster is a fluid bed, whose air carries the beans.
 
 Under *Roast automation*, four milestones can be marked automatically. The boxes start from the
 defaults set in [Configuration → DETECTION](configuration.md#-detection--how-milestones-get-marked-automatically)

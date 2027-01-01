@@ -40,7 +40,9 @@ except ImportError:
     from PyQt5.QtWidgets import QApplication  # type: ignore # @UnusedImport @Reimport  @UnresolvedImport
 
 from tilauscope import roast_coach as coach
-from tilaucore.roast_colour import agtron_text, roast_agtron
+from tilaucore.roast_beside import roast_colour
+from tilaucore.roast_colour import agtron_text
+from tilaucore.roast_plan_snapshot import from_setup
 
 _log: Final[logging.Logger] = logging.getLogger(__name__)
 
@@ -118,7 +120,7 @@ def delta_c_to_mode(value: float, mode: str) -> float:
     return _ror_c_to_mode(value, mode)
 
 
-def _temp_c_to_mode(value: float, mode: str) -> float:
+def temp_c_to_mode(value: float, mode: str) -> float:
     return value * 9.0 / 5.0 + 32.0 if str(mode).upper() == "F" else value
 
 
@@ -208,14 +210,6 @@ def _roast_datetime(qmc) -> dict:
         return {"roastdate": str(stamp or ""), "roasttime": ""}
 
 
-def roast_colour(profile: dict) -> "tuple[float | None, str]":
-    """(Agtron, basis) of the roast: ground, else its estimate from the whole bean."""
-    agtron, basis = roast_agtron(_pos(profile.get("ground_color")) or 0.0,
-                                 _pos(profile.get("whole_color")) or 0.0,
-                                 str(profile.get("color_system") or "Agtron"))
-    return (float(agtron), basis) if basis else (None, "")
-
-
 def roast_colour_agtron(profile: dict) -> "float | None":
     """The roast's colour in Agtron, None without a reading."""
     return roast_colour(profile)[0]
@@ -234,7 +228,8 @@ def build_debrief(profile: dict, snapshot: "dict | None" = None,
     profile              .alog-shaped dict (or `profile_from_qmc()` output)
     snapshot             qmc.tilau_roast_plan_snapshot, or None when the roast
                          ran without the assistant — no verdict is given then,
-                         rather than an invented comparison
+                         rather than an invented comparison; nor for Roast
+                         Setup's own forecast, the roast was driven by hand
     peak_ror_c           peak BT RoR in °C/min, recomputed by the caller (the
                          RoR is never stored in the .alog)
     roast_context, bean  the roaster record and linked green bean
@@ -244,6 +239,8 @@ def build_debrief(profile: dict, snapshot: "dict | None" = None,
     """
     out = Debrief()
     profile = profile or {}
+    if snapshot and from_setup(snapshot):
+        snapshot = None
     computed = profile.get("computed") or {}
 
     drop_t = _pos(computed.get("DROP_time"))
@@ -456,7 +453,7 @@ def _verdict(out: Debrief, mode: str) -> None:
                      if drop.bt_c > 0 else
                      QApplication.translate("tilauscope_review", "you dropped {0} °{1} below the planned {2} °{1}"))
                     .format(f"{abs(delta_c_to_mode(drop.bt_c, mode)):.0f}", mode,
-                            f"{_temp_c_to_mode(drop.planned_bt_c, mode):.0f}"))
+                            f"{temp_c_to_mode(drop.planned_bt_c, mode):.0f}"))
     detail = QApplication.translate("tilauscope_review", " and ").join(bits)
     out.detail = (detail[0].upper() + detail[1:] + ".") if detail else ""
 
@@ -495,7 +492,7 @@ def _verdict(out: Debrief, mode: str) -> None:
         if drop is not None and drop.planned_bt_c is not None:
             out.next_time = QApplication.translate(
                 "tilauscope_review", "Next time: hold the drop to {0} °{1}, whatever the clock says."
-            ).format(f"{_temp_c_to_mode(drop.planned_bt_c, mode):.0f}", mode)
+            ).format(f"{temp_c_to_mode(drop.planned_bt_c, mode):.0f}", mode)
     elif fc_off and fc is not None and fc.time_s is not None:
         out.next_time = (
             QApplication.translate("tilauscope_review", "Next time: more heat through drying to reach first crack on time.")

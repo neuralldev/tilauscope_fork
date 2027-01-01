@@ -4,9 +4,11 @@
 
 * **Check the roaster.** Before the first roast, find out whether everything really works. In about three minutes, TilauScope tests the link, the bean and drum temperatures, the air and the drum, then, if you agree, warms the empty roaster for one minute. It tells you what to fix, and compares with your last good check. Find it in **TilauScope › Devices...**, or in the first-time setup once your roaster is found.
 * **The same check on the tablet.** The Android and iPad apps draw your roaster and light up each part as it is tested, asking one question at a time. Touch a part afterwards to see its figures beside last time's. It opens in the first setup, and with **Test** on the roaster in **Settings › Devices**.
+* **A Govee sensor for your roasting room.** In the Android, iPad and iPhone apps, a Govee Bluetooth thermometer can now give the temperature and humidity of the room. Touch **Room probe** in **Settings › Devices**: every probe nearby shows what it reads, so you pick the right one. On Android, it needs Android 11 or earlier; later versions hide these sensors from TilauScope.
 
 ## ☕ After the roast
 
+* **Your roast over its plan.** In BeanCave, the new **Plan** page of the **Roasts** tab draws your roast over the plan it started from. At each milestone you read what you got and what was planned: temperature, time, burner and air, then the colour. No verdict, because leaving the plan is your choice. In the Android, iPad and iPhone apps, touch **Plan** beside the roast's name. Roasts keep their plan from this version on, once prepared with a coffee and a roast level.
 * **Your blends, kept.** Mixed two or three roasts into one bag? Select them in the **Roasts** tab of BeanCave, set the shares, give the blend a name and save it. **Blends**, above the list, shows how each one tasted and every time you made it. **Make it again** finds your present roasts of the same coffees, close in colour. The label prints from there too. The Android, iPad and iPhone apps do the same.
 
 # TilauScope 5.0

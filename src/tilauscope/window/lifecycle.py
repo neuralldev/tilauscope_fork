@@ -568,6 +568,9 @@ class LifecycleMixin:
         a new batch and Next batch like this one.
         """
         qmc = self.aw.qmc
+        tap = getattr(self.aw, 'tilau_energy_tap', None)
+        if tap is not None:
+            tap.sync_state()   # it notes the file just saved, which RESET forgets
         if not qmc.reset():
             return False
         if title:
@@ -630,6 +633,7 @@ class LifecycleMixin:
                 return
             self.aw._tilau_batch_mode = False   # a series set up but never charged: its coffee's stock is not this one's
             self.aw._tilau_roast_style = None
+            self.aw._tilau_setup_forecast = None
             self.aw.loadAndRedrawBackgroundUUID(path)
 
             # A target set up for another coffee must not start the plan for this

@@ -3,7 +3,7 @@
 # This file is part of TilauScope.
 
 """The roast's energy (MQTT-SPEC E2): the desktop's model (tilaucore.energy_model) fed as the desktop's
-EnergyTap feeds it, from START to STOP, the preheat included. Times are the roast's: the session's
+EnergyTap feeds it, from START to the next roast's START or the roaster let go, preheat and cooling included. Times are the roast's: the session's
 recording axis, written to the .alog as `tilau_energy` for the desktop's Energy tile."""
 
 from statistics import quantiles
@@ -66,10 +66,14 @@ class TabletEnergy:
         self.session.add_context(t, burner, air, extraction)
         self.session.end = self.session.horizon(t)
 
-    def close(self, t: float) -> dict:
-        """At STOP: the block the .alog keeps."""
-        self.session.end = max(self.session.end, t)
-        return self.session.to_dict()
+    @property
+    def metered(self) -> bool:
+        """A meter was read: without one nothing is known of the cooling."""
+        return any(ch.mt for ch in self.session.channels.values())
+
+    def block(self, t: float) -> dict:
+        """The energy up to `t` as the .alog keeps it; the session can go on."""
+        return self.session.closed_at(t).to_dict()
 
 
 KG_PER = {"g": 0.001, "kg": 1.0, "lb": 0.45359237, "oz": 0.028349523125} # Artisan's weight units

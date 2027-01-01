@@ -452,6 +452,30 @@ its grid/history sources, predicted dry end, first crack and drop, the target co
 heater and airflow expected at those milestones. Replanning during the roast does not rewrite
 this starting prediction.
 
+At the [Expert](getting-started.md#guided-or-expert) level, a roast prepared in Roast Setup with a
+roast level keeps its prediction too: the one shown on the PLAN tab when the sheet is confirmed.
+If the assistant is running, its own prediction is the one kept. A roast started without Roast
+Setup, started with **Next batch**, prepared as a **Replay**, or whose coffee was changed after the
+sheet was confirmed keeps none. In batch mode, every roast of the series keeps the same prediction.
+
+At that level the plan is displayed, not followed: you may depart from it on purpose. Such a
+prediction therefore never changes the next plans, and the Journal still shows a tasting change as
+*Suggested*, not *Tried*. The roast itself goes on teaching the plan as before. BeanCave draws
+the roast over it, without a verdict: see [The roast and its plan](after-the-roast.md#the-roast-and-its-plan).
+
+In the Android, iPad and iPhone apps, a roast keeps the plan as it stands at START, as soon as a
+coffee, a roaster, a roast level and a green weight are set. The next batch keeps its own, and a
+roast that goes on after the app was closed keeps the one it started with. How the roast was
+started decides what the prediction counts for:
+
+| Started | The prediction |
+|---|---|
+| **By hand** | Shown, not followed: as at the Expert level on the computer |
+| With **The plan** or on **AUTO** | Followed: as with the guided assistant, and a tasting change it carried shows as *Tried* |
+| By following a roast | None: that roast was the guide, not the plan |
+
+The app draws the roast over its prediction too, [in the roast's page](after-the-roast.md#on-a-tablet-or-a-phone).
+
 When the profile is saved, the observed milestone times and bean temperatures are added. Whole
 and ground colour readings are converted to Agtron and retained separately. TilauScope can then
 calculate absolute timing, temperature and colour errors using only predictions that existed

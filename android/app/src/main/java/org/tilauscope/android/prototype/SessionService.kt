@@ -89,6 +89,7 @@ class SessionService : Service() {
     private var extractorUp: Boolean? = null // last link state told to the session
     private var extractorLevel: Int? = null // last level handed to the session
     private var ambient: AmbientLink? = null // main thread only
+    private var roomListener: RoomListener? = null // main thread only: a Govee room probe, instead of [ambient]
     private var ambientUp = false // main thread only: the ambient probe answers now
     private var scale: ScaleDevice? = null // main thread only
     private var scaleBrand: ScaleKind? = null // the protocol of [scale]
@@ -247,11 +248,20 @@ class SessionService : Service() {
     /** Main thread. Readings also reach the session, which keeps the one at CHARGE. */
     fun connectAmbient(address: String) {
         val current = ambient ?: AmbientLink(this) { state -> AppLog.state("Ambient", state.optString("state")); main.post { onAmbient(state) } }.also { ambient = it }
+        roomListener?.stop()
         current.connect(address)
+    }
+
+    /** Main thread. A Govee room probe, listened to only; the caller has checked the scan permissions. */
+    fun listenRoom(address: String, name: String) {
+        ambient?.disconnect()
+        val current = roomListener ?: RoomListener(this) { advert -> execute("room_advert", advert) }.also { roomListener = it }
+        current.listen(address, name)
     }
 
     fun disconnectAmbient() {
         ambient?.disconnect()
+        roomListener?.stop()
     }
 
     /** Main thread. [request]: host, port, user, password, tls and the topics to subscribe to. */
@@ -466,6 +476,7 @@ class SessionService : Service() {
         link?.release() // burner off and roaster stopped before the link goes
         extractor?.release()
         ambient?.release()
+        roomListener?.stop()
         scale?.release()
         colour?.release()
         water?.release()
@@ -491,7 +502,7 @@ class SessionService : Service() {
     "check_start", "check_link", "check_answer", "check_heat")
         private val TEXT_REPLY_METHODS = setOf("export_alog", "alarm_list_file", "coffee_send")
         private val UNLOGGED_METHODS = setOf("tick", "classify_scan", "check_link") // once a second, or each scan batch
-        private val QUIET_METHODS = setOf("ambient_reading", "crack_count", "door_frame", "extra_readings", "link_reading", "mqtt_message")
+        private val QUIET_METHODS = setOf("ambient_reading", "crack_count", "door_frame", "extra_readings", "link_reading", "mqtt_message", "room_advert")
         private val AMBIENT_KEYS = listOf("temperature_c", "humidity_pct", "pressure_hpa")
         private const val CHANNEL = "session"
         private const val NOTIFICATION_ID = 1

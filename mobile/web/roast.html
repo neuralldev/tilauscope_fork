@@ -423,6 +423,7 @@ aside{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;position
 </head>
 <body class="fits">
 <script src="common.js"></script>
+<script src="room-probe.js"></script>
 <script src="measure-sheets.js"></script>
 <script src="wheel.js"></script>
 <script src="label-metrics.js"></script>
@@ -1098,7 +1099,7 @@ function renderWeighSheet() {
 
 /* ---------- ambient probe ---------- */
 
-// Room conditions in the header, as the session reads them: TilauAmbient first, else the MQTT sensors.
+// Room conditions in the header, as the session reads them: the room probe first, else the MQTT sensors.
 function renderRoom(room) {
   var t = room ? room.temperature_c : null, h = room ? room.humidity_pct : null, shown = t != null || h != null;
   $("roomdot").style.background = shown ? "var(--green)" : "var(--muted)";
@@ -1205,7 +1206,7 @@ window.onSnapshot = function (method, d) {
     // While replaying a roast every device is simulated: none is connected
     var devices = d && d.reply && !d.reply.simulation ? d.reply.config.devices : {}, device = devices.extractor, probe = devices.ambient;
     if (device && device.enabled) { airwave = device; leverKeys = ""; send("extractor_connect", device.address); }
-    if (probe && probe.enabled) { $("room").classList.remove("hidden"); $("door").classList.remove("hidden"); send("ambient_connect", probe.address); }
+    if (probe && probe.enabled) { $("room").classList.remove("hidden"); $("door").classList.toggle("hidden", !!probe.model); RoomProbe.connect(probe); } // a Govee has no door contact
     var scale = devices.scale;
     if (scale && scale.enabled) { scaleDevice = scale; send("scale_connect", JSON.stringify({ address: scale.address, name: scale.name })); }
     var meter = devices.colour;
