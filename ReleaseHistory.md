@@ -1,4 +1,10 @@
 ## [5.1] 2026-12-21
+build 14
+* 🐛 [fix(onboarding)] : on the computer, at the Connection step of the first-time setup, the badge that tells whether a box was found nearby shows its whole text, on two lines when needed; it was cut off in French, for instance
+* ⚡ [feat(devices)] : on the computer, the SENSORS tab of TilauScope Config lists each Bluetooth device by its name instead of its address, so two devices of the same kind, such as the Skywalker V2's own Bluetooth and a BLE_Host_Delta box, can be told apart; the end of the address is added when two devices share a name or while a device is switched off; devices already chosen stay chosen
+* 🐛 [fix(roast)] : on the computer, saving a new roast always offers BeanCave's roasts folder, even after a settings file was loaded; a roast saved elsewhere did not show in BeanCave
+* 🐛 [fix(roaster)] : on the computer, with a Skywalker V2 on Bluetooth, "Roaster burner above the commanded level" no longer shows when the burner is eased off in quick steps, during a TilauPID preheat for instance; a burner that really stays above its command is still reported, within about 5 seconds
+* 🐛 [fix(beancave)] : on the computer, the curve of a roast in BeanCave shows one full-screen button, no longer a second one that acted on the roasting window behind
 build 13
 * ⚡ [feat(roaster)] : on the computer, with a Skywalker V2 on Bluetooth, a message warns you when the bean and drum temperatures have both stood still for 10 seconds with the burner on, even though the roaster or its box still answers; it shows at most once a minute and changes nothing to the heat; readings that cannot be understood are now noted in the exported logs; translated into French, German, Spanish, Italian, Japanese, Korean, Dutch, Portuguese, Brazilian Portuguese and Chinese (simplified and traditional)
 * 🐛 [fix(mqtt)] : when the MQTT broker is down, the Storage tab of BeanCave no longer freezes each time you select another coffee, and ON no longer waits about 5 seconds; the roast goes on without the network sensors

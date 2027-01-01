@@ -113,6 +113,11 @@ been found nearby, a status cell, and whatever parameters belong to that device 
 scanning runs in the background for the whole time this tab is open — there is no separate Scan
 button to press.
 
+Devices are listed by the name they broadcast, so two of the same kind can be told apart: a Skywalker V2's
+own Bluetooth starts with **TD5325A**, an add-on box reads **BLE_Host_Delta**. When two devices share a
+name, or when the chosen one is switched off, the end of its address is shown as well. Hold the pointer
+over a device in the list to read its full address.
+
 The status cell shows a turning ring for as long as a group is still searching and has found
 nothing, so a quiet group is visibly still looking rather than stalled. The ring stops as soon as
 something is found, and a device that is assigned but switched off shows no ring — there is

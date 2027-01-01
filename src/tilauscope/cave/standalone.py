@@ -176,6 +176,7 @@ class StandaloneCanvas:
         self.roasterheating_setup: int = 0
         self.roasterheating_setup_default: int = 0
         self.operator: str = ''
+        self.roastUUID: str | None = None   # no roast is recorded here
         self.operator_setup: str = ''
         # no roast, ever
         self.flagon: bool = False

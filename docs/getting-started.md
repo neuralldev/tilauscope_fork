@@ -150,7 +150,8 @@ Devices that are detected but not supported are listed separately, under
 presented as working when it is not.
 
 **5. Folders.** *Where should your files live?* Choose where your BeanCave green-bean
-database and your roast logs are stored.
+database and your roast logs are stored. Saving a new roast offers the roast logs folder: BeanCave
+lists the roasts of that folder only, so one saved elsewhere does not show there.
 
 **6. Review.** *Ready to set up.* The wizard lists what will be set — roaster and link, port or
 address, sliders, milestone buttons, capacity, first batch, theme, folders — and what is kept as it is:

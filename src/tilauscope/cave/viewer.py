@@ -340,6 +340,7 @@ class ViewerMixin:
         # reconfigures logging, which silences guards that must be heard.
         from tilauscope.graph.curve import RoastCurveWidget
         self.roast_curve = RoastCurveWidget(self.aw)
+        self.roast_curve.hide_full_screen_button()     # the card has its own
         self.roast_curve.setMinimumSize(400, 300)
         self.roast_curve.setSizePolicy(QSizePolicy.Policy.Expanding,
                                          QSizePolicy.Policy.Expanding)

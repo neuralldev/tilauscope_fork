@@ -691,8 +691,8 @@ class RoastCurveWidget(QWidget):
         self._switch_btn.clicked.connect(self._on_switch_clicked)
 
         # Window <-> full screen (Tilau, 2026-12-18). Right after the swap
-        # button, or in its place while that one is hidden: always shown, it is
-        # also the one way back to the window with the mouse.
+        # button, or in its place while that one is hidden: always shown on the
+        # roasting window, it is also the one way back to it with the mouse.
         self._full_btn = QToolButton(self)
         self._full_btn.setFixedSize(22, 22)
         self._full_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -1051,7 +1051,8 @@ class RoastCurveWidget(QWidget):
             left += int(_TOGGLE_CLEARANCE)
         if self._switch_btn.isVisible():
             left = max(left, self._switch_btn.x() + self._switch_btn.width() + 8)
-        left = max(left, self._full_btn.x() + self._full_btn.width() + 8)
+        if not self._full_btn.isHidden():
+            left = max(left, self._full_btn.x() + self._full_btn.width() + 8)
         right = int(r.right())
         for btn in (self._pid_btn, self._speed_btn, self._view_btn):
             if btn.isVisible():
@@ -1086,6 +1087,10 @@ class RoastCurveWidget(QWidget):
         if not self._switch_btn.isHidden():
             x += self._switch_btn.width() + 6
         self._full_btn.move(x, self._switch_btn.y())
+
+    def hide_full_screen_button(self) -> None:
+        """For a host other than the roasting window, whose full screen this button commands."""
+        self._full_btn.hide()
 
     def set_full_screen(self, full: bool) -> None:
         """Show the way out while the window fills the screen, the way in otherwise."""

@@ -42,11 +42,10 @@ _BLE_ID_PATTERN: Final[re.Pattern[str]] = re.compile(
     r'|([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2})$')
 
 
-def _niimbot_id(text: str) -> str | None:
-    """The printer address held by the Niimbot combo text, or None."""
-    m = re.search(r'\(([^)]+)\)', text)
-    candidate = m.group(1) if m else text
-    return candidate if _BLE_ID_PATTERN.match(candidate) else None
+def _ble_id(combo: QComboBox) -> str | None:
+    """The address of the device selected in a sensor combo, or None."""
+    address = combo.currentData()
+    return address if isinstance(address, str) and _BLE_ID_PATTERN.match(address) else None
 _logd: Final[logging.Logger] = logging.getLogger("tilau")
 
 from PyQt6.QtCore    import Qt, pyqtSlot, QSettings, QSize, QStandardPaths, QTimer
@@ -62,6 +61,7 @@ from PyQt6.QtGui import QCursor, QPalette, QColor, QIcon, QPixmap
 from PyQt6 import sip
 
 from tilauscope import auto_marks
+from tilaucore.linklog import short_id
 from tilaucore.milestones import CHARGE_MIN_BT, DROP_FALL_C, DROP_MIN_BT
 from tilauscope.roasters import roast_context_for
 from tilauscope.config_controls_tab import ControlsTab
@@ -1800,9 +1800,8 @@ class TilauscopeConfigDlg(QDialog):
         # Mocha-style the popup (macOS top-level popup ignores dialog QSS)
         combo.setView(_styled_combo_view())
         style_combo_popup(combo)
-        # let the combo shrink to the available width (the long UUID no
-        # longer forces the row wider than the dialog → no horizontal scrollbar);
-        # the current text elides and the full id stays visible in the popup.
+        # let the combo shrink to the available width: a long name elides instead
+        # of forcing the row wider than the dialog (horizontal scrollbar)
         combo.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
         combo.setMinimumWidth(140)
 
@@ -1846,7 +1845,8 @@ class TilauscopeConfigDlg(QDialog):
         combo.clear()
         assigned = getattr(self.aw, g.name_attr, None)
         if assigned:
-            combo.addItem(f"{g.label} ({assigned})")
+            combo.addItem(g.label, assigned)
+            self._name_sensor_items(g)
             g.was_assigned = True
         else:
             combo.addItem(self._no_device_text())
@@ -1856,12 +1856,18 @@ class TilauscopeConfigDlg(QDialog):
 
     @staticmethod
     def _combo_item_ids(combo: QComboBox) -> set:
-        ids: set = set()
-        for i in range(combo.count()):
-            m = re.search(r'\(([^)]+)\)', combo.itemText(i))
-            if m:
-                ids.add(m.group(1).strip())
-        return ids
+        return {combo.itemData(i) for i in range(combo.count())} - {None}
+
+    def _name_sensor_items(self, g: "_SensorGroup") -> None:
+        """Show each device by the name it broadcasts. The end of its address is added
+        when two share a name, or when it has not been heard yet; the tooltip has it all."""
+        combo = g.combo
+        devices = [(i, combo.itemData(i)) for i in range(combo.count()) if combo.itemData(i)]
+        names = [self._seen_names.get(address, "") for _, address in devices]
+        for (i, address), name in zip(devices, names):
+            alone = bool(name) and names.count(name) == 1
+            combo.setItemText(i, name if alone else f"{name or g.label}  {short_id(address)}")
+            combo.setItemData(i, address, Qt.ItemDataRole.ToolTipRole)
 
     def _set_pill(self, status: "QLabel | None", text: str, color: str,
                   spinner=None, busy: bool = False) -> None:
@@ -1886,12 +1892,7 @@ class TilauscopeConfigDlg(QDialog):
                 QApplication.translate("tilauscope_devices", "⚠ bluetooth off"),
                 THEME['WARNING'], g.spinner, False)
             return
-        txt = g.combo.currentText()
-        sel_id = None
-        if txt != self._no_device_text():
-            m = re.search(r'\(([^)]+)\)', txt)
-            if m:
-                sel_id = m.group(1).strip()
+        sel_id = g.combo.currentData()
         if sel_id:
             if sel_id in g.seen:
                 self._set_pill(
@@ -2082,10 +2083,10 @@ class TilauscopeConfigDlg(QDialog):
     def _add_detected(self, g: "_SensorGroup", address: str) -> None:
         """Add a newly seen device to the combo (dedup by address). Never
         removes the assigned item — the keep-assignment invariant holds."""
-        if address in self._combo_item_ids(g.combo):
-            return
         g.combo.blockSignals(True)
-        g.combo.addItem(f"{g.label} ({address})")
+        if address not in self._combo_item_ids(g.combo):
+            g.combo.addItem(g.label, address)
+        self._name_sensor_items(g)
         g.combo.blockSignals(False)
 
     def _maybe_autoselect(self, g: "_SensorGroup") -> None:
@@ -2153,8 +2154,7 @@ class TilauscopeConfigDlg(QDialog):
             self._set_moisture_key_status(
                 QApplication.translate("tilauscope_devices", "32 hex characters expected."), THEME['WARNING'])
             return
-        _m = re.search(r'\(([^)]+)\)', self.moistureMeterComboBox.currentText())
-        address = _m.group(1) if _m and _BLE_ID_PATTERN.match(_m.group(1)) else None
+        address = _ble_id(self.moistureMeterComboBox)
         if address is None:
             self._set_moisture_key_status(
                 QApplication.translate("tilauscope_devices", "Select the meter above first."), THEME['WARNING'])
@@ -2238,15 +2238,7 @@ class TilauscopeConfigDlg(QDialog):
 
     def _assigned_ids(self) -> set:
         """BLE ids currently selected in the sensor combos (i.e. wired up)."""
-        ids: set = set()
-        no_dev = self._no_device_text()
-        for g in self._sensor_groups:
-            txt = g.combo.currentText()
-            if txt and txt != no_dev:
-                m = re.search(r'\(([^)]+)\)', txt)
-                if m:
-                    ids.add(m.group(1).strip())
-        return ids
+        return {g.combo.currentData() for g in self._sensor_groups} - {None}
 
     def _classify_other(self, bd, ad) -> "tuple[str, str, bool] | None":
         """Return (label, signature, is_own) for a nearby device, or None if it
@@ -3100,7 +3092,6 @@ class TilauscopeConfigDlg(QDialog):
         if not self._mqtt_names_ready():
             return
         self._unhook_scanner()  # stop background sensor detection
-        _no_dev = self._no_device_text()  # explicit-unassign placeholder
 
         # ── BeanCave ──────────────────────────────────────────────────────
         settings = QSettings()
@@ -3157,21 +3148,11 @@ class TilauscopeConfigDlg(QDialog):
                                 if self.tilauRoaster.currentIndex() > 0 else "")
 
         # ── Sensors — Ambient ─────────────────────────────────────────────
-        t = self.tilauscopeProbeComboBoxcList.currentText()
-        if t and t != _no_dev:
-            m = re.search(r'\((.*?)\)', t)
-            aw.bleTilauScopeDeviceName = m.group(1) if m else t
-        else:
-            aw.bleTilauScopeDeviceName = None  # unassigned via 🗑
+        aw.bleTilauScopeDeviceName = self.tilauscopeProbeComboBoxcList.currentData()  # None: unassigned via 🗑
 
         if not self._alone:
             # ── Sensors — AirWave ─────────────────────────────────────────────
-            t = self.AirwaveComboBox.currentText()
-            if t and t != _no_dev:
-                m = re.search(r'\((.*?)\)', t)
-                aw.bleAirwaveDeviceName = m.group(1) if m else t
-            else:
-                aw.bleAirwaveDeviceName = None  # unassigned via 🗑
+            aw.bleAirwaveDeviceName = self.AirwaveComboBox.currentData()  # None: unassigned via 🗑
             aw.bleAirwavepidRamp         = self.AirwavePidRampSpinBox.value()
             aw.bleAirwaveEmulateOmniflux = self.AirwaveEmulateOmnifluxCheckVBox.isChecked()
             aw.bleAirwavepidparms        = self._get_airwave_pid_data()
@@ -3179,34 +3160,22 @@ class TilauscopeConfigDlg(QDialog):
             # after the roaster visibilities so it re-claims idx 2 even read-only)
             self._apply_airwave_damper_mapping()
 
-        # Only accept a real BLE identifier from the combos: an empty scan leaves
-        # "No X found" as the combo text, which must not overwrite the stored UUID.
-        _ble_uuid_pat = _BLE_ID_PATTERN
-
-        def _combo_ble_id(text: str) -> str | None:
-            m = re.search(r'\(([^)]+)\)', text) if text else None
-            if m and _ble_uuid_pat.match(m.group(1).strip()):
-                return m.group(1).strip()
-            return None
-
         if not self._alone:
             # ── Roaster — Skywalker (TC4-BLE) ──
             # An explicit 🗑 (placeholder) unassigns; otherwise only a valid id writes,
             # so an assigned-but-absent device keeps its assignment.
-            _sw_txt = self.SkywalkerComboBox.currentText()
-            if _sw_txt == _no_dev:
+            if self.SkywalkerComboBox.currentData() is None:
                 aw.bleSkywalkerDeviceName = None
             else:
-                _bid = _combo_ble_id(_sw_txt)
+                _bid = _ble_id(self.SkywalkerComboBox)
                 if _bid is not None:
                     aw.bleSkywalkerDeviceName = _bid
 
         # ── Sensors — colour meter ────────────────────────────────────────
-        _c1_txt = self.lebrewRoastSeeC1ComboBox.currentText()
-        if _c1_txt == _no_dev:
+        if self.lebrewRoastSeeC1ComboBox.currentData() is None:
             aw.bleRoastSeeDeviceName = None
         else:
-            _bid = _combo_ble_id(_c1_txt)
+            _bid = _ble_id(self.lebrewRoastSeeC1ComboBox)
             if _bid is not None:
                 # bleRoastSeeDeviceName holds the address of the colour meter, whatever its model
                 aw.bleRoastSeeDeviceName = _bid
@@ -3220,13 +3189,12 @@ class TilauscopeConfigDlg(QDialog):
 
         # ── Sensors — moisture & density meter (TilauScope settings, not aw) ──
         from tilauscope import moisturemeters
-        _mm_txt = self.moistureMeterComboBox.currentText()
-        if _mm_txt == _no_dev:
+        if self.moistureMeterComboBox.currentData() is None:
             if moisturemeters.configured_address() is not None:
                 moisturemeters.store(None, None)
                 _log.info("moisturemeters: moisture meter forgotten")
         else:
-            _bid = _combo_ble_id(_mm_txt)
+            _bid = _ble_id(self.moistureMeterComboBox)
             if _bid is not None:
                 # not seen this session: the stored model stands
                 _mm_key = self._seen_moisture_models.get(_bid) or moisturemeters.configured_model_key()
@@ -3241,24 +3209,22 @@ class TilauscopeConfigDlg(QDialog):
             moisturemeters.store_key(self.moistureKeyEdit.text())
 
         # ── Sensors — AquaGauge ───────────────────────────────────────────
-        _ag_txt = self.lebrewRoastSeeAGComboBox.currentText()
-        if _ag_txt == _no_dev:
+        if self.lebrewRoastSeeAGComboBox.currentData() is None:
             aw.bleRoastSeeAGDeviceName = None
         else:
-            _bid = _combo_ble_id(_ag_txt)
+            _bid = _ble_id(self.lebrewRoastSeeAGComboBox)
             if _bid is not None:
                 aw.bleRoastSeeAGDeviceName = _bid
 
         # ── Sensors — Scale ───────────────────────────────────────────────
         # Written only when the choice changed: setting the scale again drops the
         # connection a weight capture may be using.
-        _scale_txt = self.scaleComboBox.currentText()
-        if _scale_txt == _no_dev:
+        if self.scaleComboBox.currentData() is None:
             if self._org["scale1_id"] is not None:
                 aw.scale1_model = aw.scale1_id = aw.scale1_name = None
                 aw.scale_manager.set_scale1_signal.emit(-1, '', '')
         else:
-            _bid = _combo_ble_id(_scale_txt)
+            _bid = _ble_id(self.scaleComboBox)
             if _bid is not None and _bid != self._org["scale1_id"]:
                 _scale_model_id = self._seen_scale_models.get(_bid)
                 if _scale_model_id is None:
@@ -3275,11 +3241,7 @@ class TilauscopeConfigDlg(QDialog):
                     aw.scale_manager.connect_scale1_signal.emit(aw.qmc.device_logging)
 
         # ── Sensors — Niimbot ─────────────────────────────────────────────
-        t = self.niimbotComboBox.currentText()
-        if t and t != _no_dev:
-            aw.bleNiimbotDeviceName = _niimbot_id(t)
-        else:
-            aw.bleNiimbotDeviceName = None
+        aw.bleNiimbotDeviceName = _ble_id(self.niimbotComboBox)
 
         if not self._alone:
             # ── Detection ─────────────────────────────────────────────────────

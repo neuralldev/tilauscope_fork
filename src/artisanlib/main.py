@@ -18016,6 +18016,11 @@ class ApplicationWindow(QMainWindow):
             if not filename:
                 path = QDir()
                 path.setPath(self.getDefaultPath())
+                ## TILAU ## a new roast is offered BeanCave's roasts folder: loading settings moves the default path
+                if not self.curFile:
+                    roasts_folder = QSettings().value('alogDirectory', '', str)
+                    if roasts_folder and os.path.isdir(roasts_folder):
+                        path.setPath(roasts_folder)
                 if self.qmc.roastbatchnr > 0 and self.qmc.roastbatchprefix != '' and self.qmc.autosaveprefix == '':
                     # we are saving a file which already has batch prefix and counter assigned, we keep that as default prefix
                     prefix = self.qmc.roastbatchprefix + str(self.qmc.roastbatchnr)

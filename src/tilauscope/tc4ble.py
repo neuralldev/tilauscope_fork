@@ -90,6 +90,8 @@ _DRUM_DEFAULT    = 80      # drum duty the controller assumes at connect (never 
 # echoed value (0) — heat is never re-applied automatically.
 _RX_STALL_S       = 3.0    # no telemetry for this long -> force a clean reconnect
 _RX_STALL_CHECK_S = 1.0    # watchdog wake cadence
+# The echo follows a burner command by 1 to 2 s (box log of 2027-01-01).
+_ECHO_LAG_S       = 3.0
 # A box can answer every poll with the same old temperatures. With the burner on,
 # 37 recorded roasts never held both still for more than 7 s.
 _FROZEN_AFTER_S   = 10.0
@@ -159,6 +161,9 @@ class TilauTC4BLE(QObject):
     safetyAlert  = pyqtSignal(str)                  # safety condition identifier
     roastInterrupted = pyqtSignal(str, float, int)  # reason, last_bt, burner_echo
     guardChanged     = pyqtSignal(bool)             # recovery guard armed/disarmed
+
+    # Higher burner levels just replaced: (level, monotonic ts until which the echo may still show it)
+    _burner_was: tuple[tuple[int, float], ...] = ()
 
     # Frozen temperatures, see _watch_frozen_temps
     _temps_seen: Optional[tuple[float, float]] = None
@@ -320,7 +325,15 @@ class TilauTC4BLE(QObject):
         elif h == f"OT{OT_AIRFLOW}":
             self._cmd_airflow = duty
         elif h == f"OT{OT_BURNER}":
-            self._cmd_burner = duty
+            self._command_burner(duty)
+
+    def _command_burner(self, duty: int) -> None:
+        now = time.monotonic()
+        was = tuple(w for w in self._burner_was if w[1] > now)
+        if duty < self._cmd_burner:
+            was += ((self._cmd_burner, now + _ECHO_LAG_S),)
+        self._burner_was = was
+        self._cmd_burner = duty
 
     def set_output(self, channel: int, level: float) -> None:
         """Set an OT output, clamped to its actuator range."""
@@ -328,7 +341,7 @@ class TilauTC4BLE(QObject):
         value = int(max(lo, min(hi, round(level))))
         _logd.debug("TilauTC4BLE: setting output %d to %f", channel, level)
         if channel == OT_BURNER:
-            self._cmd_burner = value   # track commanded heat for the safety monitor
+            self._command_burner(value)   # track commanded heat for the safety monitor
         self.send(f"OT{channel},{value}")
 
     def set_burner(self, level: float) -> None:
@@ -652,6 +665,7 @@ class TilauTC4BLE(QObject):
         self._airflow_echo = None
         self._drum_echo = None
         self._temps_seen, self._frozen = None, False
+        self._burner_was = ()
         return self._link_gen
 
     def _on_notify(self, _ch, data: bytearray, gen: Optional[int] = None) -> None:
@@ -725,7 +739,8 @@ class TilauTC4BLE(QObject):
     def _monitor_burner(self) -> None:
         # Defence in depth: the burner must never exceed the commanded level.
         # Re-assert the command on any overshoot (self-correcting, cheap) and
-        # raise a sustained-fault alert after repeated mismatches.
+        # raise a sustained-fault alert after repeated mismatches. A level commanded
+        # a moment ago is the echo running late, not a fault.
         echo = self._burner_echo
         if echo is None or echo <= self._cmd_burner:
             self._mismatch = 0
@@ -735,6 +750,10 @@ class TilauTC4BLE(QObject):
         )
         _BACKGROUND_WRITES.add(task)
         task.add_done_callback(_BACKGROUND_WRITES.discard)
+        now = time.monotonic()
+        if any(echo <= level and now < until for level, until in self._burner_was):
+            self._mismatch = 0
+            return
         self._mismatch += 1
         _logd.warning("TilauTC4BLE: burner echo=%d > commanded=%d, re-asserting",
                      echo, self._cmd_burner)
